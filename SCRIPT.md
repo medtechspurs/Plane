@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 2282 clips, 79563 characters.
+Total: 2346 clips, 82050 characters.
 
 ## The Marshal (narrator, player character)
 
-368 fixed sentences, 1478 sentences with a slot (a name, row or direction).
+368 fixed sentences, 1542 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -247,7 +247,7 @@ Total: 2282 clips, 79563 characters.
 - The maid of honor, a woman in her late twenties, row 6, running the schedule.
 - Tess, the maid of honor, row 6, running the schedule.
 - The bride, a woman in her late twenties, row 7.
-- Brooke, the bride, row 7.
+- Megan, the bride, row 7.
 - Four more women in the bachelorette party, late twenties, rows 6 and 7.
 - Two consultants, men in their thirties, rows 10 and 11.
 - Two consultants, women in their thirties, rows 10 and 11.
@@ -1097,6 +1097,70 @@ Total: 2282 clips, 79563 characters.
 - Sofia has the drinks cart at row 28.
 - Sofia has the drinks cart at row 29.
 - Sofia has the drinks cart at row 30.
+- The front galley, by the cockpit door, facing the front of the plane.
+- The front galley, by the cockpit door, facing the back of the plane.
+- Row 1, facing the front of the plane.
+- Row 1, facing the back of the plane.
+- Row 2, facing the front of the plane.
+- Row 2, facing the back of the plane.
+- Row 3, facing the front of the plane.
+- Row 3, facing the back of the plane.
+- Row 4, facing the front of the plane.
+- Row 4, facing the back of the plane.
+- Row 5, facing the front of the plane.
+- Row 5, facing the back of the plane.
+- Row 6, facing the front of the plane.
+- Row 6, facing the back of the plane.
+- Row 7, facing the front of the plane.
+- Row 7, facing the back of the plane.
+- Row 8, facing the front of the plane.
+- Row 8, facing the back of the plane.
+- Row 9, facing the front of the plane.
+- Row 9, facing the back of the plane.
+- Row 10, facing the front of the plane.
+- Row 10, facing the back of the plane.
+- Row 11, facing the front of the plane.
+- Row 11, facing the back of the plane.
+- Row 12, facing the front of the plane.
+- Row 12, facing the back of the plane.
+- Row 13, facing the front of the plane.
+- Row 13, facing the back of the plane.
+- Row 14, facing the front of the plane.
+- Row 14, facing the back of the plane.
+- Row 15, facing the front of the plane.
+- Row 15, facing the back of the plane.
+- Row 16, facing the front of the plane.
+- Row 16, facing the back of the plane.
+- Row 17, facing the front of the plane.
+- Row 17, facing the back of the plane.
+- Row 18, facing the front of the plane.
+- Row 18, facing the back of the plane.
+- Row 19, facing the front of the plane.
+- Row 19, facing the back of the plane.
+- Row 20, facing the front of the plane.
+- Row 20, facing the back of the plane.
+- Row 21, facing the front of the plane.
+- Row 21, facing the back of the plane.
+- Row 22, facing the front of the plane.
+- Row 22, facing the back of the plane.
+- Row 23, facing the front of the plane.
+- Row 23, facing the back of the plane.
+- Row 24, facing the front of the plane.
+- Row 24, facing the back of the plane.
+- Row 25, facing the front of the plane.
+- Row 25, facing the back of the plane.
+- Row 26, facing the front of the plane.
+- Row 26, facing the back of the plane.
+- Row 27, facing the front of the plane.
+- Row 27, facing the back of the plane.
+- Row 28, facing the front of the plane.
+- Row 28, facing the back of the plane.
+- Row 29, facing the front of the plane.
+- Row 29, facing the back of the plane.
+- Row 30, facing the front of the plane.
+- Row 30, facing the back of the plane.
+- The rear galley, by the exit, facing the front of the plane.
+- The rear galley, by the exit, facing the back of the plane.
 - I'm at the front galley, by the cockpit door, facing the front of the plane.
 - I'm at the front galley, by the cockpit door, facing the back of the plane.
 - I'm at row 1, facing the front of the plane.
@@ -2278,7 +2342,7 @@ Total: 2282 clips, 79563 characters.
 - Three. And three waters.
 - I have the lanyard.
 
-## Brooke, the bride (row 7)
+## Megan, the bride (row 7)
 
 9 fixed sentences, 0 sentences with a slot (a name, row or direction).
 

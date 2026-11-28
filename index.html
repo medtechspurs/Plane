@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.12.5</span>
+  <h1>Flight 808</h1><span class="ver">v0.12.6</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -148,7 +148,7 @@ var FT=0.3, SEAT=72;
 var CAST={
  me:{name:"Marshal",voice:"buttery",rate:0.97,pitch:0.8},
  rook:{name:"Rook",full:"Tobias Rook",row:20,voice:"rounded",rate:1.1,pitch:1.0,motif:"ice",she:false,
-  al:["rook","rooke","brook","ruck","tobias","ceo","c e o","boss","kessler"],heard:"Ice rattling in a glass"},
+  al:["rook","rooke","brook","brooke","brooks","rock","ruck","tobias","ceo","c e o","boss","kessler"],heard:"Ice rattling in a glass"},
  dana:{name:"Dana",full:"Dana Voss",row:21,voice:"glassy",rate:1.15,pitch:1.5,motif:"buzz",she:true,
   al:["dana","dayna","donna","voss","chief of staff","chief","ambitious"],heard:"A phone buzzing"},
  tiny:{name:"Tiny",full:"Tiny",row:18,voice:"rounded",rate:0.78,pitch:0.3,motif:"creak",she:false,
@@ -403,7 +403,7 @@ var PL=["the front galley, by the cockpit door"], DIRS=["right beside me"], ROWS
  NAMES=["Rook","Dana","Tiny","Felix",DESC.dana,DESC.tiny,DESC.perrin], POIL=["Rook","Dana","Tiny","Felix",POI.dana,POI.tiny,POI.perrin], DD=[];
 /* A name is introduced the moment anyone says it, the player included. Until then the marshal describes the person instead. This carries across loops and visits. */
 var known={}; try{ known=JSON.parse(localStorage.getItem("f808_known")||"{}")||{} }catch(e){}
-var KNOWRX={dana:/\b(dana|dayna|voss)\b/i,tiny:/\btiny\b/i,perrin:/\b(felix|feliks|feliz|phoenix|helix)\b/i,kenzie:/\b(kenzie|kensie|mackenzie)\b/i,walt:/\bwalt\b/i,june:/\bjune\b/i,tess:/\btess\b/i,brooke:/\bbrooke\b/i,gus:/\bgus\b/i,crypto:/\b(chase|alice)\b/i};
+var KNOWRX={dana:/\b(dana|dayna|voss)\b/i,tiny:/\btiny\b/i,perrin:/\b(felix|feliks|feliz|phoenix|helix)\b/i,kenzie:/\b(kenzie|kensie|mackenzie)\b/i,walt:/\bwalt\b/i,june:/\bjune\b/i,tess:/\btess\b/i,brooke:/\b(megan|meghan)\b/i,gus:/\bgus\b/i,crypto:/\b(chase|alice)\b/i};
 function know(k){ if(known[k]) return; known[k]=1; try{ localStorage.setItem("f808_known",JSON.stringify(known)) }catch(e){} }
 function hearNames(t){ Object.keys(KNOWRX).forEach(function(k){ if(!known[k]&&KNOWRX[k].test(t)) know(k) }) }
 function nm(id){ var c=CAST[id]; return !DESC[id]||known[id]?c.name:DESC[id] }
@@ -419,6 +419,7 @@ var D={
  following:def("me",function(n){return n+" is following me."},[NAMES]),
  walking:def("me",function(n){return n+" is walking up the aisle."},[NAMES]),
  cart:def("me",function(r){return "Sofia has the drinks cart at row "+r+"."},[ROWS]),
+ at:def("me",function(p,f){return cap(p)+", facing the "+f+" of the plane."},[PL,["front","back"]]),
  imAt:def("me",function(p,f){return "I'm at "+p+", facing the "+f+" of the plane."},[PL,["front","back"]]),
  humIs:def("me",function(d){return "The hum is "+d+"."},[DIRS]),
  thats:def("me",function(d){return "That's "+d+"."},[DIRS]),
@@ -847,7 +848,7 @@ function tooFar(id){ me(status(id)+" "+M.tooFar,true) }
 function A(w,t,c){ return {who:w,text:t,cut:!!c,amb:true} }
 var AMBC={
  chase:{name:"Chase",row:17,x:0.7,g:2.4,voice:"airy",rate:1.3,pitch:1.4}, alice:{name:"Alice",row:17,x:1.2,g:1.9,voice:"glassy",rate:1,pitch:1.2},
- maid:{name:"Tess",row:6,x:-0.7,g:1.7,voice:"glassy",rate:1.1,pitch:1.3}, bride:{name:"Brooke",row:7,x:-1.1,g:1.7,voice:"airy",rate:1.05,pitch:1.5},
+ maid:{name:"Tess",row:6,x:-0.7,g:1.7,voice:"glassy",rate:1.1,pitch:1.3}, bride:{name:"Megan",row:7,x:-1.1,g:1.7,voice:"airy",rate:1.05,pitch:1.5},
  con1:{name:"Consultant",row:10,x:0.7,g:1.6,voice:"rounded",rate:1.05,pitch:0.9}, con2:{name:"Consultant",row:11,x:-0.7,g:1.6,voice:"glassy",rate:1.05,pitch:1.2},
  hus:{name:"Walt",row:14,x:-0.7,g:1.6,voice:"rounded",rate:0.9,pitch:0.7}, wife:{name:"June",row:14,x:-1.2,g:1.6,voice:"buttery",rate:0.9,pitch:1.1},
  film:{name:"Kenzie",row:25,x:1.1,g:1.7,voice:"airy",rate:1.1,pitch:1.5},
@@ -1007,7 +1008,7 @@ var PEOPLE=[
  {id:"fcm",g:"m",age:55,n:4,group:"first",row:2,hold:["drink","glass","wine"],doing:"drinking sleeping",line:"Four men in first class, fifties, rows 1 to 4."},
  {id:"fcf",g:"f",age:50,n:3,group:"first",row:3,hold:["drink","glass","wine"],doing:"drinking sleeping",line:"Three women in first class, around fifty, rows 1 to 4."},
  {id:"tess",g:"f",age:29,group:"bach",conv:"bach",kn:"tess",row:6,hold:["drink","sash"],doing:"talking drinking",line:"The maid of honor, a woman in her late twenties, row 6, running the schedule.",lineK:"Tess, the maid of honor, row 6, running the schedule."},
- {id:"brooke",g:"f",age:28,group:"bach",conv:"bach",kn:"brooke",row:7,hold:["drink","sash"],doing:"talking drinking",line:"The bride, a woman in her late twenties, row 7.",lineK:"Brooke, the bride, row 7."},
+ {id:"brooke",g:"f",age:28,group:"bach",conv:"bach",kn:"brooke",row:7,hold:["drink","sash"],doing:"talking drinking",line:"The bride, a woman in her late twenties, row 7.",lineK:"Megan, the bride, row 7."},
  {id:"bach",g:"f",age:28,n:4,group:"bach",conv:"bach",row:6.5,hold:["drink","sash"],doing:"talking drinking",line:"Four more women in the bachelorette party, late twenties, rows 6 and 7."},
  {id:"conm",g:"m",age:34,n:2,group:"cons",conv:"cons",row:10,hold:["laptop","computer"],doing:"working typing talking",line:"Two consultants, men in their thirties, rows 10 and 11."},
  {id:"conf",g:"f",age:33,n:2,group:"cons",conv:"cons",row:11,hold:["laptop","computer"],doing:"working typing talking",line:"Two consultants, women in their thirties, rows 10 and 11."},
@@ -1108,7 +1109,7 @@ var BG=[
  {id:"first",rows:[1,4],n:7,al:["first class","business class","front cabin","curtain"],short:"seven people in first class",at:"rows 1 to 4",
   look:"First class, rows one to four. Seven people, real glassware, and a curtain. Two A is asleep in an eye mask that says hustle. Three C has been swirling the same wine for an hour like it's going to confess. They boarded first and they'll get off first, and that's the whole product.",
   talk:"I lean past the curtain. A man asks if I'm his refill. I tell him I'm federal. He asks if federal comes in a red."},
- {id:"bach",rows:[6,7],n:6,al:["bachelorette","bachelorettes","bridal","bride","sashes","party","tess","brooke","maid of honor"],short:"a bachelorette party of six",at:"rows 6 and 7",
+ {id:"bach",rows:[6,7],n:6,al:["bachelorette","bachelorettes","bridal","bride","sashes","party","tess","megan","meghan","maid of honor"],short:"a bachelorette party of six",at:"rows 6 and 7",
   look:"Rows six and seven. A bachelorette party, six of them, matching sashes. The bride's says bride. The others say things I'd have to file a report about. They're on their third round and their first argument.",
   talk:"I ask how the trip's going. The maid of honor says it's the best weekend of their lives, in the voice of a hostage reading a statement."},
  {id:"cons",rows:[10,11],n:4,al:["consultants","consultant","quarter zips","quarter zip","slide"],short:"four consultants in matching quarter-zips",at:"rows 10 and 11",
@@ -1144,7 +1145,7 @@ var EMPTY=["Empty seats and one of those thin blue blankets nobody admits to usi
 function cap(x){ return x.charAt(0).toUpperCase()+x.slice(1) }
 var BGBY={}; BG.forEach(function(b){ BGBY[b.id]=b });
 /* several people named in one breath: "look at Chase and Kenzie", "where are Dana and the couple" */
-var PAL={chase:["chase"],alice:["alice","alison"],kenzie:["kenzie","kensie","mackenzie","kinsey","influencer","vlogger"],walt:["walt","walter"],june:["june"],tess:["tess","tessa","maid of honor"],brooke:["brooke","brook","bride"],
+var PAL={chase:["chase"],alice:["alice","alison"],kenzie:["kenzie","kensie","mackenzie","kinsey","influencer","vlogger"],walt:["walt","walter"],june:["june"],tess:["tess","tessa","maid of honor"],brooke:["megan","meghan","bride"],
  gus:["gus"],bare:["barefoot man","barefoot guy"],clap:["clapper"],girl:["girl with the pendant","young woman"],pilots:["pilots","captain"]};
 function findPeople(t){
  var out=[]; PEOPLE.forEach(function(p){ var al=PAL[p.id]||(CAST[p.id]&&CAST[p.id].al)||[], pos=-1;
@@ -1216,6 +1217,8 @@ function survey(t,pf){
  if(ps.length===1&&wh&&!who) return multi(ps,true);
  if(/\bhow many\b/.test(t)){ me(M.count,true); return true }
  if(!who&&!/\b(attendants|halcyon|his people|ceo s people)\b/.test(t)&&(look&&/\b(passengers?|people|everyone|everybody)\b/.test(t)||/\b(where is everyone|where is everybody|where s everyone|where are they|who is on (this|the) plane|who s on (this|the) plane)\b/.test(t))){ passengers(); return true }
+ if(seenOverview&&!who&&/\b(where am i|where are we|what row am i|which row am i|my location|where i am)\b/.test(t)){ me(D.at(place(S.p.z),S.p.face<0?"front":"back")+humLine(),true); return true }
+ if(!who&&/\b(where|find|locate)\b/.test(t)&&/\b(cart|trolley|drinks)\b/.test(t)){ me(status("marisol"),true); return true }
  if(t==="look"||/\b(where am i|what do i see|my location|where are we|lay of the land|layout|where is everyone|where is everybody|where s everyone|where are they|who is on (this|the) plane|who s on (this|the) plane)\b/.test(t)||
    (look&&!who&&/\b(plane|plan|cabin|around|everyone|everybody|everything|passengers|aircraft|whole)\b/.test(t)&&!/\battendants\b/.test(t))){ overview(/\b(full|again|in detail|complete|everything)\b/.test(t)); return true }
  if(/\bwhere\b/.test(t)&&who){ me(status(who)+(who==="marisol"?"":" "+D.thats(dirTo(zOf(who)))),true); return true }
