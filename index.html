@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.24.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.25.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -148,7 +148,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
-var FT=0.3, SEAT=72;
+var FT=0.3, SEAT=72, TALKFT=7.4, closerI=0; /* TALKFT: two rows, with a little slack for standing between rows */
 
 /* ---------- cast ---------- */
 var CAST={
@@ -493,10 +493,10 @@ var BGT={
 var BGT2={film:{idol:"My monster guy! They took him right out of my bag. He was going to be a giveaway.",bag:"Somebody opened my bag on a plane. In front of me. I have it on video. I look amazing in it, but still."}};
 var KZBIN="Um, hi? That's my bag. The pink one. Chat, a strange man is touching my bag.";
 function bgSpeaker(b,t){ var ps=findPeople(t), i; for(i=0;i<ps.length;i++) if(SPK[ps[i].id]&&BGG[SPK[ps[i].id]]===b.id) return SPK[ps[i].id]; return SPG[b.id]||null }
-function bgTooFar(sp){ return S.remote!==sp&&Math.abs(AMBC[sp].row*3-S.p.z)>18 }
+function bgTooFar(sp){ return S.remote!==sp&&Math.abs(AMBC[sp].row*3-S.p.z)>TALKFT }
 function converseB(sp){
  pv(D.cTalkP(SPL[sp]));
- if(bgTooFar(sp)) return me(bgFar(BGBY[BGG[sp]])+" "+M.tooFar,true);
+ if(bgTooFar(sp)) return tooFarB(sp);
  hold(BGG[sp]); know(BGG[sp]); S.talk=sp; S.keep=true; conv(BGG[sp]).n++; note("talk",{who:sp});
  say([{who:sp,text:OPENB[sp][openI++%OPENB[sp].length]}],true);
 }
@@ -509,7 +509,7 @@ function sayToB(sp,t){
  S.keep=true; hold(BGG[sp]);
  if(/^(hello|hi|hey|excuse me|pardon me|good (morning|evening|afternoon))\b/.test(t)&&!topicB(t,sp)) return converseB(sp);
  var tp=topicB(t,sp);
- if(tp){ pv(tp==="small"?D.cSmallP(SPL[sp]):D.cAskP(SPL[sp],TOPB[tp])); if(bgTooFar(sp)) return me(bgFar(BGBY[BGG[sp]])+" "+M.tooFar,true); know(BGG[sp]); S.talk=sp; conv(BGG[sp]).n++; note("asked",{who:sp,topic:tp}); if(sp==="film"){ if(tp==="idol"||tp==="bag"||tp==="island") learn("shrine"); if(tp==="charm") learn("pendant") } var ans=tp==="small"?smallLine(sp):(S.revealed&&BGT2[sp]&&BGT2[sp][tp]||BGT[sp][tp]); return say([{who:sp,text:tp==="small"?ans:(repeatLine(sp,"ask:"+tp,ans)||ans)}],true) }
+ if(tp){ pv(tp==="small"?D.cSmallP(SPL[sp]):D.cAskP(SPL[sp],TOPB[tp])); if(bgTooFar(sp)) return tooFarB(sp); know(BGG[sp]); S.talk=sp; conv(BGG[sp]).n++; note("asked",{who:sp,topic:tp}); if(sp==="film"){ if(tp==="idol"||tp==="bag"||tp==="island") learn("shrine"); if(tp==="charm") learn("pendant") } var ans=tp==="small"?smallLine(sp):(S.revealed&&BGT2[sp]&&BGT2[sp][tp]||BGT[sp][tp]); return say([{who:sp,text:tp==="small"?ans:(repeatLine(sp,"ask:"+tp,ans)||ans)}],true) }
  if(PREVIEW){ PVdef=2; return }
  me([M.cv1,M.cv2,M.cv3,M.cv4,M.cv5][cvI++%5],true);
 }
@@ -589,7 +589,7 @@ function smallLine(who){
 }
 function smallTalk(who){
  pv(D.cSmall(lab(who)));
- if(!reach(who,16)) return tooFar(who);
+ if(!reach(who,TALKFT)) return tooFar(who);
  var hostUp=who===S.host&&S.phase!=="rise"; talkStart(who); conv(who).n++; note("asked",{who:who,topic:"small"});
  say([{who:who,text:hostUp?LINES[who].host:smallLine(who)}],true);
 }
@@ -597,7 +597,7 @@ function talkStart(who){ S.talk=who; S.keep=true; S.last=who; know(who) }
 function converse(who){
  if(AMBC[who]) return converseB(who);
  pv(D.cTalk(lab(who)));
- if(!reach(who,16)) return tooFar(who);
+ if(!reach(who,TALKFT)) return tooFar(who);
  var hostUp=who===S.host&&S.phase!=="rise"; talkStart(who); conv(who).n++; note("talk",{who:who});
  say([{who:who,text:hostUp?LINES[who].host:OPEN[who][openI++%OPEN[who].length]}],true);
 }
@@ -641,6 +641,7 @@ var D={
  rowLabel:def("me",function(r){return "Row "+r+"."},[ROWS]),
  minute:def("me",function(m){return "Minute "+m+"."},[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]]),
  cartParked:def("me",function(r){return "The drinks cart is parked across the aisle at row "+r+"."},[ROWS]),
+ farWho:def("me",function(n){return n+(n==="The consultants"?" are":" is")+" too far to talk to."},[["Rook","Dana","Tiny","Felix","Sofia","Kenzie","Chase","Alice","Tess","Megan","Walt","June","The consultants"]]),
  here:def("me",function(n){return n+" is right here."},[NAMES.concat(["Kenzie","Chase","Alice"])]),
  hereCuffed:def("me",function(n){return n+" is right here, cuffed."},[NAMES]),
  noSlow:def("me",function(n){return n+" doesn't even slow down."},[NAMES]),
@@ -695,6 +696,7 @@ var M={
  intro1:"Flight 808, somewhere over a lot of water. Seat 24C. I'm the air marshal, which means I'm paid to sit still and suspect people. I've got two pairs of cuffs, a lukewarm coffee, and a feeling. The feeling's the only one of those that's any good.",
  intro2:"Seat 24C. Same coffee, same lukewarm. I've done this flight before, and nobody else seems to have noticed. Minute five is when it starts.",
  help:"I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, check my inventory, use my phone, and wait. That's the whole toolkit. The agency calls it lean.",
+ closer1:"I need to get closer.", closer2:"I'd have to walk over there first.", closer3:"Two rows or less, or it's shouting.",
  cInv:"Check what I'm carrying.", inv2:"Inventory. Two pairs of handcuffs.", inv1:"Inventory. One pair of handcuffs. The other pair is in use.", inv0:"Inventory. No handcuffs. Both pairs are on other people.",
  invRest:"One phone, a Halcyon One, which I did not choose. One badge. One coffee, lukewarm, like the job.",
  nothingWrong:"Nothing's wrong yet. I hate that.",
@@ -1034,7 +1036,7 @@ function tick(dt){
   else if((p.z-k.z)*kd>0&&(p.z-nzc)*kd<2.5){ if(!k.warned){ k.warned=true; if(!qRun) say([{who:"marisol",text:LINES.marisol.excuse}],false) } }
   else { k.z=nzc; k.moving=true; k.warned=false; if(Math.abs(k.target-k.z)<0.01){ k.z=k.target; k.target=null; k.nextAt=S.t+16; if(k.auto) serve() } } }
  if(cartRoll){ setPos(cartRoll.p,0,-0.3,k.z*FT); cartRoll.g.gain.setTargetAtTime(k.moving&&!S.over?1.8:0,AC.currentTime,0.25) }
- ambTick(); if(S.talk&&(S.talk==="marisol"?Math.abs(S.cart.z-S.p.z)>24:AMBC[S.talk]?Math.abs(AMBC[S.talk].row*3-S.p.z)>20:!near(S.talk,20))&&S.call!==S.talk) S.talk=null;
+ ambTick(); if(S.talk&&(S.talk==="marisol"?Math.abs(S.cart.z-S.p.z)>TALKFT+3:AMBC[S.talk]?Math.abs(AMBC[S.talk].row*3-S.p.z)>TALKFT+3:!near(S.talk,TALKFT+3))&&S.call!==S.talk) S.talk=null;
  if(S.call&&!wifi()){ S.call=null; S.remote=null; S.talk=null; say([{who:"hal",text:HL.dropped}],false) }
  S.chimeT-=dt; if(S.chimeT<=0){ S.chimeT=11+Math.random()*9; sfx("chime",66,1.1) }
  k.clinkT-=dt; if(k.clinkT<=0){ k.clinkT=5+Math.random()*5; if(!k.moving) sfx("cart",k.z,0) }
@@ -1132,7 +1134,10 @@ function findPerson(t,skip){
 function stripPerson(t,id){ var r=t; CAST[id].al.forEach(function(a){ r=r.replace(new RegExp("\\b"+a+"\\b","g")," ") }); return r }
 function nearest(ft){ var best=null,bd=ft; ["rook","dana","tiny","perrin","marisol"].forEach(function(id){ var d=Math.abs(zOf(id)-S.p.z); if(d<=bd){bd=d;best=id} }); return best }
 function deflect(){ if(PREVIEW){ PVdef=true; return } me(LINES.deflect[deflectI++%LINES.deflect.length],true) }
-function tooFar(id){ me(status(id)+" "+M.tooFar,true) }
+/* Talking, asking, telling and giving orders all need me within two rows of the person. Past that, I say how far off they are and which way. The phone is exempt. */
+function closer(){ return [M.closer1,M.closer2,M.closer3][closerI++%3] }
+function tooFar(id){ var c=S.ch[id]; if(c&&(c.gone||c.held)) return me(status(id),true); me(D.farWho(lab(id))+" "+D.thats(dirTo(zOf(id)))+" "+closer(),true) }
+function tooFarB(sp){ me(D.farWho(cap(SPL[sp]))+" "+D.thats(dirTo(AMBC[sp].row*3))+" "+closer(),true) }
 
 /* ---------- the cabin survey ---------- */
 /* ---------- ambient cabin talk ----------
@@ -1448,10 +1453,10 @@ function plabel(x){ return AMBC[x]?SPL[x]:lab(x) }
 function getNum(x){
  if(!x) return pv(M.cNum0),me(M.numWho,true);
  pv(D.cNum(plabel(x)));
- if(AMBC[x]){ if(bgTooFar(x)) return me(bgFar(BGBY[BGG[x]])+" "+M.tooFar,true); if(!NUMB[x]) return me(M.numNo,true);
+ if(AMBC[x]){ if(bgTooFar(x)) return tooFarB(x); if(!NUMB[x]) return me(M.numNo,true);
   hold(BGG[x]); know(BGG[x]); S.talk=x; S.keep=true; say([{who:x,text:repeatLine(x,"num",NUMB[x])||NUMB[x]}],true); note("number",{who:x});
   if(x==="film"&&!contacts.film){ addContact("film"); sfx("msg"); hal("follow",false) } if(x==="alice") addContact("alice"); if(x==="chase"){ if(!contacts.chase){ sfx("msg"); hal("followC",false) } addContact("chase") } return }
- if(!near(x,16)) return tooFar(x);
+ if(!near(x,TALKFT)) return tooFar(x);
  var hostUp=x===S.host&&S.phase!=="rise"; talkStart(x); conv(x).n++; note("number",{who:x});
  say([{who:x,text:hostUp?LINES[x].host:(repeatLine(x,"num",LINES[x].num)||LINES[x].num)}],true); if(!hostUp&&(x==="dana"||x==="tiny"||x==="perrin")) addContact(x);
 }
@@ -1662,7 +1667,7 @@ function survey(t,pf){
   else if(/^(order|have|make)\b/.test(t)) me(M.bgOrder,true);
   else if(/^(ask|talk|speak|question|say|greet|tell)\b/.test(t)&&!/^tell me\b/.test(t)||t.split(" ").length<=2&&findPeople(t).length&&bgSpeaker(b,t)){
    var spk=bgSpeaker(b,t), tb0=topicB(t,spk); if(spk){ if(S.talk===spk&&tb0||tb0&&tb0!=="small"&&tb0!=="self"){ if(S.talk!==spk&&!bgTooFar(spk)&&!PREVIEW) S.talk=spk; sayToB(spk,t) } else converseB(spk); return true }
-   pv(D.cTalkG(BGCL[b.id]||"those passengers")); if(Math.abs(bz-p.z)>18) me(bgFar(b)+" "+M.tooFar,true); else { hold(b.id); know(b.id); conv(b.id).n++; note("asked",{who:b.id}); if(b.talkL) say(b.talkL,true); else me(b.talk,true) } }
+   pv(D.cTalkG(BGCL[b.id]||"those passengers")); if(Math.abs(bz-p.z)>TALKFT) me(bgAt(b)+" "+D.thats(dirTo(bz))+" "+closer(),true); else { hold(b.id); know(b.id); conv(b.id).n++; note("asked",{who:b.id}); if(b.talkL) say(b.talkL,true); else me(b.talk,true) } }
   else { pv(D.cLookG(BGCL[b.id]||"those passengers")); if(minorHidden(b.id)) me(bgFar(b)+" "+M.minorFar,true); else { hold(b.id); me(b.look,true); if(b.id==="film") learn("pendant") } }
   return true }
  if(look&&/\b(halcyon|entourage|employees|his people|ceo s people|the four|his team|their team|the group|suits)\b/.test(t)){ pv(M.cHalcyon); me(M.halcyon+" "+castLine(),true); return true }
@@ -1761,7 +1766,7 @@ function handle4(raw){
  if(/\b(what time|time is it|the time|clock|how long)\b/.test(t)||t==="time") return pv(M.cTime),me(D.minute(Math.min(16,Math.floor(S.t/60)))+" "+(S.gone?M.afterExitT:S.t<HUM_AT?M.nothingWrong:M.humGoing),true);
  if(survey(t,pf)) return;
  if(/\b(resume|carry on|continue|keep going|back to work|as you were)\b/.test(t)&&(who==="marisol"||/\b(cart|service|serving)\b/.test(t)||(!who&&S.last==="marisol"))){
-  pv(M.cCarryOn); if(Math.abs(S.cart.z-S.p.z)>24) return tooFar("marisol"); S.last="marisol"; if(S.alarm>=2) return say([{who:"marisol",text:LINES.marisol.noMove}],true); S.cart.auto=true; S.cart.target=null; S.cart.nextAt=S.t+2; return say([{who:"marisol",text:LINES.marisol.resume}],true) }
+  pv(M.cCarryOn); if(Math.abs(S.cart.z-S.p.z)>TALKFT) return tooFar("marisol"); S.last="marisol"; if(S.alarm>=2) return say([{who:"marisol",text:LINES.marisol.noMove}],true); S.cart.auto=true; S.cart.target=null; S.cart.nextAt=S.t+2; return say([{who:"marisol",text:LINES.marisol.resume}],true) }
  if(/\bcart\b/.test(t)&&/\b(move|push|bring|take|roll|stop|park|pull|get)\b/.test(t)) return orderCart(t);
  if(/^(climb|vault|jump|hop|squeeze|crawl|step over)\b/.test(t)) return climb();
  if(S.holding&&(/\b(release|free|let go|unhand|let (him|her|them) go)\b/.test(t)||/\blet .* go\b/.test(t))&&!/\b(uncuff|unlock)\b/.test(t)&&(!who||S.ch[who]&&S.ch[who].held)) return release(who);
@@ -1859,7 +1864,7 @@ function ask(who,t){
  if(SMALL.test(t)) return smallTalk(who);
  if(S.talk!==who){ var tp0=topicOf(t,who); if(tp0==="self"||tp0===who||SMALL.test(t)||!LINES[who][tp0]&&!CAST[tp0]) return converse(who) }
  (function(){ var tp=topicOf(t,who), tl=TOPL[tp]||(CAST[tp]&&tp!==who?lab(tp):tp===who?TOPL.self:null); pv(tl?D.cAsk(lab(who),tl):D.cTalk(lab(who))) })();
- if(!reach(who,16)) return tooFar(who); talkStart(who);
+ if(!reach(who,TALKFT)) return tooFar(who); talkStart(who);
  var L=LINES[who], tp=topicOf(t,who), c=conv(who), x, pre=null, hostUp=!!S.host&&S.phase!=="rise", isHost=who===S.host&&hostUp;
  if(tp===who) tp="self";
  var before=c.topics[tp]||0;
@@ -1883,7 +1888,7 @@ function ask(who,t){
 }
 function tell(who){
  pv(D.cTell(lab(who)));
- if(!reach(who,16)) return tooFar(who); talkStart(who);
+ if(!reach(who,TALKFT)) return tooFar(who); talkStart(who);
  if(!facts.notes&&!facts.hum3) return me(M.nothingToTell,true);
  conv(who).told++; conv(who).n++; note("told",{who:who,topic:"hum"});
  var hu=who===S.host&&S.phase!=="rise"; say([{who:who,text:hu?LINES[who].host:(repeatLine(who,"tell:hum",LINES[who].tellhum)||LINES[who].tellhum)}],true);
@@ -1894,7 +1899,7 @@ function order(who,t){
  (function(){ var m=t.match(/row (\d+)/), n=lab(who); pv(/\b(come|follow)\b/.test(t)?D.cFollow(n):m?D.cSend(n,clampN(+m[1],1,30)):/\bfront\b/.test(t)?D.cSendEnd(n,"front"):/\b(back|rear)\b/.test(t)?D.cSendEnd(n,"back"):/\b(stay|sit|stop|wait|seat|down)\b/.test(t)?D.cStay(n):D.cOrder(n)) })();
  if(who===S.talk) S.keep=true;
  if(S.call===who) return me(M.phoneNoOrder,true);
- if(!near(who,18)) return tooFar(who); S.last=who; conv(who).ordered++; note("ordered",{who:who,text:t}); var c=S.ch[who], n=nm(who), m;
+ if(!near(who,TALKFT)) return tooFar(who); S.last=who; conv(who).ordered++; note("ordered",{who:who,text:t}); var c=S.ch[who], n=nm(who), m;
  if(c.cuffed) return me(D.cuffedSeat(n)+" "+M.furnitureOp,true);
  if(c.held){ if(/\b(sit|stay|seat|down)\b/.test(t)) return seatHere(who); return me(D.heldCant(n),true) }
  if(who===S.host&&S.phase!=="rise"){ learn("refuse"); return say([{who:who,text:LINES[who].host},{who:"me",text:D.noSlow(n)+" "+M.untilNow}],true) }
@@ -1908,7 +1913,7 @@ function order(who,t){
 }
 function orderCart(t){
  (function(){ var m=t.match(/row (\d+)/); pv(m?D.cCartRow(clampN(+m[1],2,29)):/\bstop|park\b/.test(t)?M.cCartStop:/\bfront\b/.test(t)?D.cCartRow(2):/\b(back|rear)\b/.test(t)?D.cCartRow(29):M.cCart) })();
- if(Math.abs(S.cart.z-S.p.z)>24) return tooFar("marisol"); var m=t.match(/row (\d+)/), k=S.cart; S.last="marisol";
+ if(Math.abs(S.cart.z-S.p.z)>TALKFT) return tooFar("marisol"); var m=t.match(/row (\d+)/), k=S.cart; S.last="marisol";
  if(S.alarm>=2) return say([{who:"marisol",text:LINES.marisol.noMove}],true);
  if(/\bstop|park\b/.test(t)&&!m){ k.auto=false; k.target=null; return say([{who:"marisol",text:LINES.marisol.park}],true) }
  if(!m&&/\bfront\b/.test(t)) m=[0,2]; if(!m&&/\b(back|rear)\b/.test(t)) m=[0,29];

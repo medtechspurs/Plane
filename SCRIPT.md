@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 5704 clips, 174425 characters.
+Total: 5720 clips, 174885 characters.
 
 ## The Marshal (narrator, player character)
 
-504 fixed sentences, 4180 sentences with a slot (a name, row or direction).
+507 fixed sentences, 4193 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -21,6 +21,9 @@ Total: 5704 clips, 174425 characters.
 - I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, check my inventory, use my phone, and wait.
 - That's the whole toolkit.
 - The agency calls it lean.
+- I need to get closer.
+- I'd have to walk over there first.
+- Two rows or less, or it's shouting.
 - Check what I'm carrying.
 - Inventory.
 - Two pairs of handcuffs.
@@ -1274,6 +1277,19 @@ Total: 5704 clips, 174425 characters.
 - The drinks cart is parked across the aisle at row 28.
 - The drinks cart is parked across the aisle at row 29.
 - The drinks cart is parked across the aisle at row 30.
+- Rook is too far to talk to.
+- Dana is too far to talk to.
+- Tiny is too far to talk to.
+- Felix is too far to talk to.
+- Sofia is too far to talk to.
+- Kenzie is too far to talk to.
+- Chase is too far to talk to.
+- Alice is too far to talk to.
+- Tess is too far to talk to.
+- Megan is too far to talk to.
+- Walt is too far to talk to.
+- June is too far to talk to.
+- The consultants are too far to talk to.
 - Rook is right here.
 - Dana is right here.
 - Tiny is right here.
