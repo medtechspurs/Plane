@@ -3,7 +3,7 @@
   "output_format": "mp3_44100_128",
   "voices": {
     "me": "Ro3AXCij4YOfQIP0uHDt",
-    "rook": "U91fkP0BGs7375EzTyzH",
+    "rook": "NE2dHRIyixKv5v6YvDbj",
     "dana": "EXAVITQu4vr4xnSDxMaL",
     "tiny": "uNpKt6yEbhoIOotL9wiq",
     "perrin": "eC0UIYtLZGZTDENAjRhN",
@@ -11,7 +11,7 @@
   },
   "cast_notes": {
     "me": "Air Marshall 3 (John's own voice clone)",
-    "rook": "Rook (John's own voice clone)",
+    "rook": "Rook Real (ElevenLabs voice design)",
     "dana": "Sarah - Mature, Reassuring, Confident",
     "tiny": "Tiny (John's own voice clone)",
     "perrin": "Perrin (John's own voice clone)",
