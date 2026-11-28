@@ -61,7 +61,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.3.3</span>
+  <h1>Flight 808</h1><span class="ver">v0.4.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -119,6 +119,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
       <div class="row" style="margin-top:8px">Voice input: <b id="vin">checking…</b></div>
       <div class="row" id="asrow" style="margin-top:8px" hidden><label for="asess">Audio session (test)</label>
         <select id="asess"><option value="auto">auto</option><option value="playback">playback</option><option value="play-and-record">play-and-record</option><option value="ambient">ambient</option><option value="transient">transient</option></select></div>
+      <div class="row" style="margin-top:4px">Recorded voices: <b id="vrec">checking…</b></div>
       <div class="row" style="margin-top:4px">Recorded sounds: <b id="srec">none loaded</b></div>
       <div class="row" style="margin-top:4px">Voice output: <b id="vout">checking…</b></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="mapon"> Show positions (spoils the listening)</label></div>
@@ -198,7 +199,7 @@ var LINES={
   def:"I'm gonna pass on that one, marshal. Respectfully.",
   host:"Boss wanted it. I'm just bringing the boss his bag.",
   cuffed:"These are small. I'm not complaining. I'm just letting you know I could complain.",
-  ok:"Yes, marshal."
+  ok:"Yes, marshal.", okFar:"Yes, marshal. Boss, holler if you need me.", sit:"Sitting."
  },
  perrin:{
   self:"I'm an analyst. I'm between burnouts right now, so it's a great time to talk.",
@@ -222,7 +223,11 @@ var LINES={
   hum:"You hear it too? Then keep your hands off it, honey. Whatever's singing in that bin doesn't want a marshal. It wants a ride.",
   tellhum:"Five notes. Mm. Don't learn them.",
   def:"I can get you a water or a complaint form. Those are the two things I've got.",
-  ok:"You're the first person today who's told me where to go politely."
+  ok:"You're the first person today who's told me where to go politely.",
+  where:"I go where the cart goes, honey. Tell me where you want the cart.",
+  park:"Parking it right here. Somebody's going to complain, and it's going to be twenty C.",
+  whereRow:"Move it where? Give me a row number.",
+  runOver:"That means running you over, marshal. Stand somewhere else and ask me again."
  },
  deflect:[
   "I could do that. I could also retire early. Neither's happening today.",
@@ -339,31 +344,207 @@ function startHum(){
 }
 function stopHum(){ if(!humNodes) return; try{humNodes.os.forEach(function(o){o.stop()}); humNodes.g.disconnect()}catch(e){} humNodes=null }
 
-/* ---------- voice out ---------- */
-var tts=null, vmode="none";
+/* ---------- every spoken line ----------
+   Speech is built only from whole sentences that come from M (fixed marshal lines), LINES (fixed character lines),
+   BG (background passengers) or D (sentences with a slot, each with a finite list of values).
+   allLines() enumerates every possible sentence, which is what gets pre-rendered as audio. */
+var PL=["the front galley, by the cockpit door"], DIRS=["right beside me"], ROWS=[], NAMES=["Rook","Dana","Tiny","Perrin"], DD=[];
+(function(){ var i; for(i=1;i<=30;i++){ PL.push("row "+i); ROWS.push(i) } PL.push("the rear galley, by the exit");
+ for(i=1;i<=32;i++){ DIRS.push(i+(i===1?" row":" rows")+" ahead of me"); DIRS.push(i+(i===1?" row":" rows")+" behind me") } })();
+function def(who,f,doms){ DD.push({who:who,f:f,doms:doms}); return f }
+var D={
+ seated:def("me",function(n,p){return n+" is seated at "+p+"."},[NAMES,PL]),
+ cuffedAt:def("me",function(n,p){return n+" is cuffed to a seat at "+p+"."},[NAMES,PL]),
+ onFeet:def("me",function(n,p){return n+" is on "+(n==="Dana"?"her":"his")+" feet at "+p+"."},[NAMES,PL]),
+ following:def("me",function(n){return n+" is following me."},[NAMES]),
+ walking:def("me",function(n){return n+" is walking up the aisle."},[NAMES]),
+ cart:def("me",function(r){return "Marisol has the drinks cart at row "+r+"."},[ROWS]),
+ imAt:def("me",function(p,f){return "I'm at "+p+", facing the "+f+" of the plane."},[PL,["front","back"]]),
+ humIs:def("me",function(d){return "The hum is "+d+"."},[DIRS]),
+ thats:def("me",function(d){return "That's "+d+"."},[DIRS]),
+ rowLabel:def("me",function(r){return "Row "+r+"."},[ROWS]),
+ minute:def("me",function(m){return "Minute "+m+"."},[[0,1,2,3,4,5,6,7,8,9,10]]),
+ cartParked:def("me",function(r){return "The drinks cart is parked across the aisle at row "+r+"."},[ROWS]),
+ here:def("me",function(n){return n+" is right here."},[NAMES]),
+ hereCuffed:def("me",function(n){return n+" is right here, cuffed."},[NAMES]),
+ noSlow:def("me",function(n){return n+" doesn't even slow down."},[NAMES]),
+ orderWhat:def("me",function(n){return "Order "+n+" to do what?"},[NAMES]),
+ cuffedSeat:def("me",function(n){return n+" is cuffed to a seat."},[NAMES]),
+ notCuffed:def("me",function(n){return n+" isn't cuffed."},[NAMES]),
+ unlock:def("me",function(n){return "I unlock "+n+"."},[NAMES]),
+ already:def("me",function(n){return n+" is already cuffed."},[NAMES]),
+ furniture:def("me",function(n){return n+" is now part of the furniture."},[NAMES]),
+ inHands:def("me",function(n){return "It's in "+n+"'s hands."},[NAMES]),
+ pulling:def("me",function(n){return n+" is pulling a bag down like it's any other Tuesday."},[NAMES]),
+ reaches:def("me",function(n){return n+" reaches the cart, stops, and turns around without a word."},[NAMES]),
+ stepsOut:def("me",function(n){return n+" steps out of an airplane holding a carry-on, and for once nobody charges a fee."},[NAMES]),
+ cockpit:def("me",function(n){return n+" walks into the cockpit like there's a meeting in there."},[NAMES]),
+ breath:def("me",function(n){return "And under "+n+"'s breath, five notes, over and over, like a jingle for something you can't buy."},[NAMES]),
+ wants:def("me",function(a,b){return a+" is cuffed to a seat, and now "+b+" wants the same bag."},[NAMES,NAMES]),
+ cartTo:def("marisol",function(r){return "Cart to row "+r+"."},[ROWS])
+};
+var M={
+ intro1:"Flight 808, somewhere over a lot of water. Seat 24C. I'm the air marshal, which means I'm paid to sit still and suspect people. I've got two pairs of cuffs, a lukewarm coffee, and a feeling. The feeling's the only one of those that's any good.",
+ intro2:"Seat 24C. Same coffee, same lukewarm. I've done this flight before, and nobody else seems to have noticed. Minute three is when it starts.",
+ help:"I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, and wait. That's the whole toolkit. The agency calls it lean.",
+ nothingWrong:"Nothing's wrong yet. I hate that.",
+ humGoing:"The hum's still going.",
+ askWho:"Ask who? I know the CEO, his chief of staff, the bodyguard, the analyst, and the flight attendant. Everyone else is just legroom.",
+ wait:"I wait. It's most of the job.",
+ turnF:"I turn around. Now I'm facing the front of the plane.",
+ turnB:"I turn around. Now I'm facing the back of the plane.",
+ sideways:"It's an aisle. There's forward and there's back. The airline charges extra for sideways.",
+ faceF:"Facing the front.", faceB:"Facing the back.",
+ cartInWay:"The drinks cart is in my way.",
+ humOverhead:"The hum is coming through the bin door over my head.",
+ binsJust:"These bins are just bins. Roller bags, duty-free, one guitar nobody will play.",
+ humNotHere:"The hum isn't coming from here.",
+ binVibrating:"The bin over row 20. The door's vibrating. Whatever's humming is in there with a dozen roller bags, and I don't like how much I want to open it.",
+ binClosed:"The bin over row 20. Closed. A dozen bags behind that door and no reason to pick one. Yet.",
+ cartDesc:"The drinks cart. Tiny bottles, tiny cans, big prices. It fills the aisle wall to wall.",
+ cuffedNote:"Currently cuffed, and taking it personally.",
+ humAbove:"The hum is right above me, coming through the bin door at row 20.",
+ moving:"And it's moving.", still:"It's sitting still. Waiting.",
+ quiet:"Engines. Air vents. Somebody's podcast leaking out of cheap earbuds. Nothing that shouldn't be here. Yet.",
+ nothingToTell:"I don't know anything worth telling yet. Give it a loop.",
+ orderNobody:"Order who? Nobody's in earshot.",
+ furnitureOp:"The furniture has opinions about that.",
+ untilNow:"Everyone on this plane has done what I said. Until now.",
+ orderOpts:"Move to a row, come with me, or stay put. Those are the options.",
+ notMarisol:"I'm not cuffing the one person on this plane who works harder than I do.",
+ cuffWho:"Cuff who?",
+ armsReach:"I need to be within arm's reach, and my arms are standard issue.",
+ yet:"Yet.",
+ rubHer:"She rubs her wrist like I owe her money.", rubHim:"He rubs his wrist like I owe him money.",
+ thorough:"I'm thorough, not redundant.",
+ outOfCuffs:"I'm out of cuffs. The agency gives us two pairs and a pamphlet on de-escalation.",
+ cuffsOn:"Cuffs go on.",
+ bagDrops:"The bag drops in the aisle. It's still humming. I'm not touching it.",
+ binShut:"I shut the bin. It doesn't help. Nothing with a door ever does.",
+ binOther:"I pop the nearest bin. Roller bags, a duty-free bag of gin, a neck pillow shaped like regret. Nothing humming. I close it.",
+ binShort:"The bin over row 20 is open and one bag short.",
+ binOpenPre:"I open the bin over row 20. A dozen bags. One of them is warm. I don't love that. But I can't go through strangers' luggage on a hunch. That's the T S A's job.",
+ stopHer:"I'd have to stop her first.", stopHim:"I'd have to stop him first.",
+ takeWhat:"Take what? I can't go through a dozen strangers' bags on a hunch.",
+ carryHer:"She's carrying a bag.", carryHim:"He's carrying a bag.",
+ rolling:"It's rolling.",
+ gus:"Gus is on the jump seat in the rear galley.",
+ tooFar:"Too far. I'd have to shout, and shouting is how you end up as a video.",
+ cartBlock2:"Fourteen-dollar cheese, zero clearance. I'd have to ask Marisol to move it.",
+ sameBag:"Same bag, new direction.",
+ humStart:"There. Under the engine noise. Something's humming, and it isn't the plumbing.",
+ latch20:"Bin latch, row 20.",
+ latchAhead:"A bin latch clicks open somewhere ahead of me.", latchBehind:"A bin latch clicks open somewhere behind me.",
+ conspiracy:"Either this is a conspiracy, or it's the worst-run one I've ever seen.",
+ three:"Three of them now. Same bag, same five notes under their breath. That's not a conspiracy. Conspiracies have meetings. This is catching.",
+ rear1:"The rear door alarm shrieks. Then the wind comes in like it owns the place.",
+ rear2:"Far below, something the size of a weather system opens one eye. Then it reaches up and takes this plane out of the sky like fruit.",
+ cock1:"The engines change their mind about where we're going. The captain comes on the intercom, very calm, humming five notes.",
+ cock2:"We put down in the water beside a small island. Something under it has been waiting a long time, and it is not charging a fee either.",
+ self1:"The hum stops being a sound and starts being a suggestion. A very good suggestion. I pick up the bag. I've never been so sure of anything in my life.",
+ self2:"That's how I know it isn't me.",
+ timeout:"Ten minutes. The hum gets tired of asking nicely. Every head in the cabin turns to look at me at the same moment, and every one of them is humming.",
+ seat:"And then, seat 24C. Lukewarm coffee.",
+ ov1:"Lay of the land. One aisle, thirty rows, three seats on either side. At the very front, the cockpit door, then a galley. Rows one to four are first class, behind a curtain that does more for class division than most tax policy. Economy runs from row five back to row thirty. Behind that, the rear galley, two lavatories, and the rear exit.",
+ ov2:"It's a red-eye, and it's half empty. About fifty passengers, two flight attendants, and two pilots. Front to back, seven people in first class. A bachelorette party of six around rows six and seven. Four consultants in matching quarter-zips at ten and eleven. A retired couple at fourteen. A man at seventeen explaining crypto to a stranger. The rest are asleep under blankets.",
+ ov3:"Then the Halcyon people, the ones worth watching.",
+ ov4:"Toward the back, a woman filming herself at twenty-five, a barefoot man at twenty-seven, a guy at twenty-nine who clapped at takeoff, and a young woman at the window in row thirty. Now the crew.",
+ askAny:"I can ask about any row, any group, or any one of them.",
+ ovb1:"Same plane. First class up front. Bachelorettes at six, consultants at ten, the couple at fourteen, crypto at seventeen.",
+ ovb2:"Behind them, the filmer, the barefoot man, the clapper, and the girl with the pendant.",
+ count:"About fifty passengers, counting the ones asleep under blankets. Seven in first class, the rest in economy. Two flight attendants, two pilots, and one air marshal nobody's supposed to count.",
+ halcyon:"The Halcyon people. Four of them, travelling together. Rook, the CEO. Dana, his chief of staff. Tiny, his bodyguard. And Perrin, an analyst.",
+ crew1:"Two flight attendants.", crew2:"And two pilots behind a locked cockpit door.",
+ andMe:"And me.", humThere:"The hum is in there too.",
+ zAhead:"Ahead of me.", zBehind:"Behind me.", zFront:"The front of the plane.", zMid:"The middle of the cabin.", zBack:"The back of the plane.", zRange:"Here's who's there.",
+ bgCuff:"I've got two pairs of cuffs and fifty candidates. I'm saving them for someone who earns it.",
+ bgOrder:"Not my problem. I save the orders for people who matter to the case."
+};
+var HEARD={rook:"Ice rattling in a glass. That's Rook.",dana:"A phone buzzing. That's Dana.",tiny:"Leather creaking. That's Tiny.",perrin:"Frantic typing. That's Perrin.",marisol:"Bottles clinking. That's Marisol's cart."};
+function bgAt(b){ return b.short.charAt(0).toUpperCase()+b.short.slice(1)+" at "+b.at+"." }
+function bgFar(b){ return "That's over at "+b.at+"." }
+function allLines(){
+ var out=[], seen={};
+ var kind="fixed"; function add(who,text){ sentences(text).forEach(function(s){ var k=who+"|"+s; if(!seen[k]){ seen[k]=1; out.push({id:hash(k),who:who,text:s,kind:kind}) } }) }
+ Object.keys(M).forEach(function(k){ add("me",M[k]) });
+ Object.keys(LINES.inspect).forEach(function(k){ add("me",LINES.inspect[k]) });
+ LINES.deflect.forEach(function(x){ add("me",x) });
+ Object.keys(HEARD).forEach(function(k){ add("me",HEARD[k]) });
+ EMPTY.forEach(function(x){ add("me",x) });
+ BG.forEach(function(b){ add("me",b.look); add("me",b.talk); add("me",bgAt(b)); add("me",bgFar(b)) });
+ ["rook","dana","tiny","perrin","marisol"].forEach(function(id){ Object.keys(LINES[id]).forEach(function(k){ add(id,LINES[id][k]) }) });
+ kind="slot"; DD.forEach(function(d){ (function rec(i,args){ if(i===d.doms.length){ add(d.who,d.f.apply(null,args)); return } d.doms[i].forEach(function(v){ rec(i+1,args.concat([v])) }) })(0,[]) });
+ return out;
+}
+
+/* ---------- voice out ----------
+   Every line is cut into sentences. A sentence with a recorded clip (voice/<who>/<id>.mp3, listed in voice/manifest.json)
+   plays through the game's own sound engine, from the speaker's seat. Anything without a clip falls back to a synthetic voice. */
+var tts=null, vmode="browser", HAVE={}, haveN=0, VBUF={}, Q=[], qRun=false, qTok=0, curSrc=null;
+function sentences(t){ return String(t).replace(/([.!?])\s+/g,"$1\n").split("\n").map(function(x){return x.trim()}).filter(Boolean) }
+function hash(s){ var h=2166136261, i; for(i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619) } return ("0000000"+(h>>>0).toString(16)).slice(-8) }
+function clipIds(who,text){ return sentences(text).map(function(s){ return hash(who+"|"+s) }) }
+function loadManifest(){
+ fetch("voice/manifest.json").then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){
+  (j.ids||[]).forEach(function(id){ HAVE[id]=1 }); haveN=(j.ids||[]).length; $("vrec").textContent=haveN?haveN+" clips":"none yet" }).catch(function(){ $("vrec").textContent="none yet" });
+}
+function getBuf(who,id){
+ if(VBUF[id]) return Promise.resolve(VBUF[id]);
+ return fetch("voice/"+who+"/"+id+".mp3").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() })
+  .then(function(ab){ return new Promise(function(res,rej){ AC.decodeAudioData(ab,res,rej) }) }).then(function(b){ VBUF[id]=b; return b });
+}
+function playBuf(b,who){
+ return new Promise(function(res){
+  var s=AC.createBufferSource(), g=AC.createGain(); s.buffer=b; g.gain.value=who==="me"?1.1:2.4; s.connect(g);
+  g.connect(who==="me"?master:emitter(zOf(who),who==="marisol"?0:-0.6,0));
+  s.onended=function(){ if(curSrc===s) curSrc=null; res() }; curSrc=s; s.start() });
+}
 function motif(who){ if(!S||who==="me") return; var c=CAST[who]; if(!c||!c.motif) return; sfx(c.motif, who==="marisol"?S.cart.z:S.ch[who].z) }
+function stopSpeech(){
+ qTok++; qRun=false; Q.length=0;
+ if(curSrc){ try{ curSrc.onended=null; curSrc.stop() }catch(e){} curSrc=null }
+ if(tts){ try{ tts.stop().catch(function(){}) }catch(e){} }
+ if(window.speechSynthesis) window.speechSynthesis.cancel();
+}
+function hush(){ stopSpeech() }
 function say(lines,replace){
  if(!lines.length) return;
- lines.forEach(function(l){log(l.who==="me"?"me":"npc",CAST[l.who].name,l.text)});
- if(vmode==="tts"&&tts) ttsSay(lines,replace,0);
- else if(vmode==="browser"&&window.speechSynthesis) browserSay(lines,replace);
+ lines.forEach(function(l){ log(l.who==="me"?"me":"npc",CAST[l.who].name,l.text); if(window.__t&&window.__t.onSay) window.__t.onSay(l) });
+ if(replace) stopSpeech();
+ lines.forEach(function(l){ Q.push(l) });
+ if(!qRun) runQ();
 }
-function ttsSay(lines,replace,tries){
- var arr=lines.map(function(l){var c=CAST[l.who]; return {text:l.text,voice:c.voice,rate:c.rate,language:"en",id:l.who}});
- var p; try{ p=replace?tts.speak(arr):tts.add(arr) }catch(e){ return }
- p.catch(function(e){
+function runQ(){
+ qRun=true; var tok=qTok;
+ (function next(){ if(tok!==qTok) return; var it=Q.shift(); if(!it){ qRun=false; return } speakItem(it,tok).then(next,next) })();
+}
+function speakItem(it,tok){
+ if(vmode==="none") return Promise.resolve();
+ var ids=clipIds(it.who,it.text);
+ if(AC&&ids.length&&ids.every(function(id){ return HAVE[id] })){
+  motif(it.who); ids.slice(1).forEach(function(id){ getBuf(it.who,id).catch(function(){}) });
+  return ids.reduce(function(p,id){ return p.then(function(){ if(tok!==qTok) return; return getBuf(it.who,id).then(function(b){ if(tok!==qTok) return; return playBuf(b,it.who) },function(){}) }) },Promise.resolve());
+ }
+ if(vmode==="tts"&&tts) return ttsOne(it,0);
+ if(window.speechSynthesis) return browserOne(it);
+ return Promise.resolve();
+}
+function ttsOne(it,tries){
+ var c=CAST[it.who]; motif(it.who);
+ return tts.speak([{text:it.text,voice:c.voice,rate:c.rate,language:"en"}]).catch(function(e){
   var code=e&&e.code;
-  if(code==="busy"&&tries<4) setTimeout(function(){ttsSay(lines,replace,tries+1)},700);
-  else if(code==="not_granted"||code==="unavailable"){ vmode="none"; $("voice").value="none"; hint("Reading aloud is off for this page, so lines show as text.") }
+  if(code==="busy"&&tries<4) return new Promise(function(r){ setTimeout(r,700) }).then(function(){ return ttsOne(it,tries+1) });
+  if(code==="not_granted"||code==="unavailable"){ vmode="none"; $("voice").value="none"; hint("Reading aloud is off for this page, so lines show as text.") }
   else if(code==="rate_limited") hint("The voice service asked for a breather. Lines keep showing as text.");
   else if(code==="no_gesture") hint("Click the page once and voices will resume.");
  });
 }
-function browserSay(lines,replace){
- var ss=window.speechSynthesis; if(replace) ss.cancel();
- lines.forEach(function(l){var c=CAST[l.who], u=new SpeechSynthesisUtterance(l.text); u.lang="en-US"; u.rate=c.rate; u.pitch=c.pitch; u.onstart=function(){motif(l.who)}; ss.speak(u)});
+function browserOne(it){
+ return new Promise(function(res){
+  var c=CAST[it.who], u=new SpeechSynthesisUtterance(it.text), done=false, fin=function(){ if(!done){ done=true; res() } };
+  u.lang="en-US"; u.rate=c.rate; u.pitch=c.pitch; u.onstart=function(){ motif(it.who) }; u.onend=fin; u.onerror=fin;
+  setTimeout(fin,4000+it.text.length*90); window.speechSynthesis.speak(u) });
 }
-function hush(){ if(tts){ try{tts.stop().catch(function(){})}catch(e){} } if(window.speechSynthesis) window.speechSynthesis.cancel() }
 function me(text,replace){ say([{who:"me",text:text}],replace) }
 
 /* ---------- ui helpers ---------- */
@@ -377,7 +558,7 @@ function hint(t){ $("hint").textContent=t||"" }
 function learn(k){ if(facts[k]) return; facts[k]=1; var u=$("facts"), n=u.querySelector(".none"); if(n) n.remove(); var li=document.createElement("li"); li.textContent=FACT[k]; u.appendChild(li) }
 function rowOf(z){ return Math.max(1,Math.min(30,Math.round(z/3))) }
 function place(z){ return z<2.5?"the front galley, by the cockpit door":z>91?"the rear galley, by the exit":"row "+rowOf(z) }
-function dirTo(z){ var d=z-S.p.z; if(Math.abs(d)<2.5) return "right beside me"; return (Math.sign(d)===S.p.face?"ahead of me":"behind me")+", about "+Math.round(Math.abs(d))+" feet" }
+function dirTo(z){ var r=Math.round((z-S.p.z)/3), n=Math.abs(r); if(!n) return "right beside me"; return Math.min(32,n)+(n===1?" row ":" rows ")+(Math.sign(r)===S.p.face?"ahead of me":"behind me") }
 function sfxLog(kind,label,z){ sfx(kind,z); log("sfx","sound",label+(z==null?"":", "+dirTo(z).replace(/ me/g," you"))) }
 function zOf(id){ return id==="marisol"?S.cart.z:S.ch[id].z }
 function near(id,ft){ return Math.abs(zOf(id)-S.p.z)<=ft }
@@ -397,18 +578,13 @@ function pickHost(){
  var c=S.ch[best]; c.follow=false; c.target=null;
 }
 function endLoop(kind,who){
- if(S.over) return; S.over=true; stopHum(); var n=who?CAST[who].full:"", L=[];
- if(kind==="rear"){ sfx("alarm",94); setTimeout(function(){sfx("kaiju")},5200);
-  L=["The rear door alarm shrieks. Then the wind comes in like it owns the place. "+n+" steps out of an airplane holding a carry-on, and for once nobody charges a fee.",
-     "Far below, something the size of a weather system opens one eye. Then it reaches up and takes this plane out of the sky like fruit."]; }
- else if(kind==="cockpit"){ sfx("bank"); setTimeout(function(){sfx("kaiju")},5200);
-  L=[n+" walks into the cockpit like there's a meeting in there. The engines change their mind about where we're going. The captain comes on the intercom, very calm, humming five notes.",
-     "We put down in the water beside a small island. Something under it has been waiting a long time, and it is not charging a fee either."]; }
- else if(kind==="self"){ sfx("drown"); setTimeout(function(){sfx("kaiju")},5200); learn("touch");
-  L=["The hum stops being a sound and starts being a suggestion. A very good suggestion. I pick up the bag. I've never been so sure of anything in my life.","That's how I know it isn't me."]; }
- else { sfx("drown"); setTimeout(function(){sfx("kaiju")},5200);
-  L=["Ten minutes. The hum gets tired of asking nicely. Every head in the cabin turns to look at me at the same moment, and every one of them is humming."]; }
- L.push("And then: seat 24C. Lukewarm coffee.");
+ if(S.over) return; S.over=true; stopHum(); var n=who?CAST[who].name:"", L=[];
+ if(kind==="rear"){ sfx("alarm",94); L=[M.rear1+" "+D.stepsOut(n),M.rear2] }
+ else if(kind==="cockpit"){ sfx("bank"); L=[D.cockpit(n)+" "+M.cock1,M.cock2] }
+ else if(kind==="self"){ sfx("drown"); learn("touch"); L=[M.self1,M.self2] }
+ else { sfx("drown"); L=[M.timeout] }
+ setTimeout(function(){sfx("kaiju")},5200);
+ L.push(M.seat);
  say(L.map(function(t){return {who:"me",text:t}}),true);
  log("sys","loop","Loop "+loopN+" ended at "+fmt(S.t)+". The next one starts in a moment.");
  setTimeout(startLoop,19000);
@@ -416,19 +592,16 @@ function endLoop(kind,who){
 function fmt(t){ var m=Math.floor(t/60), s=Math.floor(t%60); return m+":"+(s<10?"0":"")+s }
 
 function tick(dt){
- var p=S.p, c, id, r;
+ var p=S.p, c, r;
  S.t+=dt;
- // cart
  var k=S.cart;
  if(k.auto&&S.t<90){} else if(k.target!=null){ var kd=Math.sign(k.target-k.z); if(kd){ k.z+=kd*Math.min(Math.abs(k.target-k.z),(k.auto?0.2:1.2)*dt); if(!S.over&&Math.random()<dt*0.9) sfx("cart",k.z,0) } else k.target=null }
  S.chimeT-=dt; if(S.chimeT<=0){ S.chimeT=11+Math.random()*9; sfx("chime",90,1.4) }
  k.clinkT-=dt; if(k.clinkT<=0){ k.clinkT=4+Math.random()*4; sfx("cart",k.z,0) }
- // player
  if(p.target!=null){
   r=moveToward(p,p.target,4,dt); p.stepT-=dt; if(p.stepT<=0){p.stepT=0.45; sfx("mystep")}
-  if(r!=="moving"){ p.target=null; var cb=p.after; p.after=null; if(r==="blocked"){ learn("cartblock"); me("The drinks cart is parked across the aisle at row "+rowOf(k.z)+". Fourteen-dollar cheese, zero clearance. I'd have to ask Marisol to move it.",true) } else if(cb) cb() }
+  if(r!=="moving"){ p.target=null; var cb=p.after; p.after=null; if(r==="blocked"){ learn("cartblock"); me(D.cartParked(rowOf(k.z))+" "+M.cartBlock2,true) } else if(cb) cb() }
  }
- // people
  FOUR.forEach(function(id){
   c=S.ch[id]; if(c.cuffed) return; var tgt=c.target, sp=2.4;
   if(id===S.host){ tgt=null; sp=1.5;
@@ -443,27 +616,25 @@ function tick(dt){
   if(tgt!=null){
    r=moveToward(c,tgt,sp,dt); c.stepT-=dt; if(c.stepT<=0){ c.stepT=id===S.host?0.62:0.5; sfx(id==="dana"?"heel":"step",c.z,0) }
    if(id===S.host&&S.phase==="exit"){
-    if(r==="blocked"){ if(!S.flipped){ S.flipped=true; S.exitZ=96-S.exitZ; if(near(id,25)) me(CAST[id].name+" reaches the cart, stops, and turns around without a word. Same bag, new direction.",false) } }
+    if(r==="blocked"){ if(!S.flipped){ S.flipped=true; S.exitZ=96-S.exitZ; if(near(id,25)) me(D.reaches(CAST[id].name)+" "+M.sameBag,false) } }
     else if(r==="there") endLoop(S.exitZ>48?"rear":"cockpit",id);
    } else if(r!=="moving"&&!c.follow) c.target=null;
   }
   if(id===S.idol.holder&&S.idol.where==="held") S.idol.z=c.z;
   S.motifT[id]-=dt; if(S.motifT[id]<=0){ S.motifT[id]=id==="perrin"?2.5+Math.random()*3:5+Math.random()*6; if(id!==S.host||S.phase==="rise") sfx(CAST[id].motif,c.z) }
  });
- // possession
  if(!S.humOn&&S.t>=180){ S.humOn=true; startHum(); learn("hum3"); pickHost(); $("clock").classList.add("hot");
-  log("sfx","sound","a low hum begins, "+dirTo(60).replace(/ me/g," you"));
-  me("There. Under the engine noise. Something's humming, and it isn't the plumbing.",false) }
+  log("sfx","sound","a low hum begins, "+dirTo(60).replace(" me"," you"));
+  me(M.humStart,false) }
  if(S.jumpAt!=null&&S.t>=S.jumpAt){ S.jumpAt=null; sfx("swell",S.idol.z,0,0); pickHost(); learn("jump") }
  if(humNodes) setPos(humNodes.p,S.idol.where==="bin"?0.5:0,S.idol.where==="bin"?0.6:0,S.idol.z*FT);
  if(S.t>=600&&!S.over) endLoop("timeout");
 }
 function grabRemark(id){
  var n=CAST[id].name, k=S.seen.length;
- if(k===1){ if(near(id,24)){ learn("bin20"); me("Bin latch, row twenty. "+n+" is pulling a bag down like it's any other Tuesday.",false) } else me("A bin latch clicks open somewhere "+(dirTo(60).indexOf("ahead")>=0?"ahead of":"behind")+" me.",false) }
- else if(k===2) me(CAST[S.seen[0]].name+" is cuffed to a seat, and now "+n+" wants the same bag. Either this is a conspiracy, or it's the worst-run one I've ever seen.",false);
- else if(k>=3&&!sliceDone){ sliceDone=true; $("done").hidden=false;
-  me("Three of them now. Same bag, same five notes under their breath. That's not a conspiracy. Conspiracies have meetings. This is catching.",false) }
+ if(k===1){ if(near(id,24)){ learn("bin20"); me(M.latch20+" "+D.pulling(n),false) } else me(dirTo(60).indexOf("ahead")>=0?M.latchAhead:M.latchBehind,false) }
+ else if(k===2) me(D.wants(CAST[S.seen[0]].name,n)+" "+M.conspiracy,false);
+ else if(k>=3&&!sliceDone){ sliceDone=true; $("done").hidden=false; me(M.three,false) }
 }
 
 /* ---------- parser ---------- */
@@ -485,7 +656,7 @@ function findPerson(t,skip){
 function stripPerson(t,id){ var r=t; CAST[id].al.forEach(function(a){ r=r.replace(new RegExp("\\b"+a+"\\b","g")," ") }); return r }
 function nearest(ft){ var best=null,bd=ft; ["rook","dana","tiny","perrin","marisol"].forEach(function(id){ var d=Math.abs(zOf(id)-S.p.z); if(d<=bd){bd=d;best=id} }); return best }
 function deflect(){ me(LINES.deflect[deflectI++%LINES.deflect.length],true) }
-function tooFar(id){ me(CAST[id].name+" is at "+place(zOf(id))+". Too far. I'd have to shout, and shouting is how you end up as a video.",true) }
+function tooFar(id){ me(status(id)+" "+M.tooFar,true) }
 
 /* ---------- the cabin survey ---------- */
 var BG=[
@@ -526,30 +697,24 @@ var BG=[
 var EMPTY=["Empty seats and one of those thin blue blankets nobody admits to using.","Nobody worth a second look. Somebody asleep with their mouth open, dreaming of legroom.","A few sleepers and a seat-back screen playing a movie to no one."];
 function cap(x){ return x.charAt(0).toUpperCase()+x.slice(1) }
 function findBG(t){ var best=null,pos=1e9; BG.forEach(function(b){ b.al.forEach(function(a){ var m=t.search(new RegExp("\\b"+a+"\\b")); if(m>=0&&m<pos){pos=m;best=b} }) }); return best?{b:best,pos:pos}:null }
+
 function status(id){
- if(id==="marisol") return "Marisol has the drinks cart at row "+rowOf(S.cart.z)+(S.cart.target!=null&&S.t>=90?", and it's rolling":"");
- var c=S.ch[id], n=CAST[id].name, her=CAST[id].she?"her":"his";
- if(c.cuffed) return n+" is cuffed to a seat at "+place(c.z);
- if(id===S.host&&S.phase!=="rise") return n+" is on "+her+" feet at "+place(c.z)+(S.idol.holder===id?", carrying a bag":"");
- if(c.follow) return n+" is following me";
- if(c.target!=null) return n+" is walking toward "+place(c.target);
- return n+" is seated at "+place(c.z);
+ if(id==="marisol") return D.cart(rowOf(S.cart.z))+(S.cart.target!=null&&S.t>=90?" "+M.rolling:"");
+ var c=S.ch[id], n=CAST[id].name;
+ if(c.cuffed) return D.cuffedAt(n,place(c.z));
+ if(id===S.host&&S.phase!=="rise") return D.onFeet(n,place(c.z))+(S.idol.holder===id?" "+(CAST[id].she?M.carryHer:M.carryHim):"");
+ if(c.follow) return D.following(n);
+ if(c.target!=null) return D.walking(n);
+ return D.seated(n,place(c.z));
 }
-function castLine(){ return FOUR.map(status).join(". ")+"." }
-function crewLine(){ return status("marisol")+". Gus is on the jump seat in the rear galley." }
-function meLine(){ return "I'm at "+place(S.p.z)+", facing the "+(S.p.face<0?"front":"back")+" of the plane." }
-function humLine(){ return S.humOn?" The hum is "+dirTo(S.idol.z)+".":"" }
+function castLine(){ return FOUR.map(status).join(" ") }
+function crewLine(){ return status("marisol")+" "+M.gus }
+function meLine(){ return D.imAt(place(S.p.z),S.p.face<0?"front":"back") }
+function humLine(){ return S.humOn?" "+D.humIs(dirTo(S.idol.z)):"" }
 function overview(forceFull){
  var L=[];
- if(forceFull||!seenOverview){
-  L.push("Lay of the land. One aisle, thirty rows, three seats on either side. At the very front, the cockpit door, then a galley. Rows one to four are first class, behind a curtain that does more for class division than most tax policy. Economy runs from row five back to row thirty. Behind that, the rear galley, two lavatories, and the rear exit.");
-  L.push("It's a red-eye, and it's half empty. About fifty passengers, two flight attendants, and two pilots. Front to back: seven people in first class. A bachelorette party of six around rows six and seven. Four consultants in matching quarter-zips at ten and eleven. A retired couple at fourteen. A man at seventeen explaining crypto to a stranger. The rest are asleep under blankets.");
-  L.push("Then the Halcyon people, the ones worth watching. "+castLine());
-  L.push("Toward the back: a woman filming herself at twenty-five, a barefoot man at twenty-seven, a guy at twenty-nine who clapped at takeoff, and a young woman at the window in row thirty. Crew: "+crewLine());
-  L.push(meLine()+humLine()+" I can ask about any row, any group, or any one of them.");
- } else {
-  L.push("Same plane. First class up front. Bachelorettes at six, consultants at ten, the couple at fourteen, crypto at seventeen. "+castLine()+" Behind them, the filmer, the barefoot man, the clapper, and the girl with the pendant. "+crewLine()+" "+meLine()+humLine());
- }
+ if(forceFull||!seenOverview) L=[M.ov1,M.ov2,M.ov3+" "+castLine(),M.ov4+" "+crewLine(),meLine()+humLine()+" "+M.askAny];
+ else L=[M.ovb1+" "+castLine(),M.ovb2+" "+crewLine()+" "+meLine()+humLine()];
  seenOverview=true;
  say(L.map(function(x){return {who:"me",text:x}}),true);
 }
@@ -558,40 +723,39 @@ function rowsReport(lo,hi,label){
  var bgs=BG.filter(function(b){ return b.rows[0]<=hi&&b.rows[1]>=lo }), items=[], cast=[];
  FOUR.forEach(function(id){ var r=rowOf(S.ch[id].z); if(r>=lo&&r<=hi) cast.push(status(id)) });
  if(lo===hi&&bgs.length===1&&!cast.length) return me(bgs[0].look,true);
- bgs.forEach(function(b){ items.push(cap(b.short)+" at "+b.at) });
+ bgs.forEach(function(b){ items.push(bgAt(b)) });
  items=items.concat(cast);
  var cr=rowOf(S.cart.z); if(cr>=lo&&cr<=hi) items.push(status("marisol"));
- var mr=rowOf(S.p.z); if(mr>=lo&&mr<=hi&&S.p.z>=2.5&&S.p.z<=91) items.push("And me, at row "+mr);
- if(S.humOn){ var ir=rowOf(S.idol.z); if(ir>=lo&&ir<=hi) items.push("The hum is coming from row "+ir) }
- if(!items.length) return me(label+". "+EMPTY[emptyI++%EMPTY.length],true);
- me(label+". "+items.join(". ")+".",true);
+ var mr=rowOf(S.p.z); if(mr>=lo&&mr<=hi&&S.p.z>=2.5&&S.p.z<=91) items.push(M.andMe);
+ if(S.humOn){ var ir=rowOf(S.idol.z); if(ir>=lo&&ir<=hi) items.push(M.humThere) }
+ if(!items.length) return me(label+" "+EMPTY[emptyI++%EMPTY.length],true);
+ me(label+" "+items.join(" "),true);
 }
 function survey(t,pf){
  if(/^(walk|go|head|step|run|move|turn|face|back up)\b/.test(t)) return false;
  var who=pf?pf.id:null, m, p=S.p, myRow=rowOf(p.z);
  var look=/^(inspect|look|examine|check|search|observe|study|scan|survey|describe|show|see)\b/.test(t)||/\b(who is|who s|whos|who are|what is|what s|whats|anyone|anybody|tell me about|what about)\b/.test(t);
- if(/\bhow many\b/.test(t)){ me("About fifty passengers, counting the ones asleep under blankets. Seven in first class, the rest in economy. Two flight attendants, two pilots, and one air marshal nobody's supposed to count.",true); return true }
+ if(/\bhow many\b/.test(t)){ me(M.count,true); return true }
  if(t==="look"||/\b(where am i|what do i see|my location|where are we|lay of the land|layout|where is everyone|where is everybody|where s everyone|where are they|who is on (this|the) plane|who s on (this|the) plane)\b/.test(t)||
    (look&&!who&&/\b(plane|plan|cabin|around|everyone|everybody|everything|passengers|aircraft|whole)\b/.test(t)&&!/\battendants\b/.test(t))){ overview(/\b(full|again|in detail|complete|layout|everything)\b/.test(t)); return true }
- if(/\bwhere\b/.test(t)&&who){ me(status(who)+(who==="marisol"?"":". That's "+dirTo(zOf(who)))+".",true); return true }
+ if(/\bwhere\b/.test(t)&&who){ me(status(who)+(who==="marisol"?"":" "+D.thats(dirTo(zOf(who)))),true); return true }
  var bg=findBG(t);
  if(bg&&(!pf||bg.pos<pf.pos)){ var b=bg.b, bz=b.id==="gus"?93:b.id==="pilots"?0:(b.rows[0]+b.rows[1])*1.5;
-  if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) me("I've got two pairs of cuffs and fifty candidates. I'm saving them for someone who earns it.",true);
-  else if(/^(order|have|make)\b/.test(t)) me("Not my problem. I save the orders for people who matter to the case.",true);
+  if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) me(M.bgCuff,true);
+  else if(/^(order|have|make)\b/.test(t)) me(M.bgOrder,true);
   else if(/^(ask|talk|speak|question|say|greet|tell)\b/.test(t)&&!/^tell me\b/.test(t)){
-   if(Math.abs(bz-p.z)>18) me("That's "+b.at+". Too far to chat from here. I'd have to shout, and shouting is how you end up as a video.",true);
-   else me(b.talk,true) }
+   if(Math.abs(bz-p.z)>18) me(bgFar(b)+" "+M.tooFar,true); else me(b.talk,true) }
   else { me(b.look,true); if(b.id==="girl") learn("pendant") }
   return true }
- if(look&&/\b(halcyon|entourage|employees|his people|ceo s people|the four|his team|their team|the group|suits)\b/.test(t)){ me("The Halcyon people. Four of them, travelling together. Rook, the CEO. Dana, his chief of staff. Tiny, his bodyguard. And Perrin, an analyst. "+castLine(),true); return true }
- if(/\b(crew|flight attendants|attendants|stewardesses|stewards|staff)\b/.test(t)){ me("Two flight attendants. "+crewLine()+" And two pilots behind a locked cockpit door.",true); return true }
- if(look&&(m=t.match(/rows? (\d+)(?: (?:to|through|thru|and|or) (?:row )?(\d+))?/))){ var a=+m[1], z=m[2]?+m[2]:a; if(z<a){var q=a;a=z;z=q} rowsReport(a,z,a===z?"Row "+a:"Rows "+a+" to "+z); return true }
+ if(look&&/\b(halcyon|entourage|employees|his people|ceo s people|the four|his team|their team|the group|suits)\b/.test(t)){ me(M.halcyon+" "+castLine(),true); return true }
+ if(/\b(crew|flight attendants|attendants|stewardesses|stewards|staff)\b/.test(t)){ me(M.crew1+" "+crewLine()+" "+M.crew2,true); return true }
+ if(look&&(m=t.match(/rows? (\d+)(?: (?:to|through|thru|and|or) (?:row )?(\d+))?/))){ var a=+m[1], z=m[2]?+m[2]:a; if(z<a){var q=a;a=z;z=q} rowsReport(a,z,a===z&&a>=1&&a<=30?D.rowLabel(a):M.zRange); return true }
  if(look&&!who){
-  if(/\b(in front of me|ahead)\b/.test(t)){ if(p.face<0) rowsReport(Math.max(1,myRow-8),myRow-1,"Ahead of me"); else rowsReport(myRow+1,Math.min(31,myRow+8),"Ahead of me"); return true }
-  if(/\bbehind\b/.test(t)){ if(p.face<0) rowsReport(myRow+1,Math.min(31,myRow+8),"Behind me"); else rowsReport(Math.max(1,myRow-8),myRow-1,"Behind me"); return true }
-  if(/\b(front|forward)\b/.test(t)){ rowsReport(0,9,"The front of the plane"); return true }
-  if(/\b(middle|mid)\b/.test(t)){ rowsReport(10,19,"The middle of the cabin"); return true }
-  if(/\b(back|rear|tail)\b/.test(t)){ rowsReport(24,31,"The back of the plane"); return true }
+  if(/\b(in front of me|ahead)\b/.test(t)){ if(p.face<0) rowsReport(Math.max(1,myRow-8),myRow-1,M.zAhead); else rowsReport(myRow+1,Math.min(31,myRow+8),M.zAhead); return true }
+  if(/\bbehind\b/.test(t)){ if(p.face<0) rowsReport(myRow+1,Math.min(31,myRow+8),M.zBehind); else rowsReport(Math.max(1,myRow-8),myRow-1,M.zBehind); return true }
+  if(/\b(front|forward)\b/.test(t)){ rowsReport(0,9,M.zFront); return true }
+  if(/\b(middle|mid)\b/.test(t)){ rowsReport(10,19,M.zMid); return true }
+  if(/\b(back|rear|tail)\b/.test(t)){ rowsReport(24,31,M.zBack); return true }
  }
  if(/^(tell me about|describe|who is|who s|whos|what about)\b/.test(t)&&who){ inspect(t,who); return true }
  return false;
@@ -604,8 +768,8 @@ function handle(raw){
  var t=norm(raw), pf=findPerson(t), who=pf?pf.id:null, m;
  var MOVE=/\b(move|go|come|follow|sit|stay|stop|walk|switch|get|return|stand|wait here|back to)\b/;
  var starts=pf&&pf.pos<=4;
- if(/\b(help|what can i (do|say)|commands)\b/.test(t)) return me("I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, and wait. That's the whole toolkit. The agency calls it lean.",true);
- if(/\b(what time|time is it|the time|clock|how long)\b/.test(t)||t==="time") return me("Minute "+Math.floor(S.t/60)+", "+Math.floor(S.t%60)+" seconds. "+(S.t<180?"Nothing's wrong yet. I hate that.":"The hum's still going."),true);
+ if(/\b(help|what can i (do|say)|commands)\b/.test(t)) return me(M.help,true);
+ if(/\b(what time|time is it|the time|clock|how long)\b/.test(t)||t==="time") return me(D.minute(Math.min(10,Math.floor(S.t/60)))+" "+(S.t<180?M.nothingWrong:M.humGoing),true);
  if(survey(t,pf)) return;
  if(/\bcart\b/.test(t)&&/\b(move|push|bring|take|roll|stop|park|pull|get)\b/.test(t)) return orderCart(t);
  if(/\b(uncuff|unlock|release|free|let .* go)\b/.test(t)) return cuff(who,false);
@@ -617,23 +781,23 @@ function handle(raw){
  if(/^(inspect|look|examine|check|search|observe|study)\b/.test(t)) return inspect(t,who);
  if(/^(open|close|shut)\b/.test(t)) return bin(t);
  if(/^(take|grab|pick up|get the|steal)\b/.test(t)) return take();
- if(/^(wait|hold|pause)\b/.test(t)){ m=t.match(/(\d+)\s*(second|minute)?/); var s=m?(+m[1])*(m[2]==="minute"?60:1):20; S.fast=Math.min(s,120); return me("I wait. It's most of the job.",true) }
+ if(/^(wait|hold|pause)\b/.test(t)){ m=t.match(/(\d+)\s*(second|minute)?/); var s=m?(+m[1])*(m[2]==="minute"?60:1):20; S.fast=Math.min(s,120); return me(M.wait,true) }
  if(/^tell\b/.test(t)&&who) return tell(who);
- if(/^(ask|question|talk|speak|say|greet)\b/.test(t)||who) return who||addr?ask(who||addr,t):me("Ask who? I know the CEO, his chief of staff, the bodyguard, the analyst, and the flight attendant. Everyone else is just legroom.",true);
+ if(/^(ask|question|talk|speak|say|greet)\b/.test(t)||who) return who||addr?ask(who||addr,t):me(M.askWho,true);
  deflect();
 }
 function look(replace){
- var here=[], p=S.p; ["rook","dana","tiny","perrin"].forEach(function(id){ if(near(id,3.5)) here.push(CAST[id].name+(S.ch[id].cuffed?" (cuffed)":"")) });
- var t="I'm at "+place(p.z)+", facing the "+(p.face<0?"front":"back")+" of the plane."; if(here.length) t+=" "+here.join(" and ")+(here.length>1?" are":" is")+" right here.";
- if(Math.abs(S.cart.z-p.z)<5) t+=" The drinks cart is in my way.";
- if(S.humOn&&S.idol.where==="bin"&&Math.abs(p.z-60)<4) { t+=" The hum is coming through the bin door over my head."; learn("bin20") }
+ var p=S.p, t=meLine();
+ FOUR.forEach(function(id){ if(near(id,3.5)) t+=" "+(S.ch[id].cuffed?D.hereCuffed(CAST[id].name):D.here(CAST[id].name)) });
+ if(Math.abs(S.cart.z-p.z)<5) t+=" "+M.cartInWay;
+ if(S.humOn&&S.idol.where==="bin"&&Math.abs(p.z-60)<4) { t+=" "+M.humOverhead; learn("bin20") }
  me(t,replace);
 }
 function walk(t,who){
  var p=S.p, m, tgt=null, back=false;
- if(/\bturn (around|back)\b|^turn$|about face/.test(t)){ p.face=-p.face; updListener(); return me("I turn around. Now I'm facing the "+(p.face<0?"front":"back")+" of the plane.",true) }
- if(/\bturn (left|right)\b/.test(t)) return me("It's an aisle. There's forward and there's back. The airline charges extra for sideways.",true);
- if(/^face\b|^turn\b/.test(t)){ if(/front|forward|cockpit/.test(t)) p.face=-1; else if(/back|rear|aft/.test(t)) p.face=1; else return deflect(); updListener(); return me("Facing the "+(p.face<0?"front":"back")+".",true) }
+ if(/\bturn (around|back)\b|^turn$|about face/.test(t)){ p.face=-p.face; updListener(); return me(p.face<0?M.turnF:M.turnB,true) }
+ if(/\bturn (left|right)\b/.test(t)) return me(M.sideways,true);
+ if(/^face\b|^turn\b/.test(t)){ if(/front|forward|cockpit/.test(t)) p.face=-1; else if(/back|rear|aft/.test(t)) p.face=1; else return deflect(); updListener(); return me(p.face<0?M.faceF:M.faceB,true) }
  if((m=t.match(/row (\d+)/))) tgt=Math.max(1,Math.min(30,+m[1]))*3;
  else if(who) tgt=zOf(who)+(who==="marisol"?(S.p.z>S.cart.z?3:-3):0);
  else if(/\bcart\b/.test(t)) tgt=S.cart.z+(p.z>S.cart.z?3:-3);
@@ -648,24 +812,23 @@ function walk(t,who){
  p.after=function(){ look(true) };
 }
 function inspect(t,who){
- if(who){ var x=LINES.inspect[who]; if(who!=="marisol"&&S.ch[who].cuffed) x+=" Currently cuffed, and taking it personally."; return me(x+" "+status(who)+".",true) }
+ if(who) return me(LINES.inspect[who]+(who!=="marisol"&&S.ch[who].cuffed?" "+M.cuffedNote:"")+" "+status(who),true);
  if(/\b(bin|bins|overhead|bag|bags|luggage)\b/.test(t)){
-  if(Math.abs(S.p.z-60)>5) return me("These bins are just bins. Roller bags, duty-free, one guitar nobody will play."+(S.humOn?" The hum isn't coming from here.":""),true);
-  if(S.humOn&&S.idol.where==="bin"){ learn("bin20"); return me("The bin over row twenty. The door's vibrating. Whatever's humming is in there with a dozen roller bags, and I don't like how much I want to open it.",true) }
-  return me("The bin over row twenty. Closed. A dozen bags behind that door and no reason to pick one. Yet.",true);
+  if(Math.abs(S.p.z-60)>5) return me(M.binsJust+(S.humOn?" "+M.humNotHere:""),true);
+  if(S.humOn&&S.idol.where==="bin"){ learn("bin20"); return me(M.binVibrating,true) }
+  return me(M.binClosed,true);
  }
- if(/\bcart\b/.test(t)) return me("The drinks cart. Tiny bottles, tiny cans, big prices. It fills the aisle wall to wall. Right now it's at row "+rowOf(S.cart.z)+".",true);
+ if(/\bcart\b/.test(t)) return me(M.cartDesc+" "+status("marisol"),true);
  overview(false);
 }
 function listen(){
- var L=[], p=S.p, d, heard=[];
- if(S.humOn){ d=Math.abs(S.idol.z-p.z);
-  if(S.idol.where==="bin"&&d<4){ L.push("The hum is right above me, coming through the bin door at row twenty."); learn("bin20") }
-  else L.push("The hum is "+dirTo(S.idol.z)+"."+(S.idol.where==="held"?" And it's moving.":S.idol.where==="floor"?" It's sitting still. Waiting.":"")) }
- else L.push("Engines. Air vents. Somebody's podcast leaking out of cheap earbuds. Nothing that shouldn't be here. Yet.");
- ["rook","dana","tiny","perrin","marisol"].forEach(function(id){ if(near(id,13)&&!(id===S.host&&S.phase!=="rise")) heard.push(CAST[id].heard+", "+dirTo(zOf(id))+": "+CAST[id].name+".") });
- if(heard.length) L.push(heard.join(" "));
- if(S.host&&S.phase!=="rise"&&near(S.host,9)){ sfx("tones",S.ch[S.host].z,0); learn("notes"); L.push("And under "+CAST[S.host].name+"'s breath: five notes, over and over, like a jingle for something you can't buy.") }
+ var L=[], p=S.p;
+ if(S.humOn){
+  if(S.idol.where==="bin"&&Math.abs(S.idol.z-p.z)<4){ L.push(M.humAbove); learn("bin20") }
+  else L.push(D.humIs(dirTo(S.idol.z))+(S.idol.where==="held"?" "+M.moving:S.idol.where==="floor"?" "+M.still:"")) }
+ else L.push(M.quiet);
+ ["rook","dana","tiny","perrin","marisol"].forEach(function(id){ if(near(id,13)&&!(id===S.host&&S.phase!=="rise")) L.push(HEARD[id]) });
+ if(S.host&&S.phase!=="rise"&&near(S.host,9)){ sfx("tones",S.ch[S.host].z,0); learn("notes"); L.push(D.breath(CAST[S.host].name)) }
  me(L.join(" "),true);
 }
 function topicOf(t,addr){
@@ -677,68 +840,67 @@ function topicOf(t,addr){
  if(o&&o.id!=="marisol") return o.id;
  if(/\b(company|halcyon|employer)\b/.test(rest)) return "rook";
  if(/\b(trip|travel|flight|going|island|islands|business|visit|destination|here)\b/.test(rest)) return "trip";
- if(/\b(yourself|you|job|name|work|who)\b/.test(rest)) return "self";
  return "self";
 }
 function ask(who,t){
  if(!near(who,16)) return tooFar(who); S.last=who;
  var L=LINES[who], tp=topicOf(t,who), x;
  if(who===S.host&&S.phase!=="rise"&&(tp==="bag"||tp==="hum"||tp==="self")) x=L.host;
- else { if(tp===who||(who==="rook"&&tp==="rook")) tp="self"; x=L[tp]||L.def; }
+ else { if(tp===who) tp="self"; x=L[tp]||L.def; }
  if(who==="tiny"&&tp==="bag") learn("heavy"); if(who==="perrin"&&tp==="bag") learn("nighthum"); if(who==="marisol"&&tp==="trip") learn("islands");
  say([{who:who,text:x}],true);
 }
 function tell(who){
  if(!near(who,16)) return tooFar(who); S.last=who;
- if(!facts.notes&&!facts.hum3) return me("I don't know anything worth telling yet. Give it a loop.",true);
+ if(!facts.notes&&!facts.hum3) return me(M.nothingToTell,true);
  say([{who:who,text:who===S.host&&S.phase!=="rise"?LINES[who].host:LINES[who].tellhum}],true);
 }
 function order(who,t){
- if(!who) return me("Order who? Nobody's in earshot.",true);
- if(who==="marisol") return /\bcart\b/.test(t)?orderCart(t):say([{who:"marisol",text:"I go where the cart goes, honey. Tell me where you want the cart."}],true);
- if(!near(who,18)) return tooFar(who); S.last=who; var c=S.ch[who], m;
- if(c.cuffed) return me(CAST[who].name+" is cuffed to a seat. The furniture has opinions about that.",true);
- if(who===S.host&&S.phase!=="rise"){ learn("refuse"); return say([{who:who,text:LINES[who].host},{who:"me",text:CAST[who].name+" doesn't even slow down. Everyone on this plane has done what I said. Until now."}],true) }
+ if(!who) return me(M.orderNobody,true);
+ if(who==="marisol") return /\bcart\b/.test(t)?orderCart(t):say([{who:"marisol",text:LINES.marisol.where}],true);
+ if(!near(who,18)) return tooFar(who); S.last=who; var c=S.ch[who], n=CAST[who].name, m;
+ if(c.cuffed) return me(D.cuffedSeat(n)+" "+M.furnitureOp,true);
+ if(who===S.host&&S.phase!=="rise"){ learn("refuse"); return say([{who:who,text:LINES[who].host},{who:"me",text:D.noSlow(n)+" "+M.untilNow}],true) }
  var ok=LINES[who].ok;
  if(/\b(come|follow)\b/.test(t)){ c.follow=true; c.target=null; return say([{who:who,text:ok}],true) }
  if((m=t.match(/row (\d+)/))||/\b(front|back|rear)\b/.test(t)){ c.follow=false; c.target=m?Math.max(1,Math.min(30,+m[1]))*3:(/front/.test(t)?3:90);
-  if(who==="tiny"&&Math.abs(c.target-S.ch.rook.z)>9) ok="Yes, marshal. Boss, holler if you need me."; return say([{who:who,text:ok}],true) }
- if(/\b(stay|sit|stop|wait)\b/.test(t)){ c.follow=false; c.target=null; return say([{who:who,text:who==="tiny"?"Sitting.":ok}],true) }
- me("Order "+CAST[who].name+" to do what? Move to a row, come with me, or stay put. Those are the options.",true);
+  if(who==="tiny"&&Math.abs(c.target-S.ch.rook.z)>9) ok=LINES.tiny.okFar; return say([{who:who,text:ok}],true) }
+ if(/\b(stay|sit|stop|wait)\b/.test(t)){ c.follow=false; c.target=null; return say([{who:who,text:who==="tiny"?LINES.tiny.sit:ok}],true) }
+ me(D.orderWhat(n)+" "+M.orderOpts,true);
 }
 function orderCart(t){
  if(Math.abs(S.cart.z-S.p.z)>24) return tooFar("marisol"); var m=t.match(/row (\d+)/), k=S.cart; S.last="marisol";
- if(/\bstop|park\b/.test(t)&&!m){ k.auto=false; k.target=null; return say([{who:"marisol",text:"Parking it right here. Somebody's going to complain, and it's going to be twenty C."}],true) }
+ if(/\bstop|park\b/.test(t)&&!m){ k.auto=false; k.target=null; return say([{who:"marisol",text:LINES.marisol.park}],true) }
  if(!m&&/\bfront\b/.test(t)) m=[0,2]; if(!m&&/\b(back|rear)\b/.test(t)) m=[0,29];
- if(!m) return say([{who:"marisol",text:"Move it where? Give me a row number."}],true);
- var tz=Math.max(2,Math.min(29,+m[1]))*3;
- if((S.p.z-k.z)*(S.p.z-tz)<=0&&Math.abs(S.p.z-k.z)>0.1) return say([{who:"marisol",text:"That means running you over, marshal. Stand somewhere else and ask me again."}],true);
- k.auto=false; k.target=tz; say([{who:"marisol",text:"Cart to row "+m[1]+". "+LINES.marisol.ok}],true);
+ if(!m) return say([{who:"marisol",text:LINES.marisol.whereRow}],true);
+ var row=Math.max(2,Math.min(29,+m[1])), tz=row*3;
+ if((S.p.z-k.z)*(S.p.z-tz)<=0&&Math.abs(S.p.z-k.z)>0.1) return say([{who:"marisol",text:LINES.marisol.runOver}],true);
+ k.auto=false; k.target=tz; say([{who:"marisol",text:D.cartTo(row)+" "+LINES.marisol.ok}],true);
 }
 function cuff(who,on){
- if(!who) who=S.last||nearest(6); if(!who||who==="marisol") return me(who?"I'm not cuffing the one person on this plane who works harder than I do.":"Cuff who?",true);
+ if(!who) who=S.last||nearest(6); if(!who||who==="marisol") return me(who?M.notMarisol:M.cuffWho,true);
  var c=S.ch[who], n=CAST[who].name;
- if(!near(who,6)) return me(n+" is at "+place(c.z)+". I need to be within arm's reach, and my arms are standard issue.",true);
- if(!on){ if(!c.cuffed) return me(n+" isn't cuffed. Yet.",true); c.cuffed=false; S.cuffs++; sfxLog("cuff","cuffs come off",c.z); upd(); return me("I unlock "+n+". "+(c.she?"She rubs her wrist":"He rubs his wrist")+" like I owe "+(c.she?"her":"him")+" money.",true) }
- if(c.cuffed) return me(n+" is already cuffed. I'm thorough, not redundant.",true);
- if(S.cuffs<1) return me("I'm out of cuffs. The agency gives us two pairs and a pamphlet on de-escalation.",true);
+ if(!near(who,6)) return me(status(who)+" "+M.armsReach,true);
+ if(!on){ if(!c.cuffed) return me(D.notCuffed(n)+" "+M.yet,true); c.cuffed=false; S.cuffs++; sfxLog("cuff","cuffs come off",c.z); upd(); return me(D.unlock(n)+" "+(CAST[who].she?M.rubHer:M.rubHim),true) }
+ if(c.cuffed) return me(D.already(n)+" "+M.thorough,true);
+ if(S.cuffs<1) return me(M.outOfCuffs,true);
  S.cuffs--; c.cuffed=true; c.follow=false; c.target=null; sfxLog("cuff","handcuffs ratchet shut",c.z); upd();
- var L=[{who:"me",text:"Cuffs go on. "+n+" is now part of the seat at "+place(c.z)+"."},{who:who,text:LINES[who].cuffed}];
- if(who===S.host){ if(S.idol.holder===who&&S.idol.where==="held"){ S.idol.where="floor"; S.idol.holder=null; L.push({who:"me",text:"The bag drops in the aisle. It's still humming. I'm not touching it."}) }
+ var L=[{who:"me",text:M.cuffsOn+" "+D.furniture(n)},{who:who,text:LINES[who].cuffed}];
+ if(who===S.host){ if(S.idol.holder===who&&S.idol.where==="held"){ S.idol.where="floor"; S.idol.holder=null; L.push({who:"me",text:M.bagDrops}) }
   S.host=null; S.phase=null; S.jumpAt=S.t+30 }
  say(L,true);
 }
 function bin(t){
- if(/^(close|shut)/.test(t)){ S.binOpen=false; return me("I shut the bin. It doesn't help. Nothing with a door ever does.",true) }
- if(Math.abs(S.p.z-60)>5) return me("I pop the nearest bin. Roller bags, a duty-free bag of gin, a neck pillow shaped like regret. Nothing humming. I close it.",true);
+ if(/^(close|shut)/.test(t)){ S.binOpen=false; return me(M.binShut,true) }
+ if(Math.abs(S.p.z-60)>5) return me(M.binOther,true);
  if(S.humOn&&S.idol.where==="bin") return endLoop("self");
- if(S.humOn) return me("The bin over twenty is open and one bag short.",true);
- me("I open the bin over row twenty. A dozen bags. One of them is warm. I don't love that. But I can't go through strangers' luggage on a hunch. That's the T S A's job.",true);
+ if(S.humOn) return me(M.binShort,true);
+ me(M.binOpenPre,true);
 }
 function take(){
  if(S.humOn&&S.idol.where!=="held"&&Math.abs(S.p.z-S.idol.z)<6) return endLoop("self");
- if(S.idol.where==="held") return me("It's in "+CAST[S.idol.holder].name+"'s hands. I'd have to stop "+(S.ch[S.idol.holder].she?"her":"him")+" first.",true);
- me("Take what? I can't go through a dozen strangers' bags on a hunch.",true);
+ if(S.idol.where==="held") return me(D.inHands(CAST[S.idol.holder].name)+" "+(CAST[S.idol.holder].she?M.stopHer:M.stopHim),true);
+ me(M.takeWhat,true);
 }
 
 /* ---------- loop control ---------- */
@@ -749,8 +911,7 @@ function upd(){
 function startLoop(){
  loopN++; stopHum(); S=newState(); $("clock").classList.remove("hot"); updListener(); upd();
  log("sys","loop","Loop "+loopN+" begins. Seat 24C, facing the front.");
- me(loopN===1?"Flight 808, somewhere over a lot of water. Seat 24C. I'm the air marshal, which means I'm paid to sit still and suspect people. I've got two pairs of cuffs, a lukewarm coffee, and a feeling. The feeling's the only one of those that's any good."
-  :"Seat 24C. Same coffee, same lukewarm. I've done this flight before, and nobody else seems to have noticed. Minute three is when it starts.",loopN===1);
+ me(loopN===1?M.intro1:M.intro2,loopN===1);
 }
 var lastTs=0;
 function frame(ts){
@@ -763,6 +924,7 @@ function frame(ts){
 function begin(){
  if(started) return; started=true; hf=$("hf").checked; if(hf&&dict) browserVoice();
  try{ initAudio() }catch(e){ hint("This browser would not start the sound engine.") }
+ loadManifest();
  $("bar").hidden=false; startLoop(); lastTs=performance.now(); requestAnimationFrame(frame); startListening(); if(!hf) $("cmd").focus();
 }
 
@@ -770,7 +932,7 @@ function begin(){
 var dict=null, buf="", sendT=null;
 var SRC=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, hf=true, armed=false, armT=null, pend="", pendT=null, skipFinal=false, recOn=false, restarts=0;
 function submitBuf(){ clearTimeout(sendT); var x=buf.trim(); buf=""; $("cmd").value=""; if(x) handle(x) }
-function browserVoice(){ if(vmode==="tts"){ vmode=window.speechSynthesis?"browser":"none"; $("voice").value=vmode; $("vout").textContent=vmode==="browser"?"browser voices (the mic is open)":"text only" } }
+function browserVoice(){ if(vmode==="tts"){ vmode="browser"; $("voice").value=vmode; $("vout").textContent=vmode==="browser"?"browser voices (the mic is open)":"text only" } }
 function heard(text){
  var s=(text||"").trim(); if(!s||!started) return;
  var m=s.toLowerCase().match(/.*\b(actions?|auction)\b[\s,.:!-]*/);
@@ -823,20 +985,20 @@ function wireDictation(d){
  d.onPartial(function(e){ if(e.text) $("cmd").value=(buf+" "+e.text).trim() });
  d.onFinal(function(e){ if(hf){ heard(e.text); return } buf+=e.text; $("cmd").value=buf.trim(); clearTimeout(sendT); sendT=setTimeout(function(){ if(dict.active()) dict.stop().then(submitBuf,submitBuf) },900) });
 }
-window.__t={handle:handle,begin:begin};
+window.__t={handle:handle,begin:begin,allLines:allLines,sentences:sentences,hash:hash,tick:function(dt){tick(dt)},state:function(){return S},onSay:null,restart:function(){startLoop()}};
 $("start").addEventListener("click",begin);
 $("send").addEventListener("click",function(){ var v=$("cmd").value; $("cmd").value=""; buf=""; handle(v) });
 $("cmd").addEventListener("keydown",function(e){ if(e.key==="Enter"){ var v=$("cmd").value; $("cmd").value=""; buf=""; handle(v) } });
 $("mic").addEventListener("click",micToggle);
 $("stopv").addEventListener("click",hush);
 document.addEventListener("keydown",function(e){ if(e.code==="Space"&&!e.repeat&&started&&document.activeElement!==$("cmd")&&dict){ e.preventDefault(); micToggle() } });
-$("voice").addEventListener("change",function(){ hush(); vmode=$("voice").value; if(vmode==="tts"&&!tts){ vmode=window.speechSynthesis?"browser":"none"; $("voice").value=vmode } });
+$("voice").addEventListener("change",function(){ hush(); vmode=$("voice").value; if(vmode==="tts"&&!tts){ vmode="browser"; $("voice").value=vmode } });
 $("mapon").addEventListener("change",function(){ $("map").hidden=!$("mapon").checked; if(S) upd() });
 
 if(navigator.audioSession){ $("asrow").hidden=false; try{ $("asess").value=navigator.audioSession.type||"auto" }catch(e){}
  $("asess").addEventListener("change",function(){ try{ navigator.audioSession.type=$("asess").value; hint("Audio session set to "+navigator.audioSession.type+".") }catch(e){ hint("This browser refused that audio session type.") } }) }
-vmode=window.speechSynthesis?"browser":"none"; $("voice").value=vmode;
-$("vout").textContent=vmode==="browser"?"browser voices":"text only";
+vmode="browser"; $("voice").value=vmode;
+$("vout").textContent=window.speechSynthesis?"browser voices":"recorded clips only";
 function noDict(){
  if(SRC){ $("mic").textContent="Resume listening"; $("vin").textContent="ready, starts with the flight"; hint("") }
  else { $("hf").checked=false; $("hf").disabled=true; $("vin").textContent="not offered in this browser"; hint("This browser has no speech recognition. Typing works everywhere.") }
@@ -845,7 +1007,7 @@ $("hf").addEventListener("change",function(){ hf=$("hf").checked; if(hf) startLi
 document.addEventListener("visibilitychange",function(){ if(!document.hidden&&hf&&started&&rec&&!recOn){ try{rec.start()}catch(x){} } });
 if(!(window.claude&&window.claude.use)) noDict();
 if(window.claude&&window.claude.use){
- window.claude.use("tts").then(function(t){ if(!t) return; tts=t; vmode="tts"; $("voice").value="tts"; $("vout").textContent="Claude voices"; t.onLine(function(e){ if(e.id) motif(e.id) }) }).catch(function(){});
+ window.claude.use("tts").then(function(t){ if(!t) return; tts=t; vmode="tts"; $("voice").value="tts"; $("vout").textContent="Claude voices"; }).catch(function(){});
  window.claude.use("dictation").then(function(d){ if(d) wireDictation(d); else noDict() }).catch(function(){ noDict() });
 }
 })();

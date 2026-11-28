@@ -1,0 +1,1319 @@
+# Flight 808: every spoken line (v0.4.0)
+
+Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
+
+Total: 1265 clips, 41817 characters.
+
+## The Marshal (narrator, player character)
+
+321 fixed sentences, 763 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Flight 808, somewhere over a lot of water.
+- Seat 24C.
+- I'm the air marshal, which means I'm paid to sit still and suspect people.
+- I've got two pairs of cuffs, a lukewarm coffee, and a feeling.
+- The feeling's the only one of those that's any good.
+- Same coffee, same lukewarm.
+- I've done this flight before, and nobody else seems to have noticed.
+- Minute three is when it starts.
+- I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, and wait.
+- That's the whole toolkit.
+- The agency calls it lean.
+- Nothing's wrong yet.
+- I hate that.
+- The hum's still going.
+- Ask who?
+- I know the CEO, his chief of staff, the bodyguard, the analyst, and the flight attendant.
+- Everyone else is just legroom.
+- I wait.
+- It's most of the job.
+- I turn around.
+- Now I'm facing the front of the plane.
+- Now I'm facing the back of the plane.
+- It's an aisle.
+- There's forward and there's back.
+- The airline charges extra for sideways.
+- Facing the front.
+- Facing the back.
+- The drinks cart is in my way.
+- The hum is coming through the bin door over my head.
+- These bins are just bins.
+- Roller bags, duty-free, one guitar nobody will play.
+- The hum isn't coming from here.
+- The bin over row 20.
+- The door's vibrating.
+- Whatever's humming is in there with a dozen roller bags, and I don't like how much I want to open it.
+- Closed.
+- A dozen bags behind that door and no reason to pick one.
+- Yet.
+- The drinks cart.
+- Tiny bottles, tiny cans, big prices.
+- It fills the aisle wall to wall.
+- Currently cuffed, and taking it personally.
+- The hum is right above me, coming through the bin door at row 20.
+- And it's moving.
+- It's sitting still.
+- Waiting.
+- Engines.
+- Air vents.
+- Somebody's podcast leaking out of cheap earbuds.
+- Nothing that shouldn't be here.
+- I don't know anything worth telling yet.
+- Give it a loop.
+- Order who?
+- Nobody's in earshot.
+- The furniture has opinions about that.
+- Everyone on this plane has done what I said.
+- Until now.
+- Move to a row, come with me, or stay put.
+- Those are the options.
+- I'm not cuffing the one person on this plane who works harder than I do.
+- Cuff who?
+- I need to be within arm's reach, and my arms are standard issue.
+- She rubs her wrist like I owe her money.
+- He rubs his wrist like I owe him money.
+- I'm thorough, not redundant.
+- I'm out of cuffs.
+- The agency gives us two pairs and a pamphlet on de-escalation.
+- Cuffs go on.
+- The bag drops in the aisle.
+- It's still humming.
+- I'm not touching it.
+- I shut the bin.
+- It doesn't help.
+- Nothing with a door ever does.
+- I pop the nearest bin.
+- Roller bags, a duty-free bag of gin, a neck pillow shaped like regret.
+- Nothing humming.
+- I close it.
+- The bin over row 20 is open and one bag short.
+- I open the bin over row 20.
+- A dozen bags.
+- One of them is warm.
+- I don't love that.
+- But I can't go through strangers' luggage on a hunch.
+- That's the T S A's job.
+- I'd have to stop her first.
+- I'd have to stop him first.
+- Take what?
+- I can't go through a dozen strangers' bags on a hunch.
+- She's carrying a bag.
+- He's carrying a bag.
+- It's rolling.
+- Gus is on the jump seat in the rear galley.
+- Too far.
+- I'd have to shout, and shouting is how you end up as a video.
+- Fourteen-dollar cheese, zero clearance.
+- I'd have to ask Marisol to move it.
+- Same bag, new direction.
+- There.
+- Under the engine noise.
+- Something's humming, and it isn't the plumbing.
+- Bin latch, row 20.
+- A bin latch clicks open somewhere ahead of me.
+- A bin latch clicks open somewhere behind me.
+- Either this is a conspiracy, or it's the worst-run one I've ever seen.
+- Three of them now.
+- Same bag, same five notes under their breath.
+- That's not a conspiracy.
+- Conspiracies have meetings.
+- This is catching.
+- The rear door alarm shrieks.
+- Then the wind comes in like it owns the place.
+- Far below, something the size of a weather system opens one eye.
+- Then it reaches up and takes this plane out of the sky like fruit.
+- The engines change their mind about where we're going.
+- The captain comes on the intercom, very calm, humming five notes.
+- We put down in the water beside a small island.
+- Something under it has been waiting a long time, and it is not charging a fee either.
+- The hum stops being a sound and starts being a suggestion.
+- A very good suggestion.
+- I pick up the bag.
+- I've never been so sure of anything in my life.
+- That's how I know it isn't me.
+- Ten minutes.
+- The hum gets tired of asking nicely.
+- Every head in the cabin turns to look at me at the same moment, and every one of them is humming.
+- And then, seat 24C.
+- Lukewarm coffee.
+- Lay of the land.
+- One aisle, thirty rows, three seats on either side.
+- At the very front, the cockpit door, then a galley.
+- Rows one to four are first class, behind a curtain that does more for class division than most tax policy.
+- Economy runs from row five back to row thirty.
+- Behind that, the rear galley, two lavatories, and the rear exit.
+- It's a red-eye, and it's half empty.
+- About fifty passengers, two flight attendants, and two pilots.
+- Front to back, seven people in first class.
+- A bachelorette party of six around rows six and seven.
+- Four consultants in matching quarter-zips at ten and eleven.
+- A retired couple at fourteen.
+- A man at seventeen explaining crypto to a stranger.
+- The rest are asleep under blankets.
+- Then the Halcyon people, the ones worth watching.
+- Toward the back, a woman filming herself at twenty-five, a barefoot man at twenty-seven, a guy at twenty-nine who clapped at takeoff, and a young woman at the window in row thirty.
+- Now the crew.
+- I can ask about any row, any group, or any one of them.
+- Same plane.
+- First class up front.
+- Bachelorettes at six, consultants at ten, the couple at fourteen, crypto at seventeen.
+- Behind them, the filmer, the barefoot man, the clapper, and the girl with the pendant.
+- About fifty passengers, counting the ones asleep under blankets.
+- Seven in first class, the rest in economy.
+- Two flight attendants, two pilots, and one air marshal nobody's supposed to count.
+- The Halcyon people.
+- Four of them, travelling together.
+- Rook, the CEO.
+- Dana, his chief of staff.
+- Tiny, his bodyguard.
+- And Perrin, an analyst.
+- Two flight attendants.
+- And two pilots behind a locked cockpit door.
+- And me.
+- The hum is in there too.
+- Ahead of me.
+- Behind me.
+- The front of the plane.
+- The middle of the cabin.
+- The back of the plane.
+- Here's who's there.
+- I've got two pairs of cuffs and fifty candidates.
+- I'm saving them for someone who earns it.
+- Not my problem.
+- I save the orders for people who matter to the case.
+- Tobias Rook.
+- Runs Halcyon, the phone company that put a subscription on your flashlight.
+- Cashmere hoodie, a watch that costs more than my car, and a glass of ice he keeps rattling like he's summoning a waiter from another dimension.
+- Dana Voss, chief of staff.
+- Thirty-three, two phones, zero blinks.
+- She's been smiling at Rook for an hour the way an heir smiles at a cough.
+- They call him Tiny, because irony is free.
+- Six foot six, neck like a fire hydrant, reading a paperback on gentle parenting.
+- I decide not to ask.
+- Perrin.
+- Analyst.
+- Typing like the laptop owes him money.
+- His lanyard is from a conference three years ago.
+- Nobody's told him it ended.
+- Marisol, flight attendant.
+- Twenty years of smiling at people who snap their fingers.
+- She pushes that cart like it's a plow and we're the field.
+- I could do that.
+- I could also retire early.
+- Neither's happening today.
+- Not on the list.
+- I can walk, listen, inspect, ask, order, cuff, and open bins.
+- It's a short list, but so is my job description.
+- Tempting.
+- No.
+- The agency trained me for about ten things, and that wasn't one of them.
+- Ice rattling in a glass.
+- That's Rook.
+- A phone buzzing.
+- That's Dana.
+- Leather creaking.
+- That's Tiny.
+- Frantic typing.
+- That's Perrin.
+- Bottles clinking.
+- That's Marisol's cart.
+- Empty seats and one of those thin blue blankets nobody admits to using.
+- Nobody worth a second look.
+- Somebody asleep with their mouth open, dreaming of legroom.
+- A few sleepers and a seat-back screen playing a movie to no one.
+- First class, rows one to four.
+- Seven people, real glassware, and a curtain.
+- Two A is asleep in an eye mask that says hustle.
+- Three C has been swirling the same wine for an hour like it's going to confess.
+- They boarded first and they'll get off first, and that's the whole product.
+- I lean past the curtain.
+- A man asks if I'm his refill.
+- I tell him I'm federal.
+- He asks if federal comes in a red.
+- Seven people in first class at rows 1 to 4.
+- That's over at rows 1 to 4.
+- Rows six and seven.
+- A bachelorette party, six of them, matching sashes.
+- The bride's says bride.
+- The others say things I'd have to file a report about.
+- They're on their third round and their first argument.
+- I ask how the trip's going.
+- The maid of honor says it's the best weekend of their lives, in the voice of a hostage reading a statement.
+- A bachelorette party of six at rows 6 and 7.
+- That's over at rows 6 and 7.
+- Rows ten and eleven.
+- Four consultants in the same quarter-zip.
+- Four laptops, one slide.
+- They've been aligning on it since takeoff.
+- The slide says alignment.
+- I ask what they do.
+- One says they help companies discover what they already know.
+- Another one bills me for the question.
+- Four consultants in matching quarter-zips at rows 10 and 11.
+- That's over at rows 10 and 11.
+- Row fourteen.
+- A retired couple doing the crossword in pen.
+- Forty years married, I'd guess.
+- They communicate in single words and one shared bag of almonds.
+- It's the only functional organization on this aircraft.
+- I ask if they've noticed anything odd.
+- She says, the price of the cheese.
+- He says, seven letters, starts with R.
+- Robbery.
+- A retired couple doing a crossword at row 14.
+- That's over at row 14.
+- Row seventeen.
+- A man who's reclined all the way into a stranger's lap and is explaining crypto to her.
+- She's reading the emergency exit card like it's a brochure.
+- Frankly, so am I.
+- I ask him to put his seat up.
+- He says the seat is decentralized.
+- The woman next to him mouths two words at me.
+- Arrest him.
+- A man explaining crypto to a stranger at row 17.
+- That's over at row 17.
+- Row twenty-five.
+- A woman filming a day in my life video in which nothing has happened for four hours.
+- She's done nine takes of looking out the window.
+- The window hasn't improved.
+- She asks if I'll be in the video.
+- I say I'm undercover.
+- She says, honestly, same, and points the camera back at her own face.
+- A woman filming herself at row 25.
+- That's over at row 25.
+- Row twenty-seven.
+- Barefoot.
+- On a plane.
+- Feet up on the seat in front.
+- Some men just want to watch the world burn.
+- I ask where his shoes are.
+- He says shoes are a construct.
+- I tell him so is the no-fly list.
+- A barefoot man at row 27.
+- That's over at row 27.
+- Row twenty-nine.
+- The guy who clapped at takeoff.
+- He's saving it up for the landing too, I can tell.
+- Hands resting on his knees like loaded weapons.
+- I ask why he claps.
+- He says somebody has to thank the pilot.
+- I say that's what the salary's for.
+- The guy who clapped at takeoff at row 29.
+- That's over at row 29.
+- Row thirty, the window.
+- A young woman with a little pendant on a cord.
+- She keeps touching it.
+- Every so often it catches the light, and I'd swear it makes a sound.
+- Like a glass tapped once, a long way off.
+- I say hello.
+- She smiles, says hello back, and closes her hand over the pendant.
+- Not hiding it.
+- More like keeping it warm.
+- I don't have a reason to push.
+- Not yet.
+- A young woman with a pendant, at the window at row 30.
+- That's over at row 30.
+- Gus, the other flight attendant, on the jump seat in the rear galley.
+- Doing a sudoku and guarding the coffee like it's a bond vault.
+- He has the stillness of a man who's been yelled at by professionals.
+- Gus holds up one finger without looking up from his sudoku.
+- I respect a man on break.
+- Gus, the other flight attendant, on the jump seat at the rear galley.
+- That's over at the rear galley.
+- The cockpit door.
+- Reinforced, locked from the inside, two pilots behind it I'll never meet.
+- Their job is to keep that door shut no matter what happens back here.
+- My job is whatever happens back here.
+- I knock on the cockpit door.
+- Nothing.
+- That's the correct answer, and I'd have been worried by any other.
+- Two pilots behind a locked door at the cockpit.
+- That's over at the cockpit.
+
+### With a slot (every combination is rendered)
+
+- Rook is seated at the front galley, by the cockpit door.
+- Rook is seated at row 1.
+- Rook is seated at row 2.
+- Rook is seated at row 3.
+- Rook is seated at row 4.
+- Rook is seated at row 5.
+- Rook is seated at row 6.
+- Rook is seated at row 7.
+- Rook is seated at row 8.
+- Rook is seated at row 9.
+- Rook is seated at row 10.
+- Rook is seated at row 11.
+- Rook is seated at row 12.
+- Rook is seated at row 13.
+- Rook is seated at row 14.
+- Rook is seated at row 15.
+- Rook is seated at row 16.
+- Rook is seated at row 17.
+- Rook is seated at row 18.
+- Rook is seated at row 19.
+- Rook is seated at row 20.
+- Rook is seated at row 21.
+- Rook is seated at row 22.
+- Rook is seated at row 23.
+- Rook is seated at row 24.
+- Rook is seated at row 25.
+- Rook is seated at row 26.
+- Rook is seated at row 27.
+- Rook is seated at row 28.
+- Rook is seated at row 29.
+- Rook is seated at row 30.
+- Rook is seated at the rear galley, by the exit.
+- Dana is seated at the front galley, by the cockpit door.
+- Dana is seated at row 1.
+- Dana is seated at row 2.
+- Dana is seated at row 3.
+- Dana is seated at row 4.
+- Dana is seated at row 5.
+- Dana is seated at row 6.
+- Dana is seated at row 7.
+- Dana is seated at row 8.
+- Dana is seated at row 9.
+- Dana is seated at row 10.
+- Dana is seated at row 11.
+- Dana is seated at row 12.
+- Dana is seated at row 13.
+- Dana is seated at row 14.
+- Dana is seated at row 15.
+- Dana is seated at row 16.
+- Dana is seated at row 17.
+- Dana is seated at row 18.
+- Dana is seated at row 19.
+- Dana is seated at row 20.
+- Dana is seated at row 21.
+- Dana is seated at row 22.
+- Dana is seated at row 23.
+- Dana is seated at row 24.
+- Dana is seated at row 25.
+- Dana is seated at row 26.
+- Dana is seated at row 27.
+- Dana is seated at row 28.
+- Dana is seated at row 29.
+- Dana is seated at row 30.
+- Dana is seated at the rear galley, by the exit.
+- Tiny is seated at the front galley, by the cockpit door.
+- Tiny is seated at row 1.
+- Tiny is seated at row 2.
+- Tiny is seated at row 3.
+- Tiny is seated at row 4.
+- Tiny is seated at row 5.
+- Tiny is seated at row 6.
+- Tiny is seated at row 7.
+- Tiny is seated at row 8.
+- Tiny is seated at row 9.
+- Tiny is seated at row 10.
+- Tiny is seated at row 11.
+- Tiny is seated at row 12.
+- Tiny is seated at row 13.
+- Tiny is seated at row 14.
+- Tiny is seated at row 15.
+- Tiny is seated at row 16.
+- Tiny is seated at row 17.
+- Tiny is seated at row 18.
+- Tiny is seated at row 19.
+- Tiny is seated at row 20.
+- Tiny is seated at row 21.
+- Tiny is seated at row 22.
+- Tiny is seated at row 23.
+- Tiny is seated at row 24.
+- Tiny is seated at row 25.
+- Tiny is seated at row 26.
+- Tiny is seated at row 27.
+- Tiny is seated at row 28.
+- Tiny is seated at row 29.
+- Tiny is seated at row 30.
+- Tiny is seated at the rear galley, by the exit.
+- Perrin is seated at the front galley, by the cockpit door.
+- Perrin is seated at row 1.
+- Perrin is seated at row 2.
+- Perrin is seated at row 3.
+- Perrin is seated at row 4.
+- Perrin is seated at row 5.
+- Perrin is seated at row 6.
+- Perrin is seated at row 7.
+- Perrin is seated at row 8.
+- Perrin is seated at row 9.
+- Perrin is seated at row 10.
+- Perrin is seated at row 11.
+- Perrin is seated at row 12.
+- Perrin is seated at row 13.
+- Perrin is seated at row 14.
+- Perrin is seated at row 15.
+- Perrin is seated at row 16.
+- Perrin is seated at row 17.
+- Perrin is seated at row 18.
+- Perrin is seated at row 19.
+- Perrin is seated at row 20.
+- Perrin is seated at row 21.
+- Perrin is seated at row 22.
+- Perrin is seated at row 23.
+- Perrin is seated at row 24.
+- Perrin is seated at row 25.
+- Perrin is seated at row 26.
+- Perrin is seated at row 27.
+- Perrin is seated at row 28.
+- Perrin is seated at row 29.
+- Perrin is seated at row 30.
+- Perrin is seated at the rear galley, by the exit.
+- Rook is cuffed to a seat at the front galley, by the cockpit door.
+- Rook is cuffed to a seat at row 1.
+- Rook is cuffed to a seat at row 2.
+- Rook is cuffed to a seat at row 3.
+- Rook is cuffed to a seat at row 4.
+- Rook is cuffed to a seat at row 5.
+- Rook is cuffed to a seat at row 6.
+- Rook is cuffed to a seat at row 7.
+- Rook is cuffed to a seat at row 8.
+- Rook is cuffed to a seat at row 9.
+- Rook is cuffed to a seat at row 10.
+- Rook is cuffed to a seat at row 11.
+- Rook is cuffed to a seat at row 12.
+- Rook is cuffed to a seat at row 13.
+- Rook is cuffed to a seat at row 14.
+- Rook is cuffed to a seat at row 15.
+- Rook is cuffed to a seat at row 16.
+- Rook is cuffed to a seat at row 17.
+- Rook is cuffed to a seat at row 18.
+- Rook is cuffed to a seat at row 19.
+- Rook is cuffed to a seat at row 20.
+- Rook is cuffed to a seat at row 21.
+- Rook is cuffed to a seat at row 22.
+- Rook is cuffed to a seat at row 23.
+- Rook is cuffed to a seat at row 24.
+- Rook is cuffed to a seat at row 25.
+- Rook is cuffed to a seat at row 26.
+- Rook is cuffed to a seat at row 27.
+- Rook is cuffed to a seat at row 28.
+- Rook is cuffed to a seat at row 29.
+- Rook is cuffed to a seat at row 30.
+- Rook is cuffed to a seat at the rear galley, by the exit.
+- Dana is cuffed to a seat at the front galley, by the cockpit door.
+- Dana is cuffed to a seat at row 1.
+- Dana is cuffed to a seat at row 2.
+- Dana is cuffed to a seat at row 3.
+- Dana is cuffed to a seat at row 4.
+- Dana is cuffed to a seat at row 5.
+- Dana is cuffed to a seat at row 6.
+- Dana is cuffed to a seat at row 7.
+- Dana is cuffed to a seat at row 8.
+- Dana is cuffed to a seat at row 9.
+- Dana is cuffed to a seat at row 10.
+- Dana is cuffed to a seat at row 11.
+- Dana is cuffed to a seat at row 12.
+- Dana is cuffed to a seat at row 13.
+- Dana is cuffed to a seat at row 14.
+- Dana is cuffed to a seat at row 15.
+- Dana is cuffed to a seat at row 16.
+- Dana is cuffed to a seat at row 17.
+- Dana is cuffed to a seat at row 18.
+- Dana is cuffed to a seat at row 19.
+- Dana is cuffed to a seat at row 20.
+- Dana is cuffed to a seat at row 21.
+- Dana is cuffed to a seat at row 22.
+- Dana is cuffed to a seat at row 23.
+- Dana is cuffed to a seat at row 24.
+- Dana is cuffed to a seat at row 25.
+- Dana is cuffed to a seat at row 26.
+- Dana is cuffed to a seat at row 27.
+- Dana is cuffed to a seat at row 28.
+- Dana is cuffed to a seat at row 29.
+- Dana is cuffed to a seat at row 30.
+- Dana is cuffed to a seat at the rear galley, by the exit.
+- Tiny is cuffed to a seat at the front galley, by the cockpit door.
+- Tiny is cuffed to a seat at row 1.
+- Tiny is cuffed to a seat at row 2.
+- Tiny is cuffed to a seat at row 3.
+- Tiny is cuffed to a seat at row 4.
+- Tiny is cuffed to a seat at row 5.
+- Tiny is cuffed to a seat at row 6.
+- Tiny is cuffed to a seat at row 7.
+- Tiny is cuffed to a seat at row 8.
+- Tiny is cuffed to a seat at row 9.
+- Tiny is cuffed to a seat at row 10.
+- Tiny is cuffed to a seat at row 11.
+- Tiny is cuffed to a seat at row 12.
+- Tiny is cuffed to a seat at row 13.
+- Tiny is cuffed to a seat at row 14.
+- Tiny is cuffed to a seat at row 15.
+- Tiny is cuffed to a seat at row 16.
+- Tiny is cuffed to a seat at row 17.
+- Tiny is cuffed to a seat at row 18.
+- Tiny is cuffed to a seat at row 19.
+- Tiny is cuffed to a seat at row 20.
+- Tiny is cuffed to a seat at row 21.
+- Tiny is cuffed to a seat at row 22.
+- Tiny is cuffed to a seat at row 23.
+- Tiny is cuffed to a seat at row 24.
+- Tiny is cuffed to a seat at row 25.
+- Tiny is cuffed to a seat at row 26.
+- Tiny is cuffed to a seat at row 27.
+- Tiny is cuffed to a seat at row 28.
+- Tiny is cuffed to a seat at row 29.
+- Tiny is cuffed to a seat at row 30.
+- Tiny is cuffed to a seat at the rear galley, by the exit.
+- Perrin is cuffed to a seat at the front galley, by the cockpit door.
+- Perrin is cuffed to a seat at row 1.
+- Perrin is cuffed to a seat at row 2.
+- Perrin is cuffed to a seat at row 3.
+- Perrin is cuffed to a seat at row 4.
+- Perrin is cuffed to a seat at row 5.
+- Perrin is cuffed to a seat at row 6.
+- Perrin is cuffed to a seat at row 7.
+- Perrin is cuffed to a seat at row 8.
+- Perrin is cuffed to a seat at row 9.
+- Perrin is cuffed to a seat at row 10.
+- Perrin is cuffed to a seat at row 11.
+- Perrin is cuffed to a seat at row 12.
+- Perrin is cuffed to a seat at row 13.
+- Perrin is cuffed to a seat at row 14.
+- Perrin is cuffed to a seat at row 15.
+- Perrin is cuffed to a seat at row 16.
+- Perrin is cuffed to a seat at row 17.
+- Perrin is cuffed to a seat at row 18.
+- Perrin is cuffed to a seat at row 19.
+- Perrin is cuffed to a seat at row 20.
+- Perrin is cuffed to a seat at row 21.
+- Perrin is cuffed to a seat at row 22.
+- Perrin is cuffed to a seat at row 23.
+- Perrin is cuffed to a seat at row 24.
+- Perrin is cuffed to a seat at row 25.
+- Perrin is cuffed to a seat at row 26.
+- Perrin is cuffed to a seat at row 27.
+- Perrin is cuffed to a seat at row 28.
+- Perrin is cuffed to a seat at row 29.
+- Perrin is cuffed to a seat at row 30.
+- Perrin is cuffed to a seat at the rear galley, by the exit.
+- Rook is on his feet at the front galley, by the cockpit door.
+- Rook is on his feet at row 1.
+- Rook is on his feet at row 2.
+- Rook is on his feet at row 3.
+- Rook is on his feet at row 4.
+- Rook is on his feet at row 5.
+- Rook is on his feet at row 6.
+- Rook is on his feet at row 7.
+- Rook is on his feet at row 8.
+- Rook is on his feet at row 9.
+- Rook is on his feet at row 10.
+- Rook is on his feet at row 11.
+- Rook is on his feet at row 12.
+- Rook is on his feet at row 13.
+- Rook is on his feet at row 14.
+- Rook is on his feet at row 15.
+- Rook is on his feet at row 16.
+- Rook is on his feet at row 17.
+- Rook is on his feet at row 18.
+- Rook is on his feet at row 19.
+- Rook is on his feet at row 20.
+- Rook is on his feet at row 21.
+- Rook is on his feet at row 22.
+- Rook is on his feet at row 23.
+- Rook is on his feet at row 24.
+- Rook is on his feet at row 25.
+- Rook is on his feet at row 26.
+- Rook is on his feet at row 27.
+- Rook is on his feet at row 28.
+- Rook is on his feet at row 29.
+- Rook is on his feet at row 30.
+- Rook is on his feet at the rear galley, by the exit.
+- Dana is on her feet at the front galley, by the cockpit door.
+- Dana is on her feet at row 1.
+- Dana is on her feet at row 2.
+- Dana is on her feet at row 3.
+- Dana is on her feet at row 4.
+- Dana is on her feet at row 5.
+- Dana is on her feet at row 6.
+- Dana is on her feet at row 7.
+- Dana is on her feet at row 8.
+- Dana is on her feet at row 9.
+- Dana is on her feet at row 10.
+- Dana is on her feet at row 11.
+- Dana is on her feet at row 12.
+- Dana is on her feet at row 13.
+- Dana is on her feet at row 14.
+- Dana is on her feet at row 15.
+- Dana is on her feet at row 16.
+- Dana is on her feet at row 17.
+- Dana is on her feet at row 18.
+- Dana is on her feet at row 19.
+- Dana is on her feet at row 20.
+- Dana is on her feet at row 21.
+- Dana is on her feet at row 22.
+- Dana is on her feet at row 23.
+- Dana is on her feet at row 24.
+- Dana is on her feet at row 25.
+- Dana is on her feet at row 26.
+- Dana is on her feet at row 27.
+- Dana is on her feet at row 28.
+- Dana is on her feet at row 29.
+- Dana is on her feet at row 30.
+- Dana is on her feet at the rear galley, by the exit.
+- Tiny is on his feet at the front galley, by the cockpit door.
+- Tiny is on his feet at row 1.
+- Tiny is on his feet at row 2.
+- Tiny is on his feet at row 3.
+- Tiny is on his feet at row 4.
+- Tiny is on his feet at row 5.
+- Tiny is on his feet at row 6.
+- Tiny is on his feet at row 7.
+- Tiny is on his feet at row 8.
+- Tiny is on his feet at row 9.
+- Tiny is on his feet at row 10.
+- Tiny is on his feet at row 11.
+- Tiny is on his feet at row 12.
+- Tiny is on his feet at row 13.
+- Tiny is on his feet at row 14.
+- Tiny is on his feet at row 15.
+- Tiny is on his feet at row 16.
+- Tiny is on his feet at row 17.
+- Tiny is on his feet at row 18.
+- Tiny is on his feet at row 19.
+- Tiny is on his feet at row 20.
+- Tiny is on his feet at row 21.
+- Tiny is on his feet at row 22.
+- Tiny is on his feet at row 23.
+- Tiny is on his feet at row 24.
+- Tiny is on his feet at row 25.
+- Tiny is on his feet at row 26.
+- Tiny is on his feet at row 27.
+- Tiny is on his feet at row 28.
+- Tiny is on his feet at row 29.
+- Tiny is on his feet at row 30.
+- Tiny is on his feet at the rear galley, by the exit.
+- Perrin is on his feet at the front galley, by the cockpit door.
+- Perrin is on his feet at row 1.
+- Perrin is on his feet at row 2.
+- Perrin is on his feet at row 3.
+- Perrin is on his feet at row 4.
+- Perrin is on his feet at row 5.
+- Perrin is on his feet at row 6.
+- Perrin is on his feet at row 7.
+- Perrin is on his feet at row 8.
+- Perrin is on his feet at row 9.
+- Perrin is on his feet at row 10.
+- Perrin is on his feet at row 11.
+- Perrin is on his feet at row 12.
+- Perrin is on his feet at row 13.
+- Perrin is on his feet at row 14.
+- Perrin is on his feet at row 15.
+- Perrin is on his feet at row 16.
+- Perrin is on his feet at row 17.
+- Perrin is on his feet at row 18.
+- Perrin is on his feet at row 19.
+- Perrin is on his feet at row 20.
+- Perrin is on his feet at row 21.
+- Perrin is on his feet at row 22.
+- Perrin is on his feet at row 23.
+- Perrin is on his feet at row 24.
+- Perrin is on his feet at row 25.
+- Perrin is on his feet at row 26.
+- Perrin is on his feet at row 27.
+- Perrin is on his feet at row 28.
+- Perrin is on his feet at row 29.
+- Perrin is on his feet at row 30.
+- Perrin is on his feet at the rear galley, by the exit.
+- Rook is following me.
+- Dana is following me.
+- Tiny is following me.
+- Perrin is following me.
+- Rook is walking up the aisle.
+- Dana is walking up the aisle.
+- Tiny is walking up the aisle.
+- Perrin is walking up the aisle.
+- Marisol has the drinks cart at row 1.
+- Marisol has the drinks cart at row 2.
+- Marisol has the drinks cart at row 3.
+- Marisol has the drinks cart at row 4.
+- Marisol has the drinks cart at row 5.
+- Marisol has the drinks cart at row 6.
+- Marisol has the drinks cart at row 7.
+- Marisol has the drinks cart at row 8.
+- Marisol has the drinks cart at row 9.
+- Marisol has the drinks cart at row 10.
+- Marisol has the drinks cart at row 11.
+- Marisol has the drinks cart at row 12.
+- Marisol has the drinks cart at row 13.
+- Marisol has the drinks cart at row 14.
+- Marisol has the drinks cart at row 15.
+- Marisol has the drinks cart at row 16.
+- Marisol has the drinks cart at row 17.
+- Marisol has the drinks cart at row 18.
+- Marisol has the drinks cart at row 19.
+- Marisol has the drinks cart at row 20.
+- Marisol has the drinks cart at row 21.
+- Marisol has the drinks cart at row 22.
+- Marisol has the drinks cart at row 23.
+- Marisol has the drinks cart at row 24.
+- Marisol has the drinks cart at row 25.
+- Marisol has the drinks cart at row 26.
+- Marisol has the drinks cart at row 27.
+- Marisol has the drinks cart at row 28.
+- Marisol has the drinks cart at row 29.
+- Marisol has the drinks cart at row 30.
+- I'm at the front galley, by the cockpit door, facing the front of the plane.
+- I'm at the front galley, by the cockpit door, facing the back of the plane.
+- I'm at row 1, facing the front of the plane.
+- I'm at row 1, facing the back of the plane.
+- I'm at row 2, facing the front of the plane.
+- I'm at row 2, facing the back of the plane.
+- I'm at row 3, facing the front of the plane.
+- I'm at row 3, facing the back of the plane.
+- I'm at row 4, facing the front of the plane.
+- I'm at row 4, facing the back of the plane.
+- I'm at row 5, facing the front of the plane.
+- I'm at row 5, facing the back of the plane.
+- I'm at row 6, facing the front of the plane.
+- I'm at row 6, facing the back of the plane.
+- I'm at row 7, facing the front of the plane.
+- I'm at row 7, facing the back of the plane.
+- I'm at row 8, facing the front of the plane.
+- I'm at row 8, facing the back of the plane.
+- I'm at row 9, facing the front of the plane.
+- I'm at row 9, facing the back of the plane.
+- I'm at row 10, facing the front of the plane.
+- I'm at row 10, facing the back of the plane.
+- I'm at row 11, facing the front of the plane.
+- I'm at row 11, facing the back of the plane.
+- I'm at row 12, facing the front of the plane.
+- I'm at row 12, facing the back of the plane.
+- I'm at row 13, facing the front of the plane.
+- I'm at row 13, facing the back of the plane.
+- I'm at row 14, facing the front of the plane.
+- I'm at row 14, facing the back of the plane.
+- I'm at row 15, facing the front of the plane.
+- I'm at row 15, facing the back of the plane.
+- I'm at row 16, facing the front of the plane.
+- I'm at row 16, facing the back of the plane.
+- I'm at row 17, facing the front of the plane.
+- I'm at row 17, facing the back of the plane.
+- I'm at row 18, facing the front of the plane.
+- I'm at row 18, facing the back of the plane.
+- I'm at row 19, facing the front of the plane.
+- I'm at row 19, facing the back of the plane.
+- I'm at row 20, facing the front of the plane.
+- I'm at row 20, facing the back of the plane.
+- I'm at row 21, facing the front of the plane.
+- I'm at row 21, facing the back of the plane.
+- I'm at row 22, facing the front of the plane.
+- I'm at row 22, facing the back of the plane.
+- I'm at row 23, facing the front of the plane.
+- I'm at row 23, facing the back of the plane.
+- I'm at row 24, facing the front of the plane.
+- I'm at row 24, facing the back of the plane.
+- I'm at row 25, facing the front of the plane.
+- I'm at row 25, facing the back of the plane.
+- I'm at row 26, facing the front of the plane.
+- I'm at row 26, facing the back of the plane.
+- I'm at row 27, facing the front of the plane.
+- I'm at row 27, facing the back of the plane.
+- I'm at row 28, facing the front of the plane.
+- I'm at row 28, facing the back of the plane.
+- I'm at row 29, facing the front of the plane.
+- I'm at row 29, facing the back of the plane.
+- I'm at row 30, facing the front of the plane.
+- I'm at row 30, facing the back of the plane.
+- I'm at the rear galley, by the exit, facing the front of the plane.
+- I'm at the rear galley, by the exit, facing the back of the plane.
+- The hum is right beside me.
+- The hum is 1 row ahead of me.
+- The hum is 1 row behind me.
+- The hum is 2 rows ahead of me.
+- The hum is 2 rows behind me.
+- The hum is 3 rows ahead of me.
+- The hum is 3 rows behind me.
+- The hum is 4 rows ahead of me.
+- The hum is 4 rows behind me.
+- The hum is 5 rows ahead of me.
+- The hum is 5 rows behind me.
+- The hum is 6 rows ahead of me.
+- The hum is 6 rows behind me.
+- The hum is 7 rows ahead of me.
+- The hum is 7 rows behind me.
+- The hum is 8 rows ahead of me.
+- The hum is 8 rows behind me.
+- The hum is 9 rows ahead of me.
+- The hum is 9 rows behind me.
+- The hum is 10 rows ahead of me.
+- The hum is 10 rows behind me.
+- The hum is 11 rows ahead of me.
+- The hum is 11 rows behind me.
+- The hum is 12 rows ahead of me.
+- The hum is 12 rows behind me.
+- The hum is 13 rows ahead of me.
+- The hum is 13 rows behind me.
+- The hum is 14 rows ahead of me.
+- The hum is 14 rows behind me.
+- The hum is 15 rows ahead of me.
+- The hum is 15 rows behind me.
+- The hum is 16 rows ahead of me.
+- The hum is 16 rows behind me.
+- The hum is 17 rows ahead of me.
+- The hum is 17 rows behind me.
+- The hum is 18 rows ahead of me.
+- The hum is 18 rows behind me.
+- The hum is 19 rows ahead of me.
+- The hum is 19 rows behind me.
+- The hum is 20 rows ahead of me.
+- The hum is 20 rows behind me.
+- The hum is 21 rows ahead of me.
+- The hum is 21 rows behind me.
+- The hum is 22 rows ahead of me.
+- The hum is 22 rows behind me.
+- The hum is 23 rows ahead of me.
+- The hum is 23 rows behind me.
+- The hum is 24 rows ahead of me.
+- The hum is 24 rows behind me.
+- The hum is 25 rows ahead of me.
+- The hum is 25 rows behind me.
+- The hum is 26 rows ahead of me.
+- The hum is 26 rows behind me.
+- The hum is 27 rows ahead of me.
+- The hum is 27 rows behind me.
+- The hum is 28 rows ahead of me.
+- The hum is 28 rows behind me.
+- The hum is 29 rows ahead of me.
+- The hum is 29 rows behind me.
+- The hum is 30 rows ahead of me.
+- The hum is 30 rows behind me.
+- The hum is 31 rows ahead of me.
+- The hum is 31 rows behind me.
+- The hum is 32 rows ahead of me.
+- The hum is 32 rows behind me.
+- That's right beside me.
+- That's 1 row ahead of me.
+- That's 1 row behind me.
+- That's 2 rows ahead of me.
+- That's 2 rows behind me.
+- That's 3 rows ahead of me.
+- That's 3 rows behind me.
+- That's 4 rows ahead of me.
+- That's 4 rows behind me.
+- That's 5 rows ahead of me.
+- That's 5 rows behind me.
+- That's 6 rows ahead of me.
+- That's 6 rows behind me.
+- That's 7 rows ahead of me.
+- That's 7 rows behind me.
+- That's 8 rows ahead of me.
+- That's 8 rows behind me.
+- That's 9 rows ahead of me.
+- That's 9 rows behind me.
+- That's 10 rows ahead of me.
+- That's 10 rows behind me.
+- That's 11 rows ahead of me.
+- That's 11 rows behind me.
+- That's 12 rows ahead of me.
+- That's 12 rows behind me.
+- That's 13 rows ahead of me.
+- That's 13 rows behind me.
+- That's 14 rows ahead of me.
+- That's 14 rows behind me.
+- That's 15 rows ahead of me.
+- That's 15 rows behind me.
+- That's 16 rows ahead of me.
+- That's 16 rows behind me.
+- That's 17 rows ahead of me.
+- That's 17 rows behind me.
+- That's 18 rows ahead of me.
+- That's 18 rows behind me.
+- That's 19 rows ahead of me.
+- That's 19 rows behind me.
+- That's 20 rows ahead of me.
+- That's 20 rows behind me.
+- That's 21 rows ahead of me.
+- That's 21 rows behind me.
+- That's 22 rows ahead of me.
+- That's 22 rows behind me.
+- That's 23 rows ahead of me.
+- That's 23 rows behind me.
+- That's 24 rows ahead of me.
+- That's 24 rows behind me.
+- That's 25 rows ahead of me.
+- That's 25 rows behind me.
+- That's 26 rows ahead of me.
+- That's 26 rows behind me.
+- That's 27 rows ahead of me.
+- That's 27 rows behind me.
+- That's 28 rows ahead of me.
+- That's 28 rows behind me.
+- That's 29 rows ahead of me.
+- That's 29 rows behind me.
+- That's 30 rows ahead of me.
+- That's 30 rows behind me.
+- That's 31 rows ahead of me.
+- That's 31 rows behind me.
+- That's 32 rows ahead of me.
+- That's 32 rows behind me.
+- Row 1.
+- Row 2.
+- Row 3.
+- Row 4.
+- Row 5.
+- Row 6.
+- Row 7.
+- Row 8.
+- Row 9.
+- Row 10.
+- Row 11.
+- Row 12.
+- Row 13.
+- Row 14.
+- Row 15.
+- Row 16.
+- Row 17.
+- Row 18.
+- Row 19.
+- Row 20.
+- Row 21.
+- Row 22.
+- Row 23.
+- Row 24.
+- Row 25.
+- Row 26.
+- Row 27.
+- Row 28.
+- Row 29.
+- Row 30.
+- Minute 0.
+- Minute 1.
+- Minute 2.
+- Minute 3.
+- Minute 4.
+- Minute 5.
+- Minute 6.
+- Minute 7.
+- Minute 8.
+- Minute 9.
+- Minute 10.
+- The drinks cart is parked across the aisle at row 1.
+- The drinks cart is parked across the aisle at row 2.
+- The drinks cart is parked across the aisle at row 3.
+- The drinks cart is parked across the aisle at row 4.
+- The drinks cart is parked across the aisle at row 5.
+- The drinks cart is parked across the aisle at row 6.
+- The drinks cart is parked across the aisle at row 7.
+- The drinks cart is parked across the aisle at row 8.
+- The drinks cart is parked across the aisle at row 9.
+- The drinks cart is parked across the aisle at row 10.
+- The drinks cart is parked across the aisle at row 11.
+- The drinks cart is parked across the aisle at row 12.
+- The drinks cart is parked across the aisle at row 13.
+- The drinks cart is parked across the aisle at row 14.
+- The drinks cart is parked across the aisle at row 15.
+- The drinks cart is parked across the aisle at row 16.
+- The drinks cart is parked across the aisle at row 17.
+- The drinks cart is parked across the aisle at row 18.
+- The drinks cart is parked across the aisle at row 19.
+- The drinks cart is parked across the aisle at row 20.
+- The drinks cart is parked across the aisle at row 21.
+- The drinks cart is parked across the aisle at row 22.
+- The drinks cart is parked across the aisle at row 23.
+- The drinks cart is parked across the aisle at row 24.
+- The drinks cart is parked across the aisle at row 25.
+- The drinks cart is parked across the aisle at row 26.
+- The drinks cart is parked across the aisle at row 27.
+- The drinks cart is parked across the aisle at row 28.
+- The drinks cart is parked across the aisle at row 29.
+- The drinks cart is parked across the aisle at row 30.
+- Rook is right here.
+- Dana is right here.
+- Tiny is right here.
+- Perrin is right here.
+- Rook is right here, cuffed.
+- Dana is right here, cuffed.
+- Tiny is right here, cuffed.
+- Perrin is right here, cuffed.
+- Rook doesn't even slow down.
+- Dana doesn't even slow down.
+- Tiny doesn't even slow down.
+- Perrin doesn't even slow down.
+- Order Rook to do what?
+- Order Dana to do what?
+- Order Tiny to do what?
+- Order Perrin to do what?
+- Rook is cuffed to a seat.
+- Dana is cuffed to a seat.
+- Tiny is cuffed to a seat.
+- Perrin is cuffed to a seat.
+- Rook isn't cuffed.
+- Dana isn't cuffed.
+- Tiny isn't cuffed.
+- Perrin isn't cuffed.
+- I unlock Rook.
+- I unlock Dana.
+- I unlock Tiny.
+- I unlock Perrin.
+- Rook is already cuffed.
+- Dana is already cuffed.
+- Tiny is already cuffed.
+- Perrin is already cuffed.
+- Rook is now part of the furniture.
+- Dana is now part of the furniture.
+- Tiny is now part of the furniture.
+- Perrin is now part of the furniture.
+- It's in Rook's hands.
+- It's in Dana's hands.
+- It's in Tiny's hands.
+- It's in Perrin's hands.
+- Rook is pulling a bag down like it's any other Tuesday.
+- Dana is pulling a bag down like it's any other Tuesday.
+- Tiny is pulling a bag down like it's any other Tuesday.
+- Perrin is pulling a bag down like it's any other Tuesday.
+- Rook reaches the cart, stops, and turns around without a word.
+- Dana reaches the cart, stops, and turns around without a word.
+- Tiny reaches the cart, stops, and turns around without a word.
+- Perrin reaches the cart, stops, and turns around without a word.
+- Rook steps out of an airplane holding a carry-on, and for once nobody charges a fee.
+- Dana steps out of an airplane holding a carry-on, and for once nobody charges a fee.
+- Tiny steps out of an airplane holding a carry-on, and for once nobody charges a fee.
+- Perrin steps out of an airplane holding a carry-on, and for once nobody charges a fee.
+- Rook walks into the cockpit like there's a meeting in there.
+- Dana walks into the cockpit like there's a meeting in there.
+- Tiny walks into the cockpit like there's a meeting in there.
+- Perrin walks into the cockpit like there's a meeting in there.
+- And under Rook's breath, five notes, over and over, like a jingle for something you can't buy.
+- And under Dana's breath, five notes, over and over, like a jingle for something you can't buy.
+- And under Tiny's breath, five notes, over and over, like a jingle for something you can't buy.
+- And under Perrin's breath, five notes, over and over, like a jingle for something you can't buy.
+- Rook is cuffed to a seat, and now Rook wants the same bag.
+- Rook is cuffed to a seat, and now Dana wants the same bag.
+- Rook is cuffed to a seat, and now Tiny wants the same bag.
+- Rook is cuffed to a seat, and now Perrin wants the same bag.
+- Dana is cuffed to a seat, and now Rook wants the same bag.
+- Dana is cuffed to a seat, and now Dana wants the same bag.
+- Dana is cuffed to a seat, and now Tiny wants the same bag.
+- Dana is cuffed to a seat, and now Perrin wants the same bag.
+- Tiny is cuffed to a seat, and now Rook wants the same bag.
+- Tiny is cuffed to a seat, and now Dana wants the same bag.
+- Tiny is cuffed to a seat, and now Tiny wants the same bag.
+- Tiny is cuffed to a seat, and now Perrin wants the same bag.
+- Perrin is cuffed to a seat, and now Rook wants the same bag.
+- Perrin is cuffed to a seat, and now Dana wants the same bag.
+- Perrin is cuffed to a seat, and now Tiny wants the same bag.
+- Perrin is cuffed to a seat, and now Perrin wants the same bag.
+
+## Tobias Rook, CEO
+
+31 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- I founded Halcyon in a garage.
+- My father's garage.
+- It had nine cars in it, but it was still a garage.
+- Family visit, a few deals.
+- I'm reconnecting with my roots.
+- My assistant found them for me.
+- Carry-on's overhead.
+- Row twenty.
+- Why, are you with the airline?
+- Tell them the wifi is a human rights issue.
+- Dana is like a daughter to me.
+- A daughter who has read my will.
+- Tiny is family.
+- Salaried family.
+- Perrin?
+- Is that the laptop one?
+- Great kid.
+- Probably.
+- I don't hear anything.
+- I pay people to hear things.
+- Humming?
+- I don't hum.
+- Humming is unbilled.
+- I'd love to help, but my time is billed in units you can't afford.
+- Just grabbing something from my bag.
+- Relax, marshal.
+- It's a carry-on, not a coup.
+- You've cuffed me to a seat in economy.
+- My lawyers are going to name a wing of their office after you.
+- Fine.
+- But I'm expensing the walk.
+
+## Dana Voss, chief of staff
+
+25 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Chief of staff.
+- It means I do his job, and he does the podcast.
+- I admire him enormously.
+- Statistically, he has nine good years left.
+- He's finding himself.
+- I'm finding the exits.
+- Professionally speaking.
+- His bag is above twenty.
+- Mine is under my seat, like an adult's.
+- Tiny is the only person on this plane with a real job.
+- Perrin is very talented.
+- I've told him so, in a calendar invite.
+- If that's a ringtone, it isn't one of ours.
+- Ours cost four ninety-nine.
+- People hum, marshal.
+- It's what we do instead of screaming.
+- I don't have bandwidth for that.
+- I barely have bandwidth for him.
+- I'm securing a company asset.
+- It's called initiative.
+- It's on my vision board.
+- Love your energy.
+- Let's circle back when I'm not attached to an armrest.
+- Moving.
+- Note that I'm doing it faster than he would.
+
+## Tiny, bodyguard
+
+37 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Lionel.
+- But Tiny's fine.
+- I do security.
+- Mostly I stand near him and look like a consequence.
+- Mister Rook's alright.
+- Pays on time.
+- Cries at car commercials.
+- Going where he goes.
+- That's the whole job.
+- It's very freeing.
+- Boss's bag is up over twenty.
+- I lifted it in.
+- It's heavier than it should be.
+- I didn't ask.
+- I get paid not to ask.
+- Miss Voss scares me.
+- I once bench-pressed a motorcycle.
+- Perrin's a good kid.
+- He needs a sandwich and a hug.
+- I offered both.
+- Thought that was my tinnitus.
+- Nice to have company.
+- Chapter six.
+- Turns out you're not supposed to say because I said so.
+- Wish somebody told my old man.
+- Everybody's humming something, marshal.
+- Doesn't mean they know the words.
+- I'm gonna pass on that one, marshal.
+- Respectfully.
+- Boss wanted it.
+- I'm just bringing the boss his bag.
+- These are small.
+- I'm not complaining.
+- I'm just letting you know I could complain.
+- Yes, marshal.
+- Boss, holler if you need me.
+- Sitting.
+
+## Perrin, analyst
+
+31 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- I'm an analyst.
+- I'm between burnouts right now, so it's a great time to talk.
+- He called me a rock star once.
+- Then he called me Peter.
+- I'm here to make slides about synergy in a region I can't name.
+- I have unlimited vacation, which I'm told is a kind of poetry.
+- Mine's the backpack with the dead lanyard.
+- His is overhead, row twenty.
+- It hums at night.
+- I filed a ticket about it.
+- Nobody picked up the ticket.
+- Dana replies to my emails with a single letter.
+- Usually K.
+- Once it was just a period.
+- Tiny shares his snacks.
+- He's the closest thing this company has to healthcare.
+- Oh good, you hear it too.
+- I assumed it was the sound of my twenties leaving.
+- The same five notes?
+- That's a pattern.
+- I'd make a chart, but nobody reads my charts.
+- That's outside my scope.
+- Most things are.
+- It's the only thing protecting me.
+- It says it's a deliverable.
+- I don't question deliverables.
+- I just carry them toward the deadline.
+- Honestly, this is the most boundaries anyone's ever set with me.
+- Sure.
+- I do whatever the last person told me.
+- It's my whole career.
+
+## Marisol, flight attendant
+
+27 fixed sentences, 30 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Twenty years up here.
+- I once watched a man try to pay for gin with a business card.
+- We pass over the little islands around minute three.
+- My grandmother said, don't hum back at them.
+- I thought she meant the engines.
+- The cheese box is fourteen dollars.
+- The feeling you get afterward is complimentary.
+- Twenty C asked me if the ice was artisanal.
+- I told him it was frozen by hand.
+- You hear it too?
+- Then keep your hands off it, honey.
+- Whatever's singing in that bin doesn't want a marshal.
+- It wants a ride.
+- Five notes.
+- Mm.
+- Don't learn them.
+- I can get you a water or a complaint form.
+- Those are the two things I've got.
+- You're the first person today who's told me where to go politely.
+- I go where the cart goes, honey.
+- Tell me where you want the cart.
+- Parking it right here.
+- Somebody's going to complain, and it's going to be twenty C.
+- Move it where?
+- Give me a row number.
+- That means running you over, marshal.
+- Stand somewhere else and ask me again.
+
+### With a slot (every combination is rendered)
+
+- Cart to row 1.
+- Cart to row 2.
+- Cart to row 3.
+- Cart to row 4.
+- Cart to row 5.
+- Cart to row 6.
+- Cart to row 7.
+- Cart to row 8.
+- Cart to row 9.
+- Cart to row 10.
+- Cart to row 11.
+- Cart to row 12.
+- Cart to row 13.
+- Cart to row 14.
+- Cart to row 15.
+- Cart to row 16.
+- Cart to row 17.
+- Cart to row 18.
+- Cart to row 19.
+- Cart to row 20.
+- Cart to row 21.
+- Cart to row 22.
+- Cart to row 23.
+- Cart to row 24.
+- Cart to row 25.
+- Cart to row 26.
+- Cart to row 27.
+- Cart to row 28.
+- Cart to row 29.
+- Cart to row 30.
+

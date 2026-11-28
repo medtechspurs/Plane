@@ -1,0 +1,12 @@
+{
+  "model_id": "eleven_multilingual_v2",
+  "output_format": "mp3_44100_128",
+  "voices": {
+    "me": "PASTE_VOICE_ID_FOR_THE_MARSHAL",
+    "rook": "PASTE_VOICE_ID_FOR_ROOK",
+    "dana": "PASTE_VOICE_ID_FOR_DANA",
+    "tiny": "PASTE_VOICE_ID_FOR_TINY",
+    "perrin": "PASTE_VOICE_ID_FOR_PERRIN",
+    "marisol": "PASTE_VOICE_ID_FOR_MARISOL"
+  }
+}
