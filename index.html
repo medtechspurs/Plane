@@ -61,7 +61,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.5.3</span>
+  <h1>Flight 808</h1><span class="ver">v0.5.4</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -123,6 +123,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <input id="elkey" type="password" autocomplete="off" placeholder="paste API key" style="flex:1 1 110px;min-width:0;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:5px 8px">
         <button id="elsave" style="padding:5px 10px">Save</button></div>
       <div class="row" style="margin-top:4px">Live voices: <b id="elstat">off, no key saved</b></div>
+      <div class="row" style="margin-top:4px">Cast: <b id="cast">loading…</b></div>
       <div class="row" style="margin-top:4px">Recorded voices: <b id="vrec">checking…</b></div>
       <div class="row" style="margin-top:4px">Recorded sounds: <b id="srec">none loaded</b></div>
       <div class="row" style="margin-top:4px">Voice output: <b id="vout">checking…</b></div>
@@ -491,9 +492,10 @@ function clipIds(who,text){ return sentences(text).map(function(s){ return hash(
 var readyP=null;
 function loadManifest(){
  if(readyP) return readyP;
- var a=fetch("voice/manifest.json").then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){
+ var a=fetch("voice/manifest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){
   (j.ids||[]).forEach(function(id){ HAVE[id]=1 }); haveN=(j.ids||[]).length; $("vrec").textContent=haveN?haveN+" clips":"none yet" }).catch(function(){ $("vrec").textContent="none yet" });
- var b=fetch("voice/voices.json").then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ EL.cfg=j; EL.model=j.model_id||"eleven_multilingual_v2"; elRefresh() }).catch(function(){ if(EL.key) elStatus("this copy of the game has no voice list, so live voices are off here") });
+ var b=fetch("voice/voices.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ EL.cfg=j; EL.model=j.model_id||"eleven_multilingual_v2"; elRefresh();
+  var n=j.cast_notes||{}; $("cast").textContent=["me","rook","dana","tiny","perrin","marisol"].map(function(k){ return CAST[k].name+": "+String(n[k]||"?").replace(/ \(.*$/,"") }).join(" \u00b7 ") }).catch(function(){ if(EL.key) elStatus("this copy of the game has no voice list, so live voices are off here") });
  readyP=Promise.all([a,b]).then(function(){},function(){}); return readyP;
 }
 function getBuf(who,id){
