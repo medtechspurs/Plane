@@ -60,7 +60,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 </style>
 
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.30.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.31.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -300,13 +300,14 @@ function newState(){
 /* ---------- audio ---------- */
 var cartRoll=null, murG=null;
 function setMurmur(){ if(PREVIEW) return; if(murG) murG.gain.setTargetAtTime([0,0.05,0.1,0.17,0.22][S?S.alarm:0],AC.currentTime,0.8) }
-var AC=null, master=null, voiceBus=null, noiseBuf=null, humNodes=null, engBus=null, bedGain=null, ENGINE_ROW=12;
+var AC=null, master=null, voiceBus=null, ambBus=null, AMB_DUCK=0.65, noiseBuf=null, humNodes=null, engBus=null, bedGain=null, ENGINE_ROW=12;
 function setEngine(){ var v=+$("engvol").value/100; try{ localStorage.setItem("f808_eng",$("engvol").value) }catch(e){} if(engBus) engBus.gain.value=v*v*0.96 } /* 0.96, not 1.6: the engine keeps its old loudness now that the master runs hotter */
 function initAudio(){
  AC=new (window.AudioContext||window.webkitAudioContext)();
  /* Everything goes through one limiter, so the mix can be pushed loud for a phone speaker or a car without clipping when voices and effects pile up. */
  master=AC.createGain(); master.gain.value=1.5;
  voiceBus=AC.createGain(); voiceBus.gain.value=1.25; voiceBus.connect(master);
+ ambBus=AC.createGain(); ambBus.gain.value=1; ambBus.connect(voiceBus); /* overheard voices; turned down while I am in a conversation */
  try{ var lim=AC.createDynamicsCompressor(); lim.threshold.value=-4; lim.knee.value=6; lim.ratio.value=14; lim.attack.value=0.003; lim.release.value=0.18; master.connect(lim); lim.connect(AC.destination) }catch(e){ master.connect(AC.destination) }
  noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);
  var d=noiseBuf.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
@@ -1311,7 +1312,7 @@ function ambPlay(gid,l){
  var id=hash(l.who+"|"+l.text); if(!ambCan(l.who,id)) return new Promise(function(r){ setTimeout(r,300) });
  return getClip(l.who,id,l.text,true).then(function(b){ return new Promise(function(res){
   var st=S.amb[gid]; if(!st||st.hold||S.over) return res();
-  var s=AC.createBufferSource(), g=AC.createGain(), c=AMBC[l.who], gain=c?c.g:1.9, done=false; s.buffer=b; gain*=VVOL; g.gain.value=gain; voiceIn(s,b).connect(g); g.connect(emitter(zOf(l.who),c?c.x:(l.who==="marisol"?0:-0.6),0,voiceBus));
+  var s=AC.createBufferSource(), g=AC.createGain(), c=AMBC[l.who], gain=c?c.g:1.9, done=false; s.buffer=b; gain*=VVOL; g.gain.value=gain; voiceIn(s,b).connect(g); g.connect(emitter(zOf(l.who),c?c.x:(l.who==="marisol"?0:-0.6),0,ambBus));
   function fin(){ if(done) return; done=true; res() }
   s.onended=function(){ var i=ambSrcs.indexOf(s); if(i>=0) ambSrcs.splice(i,1); fin() }; s._g=gid; ambSrcs.push(s); s.start();
   if(l.cut){ var d=Math.max(0.3,b.duration-0.42), t0=AC.currentTime; g.gain.setValueAtTime(gain,t0+d); g.gain.linearRampToValueAtTime(0.0001,t0+d+0.16); setTimeout(fin,d*1000) } }) },function(){});
@@ -1328,6 +1329,7 @@ function ambRun(gid,lines,ear,z,after){
 var PVhold=null;
 function hold(gid){ if(PREVIEW){ PVhold=gid; return } if(!S||!S.amb||!S.amb[gid]) return; var st=S.amb[gid]; S.touch=gid; if(!st.hold){ st.hold=true; st.broke=true; ambStop(gid) } }
 function ambTick(){
+ if(ambBus){ var want=S.talk&&!S.over?AMB_DUCK:1; if(ambBus._w!==want){ ambBus._w=want; ambBus.gain.setTargetAtTime(want,AC.currentTime,0.25) } } /* everyone I am not talking with drops 35% for as long as the conversation lasts */
  if(S.over) return;
  var sv=S.amb.svc; if(sv.hold&&Math.abs(S.p.z-S.cart.z)>9) sv.hold=false;
  AMB.forEach(function(g){ var st=S.amb[g.id], z=g.row*3;
