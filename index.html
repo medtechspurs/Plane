@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.33.1</span>
+  <h1>Flight 808</h1><span class="ver">v0.34.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -103,7 +103,8 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <li><code>ask</code> the analyst about the bag</li>
         <li><code>tell</code> Dana about the humming</li>
         <li><code>open the bin</code> · <code>take the bag</code></li>
-        <li><code>take out my phone</code> · <code>ask Dana for her number</code> · <code>text Dana about the idol</code> · <code>call Felix</code> · <code>hang up</code> · <code>hey Halo</code> · <code>check Mega Scroller</code></li>
+        <li><code>open my phone</code> · <code>ask Dana for her number</code> · <code>text Dana about the idol</code> · <code>call Felix</code> · <code>hang up</code></li>
+        <li><code>ask Kenzie for her handle</code> · <code>open Mega Scroller</code> · <code>accept</code> · <code>open Kenzie</code> · <code>play</code> · <code>like</code> · <code>back</code></li>
         <li><code>look at all the women</code> · <code>who is standing</code> · <code>men under 30 behind me</code> · <code>who have I talked to</code> · <code>where are Chase and Kenzie</code></li>
         <li><code>inspect</code> for the layout · <code>inspect passengers</code> for who is where · <code>stop</code> to cut me off</li>
         <li><code>talk to Rook</code>, then just speak · <code>end conversation</code></li>
@@ -297,7 +298,7 @@ function newState(){
  FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,held:false,gone:false,stepT:0}});
  return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0,row:24},ch:ch,
   idol:{z:60,where:"bin",holder:null},binOpen:false,revealed:false,grabStep:0,phone:null,call:null,remote:null,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
-  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,gone:null,kaijuAt:null,klaxOff:0,kaijuWarned:false,talk:null,q:null,small:{},said:{},againI:{},keep:false,pend:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
+  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,gone:null,kaijuAt:null,klaxOff:0,kaijuWarned:false,talk:null,q:null,mega:{liked:false,told:false,collab:false},small:{},said:{},againI:{},keep:false,pend:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
 }
 
 /* ---------- audio ---------- */
@@ -511,6 +512,9 @@ function converseB(sp){
  pv(D.cTalkP(SPL[sp]));
  if(bgTooFar(sp)) return tooFarB(sp);
  hold(BGG[sp]); know(BGG[sp]); S.talk=sp; S.keep=true; conv(BGG[sp]).n++; note("talk",{who:sp});
+ if(sp==="film"&&!S.gone){
+  if(S.mega.liked&&!S.mega.told){ S.mega.told=true; return say([{who:sp,text:MEGA.likeLater}],true) }
+  if(S.mega.told&&!S.mega.collab) return say([{who:sp,text:MEGA.ask}],true) }
  say([{who:sp,text:OPENB[sp][openI++%OPENB[sp].length]}],true);
 }
 function topicB(t,sp){
@@ -626,6 +630,7 @@ function convReply(t,q){
  var w=S.talk, kind=THXA.test(t)?"thanks":MAYBEA.test(t)?"maybe":NOA.test(t)?"no":YESA.test(t)?"yes":null; if(!w||!kind||!ANS.yes[w]) return false;
  if(w===S.host&&S.phase!=="rise") return false; /* the possessed host is past small courtesies */
  var qa=q&&q.who===w?QA[q.k]:null, line=kind==="thanks"?ANS.thanks[w]:qa?(kind==="maybe"?(qa.other||qa.yes):qa[kind]):kind==="maybe"?null:ANS[kind][w];
+ if(qa&&kind==="yes"&&qa.yesDo){ note("answered",{who:w,kind:kind}); qa.yesDo(); return true }
  if(!line) return false;
  S.keep=true; note("answered",{who:w,kind:kind}); say([{who:w,text:line}],true); return true;
 }
@@ -744,6 +749,7 @@ var M={
  intro2:"Seat 24C. Same coffee, same lukewarm. I've done this flight before, and nobody else seems to have noticed. Minute five is when it starts.",
  help:"I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, check my inventory, use my phone, and wait. That's the whole toolkit. The agency calls it lean.",
  closer1:"I need to get closer.", closer2:"I'd have to walk over there first.", closer3:"Two rows or less, or it's shouting.",
+ sales:"I'm in sales.", cAccept:"Accept the follow request.", cDecline:"Decline the follow request.", cAcct:"Open Kenzie's account.", cPlay:"Play the video.", cPlay2:"Play the video with me in it.", cLike:"Like the video.",
  cInv:"Check what I'm carrying.", inv2:"Inventory. Two pairs of handcuffs.", inv1:"Inventory. One pair of handcuffs. The other pair is in use.", inv0:"Inventory. No handcuffs. Both pairs are on other people.",
  invRest:"One phone, a Halcyon One, which I did not choose. One badge. One coffee, lukewarm, like the job.",
  nothingWrong:"Nothing's wrong yet. I hate that.",
@@ -870,7 +876,8 @@ function allLines(){
  Object.keys(SMALLT).forEach(function(k){ var T=SMALLT[k]; ["pre","hum","seen","gone"].forEach(function(q){ add(k,T[q]) }); T.again.concat(T.again2).forEach(function(x){ add(k,x) }) });
  Object.keys(AGAIN).forEach(function(k){ AGAIN[k].forEach(function(x){ add(k,x) }) });
  Object.keys(NUMH).forEach(function(k){ add(k,NUMH[k]) });
- Object.keys(QA).forEach(function(k){ var q=QA[k]; add(q.who,q.yes); add(q.who,q.no); if(q.other) add(q.who,q.other) });
+ Object.keys(QA).forEach(function(k){ var q=QA[k]; if(q.yes) add(q.who,q.yes); add(q.who,q.no); if(q.other) add(q.who,q.other) });
+ Object.keys(MEGA).forEach(function(k){ add("film",MEGA[k]) });
  ["yes","no","thanks"].forEach(function(a){ Object.keys(ANS[a]).forEach(function(k){ add(k,ANS[a][k]) }) });
  Object.keys(OPENB).forEach(function(k){ OPENB[k].forEach(function(x){ add(k,x) }); Object.keys(BGT[k]).forEach(function(q){ add(k,BGT[k][q]) }) });
  Object.keys(HL).forEach(function(k){ add("hal",HL[k]) }); HS.forEach(function(x){ add("hal",x) }); Object.keys(NUMB).forEach(function(k){ add(k,NUMB[k]) }); Object.keys(GP).forEach(function(k){ Object.keys(GP[k]).forEach(function(q){ add(k,GP[k][q]) }) });
@@ -984,9 +991,9 @@ function distLoss(z,x){ var dz=(z-S.p.z)*FT, d=Math.sqrt(dz*dz+x*x); return 1/(1
 function playBuf(b,who,flat){
  return new Promise(function(res){
   var s=AC.createBufferSource(), g=AC.createGain(), x=who==="marisol"?0:AMBC[who]?AMBC[who].x:-0.6; s.buffer=b;
-  g.gain.value=VVOL*(who==="me"?LEVEL.me:flat?LEVEL.phone:LEVEL.talk*Math.pow(Math.max(0.3,distLoss(zOf(who),x)),TALKFADE)); voiceIn(s,b).connect(g);
+  g.gain.value=VVOL*(flat?LEVEL.phone:who==="me"?LEVEL.me:LEVEL.talk*Math.pow(Math.max(0.3,distLoss(zOf(who),x)),TALKFADE)); voiceIn(s,b).connect(g);
   var em=who==="me"||flat?null:talkEmitter(who,x);
-  g.connect(who==="me"?voiceBus:flat?phoneOut():em); sndTap(em?em._out:g,who,who==="me"?"narrating":flat?"on the phone":"talking to me",b.duration);
+  g.connect(flat?phoneOut():who==="me"?voiceBus:em); sndTap(em?em._out:g,who,flat?"on the phone":who==="me"?"narrating":"talking to me",b.duration);
   $("vout").textContent="recorded or ElevenLabs clips, through the game's mixer (clip gain "+loud(b).toFixed(1)+", slider "+VVOL.toFixed(1)+")";
   s.onended=function(){ if(curSrc===s) curSrc=null; res() }; curSrc=s; s.start() });
 }
@@ -1389,7 +1396,8 @@ function ambRun(gid,lines,ear,z,after){
 }
 var PVhold=null;
 function hold(gid){ if(PREVIEW){ PVhold=gid; return } if(!S||!S.amb||!S.amb[gid]) return; var st=S.amb[gid]; S.touch=gid; if(!st.hold){ st.hold=true; st.broke=true; ambStop(gid) } }
-function ambTick(){
+function megaTick(){ if(S.mega.liked&&!S.mega.told&&!S.over&&!S.gone&&!S.phone&&!S.talk&&Math.abs(AMBC.film.row*3-S.p.z)<=4.5&&S.p.target==null){ S.mega.told=true; hold("film"); say([{who:"film",text:MEGA.likeLater}],false) } }
+function ambTick(){ megaTick();
  if(ambBus){ var want=S.talk&&!S.over?AMB_DUCK:1; if(ambBus._w!==want){ ambBus._w=want; ambBus.gain.setTargetAtTime(want,AC.currentTime,0.25) } } /* everyone I am not talking with drops 35% for as long as the conversation lasts */
  if(S.over) return;
  var sv=S.amb.svc; if(sv.hold&&Math.abs(S.p.z-S.cart.z)>9) sv.hold=false;
@@ -1510,16 +1518,25 @@ var contacts={}; try{ contacts=JSON.parse(localStorage.getItem("f808_contacts")|
 function addContact(k){ if(PREVIEW||contacts[k]) return; contacts[k]=1; try{ localStorage.setItem("f808_contacts",JSON.stringify(contacts)) }catch(e){} }
 function wifi(){ return S.alarm<3&&!S.gone }
 var HL={
- home:"Halcyon One. Four apps. Messages, Calls, Halo, and Mega Scroller.",
- homeOff:"Halcyon One. No connection. Messages, Calls and Mega Scroller are asleep. Halo is still here. Halo is always here.",
+ home:"Halcyon One. Messages, Calls, Mega Scroller.",
+ homeOff:"Halcyon One. No connection.",
+ megaReq:"Mega Scroller. One follow request. Kenzie underscore unfiltered. Accept, or decline?",
+ megaAcc:"Accepted. You follow one account. Kenzie underscore unfiltered. Say open Kenzie.",
+ megaDec:"Declined. She won't be notified. She will, however, sense it.",
+ megaHome:"Mega Scroller. You follow one account. Kenzie underscore unfiltered. Say open Kenzie.",
+ acct1:"Kenzie underscore unfiltered. One video. Takeoff. Say play, or like.",
+ acct2:"Kenzie underscore unfiltered. Two videos. Takeoff, and one with you in it. Say play one, or play two.",
+ acctPost:"Her latest post.",
+ liked:"Liked. Kenzie has been notified. Loudly.", liked2:"You already liked it. Liking it twice is called unliking. Don't.",
+ afterVid:"Say like, or back.",
+ posted:"Kenzie underscore unfiltered posted a video. You're in it. You look tired.",
  msg:"Messages. Say text, then a name.", msgNone:"Messages. You have no contacts. Ask a person for their number. With your mouth.",
  dial:"Calls. Say call, then a name.", dialNone:"Calls. You have no contacts. I'd suggest making a friend, but I've seen your screen time.",
  halo:"Halo here. Ask me anything. I'll answer something.",
  noWifi:"No connection. SkyFi is paused while the captain is upset.", noWifiDoor:"No connection. Something has happened to a door.",
  dropped:"Call dropped. SkyFi is no longer available.",
  feed:"Mega Scroller. Here's what you missed in the last four minutes.", feedNone:"Mega Scroller. Your feed is empty. You follow no one, and no one follows you. It's peaceful. We'll fix that.",
- follow:"Kenzie underscore unfiltered is now following you. You have one follower. Congratulations on your reach.",
- followC:"Chase dot eth is now following you. He follows everyone. It's a strategy.",
+ follow:"New follow request. Kenzie underscore unfiltered. It's waiting in Mega Scroller.",
  contacts:"Your contacts.", contactsNone:"You have no contacts. Your phone is very light.",
  cn_dana:"Dana Voss.", cn_tiny:"Tiny.", cn_perrin:"Felix.", cn_alice:"Alice.", cn_chase:"Chase.", cn_film:"Kenzie, on Mega Scroller.",
  hHum:"I'm detecting a repeating five-note pattern nearby. I've added it to your Discover playlist. You're welcome.",
@@ -1533,8 +1550,52 @@ var HS=["I found three results. They are all advertisements.","I'm sorry, I can'
 var NUMB={film:"I don't do numbers. Follow me on Mega Scroller. Kenzie underscore unfiltered. I'll follow back, you seem like content.",
  chase:"I'll do you one better. Here's my number, my Mega Scroller, and my wallet address. Don't lose the wallet address. I did.",
  alice:"Yes. Take it. If he's still talking in an hour, call me and say it's urgent."};
-var GP={film:{pre:"Day in my life. Still on the plane. Hashtag blessed. Hashtag legroom is a mindset.",after:"I was robbed. Video in stories. Hashtag justice for monster guy.",gone:"The door is open. Still posting. Hashtag live. Hashtag pray for my engagement."},
- chase:{pre:"Down sixty percent. This is what conviction looks like. Not financial advice."}};
+var GP={film:{pre:"Day in my life. Still on the plane. Hashtag blessed. Hashtag legroom is a mindset.",after:"I was robbed. Video in stories. Hashtag justice for monster guy.",gone:"The door is open. Still posting. Hashtag live. Hashtag pray for my engagement."}};
+/* ---------- Mega Scroller ----------
+   Kenzie's handle gets me a follow request. Accepting it (kept between loops, like a contact) opens her account: a takeoff video I can play and like.
+   A like reaches her at once if I'm near, or the next time I am; after that she asks, at the start of a conversation, to film a video with me, and that video joins her account.
+   Likes and the video belong to the current loop. */
+var megaReq=false; try{ megaReq=localStorage.getItem("f808_megareq")==="1" }catch(e){}
+/* Before v0.34.0 Kenzie followed you the moment she gave her handle. Clear that once, so the request-and-accept flow happens for players who already had her saved. */
+try{ if(localStorage.getItem("f808_megav")!=="1"){ localStorage.setItem("f808_megav","1"); if(contacts.film){ delete contacts.film; localStorage.setItem("f808_contacts",JSON.stringify(contacts)) } } }catch(e){}
+function setReq(v){ if(PREVIEW) return; megaReq=!!v; try{ localStorage.setItem("f808_megareq",v?"1":"0") }catch(e){} }
+var MEGA={
+ takeoff:"Hey guys! We are about to take off, and I am so excited, because takeoff is basically the plane manifesting. Goodbye, little island! Thank you for the content, and for the souvenirs nobody was using. Okay, phones are supposed to be off. Shh. This is our secret.",
+ likeNear:"Oh my gosh, I just got a like! It's you! You liked the takeoff one! You guys, a stranger believes in me.",
+ likeLater:"Wait, it's you! You liked my takeoff video. That was my whole afternoon. Thank you.",
+ ask:"Oh my gosh, wait. Do a video with me. Real quick. It would be so good for my numbers. Yes?",
+ askNo:"That's okay! The offer doesn't expire. I'll ask again. I'm very persistent. It's in my bio.",
+ askMaybe:"A maybe is a yes with stage fright. I'll ask again.",
+ v1:"Okay, stand there. Hey guys! I'm here with a man who says he's in sales.", v2:"He is so in sales. Okay, now point at the wing. Point at the wing! He's pointing. Iconic. Posting it."
+};
+QA[MEGA.ask]={who:"film",yesDo:megaCollab,no:MEGA.askNo,other:MEGA.askMaybe};
+function megaPending(){ return megaReq&&!contacts.film }
+function megaNear(){ return Math.abs(AMBC.film.row*3-S.p.z)<=TALKFT }
+function megaAccept(yes){
+ pv(yes?M.cAccept:M.cDecline); S.phone="gleam"; S.keep=true; if(offline()) return;
+ if(yes) addContact("film"); setReq(false); hal(yes?"megaAcc":"megaDec");
+}
+function megaAcct(){
+ pv(M.cAcct); S.phone="acct"; S.keep=true; if(offline()) return;
+ var L=[{who:"hal",text:S.mega.collab?HL.acct2:HL.acct1}]; if(S.revealed||S.gone){ L.push({who:"hal",text:HL.acctPost}); L.push({who:"film",text:S.gone?GP.film.gone:GP.film.after,flat:true}) }
+ say(L,true);
+}
+function megaVid(n){ return n===2?[{who:"film",text:MEGA.v1,flat:true},{who:"me",text:M.sales,flat:true},{who:"film",text:MEGA.v2,flat:true}]:[{who:"film",text:MEGA.takeoff,flat:true}] }
+function megaPlay(n){
+ if(n===2&&!S.mega.collab) n=1; pv(n===2?M.cPlay2:M.cPlay); S.phone="acct"; S.keep=true; if(offline()) return;
+ say(megaVid(n).concat(n===1&&!S.mega.liked?[{who:"hal",text:HL.afterVid}]:[]),true);
+}
+function megaLike(){
+ pv(M.cLike); S.phone="acct"; S.keep=true; if(offline()) return;
+ if(S.mega.liked) return hal("liked2");
+ S.mega.liked=true; note("liked",{who:"film"}); sfx("msg"); hal("liked");
+ if(megaNear()&&!S.over){ S.mega.told=true; say([{who:"film",text:MEGA.likeNear}],false) }
+}
+/* the video she films with me: she talks, I say my one line, she posts it */
+function megaCollab(){
+ S.mega.collab=true; S.keep=true; note("filmed",{who:"film"});
+ say([{who:"film",text:MEGA.v1},{who:"me",text:M.sales},{who:"film",text:MEGA.v2}],true); sfx("msg"); if(wifi()) hal("posted",false);
+}
 function hal(k,rep){ say([{who:"hal",text:HL[k]}],rep!==false) }
 function offline(){ if(wifi()) return false; hal(S.gone?"noWifiDoor":"noWifi"); return true }
 function hasAny(){ return Object.keys(contacts).length>0 }
@@ -1550,7 +1611,7 @@ function getNum2(x,echo,handle){
  pv(echo);
  if(AMBC[x]){ if(bgTooFar(x)) return tooFarB(x); if(!NUMB[x]) return me(M.numNo,true);
   hold(BGG[x]); know(BGG[x]); S.talk=x; S.keep=true; var nl=handle&&NUMH[x]||NUMB[x]; say([{who:x,text:repeatLine(x,"num",contacts[x]?NUMB[x]:nl)||nl}],true); note("number",{who:x});
-  if(x==="film"&&!contacts.film){ addContact("film"); sfx("msg"); hal("follow",false) } if(x==="alice") addContact("alice"); if(x==="chase"){ if(!contacts.chase){ sfx("msg"); hal("followC",false) } addContact("chase") } return }
+  if(x==="film"&&!contacts.film&&!megaReq){ setReq(true); sfx("msg"); hal("follow",false) } if(x==="alice") addContact("alice"); if(x==="chase") addContact("chase"); return }
  if(!near(x,TALKFT)) return tooFar(x);
  var hostUp=x===S.host&&S.phase!=="rise"; talkStart(x); conv(x).n++; note("number",{who:x});
  say([{who:x,text:hostUp?LINES[x].host:(repeatLine(x,"num",LINES[x].num)||LINES[x].num)}],true); if(!hostUp&&(x==="dana"||x==="tiny"||x==="perrin")) addContact(x);
@@ -1580,10 +1641,9 @@ function halo(t){
  say([{who:"hal",text:k?HL[k]:HS[PREVIEW?0:hsI++%HS.length]}],true);
 }
 function gleam(){
- pv(M.cGleam); S.phone="gleam"; if(offline()) return;
- if(!contacts.film&&!contacts.chase) return hal("feedNone");
- var L=[{who:"hal",text:HL.feed}]; if(contacts.film) L.push({who:"film",text:S.gone?GP.film.gone:S.revealed?GP.film.after:GP.film.pre,flat:true}); if(contacts.chase) L.push({who:"chase",text:GP.chase.pre,flat:true});
- say(L,true);
+ pv(M.cGleam); S.phone="gleam"; S.keep=true; if(offline()) return;
+ if(megaPending()) return hal("megaReq");
+ hal(contacts.film?"megaHome":"feedNone");
 }
 function phoneCmd(t,who){
  var P=S.phone, x, inP=!!P;
@@ -1595,6 +1655,12 @@ function phoneCmd(t,who){
  if(/\bcontacts\b/.test(t)){ pv(M.cContacts); S.phone=P||"home"; var ks=["dana","tiny","perrin","alice","chase","film"].filter(function(k){ return contacts[k] });
   say(ks.length?[{who:"hal",text:HL.contacts+" "+ks.map(function(k){ return HL["cn_"+k] }).join(" ")}]:[{who:"hal",text:HL.contactsNone}],true); return true }
  if(/\b(mega ?scroll(er|ers|ing)?|scroller|feed|instagram|insta)\b/.test(t)&&(inP||/^(open|check|go to|show|read|use|scroll)\b/.test(t))||inP&&/^scroll\b/.test(t)){ gleam(); return true }
+ if(P==="gleam"&&megaPending()){ if(/^(accept|yes|yeah|yep|yup|sure|ok|okay|approve|confirm|follow back|add her|allow)\b/.test(t)){ megaAccept(true); return true } if(/^(decline|no|nope|nah|reject|deny|ignore|refuse)\b/.test(t)){ megaAccept(false); return true } }
+ if((P==="gleam"||P==="acct")&&contacts.film){
+  if(/^(like|heart|love|double tap|thumbs up)\b/.test(t)){ megaLike(); return true }
+  if(/^(play|watch|view|see|replay|start)\b/.test(t)||/^(video )?(1|2)$/.test(t)||/^(the )?(first|second|new|takeoff) (one|video)$/.test(t)){ megaPlay(/\b(2|second|new|latest|newest|our|ours|with me|sales)\b/.test(t)?2:1); return true }
+  if(P==="acct"&&/^(back|go back|return|close (her|the) (account|profile))\b/.test(t)){ gleam(); return true }
+  if(/\b(kenzie|kensie|mackenzie|kinsey|unfiltered)\b/.test(t)&&!/^(text|message|dm|call|ask|tell|talk)\b/.test(t)||/\b(her|the) (account|profile|page|videos|video)\b/.test(t)||/^open (it|her)$/.test(t)){ megaAcct(); return true } }
  if(/\bhalo\b/.test(t)||inP&&/^(hey |ok |okay )?(hello|hallo)\b/.test(t)&&!S.talk){
   if(/^(open|go to|use|start|launch)\b/.test(t)||P==="home"&&t.split(" ").length<=2){ pv(M.cHaloOpen); S.phone="halo"; hal("halo"); return true } halo(t); return true }
  if(/^(text|message|dm|send (a )?(text|message) to|write to)\b/.test(t)){ textTo(phoneTarget(t,who),t); return true }
@@ -1806,7 +1872,8 @@ var EXACT=(function(){
   "(cuff|uncuff|grab|detain) "+PT,"let go","let (him|her) go","sit (him|her) down",
   "(the )?"+C+" (come with me|stay|stay here|sit down|move to "+ROW+")","sofia move the cart to "+ROW,"stop the cart","sofia carry on",
   "open the bin","close the bin","take the bag","climb over the cart","wait [0-9]+ seconds",
-  "take out my phone","put away my phone","hang up","check mega scroller","hey halo","call "+PT,"end conversation","goodbye"];
+  "take out my phone","open my phone","put away my phone","hang up","check mega scroller","open mega scroller","mega scroller","open messages","messages","open calls","calls","hey halo",
+  "accept","decline","play","play it","play (the )?video","play (video )?(1|2)","play the (first|second) (one|video)","like","like it","like (the )?video","back","go back","open kenzie","open her account","call "+PT,"end conversation","goodbye"];
  return {cmd:new RegExp("^("+L.join("|")+")$"), talk:new RegExp("^((tell me )?about "+TOP+"|what about "+TOP+"|what s your (handle|number)|what is your (handle|number)|can i (have|get) your (handle|number))$")};
 })();
 function exactCmd(raw){
@@ -1823,6 +1890,7 @@ function confirmGate(raw){
   if(NO.test(t)){ note("refused",{text:pd}); me([M.cNo1,M.cNo2,M.cNo3,M.cNo4][cNo++%4],true); return true } }
  if(!confirmOn) return false;
  if(S.ask&&(YES.test(t)||NO.test(t)||/^(take|bring|leave)\b/.test(t))) return false;
+ if(S.phone==="gleam"&&megaPending()&&(YES.test(t)||NO.test(t))) return false; /* yes or no to the follow request */
  if(S.talk&&CONVRX.test(t)&&ANS.yes[S.talk]) return false; /* a yes, no or thank-you said to the person I'm talking with is conversation, not a command */
  if(YES.test(t)||NO.test(t)){ me(M.cWhat,true); return true }
  if(exactCmd(raw)){ note("auto",{text:raw.trim()}); return false }
@@ -1870,7 +1938,7 @@ function handle4(raw){
  note("command",{text:raw.trim()});
  var t=norm(raw), pf=findPerson(t), who=pf?pf.id:null, m;
  if(S.ask&&answerTake(t)) return;
- var q0=S.q; S.q=null; if(S.talk&&CONVRX.test(t)&&convReply(t,q0)) return;
+ var q0=S.q; S.q=null; if(S.talk&&CONVRX.test(t)&&!(S.phone==="gleam"&&megaPending())&&convReply(t,q0)) return;
  if(phoneCmd(t,who)) return;
  if(/\b(inventory|what am i (carrying|holding)|what do i have|what have i got|what i m carrying|what i have|(in|check|empty|search) my pockets|my (stuff|gear|equipment|things|belongings))\b/.test(t)){ pv(M.cInv); S.keep=true; return me((S.cuffs>=2?M.inv2:S.cuffs===1?M.inv1:M.inv0)+" "+M.invRest,true) }
  if(/^(end|stop|finish|close|leave) (the |this |our |that )?(conversation|talk|talking|chat|discussion)\b|^(goodbye|bye|that s all|thats all|that is all|we re done|we are done|i m done|done talking|enough talk|end it)\b/.test(t)) return endTalk();
