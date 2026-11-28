@@ -6,7 +6,7 @@ const people=["felix","sofia","the ceo","dana","the bodyguard","perrin","marisol
 const bgs=["the bachelorette party","the consultants","the couple","the crypto guy","the influencer","the barefoot man","the clapper","the young woman","gus","the pilots","first class"];
 const topics=["the bag","the idol","the green thing","his briefcase","the hum","the trip","yourself","rook","dana","tiny","perrin","his book","the cart","the company","nothing at all"];
 const R=a=>a[Math.floor(Math.random()*a.length)], N=n=>1+Math.floor(Math.random()*n);
-const gens=[()=>"look around",()=>"listen",()=>"time",()=>"help",()=>"where am i",()=>"describe the full layout again",()=>"how many passengers",
+const gens=[()=>"look around",()=>"inventory",()=>"what am i carrying",()=>"listen",()=>"time",()=>"help",()=>"where am i",()=>"describe the full layout again",()=>"how many passengers",
  ()=>"walk to row "+N(30),()=>"walk forward "+N(40)+" feet",()=>"walk back "+N(10)+" feet",()=>"turn around",()=>"turn left",()=>"face the front",()=>"face the back",()=>"walk to "+R(people),()=>"walk to the front",()=>"walk to the back",()=>"walk to the bin",()=>"walk to the cart",
  ()=>"inspect "+R(people),()=>"inspect "+R(bgs),()=>"inspect the bin",()=>"inspect the cart",()=>"inspect row "+N(30),()=>"inspect rows "+N(30)+" to "+N(30),()=>"look behind me",()=>"look ahead",()=>"inspect the front",()=>"inspect the middle",()=>"inspect the back",()=>"inspect the flight attendants",()=>"inspect the halcyon people",
  ()=>"where is "+R(people),()=>"tell me about "+R(people),()=>"ask "+R(people)+" about "+R(topics),()=>"ask "+R(bgs)+" about things",()=>"tell "+R(people)+" about the humming",

@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 5694 clips, 174149 characters.
+Total: 5704 clips, 174425 characters.
 
 ## The Marshal (narrator, player character)
 
-494 fixed sentences, 4180 sentences with a slot (a name, row or direction).
+504 fixed sentences, 4180 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -18,9 +18,19 @@ Total: 5694 clips, 174149 characters.
 - Same coffee, same lukewarm.
 - I've done this flight before, and nobody else seems to have noticed.
 - Minute five is when it starts.
-- I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, and wait.
+- I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, check my inventory, use my phone, and wait.
 - That's the whole toolkit.
 - The agency calls it lean.
+- Check what I'm carrying.
+- Inventory.
+- Two pairs of handcuffs.
+- One pair of handcuffs.
+- The other pair is in use.
+- No handcuffs.
+- Both pairs are on other people.
+- One phone, a Halcyon One, which I did not choose.
+- One badge.
+- One coffee, lukewarm, like the job.
 - Nothing's wrong yet.
 - I hate that.
 - The hum's still going.

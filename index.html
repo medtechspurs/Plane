@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.22.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.23.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -112,7 +112,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <li><code>cuff</code> the CEO · <code>uncuff</code> · <code>climb over the cart</code></li>
         <li><code>order</code>: "Tiny, move to row 9" · "come with me" · "stay"</li>
         <li>"Sofia, move the cart to row 26" · "stop the cart" · "Sofia, carry on"</li>
-        <li><code>wait</code> 30 seconds · <code>time</code> · <code>where am I</code></li>
+        <li><code>wait</code> 30 seconds · <code>time</code> · <code>where am I</code> · <code>inventory</code></li>
       </ul>
     </div>
     <div class="card">
@@ -694,7 +694,9 @@ var D={
 var M={
  intro1:"Flight 808, somewhere over a lot of water. Seat 24C. I'm the air marshal, which means I'm paid to sit still and suspect people. I've got two pairs of cuffs, a lukewarm coffee, and a feeling. The feeling's the only one of those that's any good.",
  intro2:"Seat 24C. Same coffee, same lukewarm. I've done this flight before, and nobody else seems to have noticed. Minute five is when it starts.",
- help:"I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, and wait. That's the whole toolkit. The agency calls it lean.",
+ help:"I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, check my inventory, use my phone, and wait. That's the whole toolkit. The agency calls it lean.",
+ cInv:"Check what I'm carrying.", inv2:"Inventory. Two pairs of handcuffs.", inv1:"Inventory. One pair of handcuffs. The other pair is in use.", inv0:"Inventory. No handcuffs. Both pairs are on other people.",
+ invRest:"One phone, a Halcyon One, which I did not choose. One badge. One coffee, lukewarm, like the job.",
  nothingWrong:"Nothing's wrong yet. I hate that.",
  humGoing:"The hum's still going.",
  askWho:"Ask who? I know the CEO, his chief of staff, the bodyguard, the analyst, and the flight attendant. Everyone else is just legroom.",
@@ -1743,6 +1745,7 @@ function handle4(raw){
  var t=norm(raw), pf=findPerson(t), who=pf?pf.id:null, m;
  if(S.ask&&answerTake(t)) return;
  if(phoneCmd(t,who)) return;
+ if(/\b(inventory|what am i (carrying|holding)|what do i have|what have i got|what i m carrying|what i have|(in|check|empty|search) my pockets|my (stuff|gear|equipment|things|belongings))\b/.test(t)){ pv(M.cInv); S.keep=true; return me((S.cuffs>=2?M.inv2:S.cuffs===1?M.inv1:M.inv0)+" "+M.invRest,true) }
  if(/^(end|stop|finish|close|leave) (the |this |our |that )?(conversation|talk|talking|chat|discussion)\b|^(goodbye|bye|that s all|thats all|that is all|we re done|we are done|i m done|done talking|enough talk|end it)\b/.test(t)) return endTalk();
  /* "Kenzie, what's up" / "ask Dana how she's doing": small talk aimed at one named person goes to that person, whoever I was talking to */
  if(SMALL.test(t)){ var sp0=findPeople(t).filter(function(x){ return SPK[x.id] }), one=(who?1:0)+sp0.length===1;
