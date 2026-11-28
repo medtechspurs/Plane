@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.12.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.12.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -309,10 +309,17 @@ function initAudio(){
  var n2=noiseSrc(true), bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1100; bp.Q.value=0.6;
  var g2=AC.createGain(); g2.gain.value=0.035; n2.connect(bp); bp.connect(g2); g2.connect(master); n2.start();
 }
-var SAMPLES={ice:["sfx/ice1.mp3","sfx/ice2.mp3","sfx/ice3.mp3","sfx/ice4.mp3","sfx/ice5.mp3","sfx/ice6.mp3"],typing:["sfx/typing1.mp3","sfx/typing2.mp3","sfx/typing3.mp3","sfx/typing4.mp3","sfx/typing5.mp3","sfx/typing6.mp3"]}, BUF={}, lastPick={};
+var SAMPLES={ice:["sfx/ice1.mp3","sfx/ice2.mp3","sfx/ice3.mp3","sfx/ice4.mp3","sfx/ice5.mp3","sfx/ice6.mp3"],typing:["sfx/typing1.mp3","sfx/typing2.mp3","sfx/typing3.mp3","sfx/typing4.mp3","sfx/typing5.mp3","sfx/typing6.mp3"],door:["sfx/exitdoor.mp3"],rush:["sfx/airrush.mp3"]}, BUF={}, lastPick={};
 function loadSamples(){
  Object.keys(SAMPLES).forEach(function(k){ BUF[k]=[]; SAMPLES[k].forEach(function(u){
   fetch(u).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(b){ BUF[k].push(b); $("srec").textContent=Object.keys(BUF).map(function(q){return q+" "+BUF[q].length+"/"+SAMPLES[q].length}).join(", ") },function(){}) }).catch(function(){}) }) });
+}
+/* the rear exit: the recorded handle and door, then the cabin air tearing out through it. The door is quiet for about three seconds before it gives. */
+function exitDoor(d){
+ playSample("door",d,3.2);
+ var t0=AC.currentTime+3.4, s=AC.createBufferSource(), g=AC.createGain(), near=AC.createGain(), all=AC.createGain();
+ s.buffer=BUF.rush[0]; s.loop=true; g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(1,t0+0.25); g.gain.setValueAtTime(1,t0+8); g.gain.linearRampToValueAtTime(0.0001,t0+12);
+ near.gain.value=1.4; all.gain.value=0.22; s.connect(g); g.connect(near); near.connect(d); g.connect(all); all.connect(master); s.start(t0); s.stop(t0+12.2);
 }
 function playSample(kind,dest,gain){
  var a=BUF[kind]; if(!a||!a.length) return false;
@@ -364,7 +371,8 @@ function sfx(kind,z,x,y){
   case "ding": tone(d,{freq:880,dur:.9,gain:.5,att:.01}); tone(d,{freq:660,dur:1.1,gain:.5,att:.01,at:.45}); break;
   case "tones": for(i=0;i<5;i++) tone(d,{freq:NOTES[i],dur:.42,gain:.5,att:.06,at:i*.45}); break;
   case "swell": tone(d,{freq:110,to:220,dur:1.6,gain:.9,att:.8}); tone(d,{freq:165,to:330,dur:1.6,gain:.6,att:.8}); break;
-  case "alarm": for(i=0;i<8;i++) tone(d,{freq:i%2?660:880,wave:"square",dur:.24,gain:.3,at:i*.25}); burst(master,{type:"lowpass",freq:900,dur:5,gain:1.6,att:2,at:1.2}); break;
+  case "alarm": if(BUF.door&&BUF.door.length&&BUF.rush&&BUF.rush.length){ exitDoor(d); break }
+   for(i=0;i<8;i++) tone(d,{freq:i%2?660:880,wave:"square",dur:.24,gain:.3,at:i*.25}); burst(master,{type:"lowpass",freq:900,dur:5,gain:1.6,att:2,at:1.2}); break;
   case "bank": tone(master,{freq:95,to:60,wave:"sawtooth",dur:4,gain:.35,att:1.5}); break;
   case "kaiju": tone(master,{freq:62,to:30,wave:"sawtooth",dur:4.5,gain:.9,att:1,at:.2}); burst(master,{type:"lowpass",freq:300,dur:4.5,gain:1.8,att:1.5,at:.2}); break;
   case "drown": for(i=0;i<5;i++) tone(master,{freq:NOTES[i],dur:1.2,gain:.5,att:.3,at:i*.5}); tone(master,{freq:110,dur:4,gain:.7,att:2}); break;
