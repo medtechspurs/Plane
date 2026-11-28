@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.31.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.31.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -138,6 +138,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
       <div class="row" style="margin-top:4px">Recorded voices: <b id="vrec">checking…</b></div>
       <div class="row" style="margin-top:4px">Recorded sounds: <b id="srec">none loaded</b></div>
       <div class="row" style="margin-top:4px">Voice output: <b id="vout">checking…</b></div>
+      <div class="row" style="margin-top:4px">Sound check (measured loudness of each voice as it joins the mix): <b id="sndchk">nothing yet</b></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="mapon"> Show positions (spoils the listening)</label></div>
       <div id="map" hidden style="margin-top:8px"></div>
       <pre id="statebox" hidden style="margin-top:8px;font-size:.72rem;line-height:1.35;white-space:pre-wrap;max-height:360px;overflow:auto;opacity:.85"></pre>
@@ -365,7 +366,7 @@ function panner(z,x,y,dest){
  return p;
 }
 function emitter(z,x,y,dest){
- var p=panner(z,x,y,dest), f=AC.createBiquadFilter(), dm=Math.abs(z-S.p.z)*FT; f.type="lowpass"; f.frequency.value=Math.max(900,18000/(1+dm/4)); f.Q.value=0.3; f.connect(p); return f;
+ var p=panner(z,x,y,dest), f=AC.createBiquadFilter(), dm=Math.abs(z-S.p.z)*FT; f.type="lowpass"; f.frequency.value=Math.max(900,18000/(1+dm/4)); f.Q.value=0.3; f.connect(p); f._out=p._dg||p; return f;
 }
 /* Headphones get true 3D placement. Over speakers (a car, a room) that placement collapses toward the middle, so speaker mode uses plain left-right panning and pushes each side of the aisle further out. */
 var SPK_MODE=false; try{ SPK_MODE=localStorage.getItem("f808_spk")==="1" }catch(e){}
@@ -920,6 +921,17 @@ function loud(b){
  var rms=cnt>200?Math.sqrt(sum/cnt):0; b._k=rms>0?Math.max(0.6,Math.min(5,VOICE_RMS/rms)):1; return b._k;
 }
 /* how much the panner will take off a voice at this spot, so speech inside talking range can be played as if the person were beside me */
+/* ---------- sound check ----------
+   Measures how loud each voice actually is at the point it joins the mix (after its level, distance and panning), on this device with these clips,
+   and lists the latest reading per speaker in the settings card. Lines spoken by a fallback voice are listed as not measurable. */
+var SND={}, sndOrder=[];
+function sndShow(){ var el=$("sndchk"); if(!el) return; el.textContent=sndOrder.slice(-7).map(function(k){ var r=SND[k]; return r.name+" ("+r.kind+") "+(r.lvl==null?"not measurable":r.lvl.toFixed(2)) }).join(" · ")||"nothing yet" }
+function sndNote(who,kind,lvl){ var k=who+"|"+kind, name=who==="me"?"Marshal":nameOf(who); SND[k]={name:name,kind:kind,lvl:lvl}; var i=sndOrder.indexOf(k); if(i>=0) sndOrder.splice(i,1); sndOrder.push(k); sndShow() }
+function sndTap(node,who,kind,dur){
+ try{ var an=AC.createAnalyser(); an.fftSize=1024; node.connect(an); var f=new Float32Array(1024), best=0, n=0, iv=setInterval(function(){
+   an.getFloatTimeDomainData(f); var q=0,i; for(i=0;i<f.length;i++) q+=f[i]*f[i]; q=Math.sqrt(q/f.length); if(q>best) best=q;
+   if(++n>dur*10+3){ clearInterval(iv); try{ node.disconnect(an) }catch(e){} sndNote(who,kind,best) } },100) }catch(e){}
+}
 /* each voice clip gets its own compressor ahead of its level and distance, so speech is dense and loud but near stays louder than far */
 function voiceIn(s,b){ var pre=AC.createGain(); pre.gain.value=loud(b); s.connect(pre);
  try{ var c=AC.createDynamicsCompressor(); c.threshold.value=-30; c.knee.value=12; c.ratio.value=8; c.attack.value=0.004; c.release.value=0.12; pre.connect(c); return c }catch(e){ return pre } }
@@ -928,7 +940,8 @@ function playBuf(b,who,flat){
  return new Promise(function(res){
   var s=AC.createBufferSource(), g=AC.createGain(), x=who==="marisol"?0:AMBC[who]?AMBC[who].x:-0.6; s.buffer=b;
   g.gain.value=VVOL*(who==="me"?LEVEL.me:flat?LEVEL.phone:LEVEL.talk/Math.pow(Math.max(0.3,distLoss(zOf(who),x)),1-TALKFADE)); voiceIn(s,b).connect(g);
-  g.connect(who==="me"?voiceBus:flat?phoneOut():emitter(zOf(who),who==="marisol"?0:AMBC[who]?AMBC[who].x:-0.6,0,voiceBus));
+  var em=who==="me"||flat?null:emitter(zOf(who),x,0,voiceBus);
+  g.connect(who==="me"?voiceBus:flat?phoneOut():em); sndTap(em?em._out:g,who,who==="me"?"narrating":flat?"on the phone":"talking to me",b.duration);
   $("vout").textContent="recorded or ElevenLabs clips, through the game's mixer (clip gain "+loud(b).toFixed(1)+", slider "+VVOL.toFixed(1)+")";
   s.onended=function(){ if(curSrc===s) curSrc=null; res() }; curSrc=s; s.start() });
 }
@@ -968,7 +981,7 @@ function speakNow(it,tok){
  return Promise.resolve();
 }
 function ttsOne(it,tries){
- var c=CAST[it.who]||AMBC[it.who]; motif(it.who); $("vout").textContent="Claude voices (the game cannot change their volume; the Voice slider has no effect)";
+ var c=CAST[it.who]||AMBC[it.who]; motif(it.who); $("vout").textContent="Claude voices (the game cannot change their volume; the Voice slider has no effect)"; sndNote(it.who,"Claude voice, outside the mixer",null);
  return tts.speak([{text:it.text,voice:c.voice,rate:c.rate,language:"en"}]).catch(function(e){
   var code=e&&e.code;
   if(code==="busy"&&tries<4) return new Promise(function(r){ setTimeout(r,700) }).then(function(){ return ttsOne(it,tries+1) });
@@ -979,7 +992,7 @@ function ttsOne(it,tries){
 }
 function browserOne(it){
  return new Promise(function(res){
-  $("vout").textContent="browser voices (the game cannot change their volume; the Voice slider has no effect)";
+  $("vout").textContent="browser voices (the game cannot change their volume; the Voice slider has no effect)"; sndNote(it.who,"browser voice, outside the mixer",null);
   var c=CAST[it.who]||AMBC[it.who], u=new SpeechSynthesisUtterance(it.text), done=false, fin=function(){ if(!done){ done=true; res() } };
   u.lang="en-US"; u.rate=c.rate; u.pitch=c.pitch; u.onstart=function(){ motif(it.who) }; u.onend=fin; u.onerror=fin;
   setTimeout(fin,4000+it.text.length*90); window.speechSynthesis.speak(u) });
@@ -1314,7 +1327,7 @@ function ambPlay(gid,l){
  var id=hash(l.who+"|"+l.text); if(!ambCan(l.who,id)) return new Promise(function(r){ setTimeout(r,300) });
  return getClip(l.who,id,l.text,true).then(function(b){ return new Promise(function(res){
   var st=S.amb[gid]; if(!st||st.hold||S.over) return res();
-  var s=AC.createBufferSource(), g=AC.createGain(), c=AMBC[l.who], gain=c?c.g:1.9, done=false; s.buffer=b; gain*=VVOL; g.gain.value=gain; voiceIn(s,b).connect(g); g.connect(emitter(zOf(l.who),c?c.x:(l.who==="marisol"?0:-0.6),0,ambBus));
+  var s=AC.createBufferSource(), g=AC.createGain(), c=AMBC[l.who], gain=c?c.g:1.9, done=false; s.buffer=b; gain*=VVOL; g.gain.value=gain; voiceIn(s,b).connect(g); var em=emitter(zOf(l.who),c?c.x:(l.who==="marisol"?0:-0.6),0,ambBus); g.connect(em); sndTap(em._out,l.who,"overheard",b.duration);
   function fin(){ if(done) return; done=true; res() }
   s.onended=function(){ var i=ambSrcs.indexOf(s); if(i>=0) ambSrcs.splice(i,1); fin() }; s._g=gid; ambSrcs.push(s); s.start();
   if(l.cut){ var d=Math.max(0.3,b.duration-0.42), t0=AC.currentTime; g.gain.setValueAtTime(gain,t0+d); g.gain.linearRampToValueAtTime(0.0001,t0+d+0.16); setTimeout(fin,d*1000) } }) },function(){});
