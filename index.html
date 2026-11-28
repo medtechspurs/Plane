@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.17.3</span>
+  <h1>Flight 808</h1><span class="ver">v0.17.4</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -297,12 +297,12 @@ function initAudio(){
  var d=noiseBuf.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
  engBus=AC.createGain(); engBus.connect(master); setEngine();
  var n=noiseSrc(true), lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=170;
- var g=AC.createGain(); g.gain.value=0.25; bedGain=g; n.connect(lp); lp.connect(g); g.connect(engBus); n.start();
+ var g=AC.createGain(); g.gain.value=0.125; bedGain=g; n.connect(lp); lp.connect(g); g.connect(engBus); n.start();
  fetch("sfx/engine.wav").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(buf){
-   bedGain.gain.value=0.035; /* the synthetic drone drops to a faint bed once the real engines are running */
+   bedGain.gain.value=0.0175; /* the synthetic drone drops to a faint bed once the real engines are running */
    [-5,5].forEach(function(x){ var src=AC.createBufferSource(), pn=AC.createPanner(), eg=AC.createGain(); src.buffer=buf; src.loop=true;
     pn.panningModel=panModel(); pn.distanceModel="inverse"; pn.refDistance=4; pn.rolloffFactor=1; pn.maxDistance=10000; setPos(pn,x,-1.5,ENGINE_ROW*3*FT);
-    eg.gain.value=0.45; src.connect(eg); eg.connect(pn); pn.connect(engBus); src.start(0,x<0?0:7) });
+    eg.gain.value=0.225; src.connect(eg); eg.connect(pn); pn.connect(engBus); src.start(0,x<0?0:7) });
    $("srec").textContent=($("srec").textContent==="none loaded"?"":$("srec").textContent+", ")+"engines" },function(){}) }).catch(function(){});
  (function(){ var mn=noiseSrc(true), mb=AC.createBiquadFilter(), ml=AC.createOscillator(), mlg=AC.createGain(); mb.type="bandpass"; mb.frequency.value=480; mb.Q.value=0.9;
   murG=AC.createGain(); murG.gain.value=0; ml.frequency.value=0.35; mlg.gain.value=140; ml.connect(mlg); mlg.connect(mb.frequency); ml.start(); mn.connect(mb); mb.connect(murG); murG.connect(master); mn.start() })();
