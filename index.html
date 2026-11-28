@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.21.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.21.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -1718,6 +1718,10 @@ function handle4(raw){
  if(S.ask&&answerTake(t)) return;
  if(phoneCmd(t,who)) return;
  if(/^(end|stop|finish|close|leave) (the |this |our |that )?(conversation|talk|talking|chat|discussion)\b|^(goodbye|bye|that s all|thats all|that is all|we re done|we are done|i m done|done talking|enough talk|end it)\b/.test(t)) return endTalk();
+ /* "Kenzie, what's up" / "ask Dana how she's doing": small talk aimed at one named person goes to that person, whoever I was talking to */
+ if(SMALL.test(t)){ var sp0=findPeople(t).filter(function(x){ return SPK[x.id] }), one=(who?1:0)+sp0.length===1;
+  if(one&&who&&who!==S.talk) return smallTalk(who);
+  if(one&&!who&&SPK[sp0[0].id]!==S.talk) return sayToB(SPK[sp0[0].id],t) }
  if(S.talk&&!ACT.test(t)&&!(/^(ask|tell)\b/.test(t)&&who&&who!==S.talk)) return sayTo(S.talk,t);
  var MOVE=/\b(move|go|come|follow|sit|stay|stop|walk|switch|get|return|stand|wait here|back to)\b/;
  var starts=pf&&pf.pos<=4;
@@ -1820,7 +1824,7 @@ function topicOf(t,addr){
  return "self";
 }
 function ask(who,t){
- if(SMALL.test(t)) return S.talk===who?smallTalk(who):converse(who);
+ if(SMALL.test(t)) return smallTalk(who);
  if(S.talk!==who){ var tp0=topicOf(t,who); if(tp0==="self"||tp0===who||SMALL.test(t)||!LINES[who][tp0]&&!CAST[tp0]) return converse(who) }
  (function(){ var tp=topicOf(t,who), tl=TOPL[tp]||(CAST[tp]&&tp!==who?lab(tp):tp===who?TOPL.self:null); pv(tl?D.cAsk(lab(who),tl):D.cTalk(lab(who))) })();
  if(!reach(who,16)) return tooFar(who); talkStart(who);

@@ -1,6 +1,6 @@
 # Flight 808: handoff notes
 
-Read this first when picking the project up in a new chat. Current build: **v0.21.0** (the version is shown on the front page).
+Read this first when picking the project up in a new chat. Current build: **v0.21.1** (the version is shown on the front page).
 
 ## What it is
 An all-audio, hands-free, voice-controlled time-loop mystery in an airplane cabin. The player is an undercover air marshal in seat 24C. A humming idol possesses the nearest of CEO Tobias Rook's group (Rook, Dana, Tiny, Felix); the host takes it and walks out the rear door, and two minutes later a kaiju takes the plane and the loop resets. Restraining the host makes the possession jump to the next nearest after 30 seconds.
@@ -25,7 +25,7 @@ Workflow for every change: edit the source, bump the version on the front page, 
 - Always show a version number on the front page.
 - Nothing has been heard by the assistant: mixes, timings and speech-recognition behaviour are unverified until John reports them.
 
-## State of the design (v0.21.0)
+## State of the design (v0.21.1)
 - Seating: Tiny 18, Dana 19, Rook 20, Kenzie alone at 22, marshal 24C, Felix 25. Rows 21 and 23 are empty so Kenzie has her own row. Possession order by distance from the bin over row 20 is unchanged (Rook, Dana, Tiny, Felix).
 - Arriving somewhere, the marshal says "X is right here" only for people in that same row, Kenzie, Chase and Alice included. "What's going on here" / "who is here" / "look here" describe the row he is standing in.
 - Small talk ("how are you", "what's up") has four answers per speaker, by moment: before the hum, humming, idol seen, door open (`SMALLT`, `smallLine`). Asked again in the same moment it gives a short "still fine" line; the possessed host still answers with their host line.
