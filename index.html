@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.23.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.24.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -1637,23 +1637,25 @@ function rowsReport(lo,hi,label){
  if(!items.length||items.length===1&&items[0]===M.andMe) return me(label+" "+EMPTY[emptyI++%EMPTY.length],true);
  me(label+" "+items.join(" "),true);
 }
+/* "where am I", "what row am I on", "which way am I facing": just my own position, never a look over the plane */
+var WHEREME=/\b(where am i|where i am|where are we|where we are|where m i|what row|which row|what s my row|my row|my location|my position|what seat|which seat|where on the plane|where in the plane|whereabouts|which way am i (facing|looking|pointed)|what direction am i|which direction am i|what am i facing|am i facing|orient me|orientation|get my bearings|my bearings)\b/;
 function survey(t,pf){
  if(/^(walk|go|head|step|run|move|turn|face|back up)\b/.test(t)) return false;
  var who=pf?pf.id:null, m, p=S.p, myRow=rowOf(p.z);
+ if(WHEREME.test(t)&&!pf&&!findPeople(t).length&&!findBG(t)&&!/\b(cart|trolley|everyone|everybody|they|bin|idol|bag|hum)\b/.test(t)){ pv(M.cWhereMe); S.keep=true; me(D.at(place(S.p.z),S.p.face<0?"front":"back")+humLine(),true); return true }
  var look=/^(inspect|look|examine|check|search|observe|study|scan|survey|describe|show|see)\b/.test(t)||/\b(who is|who s|whos|who are|what is|what s|whats|anyone|anybody|tell me about|what about)\b/.test(t);
  if(!who&&(look||/\b(who|whom|which|how many|list|find|count|any|is there|are there)\b/.test(t))&&/\b(all|every|everyone|everybody|anyone|anybody|passengers|people|persons|women|men|ladies|guys|gentlemen|females|males|girls|boys|who|whos|which|how many|crew)\b/.test(t)
    &&(!findBG(t)||/\b(all|every|women|men|ladies|guys|females|males|passengers|people|everyone|anyone|which|how many)\b/.test(t))&&query(t)) return true;
- var ps=findPeople(t), wh=/\bwhere\b/.test(t);
+ var WH=/\bwhere\b|\b(what|which) (row|seat)\b/, ps=findPeople(t), wh=WH.test(t);
  if(!who&&!ps.length&&!findBG(t)&&(/\b(what s|what is|whats) (going on|happening|here|around me|in this row|on this row)\b/.test(t)||/\b(who s|who is|whos|who are|anyone|anybody) (here|near me|around me|next to me|beside me|in this row|on this row|sitting here|at this row)\b/.test(t)||look&&/\b(this row|here|my row|next to me|beside me)\b/.test(t))){ pv(D.cRow(myRow)); rowsReport(myRow,myRow,D.rowLabel(myRow)); return true }
  if(ps.length>=2&&(look||wh)) return multi(ps,wh);
  if(ps.length===1&&wh&&!who) return multi(ps,true);
  if(/\bhow many\b/.test(t)){ pv(M.cCount); me(M.count,true); return true }
  if(!who&&!/\b(attendants|halcyon|his people|ceo s people)\b/.test(t)&&(look&&/\b(passengers?|people|everyone|everybody)\b/.test(t)||/\b(where is everyone|where is everybody|where s everyone|where are they|who is on (this|the) plane|who s on (this|the) plane)\b/.test(t))){ passengers(); return true }
- if(seenOverview&&!who&&/\b(where am i|where are we|what row am i|which row am i|my location|where i am)\b/.test(t)){ pv(M.cWhereMe); me(D.at(place(S.p.z),S.p.face<0?"front":"back")+humLine(),true); return true }
- if(!who&&/\b(where|find|locate)\b/.test(t)&&/\b(cart|trolley|drinks)\b/.test(t)){ pv(M.cCartWhere); me(status("marisol"),true); return true }
- if(t==="look"||/\b(where am i|what do i see|my location|where are we|lay of the land|layout|where is everyone|where is everybody|where s everyone|where are they|who is on (this|the) plane|who s on (this|the) plane)\b/.test(t)||
-   (look&&!who&&/\b(plane|plan|cabin|around|everyone|everybody|everything|passengers|aircraft|whole)\b/.test(t)&&!/\battendants\b/.test(t))){ if(/\b(where am i|where are we|my location)\b/.test(t)) pv(M.cWhereMe); overview(/\b(full|again|in detail|complete|everything)\b/.test(t)); return true }
- if(/\bwhere\b/.test(t)&&who){ pv(D.cFind(lab(who))); me(status(who)+(who==="marisol"||S.ch[who].held||S.ch[who].gone?"":" "+D.thats(dirTo(zOf(who)))),true); return true }
+ if(!who&&(wh||/\b(find|locate)\b/.test(t))&&/\b(cart|trolley|drinks)\b/.test(t)){ pv(M.cCartWhere); me(status("marisol"),true); return true }
+ if(t==="look"||/\b(what do i see|lay of the land|layout|where is everyone|where is everybody|where s everyone|where are they|who is on (this|the) plane|who s on (this|the) plane)\b/.test(t)||
+   (look&&!who&&/\b(plane|plan|cabin|around|everyone|everybody|everything|passengers|aircraft|whole)\b/.test(t)&&!/\battendants\b/.test(t))){ overview(/\b(full|again|in detail|complete|everything)\b/.test(t)); return true }
+ if(wh&&who){ pv(D.cFind(lab(who))); me(status(who)+(who==="marisol"||S.ch[who].held||S.ch[who].gone?"":" "+D.thats(dirTo(zOf(who)))),true); return true }
  var bg=findBG(t);
  if(bg&&(!pf||bg.pos<pf.pos)){ var b=bg.b, bz=b.id==="gus"?93:b.id==="pilots"?0:(b.rows[0]+b.rows[1])*1.5;
   if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) me(M.bgCuff,true);
@@ -1738,7 +1740,7 @@ function handle2(raw){
  if(confirmGate(raw)) return;
  handle3(raw);
 }
-var ACT=/^(walk|go|head|step|run|turn|face|back up|move|cuff|handcuff|uncuff|unlock|arrest|grab|hold|detain|restrain|seize|release|let go|unhand|inspect|look|examine|check|search|observe|scan|listen|open|close|shut|take|pick|climb|wait|help|talk|speak|order|have|make|where am i|where is the cart|what time|time|how many|sit (him|her|them)|describe|find|count|list|resume|carry on)\b/;
+var ACT=/^(walk|go|head|step|run|turn|face|back up|move|cuff|handcuff|uncuff|unlock|arrest|grab|hold|detain|restrain|seize|release|let go|unhand|inspect|look|examine|check|search|observe|scan|listen|open|close|shut|take|pick|climb|wait|help|talk|speak|order|have|make|where am i|where (is|s)|where are (we|they|the)|where i am|what row|which row|what seat|which seat|my (row|location|position|bearings)|which way am i|what direction am i|orient me|what time|time|how many|sit (him|her|them)|describe|find|count|list|resume|carry on)\b/;
 function handle3(raw){ var c0=S.talk; S.keep=false; handle4(raw); if(c0&&S.talk===c0&&!S.keep){ S.talk=null; note("talkEnd",{who:c0}) } if(S.call&&S.talk!==S.call){ S.call=null; S.remote=null } }
 function handle4(raw){
  note("command",{text:raw.trim()});
