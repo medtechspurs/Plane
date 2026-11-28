@@ -61,7 +61,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.3.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.3.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -117,6 +117,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <select id="voice"><option value="tts">Claude voices</option><option value="browser">Browser voices</option><option value="none">Text only</option></select></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="hf" checked> Hands-free: say "action", then the command</label></div>
       <div class="row" style="margin-top:8px">Voice input: <b id="vin">checking…</b></div>
+      <div class="row" style="margin-top:4px">Recorded sounds: <b id="srec">none loaded</b></div>
       <div class="row" style="margin-top:4px">Voice output: <b id="vout">checking…</b></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="mapon"> Show positions (spoils the listening)</label></div>
       <div id="map" hidden style="margin-top:8px"></div>
@@ -262,8 +263,19 @@ function initAudio(){
  var d=noiseBuf.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
  var n=noiseSrc(true), lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=170;
  var g=AC.createGain(); g.gain.value=0.5; n.connect(lp); lp.connect(g); g.connect(master); n.start();
+ loadSamples();
  var n2=noiseSrc(true), bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1100; bp.Q.value=0.6;
  var g2=AC.createGain(); g2.gain.value=0.035; n2.connect(bp); bp.connect(g2); g2.connect(master); n2.start();
+}
+var SAMPLES={typing:["sfx/typing1.mp3","sfx/typing2.mp3","sfx/typing3.mp3","sfx/typing4.mp3","sfx/typing5.mp3","sfx/typing6.mp3"]}, BUF={}, lastPick={};
+function loadSamples(){
+ Object.keys(SAMPLES).forEach(function(k){ BUF[k]=[]; SAMPLES[k].forEach(function(u){
+  fetch(u).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(b){ BUF[k].push(b); $("srec").textContent=Object.keys(BUF).map(function(q){return q+" "+BUF[q].length+"/"+SAMPLES[q].length}).join(", ") },function(){}) }).catch(function(){}) }) });
+}
+function playSample(kind,dest,gain){
+ var a=BUF[kind]; if(!a||!a.length) return false;
+ var i=Math.floor(Math.random()*a.length); if(a.length>1&&i===lastPick[kind]) i=(i+1)%a.length; lastPick[kind]=i;
+ var s=AC.createBufferSource(), g=AC.createGain(); s.buffer=a[i]; g.gain.value=gain||1; s.connect(g); g.connect(dest); s.start(); return true;
 }
 function noiseSrc(loop){var s=AC.createBufferSource(); s.buffer=noiseBuf; s.loop=!!loop; return s}
 function panner(z,x,y){
@@ -295,7 +307,7 @@ function sfx(kind,z,x,y){
   case "ice": tone(d,{freq:2600,dur:.25,gain:.5}); tone(d,{freq:3400,dur:.2,gain:.4,at:.07}); tone(d,{freq:2900,dur:.2,gain:.3,at:.16}); break;
   case "buzz": for(i=0;i<2;i++) tone(d,{freq:155,wave:"square",dur:.2,gain:.35,at:i*.32}); break;
   case "creak": tone(d,{freq:70,to:115,wave:"sawtooth",dur:.55,gain:.5,att:.15}); burst(d,{freq:420,q:6,dur:.5,gain:.5,att:.2}); break;
-  case "typing": for(i=0;i<9;i++) burst(d,{type:"highpass",freq:2600,dur:.02,gain:.7,at:i*.09+Math.random()*.04}); break;
+  case "typing": if(playSample("typing",d,1.6)) break; for(i=0;i<9;i++) burst(d,{type:"highpass",freq:2600,dur:.02,gain:.7,at:i*.09+Math.random()*.04}); break;
   case "cart": burst(d,{freq:1200,dur:.18,gain:.6}); tone(d,{freq:4200,dur:.3,gain:.35,at:.05}); tone(d,{freq:3600,dur:.25,gain:.25,at:.18}); break;
   case "latch": burst(d,{freq:1800,q:3,dur:.04,gain:1.4}); tone(d,{freq:900,dur:.07,gain:.9,at:.08}); burst(d,{freq:500,dur:.25,gain:.5,at:.12}); break;
   case "belt": tone(d,{freq:1500,dur:.04,gain:.9}); burst(d,{freq:2400,dur:.03,gain:.8,at:.03}); break;
@@ -431,7 +443,7 @@ function tick(dt){
    } else if(r!=="moving"&&!c.follow) c.target=null;
   }
   if(id===S.idol.holder&&S.idol.where==="held") S.idol.z=c.z;
-  S.motifT[id]-=dt; if(S.motifT[id]<=0){ S.motifT[id]=5+Math.random()*6; if(id!==S.host||S.phase==="rise") sfx(CAST[id].motif,c.z) }
+  S.motifT[id]-=dt; if(S.motifT[id]<=0){ S.motifT[id]=id==="perrin"?2.5+Math.random()*3:5+Math.random()*6; if(id!==S.host||S.phase==="rise") sfx(CAST[id].motif,c.z) }
  });
  // possession
  if(!S.humOn&&S.t>=180){ S.humOn=true; startHum(); learn("hum3"); pickHost(); $("clock").classList.add("hot");
