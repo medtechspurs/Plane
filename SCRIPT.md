@@ -2,7 +2,7 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 5613 clips, 172519 characters.
+Total: 5694 clips, 174149 characters.
 
 ## The Marshal (narrator, player character)
 
@@ -4690,7 +4690,7 @@ Total: 5613 clips, 172519 characters.
 
 ## Tobias Rook, CEO
 
-73 fixed sentences, 0 sentences with a slot (a name, row or direction).
+79 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4712,10 +4712,16 @@ Total: 5613 clips, 172519 characters.
 - Rich and inconvenienced.
 - Still rattled.
 - Don't tell the board.
-- Unhand me.
-- This jacket has a waiting list.
 - You asked me that already.
 - I charge double for reruns.
+- We've covered this, marshal.
+- I don't do reruns.
+- Asked and answered.
+- My time is still expensive.
+- Same answer.
+- It hasn't appreciated.
+- Unhand me.
+- This jacket has a waiting list.
 - Oh, now you want to chat.
 - My wrist has retained counsel.
 - You're making a scene, marshal.
@@ -4770,7 +4776,7 @@ Total: 5613 clips, 172519 characters.
 
 ## Dana Voss, chief of staff
 
-74 fixed sentences, 0 sentences with a slot (a name, row or direction).
+80 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4791,10 +4797,16 @@ Total: 5613 clips, 172519 characters.
 - Unchanged.
 - I'll alert you if that changes.
 - Still drafting.
-- Take your hand off me, marshal.
-- I bill by the bruise.
 - Asked and answered, marshal.
 - I can forward you the minutes.
+- Nothing has changed since you last asked.
+- I'd have sent a memo.
+- We've discussed this.
+- Check your notes.
+- Same answer.
+- I don't iterate for free.
+- Take your hand off me, marshal.
+- I bill by the bruise.
 - I have already drafted the complaint.
 - It is very well formatted.
 - Everyone is staring at you.
@@ -4851,7 +4863,7 @@ Total: 5613 clips, 172519 characters.
 
 ## Tiny, bodyguard
 
-84 fixed sentences, 0 sentences with a slot (a name, row or direction).
+88 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4872,12 +4884,16 @@ Total: 5613 clips, 172519 characters.
 - Same as before.
 - Steady.
 - Still not great, marshal.
+- Same answer as before, marshal.
+- I only got the one.
+- We talked about that, marshal.
+- Nothing new on that, marshal.
+- Still the same, marshal.
+- I'd tell you.
 - Alright.
 - You got me.
 - Good grip.
 - I'd tuck the thumb.
-- Same answer as before, marshal.
-- I only got the one.
 - No hard feelings, marshal.
 - You're doing your job.
 - I'd have used bigger cuffs.
@@ -4942,7 +4958,7 @@ Total: 5613 clips, 172519 characters.
 
 ## Felix, analyst
 
-89 fixed sentences, 0 sentences with a slot (a name, row or direction).
+96 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4967,13 +4983,20 @@ Total: 5613 clips, 172519 characters.
 - Typing.
 - Still not okay.
 - Thanks for checking twice.
-- Okay.
-- I'm being held.
-- This is the most attention I've had all year.
 - I said this already.
 - It's fine.
 - Nobody retains anything I say.
 - It's sort of my brand.
+- Same as before.
+- I don't have a second draft.
+- We covered that.
+- I think.
+- I was there.
+- Nothing's changed.
+- It rarely does.
+- Okay.
+- I'm being held.
+- This is the most attention I've had all year.
 - Thanks for uncuffing me.
 - That's the nicest thing a supervisor has done all quarter.
 - People are looking at us.
@@ -5038,7 +5061,7 @@ Total: 5613 clips, 172519 characters.
 
 ## Sofia, flight attendant
 
-103 fixed sentences, 30 sentences with a slot (a name, row or direction).
+106 fixed sentences, 30 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5060,6 +5083,9 @@ Total: 5613 clips, 172519 characters.
 - Don't test it.
 - Honey, I told you that already.
 - I only do repeats for first class.
+- Same answer, hon.
+- Nothing's changed since you asked, honey.
+- We did this one already, marshal.
 - You're scaring my passengers, marshal.
 - That's my job.
 - You climbed over my cart.
@@ -5181,7 +5207,7 @@ Total: 5613 clips, 172519 characters.
 
 ## Chase, 22, crypto (row 17)
 
-67 fixed sentences, 0 sentences with a slot (a name, row or direction).
+76 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5205,6 +5231,15 @@ Total: 5613 clips, 172519 characters.
 - Emotionally.
 - Still fine.
 - Still shaking.
+- Bro, we covered this.
+- Keep up.
+- Same answer.
+- It's in the podcast.
+- Already told you, man.
+- Write it down this time.
+- Nothing's changed.
+- I'm consistent.
+- That's the brand.
 - Hey, man.
 - You look like somebody who's still in cash.
 - Perfect timing.
@@ -5255,7 +5290,7 @@ Total: 5613 clips, 172519 characters.
 
 ## Alice (row 17)
 
-40 fixed sentences, 0 sentences with a slot (a name, row or direction).
+47 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5274,6 +5309,13 @@ Total: 5613 clips, 172519 characters.
 - No change.
 - He's still talking.
 - Still coping.
+- I told you that already.
+- I don't mind.
+- It's still better than coins.
+- Same answer as before.
+- Nothing's changed since you asked.
+- We covered that.
+- I take notes.
 - Oh, thank God.
 - A different person.
 - Please.
@@ -5302,7 +5344,7 @@ Total: 5613 clips, 172519 characters.
 
 ## Tess, maid of honor (row 6)
 
-42 fixed sentences, 0 sentences with a slot (a name, row or direction).
+50 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5323,6 +5365,14 @@ Total: 5613 clips, 172519 characters.
 - Ask me at baggage claim.
 - Still off schedule.
 - Don't.
+- We covered that.
+- It's in the binder.
+- Same answer.
+- I don't have time for a recap.
+- Asked and answered.
+- Moving on.
+- Nothing's changed.
+- I'd have sent an update.
 - Hi.
 - Are you with the airline?
 - I have notes.
@@ -5351,7 +5401,7 @@ Total: 5613 clips, 172519 characters.
 
 ## Megan, the bride (row 7)
 
-41 fixed sentences, 0 sentences with a slot (a name, row or direction).
+49 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5372,6 +5422,14 @@ Total: 5613 clips, 172519 characters.
 - Still getting married!
 - Still happy!
 - Mostly!
+- We talked about that already!
+- So fun!
+- Same answer!
+- Still true!
+- You asked me that!
+- I remember!
+- Nothing's changed!
+- Still the bride!
 - Hi!
 - I'm getting married!
 - Oh my gosh, hi.
@@ -5399,7 +5457,7 @@ Total: 5613 clips, 172519 characters.
 
 ## Consultant one (row 10)
 
-36 fixed sentences, 0 sentences with a slot (a name, row or direction).
+43 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5418,6 +5476,13 @@ Total: 5613 clips, 172519 characters.
 - Same.
 - Good slammed.
 - Still re-baselining.
+- We covered that.
+- I can send a recap.
+- Same answer.
+- It's in the deck.
+- Asked and answered.
+- Let's take it offline.
+- No change since the last check-in.
 - Hey.
 - Quick question before yours.
 - Do you have five minutes for a survey?
@@ -5458,7 +5523,7 @@ Total: 5613 clips, 172519 characters.
 
 ## Walt, retired (row 14)
 
-42 fixed sentences, 0 sentences with a slot (a name, row or direction).
+46 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5477,6 +5542,10 @@ Total: 5613 clips, 172519 characters.
 - Same as before.
 - Still here.
 - Still dry.
+- Already told you.
+- Same answer, son.
+- Nothing's changed.
+- We covered that.
 - Afternoon.
 - Yes, son?
 - Walt.
@@ -5507,7 +5576,7 @@ Total: 5613 clips, 172519 characters.
 
 ## June, retired (row 14)
 
-36 fixed sentences, 0 sentences with a slot (a name, row or direction).
+41 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5524,6 +5593,11 @@ Total: 5613 clips, 172519 characters.
 - Still fine, dear.
 - Same as before, dear.
 - Still holding the almonds, dear.
+- I told you that already, dear.
+- Same answer, dear.
+- Nothing's changed since you asked, dear.
+- We've been over that, dear.
+- I don't mind.
 - Hello, dear.
 - Oh, hello.
 - He doesn't talk much.
@@ -5550,7 +5624,7 @@ Total: 5613 clips, 172519 characters.
 
 ## Kenzie, filming herself (row 25)
 
-92 fixed sentences, 0 sentences with a slot (a name, row or direction).
+99 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5571,6 +5645,13 @@ Total: 5613 clips, 172519 characters.
 - Blessed.
 - Still a victim.
 - Thanks for asking.
+- Um, we literally just talked about that.
+- I already answered that.
+- It's in my highlights.
+- Same answer!
+- Nothing's changed.
+- You asked me that already.
+- Are you okay?
 - Oh my gosh, hi.
 - Are you a fan?
 - Hi!

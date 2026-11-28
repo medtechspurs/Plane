@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.21.1</span>
+  <h1>Flight 808</h1><span class="ver">v0.22.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -176,7 +176,7 @@ var LINES={
  },
  rook:{
   grab:"Unhand me. This jacket has a waiting list.",
-  again:"You asked me that already. I charge double for reruns.", freed:"Oh, now you want to chat. My wrist has retained counsel.", alarm:"You're making a scene, marshal. I respect it, but I would have hired someone to do it.", odd:"Acting strange? Everyone acts strange around me. It's the money.", nohum:"Humming? No. You may be thinking of my aura.",
+  freed:"Oh, now you want to chat. My wrist has retained counsel.", alarm:"You're making a scene, marshal. I respect it, but I would have hired someone to do it.", odd:"Acting strange? Everyone acts strange around me. It's the money.", nohum:"Humming? No. You may be thinking of my aura.",
   self:"I founded Halcyon in a garage. My father's garage. It had nine cars in it, but it was still a garage.",
   trip:"Family visit, a few deals. I'm reconnecting with my roots. My assistant found them for me.",
   bag:"My briefcase is under the seat. Two latches, no wheels. Wheels are for people who expect to carry their own things.",
@@ -194,7 +194,7 @@ var LINES={
  },
  dana:{
   grab:"Take your hand off me, marshal. I bill by the bruise.",
-  again:"Asked and answered, marshal. I can forward you the minutes.", freed:"I have already drafted the complaint. It is very well formatted.", alarm:"Everyone is staring at you. I would fix that before your next question.", odd:"That's not like them. Nobody at Halcyon takes initiative. I screen for it.", rookCuffed:"You handcuffed the CEO. I'm not saying thank you. I'm saying I've updated the succession slide.", nohum:"I don't hear anything. And I hear everything. It's in my reviews.",
+  freed:"I have already drafted the complaint. It is very well formatted.", alarm:"Everyone is staring at you. I would fix that before your next question.", odd:"That's not like them. Nobody at Halcyon takes initiative. I screen for it.", rookCuffed:"You handcuffed the CEO. I'm not saying thank you. I'm saying I've updated the succession slide.", nohum:"I don't hear anything. And I hear everything. It's in my reviews.",
   self:"Chief of staff. It means I do his job, and he does the podcast.",
   rook:"I admire him enormously. Statistically, he has nine good years left.",
   trip:"He's finding himself. I'm finding the exits. Professionally speaking.",
@@ -212,7 +212,7 @@ var LINES={
  },
  tiny:{
   grab:"Alright. You got me. Good grip. I'd tuck the thumb.",
-  again:"Same answer as before, marshal. I only got the one.", freed:"No hard feelings, marshal. You're doing your job. I'd have used bigger cuffs.", alarm:"You alright, marshal? You're acting like the people I usually stand in front of.", odd:"That ain't right. I know how everybody on this team walks, and that's not it.", rookCuffed:"You cuffed the boss. Technically I'm supposed to stop that. Technically I was reading.", nohum:"Don't hear a thing, marshal. Just the engines.",
+  freed:"No hard feelings, marshal. You're doing your job. I'd have used bigger cuffs.", alarm:"You alright, marshal? You're acting like the people I usually stand in front of.", odd:"That ain't right. I know how everybody on this team walks, and that's not it.", rookCuffed:"You cuffed the boss. Technically I'm supposed to stop that. Technically I was reading.", nohum:"Don't hear a thing, marshal. Just the engines.",
   self:"Lionel. But Tiny's fine. I do security. Mostly I stand near him and look like a consequence.",
   rook:"Mister Rook's alright. Pays on time. Cries at car commercials.",
   trip:"Going where he goes. That's the whole job. It's very freeing.",
@@ -231,7 +231,7 @@ var LINES={
  },
  perrin:{
   grab:"Oh. Okay. I'm being held. This is the most attention I've had all year.",
-  again:"I said this already. It's fine. Nobody retains anything I say. It's sort of my brand.", freed:"Thanks for uncuffing me. That's the nicest thing a supervisor has done all quarter.", alarm:"People are looking at us. I don't do well with visibility.", odd:"They walked past me humming. Nobody at this company hums. Humming implies an inner life.", rookCuffed:"You cuffed Mister Rook? Does that mean the offsite is cancelled? Don't answer. Let me have this.", nohum:"Not yet. I mean, no. Why did I say not yet?",
+  freed:"Thanks for uncuffing me. That's the nicest thing a supervisor has done all quarter.", alarm:"People are looking at us. I don't do well with visibility.", odd:"They walked past me humming. Nobody at this company hums. Humming implies an inner life.", rookCuffed:"You cuffed Mister Rook? Does that mean the offsite is cancelled? Don't answer. Let me have this.", nohum:"Not yet. I mean, no. Why did I say not yet?",
   self:"I'm an analyst. I'm between burnouts right now, so it's a great time to talk.",
   rook:"He called me a rock star once. Then he called me Phil.",
   trip:"I'm here to make slides about synergy in a region I can't name. I have unlimited vacation, which I'm told is a kind of poetry.",
@@ -248,7 +248,7 @@ var LINES={
   ok:"Sure. I do whatever the last person told me. It's my whole career.", seated:"I can't. The sign is on. I love a sign."
  },
  marisol:{
-  again:"Honey, I told you that already. I only do repeats for first class.", alarm:"You're scaring my passengers, marshal. That's my job.", climbed:"You climbed over my cart. Twenty years up here, and you're the second. The first was also a marshal.", odd:"I saw. Eyes like a seat-back screen with nothing on it. Don't let them near a door, honey.", nohum:"Nothing yet, honey. Ask me again once we're past the islands.",
+  alarm:"You're scaring my passengers, marshal. That's my job.", climbed:"You climbed over my cart. Twenty years up here, and you're the second. The first was also a marshal.", odd:"I saw. Eyes like a seat-back screen with nothing on it. Don't let them near a door, honey.", nohum:"Nothing yet, honey. Ask me again once we're past the islands.",
   self:"Twenty years up here. I once watched a man try to pay for gin with a business card.",
   trip:"We pass over the little islands around minute five. My grandmother said, don't hum back at them. I thought she meant the engines.",
   cart:"The cheese box is fourteen dollars. The feeling you get afterward is complimentary.",
@@ -295,7 +295,7 @@ function newState(){
  FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,held:false,gone:false,stepT:0}});
  return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0,row:24},ch:ch,
   idol:{z:60,where:"bin",holder:null},binOpen:false,revealed:false,grabStep:0,phone:null,call:null,remote:null,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
-  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,gone:null,kaijuAt:null,klaxOff:0,kaijuWarned:false,talk:null,small:{},keep:false,pend:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
+  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,gone:null,kaijuAt:null,klaxOff:0,kaijuWarned:false,talk:null,small:{},said:{},againI:{},keep:false,pend:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
 }
 
 /* ---------- audio ---------- */
@@ -509,7 +509,7 @@ function sayToB(sp,t){
  S.keep=true; hold(BGG[sp]);
  if(/^(hello|hi|hey|excuse me|pardon me|good (morning|evening|afternoon))\b/.test(t)&&!topicB(t,sp)) return converseB(sp);
  var tp=topicB(t,sp);
- if(tp){ pv(tp==="small"?D.cSmallP(SPL[sp]):D.cAskP(SPL[sp],TOPB[tp])); if(bgTooFar(sp)) return me(bgFar(BGBY[BGG[sp]])+" "+M.tooFar,true); know(BGG[sp]); S.talk=sp; conv(BGG[sp]).n++; note("asked",{who:sp,topic:tp}); if(sp==="film"){ if(tp==="idol"||tp==="bag"||tp==="island") learn("shrine"); if(tp==="charm") learn("pendant") } return say([{who:sp,text:tp==="small"?smallLine(sp):(S.revealed&&BGT2[sp]&&BGT2[sp][tp]||BGT[sp][tp])}],true) }
+ if(tp){ pv(tp==="small"?D.cSmallP(SPL[sp]):D.cAskP(SPL[sp],TOPB[tp])); if(bgTooFar(sp)) return me(bgFar(BGBY[BGG[sp]])+" "+M.tooFar,true); know(BGG[sp]); S.talk=sp; conv(BGG[sp]).n++; note("asked",{who:sp,topic:tp}); if(sp==="film"){ if(tp==="idol"||tp==="bag"||tp==="island") learn("shrine"); if(tp==="charm") learn("pendant") } var ans=tp==="small"?smallLine(sp):(S.revealed&&BGT2[sp]&&BGT2[sp][tp]||BGT[sp][tp]); return say([{who:sp,text:tp==="small"?ans:(repeatLine(sp,"ask:"+tp,ans)||ans)}],true) }
  if(PREVIEW){ PVdef=2; return }
  me([M.cv1,M.cv2,M.cv3,M.cv4,M.cv5][cvI++%5],true);
 }
@@ -557,8 +557,33 @@ var SMALLT={
   seen:"A glowing asset just changed hands with zero governance. I'm energized.",gone:"The door's open. That's a significant change in scope. We'll need to re-baseline.",
   again:["Still slammed.","Same. Good slammed."],again2:["Still re-baselining."]}
 };
+/* ---------- asked and answered ----------
+   Ask the same person the same thing twice while nothing important has changed and they don't repeat themselves: they brush it off in a few words.
+   "Changed" means the loop has moved to a new moment (hum, idol seen, door open) or their answer to that question is now a different one. Memory is per loop. */
+var AGAIN={
+ rook:["You asked me that already. I charge double for reruns.","We've covered this, marshal. I don't do reruns.","Asked and answered. My time is still expensive.","Same answer. It hasn't appreciated."],
+ dana:["Asked and answered, marshal. I can forward you the minutes.","Nothing has changed since you last asked. I'd have sent a memo.","We've discussed this. Check your notes.","Same answer. I don't iterate for free."],
+ tiny:["Same answer as before, marshal. I only got the one.","We talked about that, marshal.","Nothing new on that, marshal.","Still the same, marshal. I'd tell you."],
+ perrin:["I said this already. It's fine. Nobody retains anything I say. It's sort of my brand.","Same as before. Sorry. I don't have a second draft.","We covered that. I think. I was there.","Nothing's changed. It rarely does."],
+ marisol:["Honey, I told you that already. I only do repeats for first class.","Same answer, hon.","Nothing's changed since you asked, honey.","We did this one already, marshal."],
+ film:["Um, we literally just talked about that.","I already answered that. It's in my highlights.","Same answer! Nothing's changed.","You asked me that already. Are you okay?"],
+ chase:["Bro, we covered this. Keep up.","Same answer. It's in the podcast.","Already told you, man. Write it down this time.","Nothing's changed. I'm consistent. That's the brand."],
+ alice:["I told you that already. I don't mind. It's still better than coins.","Same answer as before.","Nothing's changed since you asked.","We covered that. I take notes."],
+ maid:["We covered that. It's in the binder.","Same answer. I don't have time for a recap.","Asked and answered. Moving on.","Nothing's changed. I'd have sent an update."],
+ bride:["We talked about that already! So fun!","Same answer! Still true!","You asked me that! I remember!","Nothing's changed! Still the bride!"],
+ hus:["Already told you.","Same answer, son.","Nothing's changed.","We covered that."],
+ wife:["I told you that already, dear.","Same answer, dear.","Nothing's changed since you asked, dear.","We've been over that, dear. I don't mind."],
+ con1:["We covered that. I can send a recap.","Same answer. It's in the deck.","Asked and answered. Let's take it offline.","No change since the last check-in."]
+};
+function moment(){ return S.gone?"gone":S.revealed?"seen":S.humOn?"hum":"pre" }
+/* returns a brush-off if this person already gave this same answer to this same question in the current moment, otherwise records it and returns null */
+function repeatLine(who,key,x){
+ var k=who+"|"+key, st=moment(), r=S.said[k];
+ if(r&&r.st===st&&r.x===x){ var i=S.againI[who]||0; S.againI[who]=i+1; return AGAIN[who][i%AGAIN[who].length] }
+ S.said[k]={st:st,x:x}; return null;
+}
 function smallLine(who){
- var st=S.gone?"gone":S.revealed?"seen":S.humOn?"hum":"pre", T=SMALLT[who], r=S.small[who];
+ var st=moment(), T=SMALLT[who], r=S.small[who];
  if(r&&r.st===st){ var pool=(st==="seen"||st==="gone")?T.again2:T.again; return pool[r.n++%pool.length] }
  S.small[who]={st:st,n:0}; return T[st];
 }
@@ -792,6 +817,7 @@ function allLines(){
  PEOPLE.forEach(function(p){ if(p.line) add("me",p.line,1.15); if(p.lineK) add("me",p.lineK,1.15) });
  Object.keys(OPEN).forEach(function(k){ OPEN[k].forEach(function(x){ add(k,x) }) });
  Object.keys(SMALLT).forEach(function(k){ var T=SMALLT[k]; ["pre","hum","seen","gone"].forEach(function(q){ add(k,T[q]) }); T.again.concat(T.again2).forEach(function(x){ add(k,x) }) });
+ Object.keys(AGAIN).forEach(function(k){ AGAIN[k].forEach(function(x){ add(k,x) }) });
  Object.keys(OPENB).forEach(function(k){ OPENB[k].forEach(function(x){ add(k,x) }); Object.keys(BGT[k]).forEach(function(q){ add(k,BGT[k][q]) }) });
  Object.keys(HL).forEach(function(k){ add("hal",HL[k]) }); HS.forEach(function(x){ add("hal",x) }); Object.keys(NUMB).forEach(function(k){ add(k,NUMB[k]) }); Object.keys(GP).forEach(function(k){ Object.keys(GP[k]).forEach(function(q){ add(k,GP[k][q]) }) });
  Object.keys(BGT2).forEach(function(k){ Object.keys(BGT2[k]).forEach(function(q){ add(k,BGT2[k][q]) }) }); add("film",KZBIN);
@@ -1421,11 +1447,11 @@ function getNum(x){
  if(!x) return pv(M.cNum0),me(M.numWho,true);
  pv(D.cNum(plabel(x)));
  if(AMBC[x]){ if(bgTooFar(x)) return me(bgFar(BGBY[BGG[x]])+" "+M.tooFar,true); if(!NUMB[x]) return me(M.numNo,true);
-  hold(BGG[x]); know(BGG[x]); S.talk=x; S.keep=true; say([{who:x,text:NUMB[x]}],true); note("number",{who:x});
+  hold(BGG[x]); know(BGG[x]); S.talk=x; S.keep=true; say([{who:x,text:repeatLine(x,"num",NUMB[x])||NUMB[x]}],true); note("number",{who:x});
   if(x==="film"&&!contacts.film){ addContact("film"); sfx("msg"); hal("follow",false) } if(x==="alice") addContact("alice"); if(x==="chase"){ if(!contacts.chase){ sfx("msg"); hal("followC",false) } addContact("chase") } return }
  if(!near(x,16)) return tooFar(x);
  var hostUp=x===S.host&&S.phase!=="rise"; talkStart(x); conv(x).n++; note("number",{who:x});
- say([{who:x,text:hostUp?LINES[x].host:LINES[x].num}],true); if(!hostUp&&(x==="dana"||x==="tiny"||x==="perrin")) addContact(x);
+ say([{who:x,text:hostUp?LINES[x].host:(repeatLine(x,"num",LINES[x].num)||LINES[x].num)}],true); if(!hostUp&&(x==="dana"||x==="tiny"||x==="perrin")) addContact(x);
 }
 function remoteDown(x){ var c=S.ch[x]; return c&&(c.gone?M.callGone:(x===S.host&&S.phase!=="rise")?1:0) }
 function textTo(x,t){
@@ -1722,7 +1748,8 @@ function handle4(raw){
  if(SMALL.test(t)){ var sp0=findPeople(t).filter(function(x){ return SPK[x.id] }), one=(who?1:0)+sp0.length===1;
   if(one&&who&&who!==S.talk) return smallTalk(who);
   if(one&&!who&&SPK[sp0[0].id]!==S.talk) return sayToB(SPK[sp0[0].id],t) }
- if(S.talk&&!ACT.test(t)&&!(/^(ask|tell)\b/.test(t)&&who&&who!==S.talk)) return sayTo(S.talk,t);
+ var bgN=!who&&/^(ask|tell)\b/.test(t)&&!/^(ask|tell) (about|him|her|them)\b/.test(t)?findPeople(t).filter(function(x){ return SPK[x.id] })[0]:null; /* "ask Kenzie about the idol" while talking to someone else goes to Kenzie */
+ if(S.talk&&!ACT.test(t)&&!(/^(ask|tell)\b/.test(t)&&who&&who!==S.talk)&&!(bgN&&SPK[bgN.id]!==S.talk)) return sayTo(S.talk,t);
  var MOVE=/\b(move|go|come|follow|sit|stay|stop|walk|switch|get|return|stand|wait here|back to)\b/;
  var starts=pf&&pf.pos<=4;
  if(/\b(help|what can i (do|say)|commands)\b/.test(t)) return pv(M.cHelp),me(M.help,true);
@@ -1842,10 +1869,11 @@ function ask(who,t){
   if(c.freedNew&&L.freed){ pre=L.freed; c.freedNew=false }
   else if(who==="marisol"&&S.climbed&&!c.flags.climbed){ pre=L.climbed; c.flags.climbed=1 }
   else if(S.alarm>=2&&!c.flags.alarm&&L.alarm){ pre=L.alarm; c.flags.alarm=1 }
-  else if(before&&L.again&&x!==L.def) pre=L.again;
  }
+ var rp=(!isHost&&!pre&&x!==L.def)?repeatLine(who,"ask:"+tp,x):null;
  c.n++; c.topics[tp]=before+1; note("asked",{who:who,topic:tp});
  if(who==="tiny"&&tp==="bag") learn("heavy"); if(who==="perrin"&&tp==="bag") learn("nighthum"); if(who==="marisol"&&tp==="trip"&&x===L.trip) learn("islands");
+ if(rp) return say([{who:who,text:rp}],true);
  say((pre?[{who:who,text:pre}]:[]).concat([{who:who,text:x}]),true);
 }
 function tell(who){
@@ -1853,7 +1881,7 @@ function tell(who){
  if(!reach(who,16)) return tooFar(who); talkStart(who);
  if(!facts.notes&&!facts.hum3) return me(M.nothingToTell,true);
  conv(who).told++; conv(who).n++; note("told",{who:who,topic:"hum"});
- say([{who:who,text:who===S.host&&S.phase!=="rise"?LINES[who].host:LINES[who].tellhum}],true);
+ var hu=who===S.host&&S.phase!=="rise"; say([{who:who,text:hu?LINES[who].host:(repeatLine(who,"tell:hum",LINES[who].tellhum)||LINES[who].tellhum)}],true);
 }
 function order(who,t){
  if(!who) return me(M.orderNobody,true);
