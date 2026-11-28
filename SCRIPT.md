@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 3677 clips, 109454 characters.
+Total: 4212 clips, 130425 characters.
 
 ## The Marshal (narrator, player character)
 
-462 fixed sentences, 2767 sentences with a slot (a name, row or direction).
+455 fixed sentences, 3290 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -151,6 +151,14 @@ Total: 3677 clips, 109454 characters.
 - People I don't know by name.
 - People I've ordered around.
 - Out of their seats.
+- I don't think we need to discuss that.
+- I don't think they want to discuss that.
+- That's not a subject for this conversation.
+- I'd rather not get into that with them.
+- Let's keep this to things that matter.
+- I leave it there.
+- I'm not in a conversation.
+- End the conversation.
 - Then what should I do?
 - Alright.
 - What, then?
@@ -240,10 +248,8 @@ Total: 3677 clips, 109454 characters.
 - One lavatory up front, two at the back.
 - Emergency exits over the wing at rows 15 and 16, and a door at each end.
 - People of interest, front to back.
-- First class in rows 1 to 4, a bachelorette party at 6 and 7, four consultants at 10 and 11, an older couple at 14.
-- Row 17, a young man talking and a young woman who can't leave.
-- Row 17, Chase and Alice.
-- Further back, a woman filming herself at 25, a barefoot man at 27, a man at 29, a young woman by the window at 30, and a second flight attendant in the rear galley.
+- First class in rows 1 to 4, a bachelorette party at 6 and 7, four consultants at 10 and 11, Walt and June at 14.
+- Further back, a barefoot man at 27, a man at 29, a young woman by the window at 30, and Gus, the other flight attendant, in the rear galley.
 - Thirty rows.
 - Cockpit forward, exits at 15 and 16 and at both ends.
 - About fifty on board, and half of them are asleep.
@@ -251,7 +257,6 @@ Total: 3677 clips, 109454 characters.
 - A bachelorette party of six at rows six and seven.
 - Four consultants in matching quarter-zips at ten and eleven.
 - A retired couple doing a crossword at fourteen.
-- At seventeen, a kid in a founder hoodie, talking at a woman who has stopped pretending to listen.
 - At seventeen, Chase, still talking, and Alice, still trapped.
 - Then the Halcyon people, the ones worth watching.
 - Toward the back, a woman filming herself at twenty-five, a barefoot man at twenty-seven, a guy at twenty-nine who clapped at takeoff, and a young woman at the window in row thirty.
@@ -328,9 +333,6 @@ Total: 3677 clips, 109454 characters.
 - That's Felix.
 - Bottles clinking.
 - That's Sofia's cart.
-- That's the woman in her thirties.
-- That's the big man.
-- That's the young man with the laptop.
 - Empty seats and one of those thin blue blankets nobody admits to using.
 - Nobody worth a second look.
 - Somebody asleep with their mouth open, dreaming of legroom.
@@ -338,27 +340,19 @@ Total: 3677 clips, 109454 characters.
 - Two pilots behind the cockpit door.
 - Four men in first class, fifties, rows 1 to 4.
 - Three women in first class, around fifty, rows 1 to 4.
-- The maid of honor, a woman in her late twenties, row 6, running the schedule.
 - Tess, the maid of honor, row 6, running the schedule.
-- The bride, a woman in her late twenties, row 7.
 - Megan, the bride, row 7.
 - Four more women in the bachelorette party, late twenties, rows 6 and 7.
 - Two consultants, men in their thirties, rows 10 and 11.
 - Two consultants, women in their thirties, rows 10 and 11.
-- A man around seventy, row 14, with a crossword.
 - Walt, around seventy, row 14, with a crossword.
-- A woman around seventy, row 14, with the almonds.
 - June, around seventy, row 14, with the almonds.
-- A man in his early twenties, row 17, talking.
 - Chase, twenty-two, row 17, talking.
-- A woman in her early twenties, row 17, holding the safety card.
 - Alice, early twenties, row 17, holding the safety card.
-- A woman in her twenties, row 25, filming herself on her phone.
 - Kenzie, twenties, row 25, filming herself on her phone.
 - A barefoot man in his thirties, row 27.
 - A man in his forties, row 29, the one who clapped at takeoff.
 - A young woman, about nineteen, row 30, holding a pendant.
-- The other flight attendant, a man in his fifties, on the jump seat in the rear galley.
 - Gus, the other flight attendant, on the jump seat in the rear galley.
 - And about twenty more asleep under blankets, men and women, all through economy.
 - First class, rows one to four.
@@ -414,7 +408,6 @@ Total: 3677 clips, 109454 characters.
 - I ask Chase to put his seat up.
 - Alice looks at me like I'm the last lifeboat.
 - Chase, twenty-two, explaining crypto to Alice, who did not ask at row 17.
-- A young man explaining crypto to a woman who did not ask at row 17.
 - That's over at row 17.
 - Row twenty-five.
 - A woman filming a day in my life video in which nothing has happened for four hours.
@@ -603,102 +596,6 @@ Total: 3677 clips, 109454 characters.
 - Felix is seated at row 29.
 - Felix is seated at row 30.
 - Felix is seated at the rear galley, by the exit.
-- The woman in her thirties is seated at the front galley, by the cockpit door.
-- The woman in her thirties is seated at row 1.
-- The woman in her thirties is seated at row 2.
-- The woman in her thirties is seated at row 3.
-- The woman in her thirties is seated at row 4.
-- The woman in her thirties is seated at row 5.
-- The woman in her thirties is seated at row 6.
-- The woman in her thirties is seated at row 7.
-- The woman in her thirties is seated at row 8.
-- The woman in her thirties is seated at row 9.
-- The woman in her thirties is seated at row 10.
-- The woman in her thirties is seated at row 11.
-- The woman in her thirties is seated at row 12.
-- The woman in her thirties is seated at row 13.
-- The woman in her thirties is seated at row 14.
-- The woman in her thirties is seated at row 15.
-- The woman in her thirties is seated at row 16.
-- The woman in her thirties is seated at row 17.
-- The woman in her thirties is seated at row 18.
-- The woman in her thirties is seated at row 19.
-- The woman in her thirties is seated at row 20.
-- The woman in her thirties is seated at row 21.
-- The woman in her thirties is seated at row 22.
-- The woman in her thirties is seated at row 23.
-- The woman in her thirties is seated at row 24.
-- The woman in her thirties is seated at row 25.
-- The woman in her thirties is seated at row 26.
-- The woman in her thirties is seated at row 27.
-- The woman in her thirties is seated at row 28.
-- The woman in her thirties is seated at row 29.
-- The woman in her thirties is seated at row 30.
-- The woman in her thirties is seated at the rear galley, by the exit.
-- The big man is seated at the front galley, by the cockpit door.
-- The big man is seated at row 1.
-- The big man is seated at row 2.
-- The big man is seated at row 3.
-- The big man is seated at row 4.
-- The big man is seated at row 5.
-- The big man is seated at row 6.
-- The big man is seated at row 7.
-- The big man is seated at row 8.
-- The big man is seated at row 9.
-- The big man is seated at row 10.
-- The big man is seated at row 11.
-- The big man is seated at row 12.
-- The big man is seated at row 13.
-- The big man is seated at row 14.
-- The big man is seated at row 15.
-- The big man is seated at row 16.
-- The big man is seated at row 17.
-- The big man is seated at row 18.
-- The big man is seated at row 19.
-- The big man is seated at row 20.
-- The big man is seated at row 21.
-- The big man is seated at row 22.
-- The big man is seated at row 23.
-- The big man is seated at row 24.
-- The big man is seated at row 25.
-- The big man is seated at row 26.
-- The big man is seated at row 27.
-- The big man is seated at row 28.
-- The big man is seated at row 29.
-- The big man is seated at row 30.
-- The big man is seated at the rear galley, by the exit.
-- The young man with the laptop is seated at the front galley, by the cockpit door.
-- The young man with the laptop is seated at row 1.
-- The young man with the laptop is seated at row 2.
-- The young man with the laptop is seated at row 3.
-- The young man with the laptop is seated at row 4.
-- The young man with the laptop is seated at row 5.
-- The young man with the laptop is seated at row 6.
-- The young man with the laptop is seated at row 7.
-- The young man with the laptop is seated at row 8.
-- The young man with the laptop is seated at row 9.
-- The young man with the laptop is seated at row 10.
-- The young man with the laptop is seated at row 11.
-- The young man with the laptop is seated at row 12.
-- The young man with the laptop is seated at row 13.
-- The young man with the laptop is seated at row 14.
-- The young man with the laptop is seated at row 15.
-- The young man with the laptop is seated at row 16.
-- The young man with the laptop is seated at row 17.
-- The young man with the laptop is seated at row 18.
-- The young man with the laptop is seated at row 19.
-- The young man with the laptop is seated at row 20.
-- The young man with the laptop is seated at row 21.
-- The young man with the laptop is seated at row 22.
-- The young man with the laptop is seated at row 23.
-- The young man with the laptop is seated at row 24.
-- The young man with the laptop is seated at row 25.
-- The young man with the laptop is seated at row 26.
-- The young man with the laptop is seated at row 27.
-- The young man with the laptop is seated at row 28.
-- The young man with the laptop is seated at row 29.
-- The young man with the laptop is seated at row 30.
-- The young man with the laptop is seated at the rear galley, by the exit.
 - Rook is cuffed to a seat at the front galley, by the cockpit door.
 - Rook is cuffed to a seat at row 1.
 - Rook is cuffed to a seat at row 2.
@@ -827,102 +724,6 @@ Total: 3677 clips, 109454 characters.
 - Felix is cuffed to a seat at row 29.
 - Felix is cuffed to a seat at row 30.
 - Felix is cuffed to a seat at the rear galley, by the exit.
-- The woman in her thirties is cuffed to a seat at the front galley, by the cockpit door.
-- The woman in her thirties is cuffed to a seat at row 1.
-- The woman in her thirties is cuffed to a seat at row 2.
-- The woman in her thirties is cuffed to a seat at row 3.
-- The woman in her thirties is cuffed to a seat at row 4.
-- The woman in her thirties is cuffed to a seat at row 5.
-- The woman in her thirties is cuffed to a seat at row 6.
-- The woman in her thirties is cuffed to a seat at row 7.
-- The woman in her thirties is cuffed to a seat at row 8.
-- The woman in her thirties is cuffed to a seat at row 9.
-- The woman in her thirties is cuffed to a seat at row 10.
-- The woman in her thirties is cuffed to a seat at row 11.
-- The woman in her thirties is cuffed to a seat at row 12.
-- The woman in her thirties is cuffed to a seat at row 13.
-- The woman in her thirties is cuffed to a seat at row 14.
-- The woman in her thirties is cuffed to a seat at row 15.
-- The woman in her thirties is cuffed to a seat at row 16.
-- The woman in her thirties is cuffed to a seat at row 17.
-- The woman in her thirties is cuffed to a seat at row 18.
-- The woman in her thirties is cuffed to a seat at row 19.
-- The woman in her thirties is cuffed to a seat at row 20.
-- The woman in her thirties is cuffed to a seat at row 21.
-- The woman in her thirties is cuffed to a seat at row 22.
-- The woman in her thirties is cuffed to a seat at row 23.
-- The woman in her thirties is cuffed to a seat at row 24.
-- The woman in her thirties is cuffed to a seat at row 25.
-- The woman in her thirties is cuffed to a seat at row 26.
-- The woman in her thirties is cuffed to a seat at row 27.
-- The woman in her thirties is cuffed to a seat at row 28.
-- The woman in her thirties is cuffed to a seat at row 29.
-- The woman in her thirties is cuffed to a seat at row 30.
-- The woman in her thirties is cuffed to a seat at the rear galley, by the exit.
-- The big man is cuffed to a seat at the front galley, by the cockpit door.
-- The big man is cuffed to a seat at row 1.
-- The big man is cuffed to a seat at row 2.
-- The big man is cuffed to a seat at row 3.
-- The big man is cuffed to a seat at row 4.
-- The big man is cuffed to a seat at row 5.
-- The big man is cuffed to a seat at row 6.
-- The big man is cuffed to a seat at row 7.
-- The big man is cuffed to a seat at row 8.
-- The big man is cuffed to a seat at row 9.
-- The big man is cuffed to a seat at row 10.
-- The big man is cuffed to a seat at row 11.
-- The big man is cuffed to a seat at row 12.
-- The big man is cuffed to a seat at row 13.
-- The big man is cuffed to a seat at row 14.
-- The big man is cuffed to a seat at row 15.
-- The big man is cuffed to a seat at row 16.
-- The big man is cuffed to a seat at row 17.
-- The big man is cuffed to a seat at row 18.
-- The big man is cuffed to a seat at row 19.
-- The big man is cuffed to a seat at row 20.
-- The big man is cuffed to a seat at row 21.
-- The big man is cuffed to a seat at row 22.
-- The big man is cuffed to a seat at row 23.
-- The big man is cuffed to a seat at row 24.
-- The big man is cuffed to a seat at row 25.
-- The big man is cuffed to a seat at row 26.
-- The big man is cuffed to a seat at row 27.
-- The big man is cuffed to a seat at row 28.
-- The big man is cuffed to a seat at row 29.
-- The big man is cuffed to a seat at row 30.
-- The big man is cuffed to a seat at the rear galley, by the exit.
-- The young man with the laptop is cuffed to a seat at the front galley, by the cockpit door.
-- The young man with the laptop is cuffed to a seat at row 1.
-- The young man with the laptop is cuffed to a seat at row 2.
-- The young man with the laptop is cuffed to a seat at row 3.
-- The young man with the laptop is cuffed to a seat at row 4.
-- The young man with the laptop is cuffed to a seat at row 5.
-- The young man with the laptop is cuffed to a seat at row 6.
-- The young man with the laptop is cuffed to a seat at row 7.
-- The young man with the laptop is cuffed to a seat at row 8.
-- The young man with the laptop is cuffed to a seat at row 9.
-- The young man with the laptop is cuffed to a seat at row 10.
-- The young man with the laptop is cuffed to a seat at row 11.
-- The young man with the laptop is cuffed to a seat at row 12.
-- The young man with the laptop is cuffed to a seat at row 13.
-- The young man with the laptop is cuffed to a seat at row 14.
-- The young man with the laptop is cuffed to a seat at row 15.
-- The young man with the laptop is cuffed to a seat at row 16.
-- The young man with the laptop is cuffed to a seat at row 17.
-- The young man with the laptop is cuffed to a seat at row 18.
-- The young man with the laptop is cuffed to a seat at row 19.
-- The young man with the laptop is cuffed to a seat at row 20.
-- The young man with the laptop is cuffed to a seat at row 21.
-- The young man with the laptop is cuffed to a seat at row 22.
-- The young man with the laptop is cuffed to a seat at row 23.
-- The young man with the laptop is cuffed to a seat at row 24.
-- The young man with the laptop is cuffed to a seat at row 25.
-- The young man with the laptop is cuffed to a seat at row 26.
-- The young man with the laptop is cuffed to a seat at row 27.
-- The young man with the laptop is cuffed to a seat at row 28.
-- The young man with the laptop is cuffed to a seat at row 29.
-- The young man with the laptop is cuffed to a seat at row 30.
-- The young man with the laptop is cuffed to a seat at the rear galley, by the exit.
 - Rook is on his feet at the front galley, by the cockpit door.
 - Rook is on his feet at row 1.
 - Rook is on his feet at row 2.
@@ -1051,116 +852,14 @@ Total: 3677 clips, 109454 characters.
 - Felix is on his feet at row 29.
 - Felix is on his feet at row 30.
 - Felix is on his feet at the rear galley, by the exit.
-- The woman in her thirties is on her feet at the front galley, by the cockpit door.
-- The woman in her thirties is on her feet at row 1.
-- The woman in her thirties is on her feet at row 2.
-- The woman in her thirties is on her feet at row 3.
-- The woman in her thirties is on her feet at row 4.
-- The woman in her thirties is on her feet at row 5.
-- The woman in her thirties is on her feet at row 6.
-- The woman in her thirties is on her feet at row 7.
-- The woman in her thirties is on her feet at row 8.
-- The woman in her thirties is on her feet at row 9.
-- The woman in her thirties is on her feet at row 10.
-- The woman in her thirties is on her feet at row 11.
-- The woman in her thirties is on her feet at row 12.
-- The woman in her thirties is on her feet at row 13.
-- The woman in her thirties is on her feet at row 14.
-- The woman in her thirties is on her feet at row 15.
-- The woman in her thirties is on her feet at row 16.
-- The woman in her thirties is on her feet at row 17.
-- The woman in her thirties is on her feet at row 18.
-- The woman in her thirties is on her feet at row 19.
-- The woman in her thirties is on her feet at row 20.
-- The woman in her thirties is on her feet at row 21.
-- The woman in her thirties is on her feet at row 22.
-- The woman in her thirties is on her feet at row 23.
-- The woman in her thirties is on her feet at row 24.
-- The woman in her thirties is on her feet at row 25.
-- The woman in her thirties is on her feet at row 26.
-- The woman in her thirties is on her feet at row 27.
-- The woman in her thirties is on her feet at row 28.
-- The woman in her thirties is on her feet at row 29.
-- The woman in her thirties is on her feet at row 30.
-- The woman in her thirties is on her feet at the rear galley, by the exit.
-- The big man is on his feet at the front galley, by the cockpit door.
-- The big man is on his feet at row 1.
-- The big man is on his feet at row 2.
-- The big man is on his feet at row 3.
-- The big man is on his feet at row 4.
-- The big man is on his feet at row 5.
-- The big man is on his feet at row 6.
-- The big man is on his feet at row 7.
-- The big man is on his feet at row 8.
-- The big man is on his feet at row 9.
-- The big man is on his feet at row 10.
-- The big man is on his feet at row 11.
-- The big man is on his feet at row 12.
-- The big man is on his feet at row 13.
-- The big man is on his feet at row 14.
-- The big man is on his feet at row 15.
-- The big man is on his feet at row 16.
-- The big man is on his feet at row 17.
-- The big man is on his feet at row 18.
-- The big man is on his feet at row 19.
-- The big man is on his feet at row 20.
-- The big man is on his feet at row 21.
-- The big man is on his feet at row 22.
-- The big man is on his feet at row 23.
-- The big man is on his feet at row 24.
-- The big man is on his feet at row 25.
-- The big man is on his feet at row 26.
-- The big man is on his feet at row 27.
-- The big man is on his feet at row 28.
-- The big man is on his feet at row 29.
-- The big man is on his feet at row 30.
-- The big man is on his feet at the rear galley, by the exit.
-- The young man with the laptop is on his feet at the front galley, by the cockpit door.
-- The young man with the laptop is on his feet at row 1.
-- The young man with the laptop is on his feet at row 2.
-- The young man with the laptop is on his feet at row 3.
-- The young man with the laptop is on his feet at row 4.
-- The young man with the laptop is on his feet at row 5.
-- The young man with the laptop is on his feet at row 6.
-- The young man with the laptop is on his feet at row 7.
-- The young man with the laptop is on his feet at row 8.
-- The young man with the laptop is on his feet at row 9.
-- The young man with the laptop is on his feet at row 10.
-- The young man with the laptop is on his feet at row 11.
-- The young man with the laptop is on his feet at row 12.
-- The young man with the laptop is on his feet at row 13.
-- The young man with the laptop is on his feet at row 14.
-- The young man with the laptop is on his feet at row 15.
-- The young man with the laptop is on his feet at row 16.
-- The young man with the laptop is on his feet at row 17.
-- The young man with the laptop is on his feet at row 18.
-- The young man with the laptop is on his feet at row 19.
-- The young man with the laptop is on his feet at row 20.
-- The young man with the laptop is on his feet at row 21.
-- The young man with the laptop is on his feet at row 22.
-- The young man with the laptop is on his feet at row 23.
-- The young man with the laptop is on his feet at row 24.
-- The young man with the laptop is on his feet at row 25.
-- The young man with the laptop is on his feet at row 26.
-- The young man with the laptop is on his feet at row 27.
-- The young man with the laptop is on his feet at row 28.
-- The young man with the laptop is on his feet at row 29.
-- The young man with the laptop is on his feet at row 30.
-- The young man with the laptop is on his feet at the rear galley, by the exit.
 - Rook is following me.
 - Dana is following me.
 - Tiny is following me.
 - Felix is following me.
-- The woman in her thirties is following me.
-- The big man is following me.
-- The young man with the laptop is following me.
 - Rook is walking up the aisle.
 - Dana is walking up the aisle.
 - Tiny is walking up the aisle.
 - Felix is walking up the aisle.
-- The woman in her thirties is walking up the aisle.
-- The big man is walking up the aisle.
-- The young man with the laptop is walking up the aisle.
 - Sofia has the drinks cart at row 1.
 - Sofia has the drinks cart at row 2.
 - Sofia has the drinks cart at row 3.
@@ -1524,156 +1223,78 @@ Total: 3677 clips, 109454 characters.
 - Dana is right here.
 - Tiny is right here.
 - Felix is right here.
-- The woman in her thirties is right here.
-- The big man is right here.
-- The young man with the laptop is right here.
 - Rook is right here, cuffed.
 - Dana is right here, cuffed.
 - Tiny is right here, cuffed.
 - Felix is right here, cuffed.
-- The woman in her thirties is right here, cuffed.
-- The big man is right here, cuffed.
-- The young man with the laptop is right here, cuffed.
 - Rook doesn't even slow down.
 - Dana doesn't even slow down.
 - Tiny doesn't even slow down.
 - Felix doesn't even slow down.
-- The woman in her thirties doesn't even slow down.
-- The big man doesn't even slow down.
-- The young man with the laptop doesn't even slow down.
 - Order Rook to do what?
 - Order Dana to do what?
 - Order Tiny to do what?
 - Order Felix to do what?
-- Order the woman in her thirties to do what?
-- Order the big man to do what?
-- Order the young man with the laptop to do what?
 - Rook is cuffed to a seat.
 - Dana is cuffed to a seat.
 - Tiny is cuffed to a seat.
 - Felix is cuffed to a seat.
-- The woman in her thirties is cuffed to a seat.
-- The big man is cuffed to a seat.
-- The young man with the laptop is cuffed to a seat.
 - Rook isn't cuffed.
 - Dana isn't cuffed.
 - Tiny isn't cuffed.
 - Felix isn't cuffed.
-- The woman in her thirties isn't cuffed.
-- The big man isn't cuffed.
-- The young man with the laptop isn't cuffed.
 - I unlock Rook.
 - I unlock Dana.
 - I unlock Tiny.
 - I unlock Felix.
-- I unlock the woman in her thirties.
-- I unlock the big man.
-- I unlock the young man with the laptop.
 - Rook is already cuffed.
 - Dana is already cuffed.
 - Tiny is already cuffed.
 - Felix is already cuffed.
-- The woman in her thirties is already cuffed.
-- The big man is already cuffed.
-- The young man with the laptop is already cuffed.
 - Rook is now part of the furniture.
 - Dana is now part of the furniture.
 - Tiny is now part of the furniture.
 - Felix is now part of the furniture.
-- The woman in her thirties is now part of the furniture.
-- The big man is now part of the furniture.
-- The young man with the laptop is now part of the furniture.
 - It's in Rook's hands.
 - It's in Dana's hands.
 - It's in Tiny's hands.
 - It's in Felix's hands.
-- It's in the woman in her thirties's hands.
-- It's in the big man's hands.
-- It's in the young man with the laptop's hands.
 - Rook is pulling a bag down like it's any other Tuesday.
 - Dana is pulling a bag down like it's any other Tuesday.
 - Tiny is pulling a bag down like it's any other Tuesday.
 - Felix is pulling a bag down like it's any other Tuesday.
-- The woman in her thirties is pulling a bag down like it's any other Tuesday.
-- The big man is pulling a bag down like it's any other Tuesday.
-- The young man with the laptop is pulling a bag down like it's any other Tuesday.
 - Rook reaches the cart, stops, and turns around without a word.
 - Dana reaches the cart, stops, and turns around without a word.
 - Tiny reaches the cart, stops, and turns around without a word.
 - Felix reaches the cart, stops, and turns around without a word.
-- The woman in her thirties reaches the cart, stops, and turns around without a word.
-- The big man reaches the cart, stops, and turns around without a word.
-- The young man with the laptop reaches the cart, stops, and turns around without a word.
 - Rook steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - Dana steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - Tiny steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - Felix steps out of an airplane holding a carry-on, and for once nobody charges a fee.
-- The woman in her thirties steps out of an airplane holding a carry-on, and for once nobody charges a fee.
-- The big man steps out of an airplane holding a carry-on, and for once nobody charges a fee.
-- The young man with the laptop steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - Rook walks into the cockpit like there's a meeting in there.
 - Dana walks into the cockpit like there's a meeting in there.
 - Tiny walks into the cockpit like there's a meeting in there.
 - Felix walks into the cockpit like there's a meeting in there.
-- The woman in her thirties walks into the cockpit like there's a meeting in there.
-- The big man walks into the cockpit like there's a meeting in there.
-- The young man with the laptop walks into the cockpit like there's a meeting in there.
 - And under Rook's breath, five notes, over and over, like a jingle for something you can't buy.
 - And under Dana's breath, five notes, over and over, like a jingle for something you can't buy.
 - And under Tiny's breath, five notes, over and over, like a jingle for something you can't buy.
 - And under Felix's breath, five notes, over and over, like a jingle for something you can't buy.
-- And under the woman in her thirties's breath, five notes, over and over, like a jingle for something you can't buy.
-- And under the big man's breath, five notes, over and over, like a jingle for something you can't buy.
-- And under the young man with the laptop's breath, five notes, over and over, like a jingle for something you can't buy.
 - Rook is cuffed to a seat, and now Rook wants the same bag.
 - Rook is cuffed to a seat, and now Dana wants the same bag.
 - Rook is cuffed to a seat, and now Tiny wants the same bag.
 - Rook is cuffed to a seat, and now Felix wants the same bag.
-- Rook is cuffed to a seat, and now the woman in her thirties wants the same bag.
-- Rook is cuffed to a seat, and now the big man wants the same bag.
-- Rook is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - Dana is cuffed to a seat, and now Rook wants the same bag.
 - Dana is cuffed to a seat, and now Dana wants the same bag.
 - Dana is cuffed to a seat, and now Tiny wants the same bag.
 - Dana is cuffed to a seat, and now Felix wants the same bag.
-- Dana is cuffed to a seat, and now the woman in her thirties wants the same bag.
-- Dana is cuffed to a seat, and now the big man wants the same bag.
-- Dana is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - Tiny is cuffed to a seat, and now Rook wants the same bag.
 - Tiny is cuffed to a seat, and now Dana wants the same bag.
 - Tiny is cuffed to a seat, and now Tiny wants the same bag.
 - Tiny is cuffed to a seat, and now Felix wants the same bag.
-- Tiny is cuffed to a seat, and now the woman in her thirties wants the same bag.
-- Tiny is cuffed to a seat, and now the big man wants the same bag.
-- Tiny is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - Felix is cuffed to a seat, and now Rook wants the same bag.
 - Felix is cuffed to a seat, and now Dana wants the same bag.
 - Felix is cuffed to a seat, and now Tiny wants the same bag.
 - Felix is cuffed to a seat, and now Felix wants the same bag.
-- Felix is cuffed to a seat, and now the woman in her thirties wants the same bag.
-- Felix is cuffed to a seat, and now the big man wants the same bag.
-- Felix is cuffed to a seat, and now the young man with the laptop wants the same bag.
-- The woman in her thirties is cuffed to a seat, and now Rook wants the same bag.
-- The woman in her thirties is cuffed to a seat, and now Dana wants the same bag.
-- The woman in her thirties is cuffed to a seat, and now Tiny wants the same bag.
-- The woman in her thirties is cuffed to a seat, and now Felix wants the same bag.
-- The woman in her thirties is cuffed to a seat, and now the woman in her thirties wants the same bag.
-- The woman in her thirties is cuffed to a seat, and now the big man wants the same bag.
-- The woman in her thirties is cuffed to a seat, and now the young man with the laptop wants the same bag.
-- The big man is cuffed to a seat, and now Rook wants the same bag.
-- The big man is cuffed to a seat, and now Dana wants the same bag.
-- The big man is cuffed to a seat, and now Tiny wants the same bag.
-- The big man is cuffed to a seat, and now Felix wants the same bag.
-- The big man is cuffed to a seat, and now the woman in her thirties wants the same bag.
-- The big man is cuffed to a seat, and now the big man wants the same bag.
-- The big man is cuffed to a seat, and now the young man with the laptop wants the same bag.
-- The young man with the laptop is cuffed to a seat, and now Rook wants the same bag.
-- The young man with the laptop is cuffed to a seat, and now Dana wants the same bag.
-- The young man with the laptop is cuffed to a seat, and now Tiny wants the same bag.
-- The young man with the laptop is cuffed to a seat, and now Felix wants the same bag.
-- The young man with the laptop is cuffed to a seat, and now the woman in her thirties wants the same bag.
-- The young man with the laptop is cuffed to a seat, and now the big man wants the same bag.
-- The young man with the laptop is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - One.
 - Two.
 - Three.
@@ -1798,65 +1419,41 @@ Total: 3677 clips, 109454 characters.
 - Walk over to Dana.
 - Walk over to Tiny.
 - Walk over to Felix.
-- Walk over to the woman in her thirties.
-- Walk over to the big man.
-- Walk over to the young man with the laptop.
 - Walk over to Sofia.
 - Cuff Rook.
 - Cuff Dana.
 - Cuff Tiny.
 - Cuff Felix.
-- Cuff the woman in her thirties.
-- Cuff the big man.
-- Cuff the young man with the laptop.
 - Cuff Sofia.
 - Take the cuffs off Rook.
 - Take the cuffs off Dana.
 - Take the cuffs off Tiny.
 - Take the cuffs off Felix.
-- Take the cuffs off the woman in her thirties.
-- Take the cuffs off the big man.
-- Take the cuffs off the young man with the laptop.
 - Take the cuffs off Sofia.
 - Grab Rook.
 - Grab Dana.
 - Grab Tiny.
 - Grab Felix.
-- Grab the woman in her thirties.
-- Grab the big man.
-- Grab the young man with the laptop.
 - Grab Sofia.
 - Let go of Rook.
 - Let go of Dana.
 - Let go of Tiny.
 - Let go of Felix.
-- Let go of the woman in her thirties.
-- Let go of the big man.
-- Let go of the young man with the laptop.
 - Let go of Sofia.
 - Sit Rook down.
 - Sit Dana down.
 - Sit Tiny down.
 - Sit Felix down.
-- Sit the woman in her thirties down.
-- Sit the big man down.
-- Sit the young man with the laptop down.
 - Sit Sofia down.
 - Look at Rook.
 - Look at Dana.
 - Look at Tiny.
 - Look at Felix.
-- Look at the woman in her thirties.
-- Look at the big man.
-- Look at the young man with the laptop.
 - Look at Sofia.
 - Find Rook.
 - Find Dana.
 - Find Tiny.
 - Find Felix.
-- Find the woman in her thirties.
-- Find the big man.
-- Find the young man with the laptop.
 - Find Sofia.
 - Find that passenger.
 - Find Chase.
@@ -1887,9 +1484,6 @@ Total: 3677 clips, 109454 characters.
 - Rook.
 - Dana.
 - Tiny.
-- The woman in her thirties.
-- The big man.
-- The young man with the laptop.
 - Sofia.
 - That passenger.
 - The young man in row 17.
@@ -1924,9 +1518,6 @@ Total: 3677 clips, 109454 characters.
 - Ask Rook about Dana.
 - Ask Rook about Tiny.
 - Ask Rook about Felix.
-- Ask Rook about the woman in her thirties.
-- Ask Rook about the big man.
-- Ask Rook about the young man with the laptop.
 - Ask Rook about Sofia.
 - Ask Dana about the bag.
 - Ask Dana about the humming.
@@ -1938,9 +1529,6 @@ Total: 3677 clips, 109454 characters.
 - Ask Dana about Dana.
 - Ask Dana about Tiny.
 - Ask Dana about Felix.
-- Ask Dana about the woman in her thirties.
-- Ask Dana about the big man.
-- Ask Dana about the young man with the laptop.
 - Ask Dana about Sofia.
 - Ask Tiny about the bag.
 - Ask Tiny about the humming.
@@ -1952,9 +1540,6 @@ Total: 3677 clips, 109454 characters.
 - Ask Tiny about Dana.
 - Ask Tiny about Tiny.
 - Ask Tiny about Felix.
-- Ask Tiny about the woman in her thirties.
-- Ask Tiny about the big man.
-- Ask Tiny about the young man with the laptop.
 - Ask Tiny about Sofia.
 - Ask Felix about the bag.
 - Ask Felix about the humming.
@@ -1966,52 +1551,7 @@ Total: 3677 clips, 109454 characters.
 - Ask Felix about Dana.
 - Ask Felix about Tiny.
 - Ask Felix about Felix.
-- Ask Felix about the woman in her thirties.
-- Ask Felix about the big man.
-- Ask Felix about the young man with the laptop.
 - Ask Felix about Sofia.
-- Ask the woman in her thirties about the bag.
-- Ask the woman in her thirties about the humming.
-- Ask the woman in her thirties about the book.
-- Ask the woman in her thirties about the cart.
-- Ask the woman in her thirties about themselves.
-- Ask the woman in her thirties about the trip.
-- Ask the woman in her thirties about Rook.
-- Ask the woman in her thirties about Dana.
-- Ask the woman in her thirties about Tiny.
-- Ask the woman in her thirties about Felix.
-- Ask the woman in her thirties about the woman in her thirties.
-- Ask the woman in her thirties about the big man.
-- Ask the woman in her thirties about the young man with the laptop.
-- Ask the woman in her thirties about Sofia.
-- Ask the big man about the bag.
-- Ask the big man about the humming.
-- Ask the big man about the book.
-- Ask the big man about the cart.
-- Ask the big man about themselves.
-- Ask the big man about the trip.
-- Ask the big man about Rook.
-- Ask the big man about Dana.
-- Ask the big man about Tiny.
-- Ask the big man about Felix.
-- Ask the big man about the woman in her thirties.
-- Ask the big man about the big man.
-- Ask the big man about the young man with the laptop.
-- Ask the big man about Sofia.
-- Ask the young man with the laptop about the bag.
-- Ask the young man with the laptop about the humming.
-- Ask the young man with the laptop about the book.
-- Ask the young man with the laptop about the cart.
-- Ask the young man with the laptop about themselves.
-- Ask the young man with the laptop about the trip.
-- Ask the young man with the laptop about Rook.
-- Ask the young man with the laptop about Dana.
-- Ask the young man with the laptop about Tiny.
-- Ask the young man with the laptop about Felix.
-- Ask the young man with the laptop about the woman in her thirties.
-- Ask the young man with the laptop about the big man.
-- Ask the young man with the laptop about the young man with the laptop.
-- Ask the young man with the laptop about Sofia.
 - Ask Sofia about the bag.
 - Ask Sofia about the humming.
 - Ask Sofia about the book.
@@ -2022,49 +1562,31 @@ Total: 3677 clips, 109454 characters.
 - Ask Sofia about Dana.
 - Ask Sofia about Tiny.
 - Ask Sofia about Felix.
-- Ask Sofia about the woman in her thirties.
-- Ask Sofia about the big man.
-- Ask Sofia about the young man with the laptop.
 - Ask Sofia about Sofia.
 - Talk to Rook.
 - Talk to Dana.
 - Talk to Tiny.
 - Talk to Felix.
-- Talk to the woman in her thirties.
-- Talk to the big man.
-- Talk to the young man with the laptop.
 - Talk to Sofia.
 - Tell Rook about the humming.
 - Tell Dana about the humming.
 - Tell Tiny about the humming.
 - Tell Felix about the humming.
-- Tell the woman in her thirties about the humming.
-- Tell the big man about the humming.
-- Tell the young man with the laptop about the humming.
 - Tell Sofia about the humming.
 - Order Rook to follow me.
 - Order Dana to follow me.
 - Order Tiny to follow me.
 - Order Felix to follow me.
-- Order the woman in her thirties to follow me.
-- Order the big man to follow me.
-- Order the young man with the laptop to follow me.
 - Order Sofia to follow me.
 - Order Rook to stay put.
 - Order Dana to stay put.
 - Order Tiny to stay put.
 - Order Felix to stay put.
-- Order the woman in her thirties to stay put.
-- Order the big man to stay put.
-- Order the young man with the laptop to stay put.
 - Order Sofia to stay put.
 - Give Rook an order.
 - Give Dana an order.
 - Give Tiny an order.
 - Give Felix an order.
-- Give the woman in her thirties an order.
-- Give the big man an order.
-- Give the young man with the laptop an order.
 - Give Sofia an order.
 - Order Rook to row 1.
 - Order Rook to row 2.
@@ -2186,96 +1708,6 @@ Total: 3677 clips, 109454 characters.
 - Order Felix to row 28.
 - Order Felix to row 29.
 - Order Felix to row 30.
-- Order the woman in her thirties to row 1.
-- Order the woman in her thirties to row 2.
-- Order the woman in her thirties to row 3.
-- Order the woman in her thirties to row 4.
-- Order the woman in her thirties to row 5.
-- Order the woman in her thirties to row 6.
-- Order the woman in her thirties to row 7.
-- Order the woman in her thirties to row 8.
-- Order the woman in her thirties to row 9.
-- Order the woman in her thirties to row 10.
-- Order the woman in her thirties to row 11.
-- Order the woman in her thirties to row 12.
-- Order the woman in her thirties to row 13.
-- Order the woman in her thirties to row 14.
-- Order the woman in her thirties to row 15.
-- Order the woman in her thirties to row 16.
-- Order the woman in her thirties to row 17.
-- Order the woman in her thirties to row 18.
-- Order the woman in her thirties to row 19.
-- Order the woman in her thirties to row 20.
-- Order the woman in her thirties to row 21.
-- Order the woman in her thirties to row 22.
-- Order the woman in her thirties to row 23.
-- Order the woman in her thirties to row 24.
-- Order the woman in her thirties to row 25.
-- Order the woman in her thirties to row 26.
-- Order the woman in her thirties to row 27.
-- Order the woman in her thirties to row 28.
-- Order the woman in her thirties to row 29.
-- Order the woman in her thirties to row 30.
-- Order the big man to row 1.
-- Order the big man to row 2.
-- Order the big man to row 3.
-- Order the big man to row 4.
-- Order the big man to row 5.
-- Order the big man to row 6.
-- Order the big man to row 7.
-- Order the big man to row 8.
-- Order the big man to row 9.
-- Order the big man to row 10.
-- Order the big man to row 11.
-- Order the big man to row 12.
-- Order the big man to row 13.
-- Order the big man to row 14.
-- Order the big man to row 15.
-- Order the big man to row 16.
-- Order the big man to row 17.
-- Order the big man to row 18.
-- Order the big man to row 19.
-- Order the big man to row 20.
-- Order the big man to row 21.
-- Order the big man to row 22.
-- Order the big man to row 23.
-- Order the big man to row 24.
-- Order the big man to row 25.
-- Order the big man to row 26.
-- Order the big man to row 27.
-- Order the big man to row 28.
-- Order the big man to row 29.
-- Order the big man to row 30.
-- Order the young man with the laptop to row 1.
-- Order the young man with the laptop to row 2.
-- Order the young man with the laptop to row 3.
-- Order the young man with the laptop to row 4.
-- Order the young man with the laptop to row 5.
-- Order the young man with the laptop to row 6.
-- Order the young man with the laptop to row 7.
-- Order the young man with the laptop to row 8.
-- Order the young man with the laptop to row 9.
-- Order the young man with the laptop to row 10.
-- Order the young man with the laptop to row 11.
-- Order the young man with the laptop to row 12.
-- Order the young man with the laptop to row 13.
-- Order the young man with the laptop to row 14.
-- Order the young man with the laptop to row 15.
-- Order the young man with the laptop to row 16.
-- Order the young man with the laptop to row 17.
-- Order the young man with the laptop to row 18.
-- Order the young man with the laptop to row 19.
-- Order the young man with the laptop to row 20.
-- Order the young man with the laptop to row 21.
-- Order the young man with the laptop to row 22.
-- Order the young man with the laptop to row 23.
-- Order the young man with the laptop to row 24.
-- Order the young man with the laptop to row 25.
-- Order the young man with the laptop to row 26.
-- Order the young man with the laptop to row 27.
-- Order the young man with the laptop to row 28.
-- Order the young man with the laptop to row 29.
-- Order the young man with the laptop to row 30.
 - Order Sofia to row 1.
 - Order Sofia to row 2.
 - Order Sofia to row 3.
@@ -2314,12 +1746,6 @@ Total: 3677 clips, 109454 characters.
 - Order Tiny to the back of the plane.
 - Order Felix to the front of the plane.
 - Order Felix to the back of the plane.
-- Order the woman in her thirties to the front of the plane.
-- Order the woman in her thirties to the back of the plane.
-- Order the big man to the front of the plane.
-- Order the big man to the back of the plane.
-- Order the young man with the laptop to the front of the plane.
-- Order the young man with the laptop to the back of the plane.
 - Order Sofia to the front of the plane.
 - Order Sofia to the back of the plane.
 - Have Sofia move the cart to row 1.
@@ -2921,297 +2347,1387 @@ Total: 3677 clips, 109454 characters.
 - I take Dana by the arm.
 - I take Tiny by the arm.
 - I take Felix by the arm.
-- I take the woman in her thirties by the arm.
-- I take the big man by the arm.
-- I take the young man with the laptop by the arm.
 - Rook is right beside me, with my hand on their arm.
 - Dana is right beside me, with my hand on their arm.
 - Tiny is right beside me, with my hand on their arm.
 - Felix is right beside me, with my hand on their arm.
-- The woman in her thirties is right beside me, with my hand on their arm.
-- The big man is right beside me, with my hand on their arm.
-- The young man with the laptop is right beside me, with my hand on their arm.
 - I've already got hold of Rook.
 - I've already got hold of Dana.
 - I've already got hold of Tiny.
 - I've already got hold of Felix.
-- I've already got hold of the woman in her thirties.
-- I've already got hold of the big man.
-- I've already got hold of the young man with the laptop.
 - I've already got Rook by the arm.
 - One at a time.
 - I've already got Dana by the arm.
 - I've already got Tiny by the arm.
 - I've already got Felix by the arm.
-- I've already got the woman in her thirties by the arm.
-- I've already got the big man by the arm.
-- I've already got the young man with the laptop by the arm.
 - I'm not holding Rook.
 - I'm not holding Dana.
 - I'm not holding Tiny.
 - I'm not holding Felix.
-- I'm not holding the woman in her thirties.
-- I'm not holding the big man.
-- I'm not holding the young man with the laptop.
 - Should I take Rook with me?
 - Should I take Dana with me?
 - Should I take Tiny with me?
 - Should I take Felix with me?
-- Should I take the woman in her thirties with me?
-- Should I take the big man with me?
-- Should I take the young man with the laptop with me?
 - Rook comes with me.
 - Dana comes with me.
 - Tiny comes with me.
 - Felix comes with me.
-- The woman in her thirties comes with me.
-- The big man comes with me.
-- The young man with the laptop comes with me.
 - I let go of Rook.
 - I let go of Dana.
 - I let go of Tiny.
 - I let go of Felix.
-- I let go of the woman in her thirties.
-- I let go of the big man.
-- I let go of the young man with the laptop.
 - I sit Rook down, right here.
 - I sit Dana down, right here.
 - I sit Tiny down, right here.
 - I sit Felix down, right here.
-- I sit the woman in her thirties down, right here.
-- I sit the big man down, right here.
-- I sit the young man with the laptop down, right here.
 - Rook isn't going anywhere while I've got hold.
 - Dana isn't going anywhere while I've got hold.
 - Tiny isn't going anywhere while I've got hold.
 - Felix isn't going anywhere while I've got hold.
-- The woman in her thirties isn't going anywhere while I've got hold.
-- The big man isn't going anywhere while I've got hold.
-- The young man with the laptop isn't going anywhere while I've got hold.
 - The front galley, by the cockpit door, Rook.
 - The front galley, by the cockpit door, Dana.
 - The front galley, by the cockpit door, Tiny.
 - The front galley, by the cockpit door, Felix.
-- The front galley, by the cockpit door, a woman, thirties.
-- The front galley, by the cockpit door, a big man, forties.
-- The front galley, by the cockpit door, a young man, twenties.
+- The front galley, by the cockpit door, Chase.
+- The front galley, by the cockpit door, Alice.
+- The front galley, by the cockpit door, Kenzie.
+- The front galley, by the cockpit door, Rook, the man who put a subscription on your flashlight.
+- The front galley, by the cockpit door, Tobias Rook, chief executive of everything he can see.
+- The front galley, by the cockpit door, Rook, a haircut with a stock price.
+- The front galley, by the cockpit door, Rook, who has never carried his own bag.
+- The front galley, by the cockpit door, the CEO, Rook, drinking something older than Felix.
+- The front galley, by the cockpit door, Dana, chief of staff and of everything else.
+- The front galley, by the cockpit door, Dana, two phones and no patience.
+- The front galley, by the cockpit door, Dana, who answers email in her sleep.
+- The front galley, by the cockpit door, Dana, the woman waiting for Rook's job.
+- The front galley, by the cockpit door, Dana, a calendar invite in human form.
+- The front galley, by the cockpit door, the massive human I call Tiny.
+- The front galley, by the cockpit door, Tiny, who is not.
+- The front galley, by the cockpit door, Tiny, a refrigerator in a blazer.
+- The front galley, by the cockpit door, Rook's bodyguard, Tiny, reading about gentle parenting.
+- The front galley, by the cockpit door, Tiny, the largest calm man I've ever seen.
+- The front galley, by the cockpit door, Felix, an analyst held together by coffee.
+- The front galley, by the cockpit door, Felix, typing like the laptop owes him money.
+- The front galley, by the cockpit door, young Felix, who hasn't slept since the merger.
+- The front galley, by the cockpit door, Felix, the only one here doing any work.
+- The front galley, by the cockpit door, Felix, a nervous system with a lanyard.
+- The front galley, by the cockpit door, crypto prophet Chase.
+- The front galley, by the cockpit door, Chase, twenty-two and already insufferable.
+- The front galley, by the cockpit door, Chase, founder of nothing.
+- The front galley, by the cockpit door, Chase, still talking.
+- The front galley, by the cockpit door, the reclining visionary, Chase.
+- The front galley, by the cockpit door, Alice, who did not ask.
+- The front galley, by the cockpit door, Alice, trapped at the window.
+- The front galley, by the cockpit door, Alice, studying the exit card for a reason.
+- The front galley, by the cockpit door, poor Alice.
+- The front galley, by the cockpit door, Alice, the most patient woman in economy.
+- The front galley, by the cockpit door, influencer extraordinaire Kenzie.
+- The front galley, by the cockpit door, Kenzie, on take eleven.
+- The front galley, by the cockpit door, Kenzie, filming a day in her life, which is this.
+- The front galley, by the cockpit door, Kenzie, live to an audience of nine.
+- The front galley, by the cockpit door, content creator Kenzie.
 - Row 1, Rook.
 - Row 1, Dana.
 - Row 1, Tiny.
 - Row 1, Felix.
-- Row 1, a woman, thirties.
-- Row 1, a big man, forties.
-- Row 1, a young man, twenties.
+- Row 1, Chase.
+- Row 1, Alice.
+- Row 1, Kenzie.
+- Row 1, Rook, the man who put a subscription on your flashlight.
+- Row 1, Tobias Rook, chief executive of everything he can see.
+- Row 1, Rook, a haircut with a stock price.
+- Row 1, Rook, who has never carried his own bag.
+- Row 1, the CEO, Rook, drinking something older than Felix.
+- Row 1, Dana, chief of staff and of everything else.
+- Row 1, Dana, two phones and no patience.
+- Row 1, Dana, who answers email in her sleep.
+- Row 1, Dana, the woman waiting for Rook's job.
+- Row 1, Dana, a calendar invite in human form.
+- Row 1, the massive human I call Tiny.
+- Row 1, Tiny, who is not.
+- Row 1, Tiny, a refrigerator in a blazer.
+- Row 1, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 1, Tiny, the largest calm man I've ever seen.
+- Row 1, Felix, an analyst held together by coffee.
+- Row 1, Felix, typing like the laptop owes him money.
+- Row 1, young Felix, who hasn't slept since the merger.
+- Row 1, Felix, the only one here doing any work.
+- Row 1, Felix, a nervous system with a lanyard.
+- Row 1, crypto prophet Chase.
+- Row 1, Chase, twenty-two and already insufferable.
+- Row 1, Chase, founder of nothing.
+- Row 1, Chase, still talking.
+- Row 1, the reclining visionary, Chase.
+- Row 1, Alice, who did not ask.
+- Row 1, Alice, trapped at the window.
+- Row 1, Alice, studying the exit card for a reason.
+- Row 1, poor Alice.
+- Row 1, Alice, the most patient woman in economy.
+- Row 1, influencer extraordinaire Kenzie.
+- Row 1, Kenzie, on take eleven.
+- Row 1, Kenzie, filming a day in her life, which is this.
+- Row 1, Kenzie, live to an audience of nine.
+- Row 1, content creator Kenzie.
 - Row 2, Rook.
 - Row 2, Dana.
 - Row 2, Tiny.
 - Row 2, Felix.
-- Row 2, a woman, thirties.
-- Row 2, a big man, forties.
-- Row 2, a young man, twenties.
+- Row 2, Chase.
+- Row 2, Alice.
+- Row 2, Kenzie.
+- Row 2, Rook, the man who put a subscription on your flashlight.
+- Row 2, Tobias Rook, chief executive of everything he can see.
+- Row 2, Rook, a haircut with a stock price.
+- Row 2, Rook, who has never carried his own bag.
+- Row 2, the CEO, Rook, drinking something older than Felix.
+- Row 2, Dana, chief of staff and of everything else.
+- Row 2, Dana, two phones and no patience.
+- Row 2, Dana, who answers email in her sleep.
+- Row 2, Dana, the woman waiting for Rook's job.
+- Row 2, Dana, a calendar invite in human form.
+- Row 2, the massive human I call Tiny.
+- Row 2, Tiny, who is not.
+- Row 2, Tiny, a refrigerator in a blazer.
+- Row 2, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 2, Tiny, the largest calm man I've ever seen.
+- Row 2, Felix, an analyst held together by coffee.
+- Row 2, Felix, typing like the laptop owes him money.
+- Row 2, young Felix, who hasn't slept since the merger.
+- Row 2, Felix, the only one here doing any work.
+- Row 2, Felix, a nervous system with a lanyard.
+- Row 2, crypto prophet Chase.
+- Row 2, Chase, twenty-two and already insufferable.
+- Row 2, Chase, founder of nothing.
+- Row 2, Chase, still talking.
+- Row 2, the reclining visionary, Chase.
+- Row 2, Alice, who did not ask.
+- Row 2, Alice, trapped at the window.
+- Row 2, Alice, studying the exit card for a reason.
+- Row 2, poor Alice.
+- Row 2, Alice, the most patient woman in economy.
+- Row 2, influencer extraordinaire Kenzie.
+- Row 2, Kenzie, on take eleven.
+- Row 2, Kenzie, filming a day in her life, which is this.
+- Row 2, Kenzie, live to an audience of nine.
+- Row 2, content creator Kenzie.
 - Row 3, Rook.
 - Row 3, Dana.
 - Row 3, Tiny.
 - Row 3, Felix.
-- Row 3, a woman, thirties.
-- Row 3, a big man, forties.
-- Row 3, a young man, twenties.
+- Row 3, Chase.
+- Row 3, Alice.
+- Row 3, Kenzie.
+- Row 3, Rook, the man who put a subscription on your flashlight.
+- Row 3, Tobias Rook, chief executive of everything he can see.
+- Row 3, Rook, a haircut with a stock price.
+- Row 3, Rook, who has never carried his own bag.
+- Row 3, the CEO, Rook, drinking something older than Felix.
+- Row 3, Dana, chief of staff and of everything else.
+- Row 3, Dana, two phones and no patience.
+- Row 3, Dana, who answers email in her sleep.
+- Row 3, Dana, the woman waiting for Rook's job.
+- Row 3, Dana, a calendar invite in human form.
+- Row 3, the massive human I call Tiny.
+- Row 3, Tiny, who is not.
+- Row 3, Tiny, a refrigerator in a blazer.
+- Row 3, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 3, Tiny, the largest calm man I've ever seen.
+- Row 3, Felix, an analyst held together by coffee.
+- Row 3, Felix, typing like the laptop owes him money.
+- Row 3, young Felix, who hasn't slept since the merger.
+- Row 3, Felix, the only one here doing any work.
+- Row 3, Felix, a nervous system with a lanyard.
+- Row 3, crypto prophet Chase.
+- Row 3, Chase, twenty-two and already insufferable.
+- Row 3, Chase, founder of nothing.
+- Row 3, Chase, still talking.
+- Row 3, the reclining visionary, Chase.
+- Row 3, Alice, who did not ask.
+- Row 3, Alice, trapped at the window.
+- Row 3, Alice, studying the exit card for a reason.
+- Row 3, poor Alice.
+- Row 3, Alice, the most patient woman in economy.
+- Row 3, influencer extraordinaire Kenzie.
+- Row 3, Kenzie, on take eleven.
+- Row 3, Kenzie, filming a day in her life, which is this.
+- Row 3, Kenzie, live to an audience of nine.
+- Row 3, content creator Kenzie.
 - Row 4, Rook.
 - Row 4, Dana.
 - Row 4, Tiny.
 - Row 4, Felix.
-- Row 4, a woman, thirties.
-- Row 4, a big man, forties.
-- Row 4, a young man, twenties.
+- Row 4, Chase.
+- Row 4, Alice.
+- Row 4, Kenzie.
+- Row 4, Rook, the man who put a subscription on your flashlight.
+- Row 4, Tobias Rook, chief executive of everything he can see.
+- Row 4, Rook, a haircut with a stock price.
+- Row 4, Rook, who has never carried his own bag.
+- Row 4, the CEO, Rook, drinking something older than Felix.
+- Row 4, Dana, chief of staff and of everything else.
+- Row 4, Dana, two phones and no patience.
+- Row 4, Dana, who answers email in her sleep.
+- Row 4, Dana, the woman waiting for Rook's job.
+- Row 4, Dana, a calendar invite in human form.
+- Row 4, the massive human I call Tiny.
+- Row 4, Tiny, who is not.
+- Row 4, Tiny, a refrigerator in a blazer.
+- Row 4, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 4, Tiny, the largest calm man I've ever seen.
+- Row 4, Felix, an analyst held together by coffee.
+- Row 4, Felix, typing like the laptop owes him money.
+- Row 4, young Felix, who hasn't slept since the merger.
+- Row 4, Felix, the only one here doing any work.
+- Row 4, Felix, a nervous system with a lanyard.
+- Row 4, crypto prophet Chase.
+- Row 4, Chase, twenty-two and already insufferable.
+- Row 4, Chase, founder of nothing.
+- Row 4, Chase, still talking.
+- Row 4, the reclining visionary, Chase.
+- Row 4, Alice, who did not ask.
+- Row 4, Alice, trapped at the window.
+- Row 4, Alice, studying the exit card for a reason.
+- Row 4, poor Alice.
+- Row 4, Alice, the most patient woman in economy.
+- Row 4, influencer extraordinaire Kenzie.
+- Row 4, Kenzie, on take eleven.
+- Row 4, Kenzie, filming a day in her life, which is this.
+- Row 4, Kenzie, live to an audience of nine.
+- Row 4, content creator Kenzie.
 - Row 5, Rook.
 - Row 5, Dana.
 - Row 5, Tiny.
 - Row 5, Felix.
-- Row 5, a woman, thirties.
-- Row 5, a big man, forties.
-- Row 5, a young man, twenties.
+- Row 5, Chase.
+- Row 5, Alice.
+- Row 5, Kenzie.
+- Row 5, Rook, the man who put a subscription on your flashlight.
+- Row 5, Tobias Rook, chief executive of everything he can see.
+- Row 5, Rook, a haircut with a stock price.
+- Row 5, Rook, who has never carried his own bag.
+- Row 5, the CEO, Rook, drinking something older than Felix.
+- Row 5, Dana, chief of staff and of everything else.
+- Row 5, Dana, two phones and no patience.
+- Row 5, Dana, who answers email in her sleep.
+- Row 5, Dana, the woman waiting for Rook's job.
+- Row 5, Dana, a calendar invite in human form.
+- Row 5, the massive human I call Tiny.
+- Row 5, Tiny, who is not.
+- Row 5, Tiny, a refrigerator in a blazer.
+- Row 5, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 5, Tiny, the largest calm man I've ever seen.
+- Row 5, Felix, an analyst held together by coffee.
+- Row 5, Felix, typing like the laptop owes him money.
+- Row 5, young Felix, who hasn't slept since the merger.
+- Row 5, Felix, the only one here doing any work.
+- Row 5, Felix, a nervous system with a lanyard.
+- Row 5, crypto prophet Chase.
+- Row 5, Chase, twenty-two and already insufferable.
+- Row 5, Chase, founder of nothing.
+- Row 5, Chase, still talking.
+- Row 5, the reclining visionary, Chase.
+- Row 5, Alice, who did not ask.
+- Row 5, Alice, trapped at the window.
+- Row 5, Alice, studying the exit card for a reason.
+- Row 5, poor Alice.
+- Row 5, Alice, the most patient woman in economy.
+- Row 5, influencer extraordinaire Kenzie.
+- Row 5, Kenzie, on take eleven.
+- Row 5, Kenzie, filming a day in her life, which is this.
+- Row 5, Kenzie, live to an audience of nine.
+- Row 5, content creator Kenzie.
 - Row 6, Rook.
 - Row 6, Dana.
 - Row 6, Tiny.
 - Row 6, Felix.
-- Row 6, a woman, thirties.
-- Row 6, a big man, forties.
-- Row 6, a young man, twenties.
+- Row 6, Chase.
+- Row 6, Alice.
+- Row 6, Kenzie.
+- Row 6, Rook, the man who put a subscription on your flashlight.
+- Row 6, Tobias Rook, chief executive of everything he can see.
+- Row 6, Rook, a haircut with a stock price.
+- Row 6, Rook, who has never carried his own bag.
+- Row 6, the CEO, Rook, drinking something older than Felix.
+- Row 6, Dana, chief of staff and of everything else.
+- Row 6, Dana, two phones and no patience.
+- Row 6, Dana, who answers email in her sleep.
+- Row 6, Dana, the woman waiting for Rook's job.
+- Row 6, Dana, a calendar invite in human form.
+- Row 6, the massive human I call Tiny.
+- Row 6, Tiny, who is not.
+- Row 6, Tiny, a refrigerator in a blazer.
+- Row 6, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 6, Tiny, the largest calm man I've ever seen.
+- Row 6, Felix, an analyst held together by coffee.
+- Row 6, Felix, typing like the laptop owes him money.
+- Row 6, young Felix, who hasn't slept since the merger.
+- Row 6, Felix, the only one here doing any work.
+- Row 6, Felix, a nervous system with a lanyard.
+- Row 6, crypto prophet Chase.
+- Row 6, Chase, twenty-two and already insufferable.
+- Row 6, Chase, founder of nothing.
+- Row 6, Chase, still talking.
+- Row 6, the reclining visionary, Chase.
+- Row 6, Alice, who did not ask.
+- Row 6, Alice, trapped at the window.
+- Row 6, Alice, studying the exit card for a reason.
+- Row 6, poor Alice.
+- Row 6, Alice, the most patient woman in economy.
+- Row 6, influencer extraordinaire Kenzie.
+- Row 6, Kenzie, on take eleven.
+- Row 6, Kenzie, filming a day in her life, which is this.
+- Row 6, Kenzie, live to an audience of nine.
+- Row 6, content creator Kenzie.
 - Row 7, Rook.
 - Row 7, Dana.
 - Row 7, Tiny.
 - Row 7, Felix.
-- Row 7, a woman, thirties.
-- Row 7, a big man, forties.
-- Row 7, a young man, twenties.
+- Row 7, Chase.
+- Row 7, Alice.
+- Row 7, Kenzie.
+- Row 7, Rook, the man who put a subscription on your flashlight.
+- Row 7, Tobias Rook, chief executive of everything he can see.
+- Row 7, Rook, a haircut with a stock price.
+- Row 7, Rook, who has never carried his own bag.
+- Row 7, the CEO, Rook, drinking something older than Felix.
+- Row 7, Dana, chief of staff and of everything else.
+- Row 7, Dana, two phones and no patience.
+- Row 7, Dana, who answers email in her sleep.
+- Row 7, Dana, the woman waiting for Rook's job.
+- Row 7, Dana, a calendar invite in human form.
+- Row 7, the massive human I call Tiny.
+- Row 7, Tiny, who is not.
+- Row 7, Tiny, a refrigerator in a blazer.
+- Row 7, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 7, Tiny, the largest calm man I've ever seen.
+- Row 7, Felix, an analyst held together by coffee.
+- Row 7, Felix, typing like the laptop owes him money.
+- Row 7, young Felix, who hasn't slept since the merger.
+- Row 7, Felix, the only one here doing any work.
+- Row 7, Felix, a nervous system with a lanyard.
+- Row 7, crypto prophet Chase.
+- Row 7, Chase, twenty-two and already insufferable.
+- Row 7, Chase, founder of nothing.
+- Row 7, Chase, still talking.
+- Row 7, the reclining visionary, Chase.
+- Row 7, Alice, who did not ask.
+- Row 7, Alice, trapped at the window.
+- Row 7, Alice, studying the exit card for a reason.
+- Row 7, poor Alice.
+- Row 7, Alice, the most patient woman in economy.
+- Row 7, influencer extraordinaire Kenzie.
+- Row 7, Kenzie, on take eleven.
+- Row 7, Kenzie, filming a day in her life, which is this.
+- Row 7, Kenzie, live to an audience of nine.
+- Row 7, content creator Kenzie.
 - Row 8, Rook.
 - Row 8, Dana.
 - Row 8, Tiny.
 - Row 8, Felix.
-- Row 8, a woman, thirties.
-- Row 8, a big man, forties.
-- Row 8, a young man, twenties.
+- Row 8, Chase.
+- Row 8, Alice.
+- Row 8, Kenzie.
+- Row 8, Rook, the man who put a subscription on your flashlight.
+- Row 8, Tobias Rook, chief executive of everything he can see.
+- Row 8, Rook, a haircut with a stock price.
+- Row 8, Rook, who has never carried his own bag.
+- Row 8, the CEO, Rook, drinking something older than Felix.
+- Row 8, Dana, chief of staff and of everything else.
+- Row 8, Dana, two phones and no patience.
+- Row 8, Dana, who answers email in her sleep.
+- Row 8, Dana, the woman waiting for Rook's job.
+- Row 8, Dana, a calendar invite in human form.
+- Row 8, the massive human I call Tiny.
+- Row 8, Tiny, who is not.
+- Row 8, Tiny, a refrigerator in a blazer.
+- Row 8, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 8, Tiny, the largest calm man I've ever seen.
+- Row 8, Felix, an analyst held together by coffee.
+- Row 8, Felix, typing like the laptop owes him money.
+- Row 8, young Felix, who hasn't slept since the merger.
+- Row 8, Felix, the only one here doing any work.
+- Row 8, Felix, a nervous system with a lanyard.
+- Row 8, crypto prophet Chase.
+- Row 8, Chase, twenty-two and already insufferable.
+- Row 8, Chase, founder of nothing.
+- Row 8, Chase, still talking.
+- Row 8, the reclining visionary, Chase.
+- Row 8, Alice, who did not ask.
+- Row 8, Alice, trapped at the window.
+- Row 8, Alice, studying the exit card for a reason.
+- Row 8, poor Alice.
+- Row 8, Alice, the most patient woman in economy.
+- Row 8, influencer extraordinaire Kenzie.
+- Row 8, Kenzie, on take eleven.
+- Row 8, Kenzie, filming a day in her life, which is this.
+- Row 8, Kenzie, live to an audience of nine.
+- Row 8, content creator Kenzie.
 - Row 9, Rook.
 - Row 9, Dana.
 - Row 9, Tiny.
 - Row 9, Felix.
-- Row 9, a woman, thirties.
-- Row 9, a big man, forties.
-- Row 9, a young man, twenties.
+- Row 9, Chase.
+- Row 9, Alice.
+- Row 9, Kenzie.
+- Row 9, Rook, the man who put a subscription on your flashlight.
+- Row 9, Tobias Rook, chief executive of everything he can see.
+- Row 9, Rook, a haircut with a stock price.
+- Row 9, Rook, who has never carried his own bag.
+- Row 9, the CEO, Rook, drinking something older than Felix.
+- Row 9, Dana, chief of staff and of everything else.
+- Row 9, Dana, two phones and no patience.
+- Row 9, Dana, who answers email in her sleep.
+- Row 9, Dana, the woman waiting for Rook's job.
+- Row 9, Dana, a calendar invite in human form.
+- Row 9, the massive human I call Tiny.
+- Row 9, Tiny, who is not.
+- Row 9, Tiny, a refrigerator in a blazer.
+- Row 9, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 9, Tiny, the largest calm man I've ever seen.
+- Row 9, Felix, an analyst held together by coffee.
+- Row 9, Felix, typing like the laptop owes him money.
+- Row 9, young Felix, who hasn't slept since the merger.
+- Row 9, Felix, the only one here doing any work.
+- Row 9, Felix, a nervous system with a lanyard.
+- Row 9, crypto prophet Chase.
+- Row 9, Chase, twenty-two and already insufferable.
+- Row 9, Chase, founder of nothing.
+- Row 9, Chase, still talking.
+- Row 9, the reclining visionary, Chase.
+- Row 9, Alice, who did not ask.
+- Row 9, Alice, trapped at the window.
+- Row 9, Alice, studying the exit card for a reason.
+- Row 9, poor Alice.
+- Row 9, Alice, the most patient woman in economy.
+- Row 9, influencer extraordinaire Kenzie.
+- Row 9, Kenzie, on take eleven.
+- Row 9, Kenzie, filming a day in her life, which is this.
+- Row 9, Kenzie, live to an audience of nine.
+- Row 9, content creator Kenzie.
 - Row 10, Rook.
 - Row 10, Dana.
 - Row 10, Tiny.
 - Row 10, Felix.
-- Row 10, a woman, thirties.
-- Row 10, a big man, forties.
-- Row 10, a young man, twenties.
+- Row 10, Chase.
+- Row 10, Alice.
+- Row 10, Kenzie.
+- Row 10, Rook, the man who put a subscription on your flashlight.
+- Row 10, Tobias Rook, chief executive of everything he can see.
+- Row 10, Rook, a haircut with a stock price.
+- Row 10, Rook, who has never carried his own bag.
+- Row 10, the CEO, Rook, drinking something older than Felix.
+- Row 10, Dana, chief of staff and of everything else.
+- Row 10, Dana, two phones and no patience.
+- Row 10, Dana, who answers email in her sleep.
+- Row 10, Dana, the woman waiting for Rook's job.
+- Row 10, Dana, a calendar invite in human form.
+- Row 10, the massive human I call Tiny.
+- Row 10, Tiny, who is not.
+- Row 10, Tiny, a refrigerator in a blazer.
+- Row 10, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 10, Tiny, the largest calm man I've ever seen.
+- Row 10, Felix, an analyst held together by coffee.
+- Row 10, Felix, typing like the laptop owes him money.
+- Row 10, young Felix, who hasn't slept since the merger.
+- Row 10, Felix, the only one here doing any work.
+- Row 10, Felix, a nervous system with a lanyard.
+- Row 10, crypto prophet Chase.
+- Row 10, Chase, twenty-two and already insufferable.
+- Row 10, Chase, founder of nothing.
+- Row 10, Chase, still talking.
+- Row 10, the reclining visionary, Chase.
+- Row 10, Alice, who did not ask.
+- Row 10, Alice, trapped at the window.
+- Row 10, Alice, studying the exit card for a reason.
+- Row 10, poor Alice.
+- Row 10, Alice, the most patient woman in economy.
+- Row 10, influencer extraordinaire Kenzie.
+- Row 10, Kenzie, on take eleven.
+- Row 10, Kenzie, filming a day in her life, which is this.
+- Row 10, Kenzie, live to an audience of nine.
+- Row 10, content creator Kenzie.
 - Row 11, Rook.
 - Row 11, Dana.
 - Row 11, Tiny.
 - Row 11, Felix.
-- Row 11, a woman, thirties.
-- Row 11, a big man, forties.
-- Row 11, a young man, twenties.
+- Row 11, Chase.
+- Row 11, Alice.
+- Row 11, Kenzie.
+- Row 11, Rook, the man who put a subscription on your flashlight.
+- Row 11, Tobias Rook, chief executive of everything he can see.
+- Row 11, Rook, a haircut with a stock price.
+- Row 11, Rook, who has never carried his own bag.
+- Row 11, the CEO, Rook, drinking something older than Felix.
+- Row 11, Dana, chief of staff and of everything else.
+- Row 11, Dana, two phones and no patience.
+- Row 11, Dana, who answers email in her sleep.
+- Row 11, Dana, the woman waiting for Rook's job.
+- Row 11, Dana, a calendar invite in human form.
+- Row 11, the massive human I call Tiny.
+- Row 11, Tiny, who is not.
+- Row 11, Tiny, a refrigerator in a blazer.
+- Row 11, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 11, Tiny, the largest calm man I've ever seen.
+- Row 11, Felix, an analyst held together by coffee.
+- Row 11, Felix, typing like the laptop owes him money.
+- Row 11, young Felix, who hasn't slept since the merger.
+- Row 11, Felix, the only one here doing any work.
+- Row 11, Felix, a nervous system with a lanyard.
+- Row 11, crypto prophet Chase.
+- Row 11, Chase, twenty-two and already insufferable.
+- Row 11, Chase, founder of nothing.
+- Row 11, Chase, still talking.
+- Row 11, the reclining visionary, Chase.
+- Row 11, Alice, who did not ask.
+- Row 11, Alice, trapped at the window.
+- Row 11, Alice, studying the exit card for a reason.
+- Row 11, poor Alice.
+- Row 11, Alice, the most patient woman in economy.
+- Row 11, influencer extraordinaire Kenzie.
+- Row 11, Kenzie, on take eleven.
+- Row 11, Kenzie, filming a day in her life, which is this.
+- Row 11, Kenzie, live to an audience of nine.
+- Row 11, content creator Kenzie.
 - Row 12, Rook.
 - Row 12, Dana.
 - Row 12, Tiny.
 - Row 12, Felix.
-- Row 12, a woman, thirties.
-- Row 12, a big man, forties.
-- Row 12, a young man, twenties.
+- Row 12, Chase.
+- Row 12, Alice.
+- Row 12, Kenzie.
+- Row 12, Rook, the man who put a subscription on your flashlight.
+- Row 12, Tobias Rook, chief executive of everything he can see.
+- Row 12, Rook, a haircut with a stock price.
+- Row 12, Rook, who has never carried his own bag.
+- Row 12, the CEO, Rook, drinking something older than Felix.
+- Row 12, Dana, chief of staff and of everything else.
+- Row 12, Dana, two phones and no patience.
+- Row 12, Dana, who answers email in her sleep.
+- Row 12, Dana, the woman waiting for Rook's job.
+- Row 12, Dana, a calendar invite in human form.
+- Row 12, the massive human I call Tiny.
+- Row 12, Tiny, who is not.
+- Row 12, Tiny, a refrigerator in a blazer.
+- Row 12, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 12, Tiny, the largest calm man I've ever seen.
+- Row 12, Felix, an analyst held together by coffee.
+- Row 12, Felix, typing like the laptop owes him money.
+- Row 12, young Felix, who hasn't slept since the merger.
+- Row 12, Felix, the only one here doing any work.
+- Row 12, Felix, a nervous system with a lanyard.
+- Row 12, crypto prophet Chase.
+- Row 12, Chase, twenty-two and already insufferable.
+- Row 12, Chase, founder of nothing.
+- Row 12, Chase, still talking.
+- Row 12, the reclining visionary, Chase.
+- Row 12, Alice, who did not ask.
+- Row 12, Alice, trapped at the window.
+- Row 12, Alice, studying the exit card for a reason.
+- Row 12, poor Alice.
+- Row 12, Alice, the most patient woman in economy.
+- Row 12, influencer extraordinaire Kenzie.
+- Row 12, Kenzie, on take eleven.
+- Row 12, Kenzie, filming a day in her life, which is this.
+- Row 12, Kenzie, live to an audience of nine.
+- Row 12, content creator Kenzie.
 - Row 13, Rook.
 - Row 13, Dana.
 - Row 13, Tiny.
 - Row 13, Felix.
-- Row 13, a woman, thirties.
-- Row 13, a big man, forties.
-- Row 13, a young man, twenties.
+- Row 13, Chase.
+- Row 13, Alice.
+- Row 13, Kenzie.
+- Row 13, Rook, the man who put a subscription on your flashlight.
+- Row 13, Tobias Rook, chief executive of everything he can see.
+- Row 13, Rook, a haircut with a stock price.
+- Row 13, Rook, who has never carried his own bag.
+- Row 13, the CEO, Rook, drinking something older than Felix.
+- Row 13, Dana, chief of staff and of everything else.
+- Row 13, Dana, two phones and no patience.
+- Row 13, Dana, who answers email in her sleep.
+- Row 13, Dana, the woman waiting for Rook's job.
+- Row 13, Dana, a calendar invite in human form.
+- Row 13, the massive human I call Tiny.
+- Row 13, Tiny, who is not.
+- Row 13, Tiny, a refrigerator in a blazer.
+- Row 13, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 13, Tiny, the largest calm man I've ever seen.
+- Row 13, Felix, an analyst held together by coffee.
+- Row 13, Felix, typing like the laptop owes him money.
+- Row 13, young Felix, who hasn't slept since the merger.
+- Row 13, Felix, the only one here doing any work.
+- Row 13, Felix, a nervous system with a lanyard.
+- Row 13, crypto prophet Chase.
+- Row 13, Chase, twenty-two and already insufferable.
+- Row 13, Chase, founder of nothing.
+- Row 13, Chase, still talking.
+- Row 13, the reclining visionary, Chase.
+- Row 13, Alice, who did not ask.
+- Row 13, Alice, trapped at the window.
+- Row 13, Alice, studying the exit card for a reason.
+- Row 13, poor Alice.
+- Row 13, Alice, the most patient woman in economy.
+- Row 13, influencer extraordinaire Kenzie.
+- Row 13, Kenzie, on take eleven.
+- Row 13, Kenzie, filming a day in her life, which is this.
+- Row 13, Kenzie, live to an audience of nine.
+- Row 13, content creator Kenzie.
 - Row 14, Rook.
 - Row 14, Dana.
 - Row 14, Tiny.
 - Row 14, Felix.
-- Row 14, a woman, thirties.
-- Row 14, a big man, forties.
-- Row 14, a young man, twenties.
+- Row 14, Chase.
+- Row 14, Alice.
+- Row 14, Kenzie.
+- Row 14, Rook, the man who put a subscription on your flashlight.
+- Row 14, Tobias Rook, chief executive of everything he can see.
+- Row 14, Rook, a haircut with a stock price.
+- Row 14, Rook, who has never carried his own bag.
+- Row 14, the CEO, Rook, drinking something older than Felix.
+- Row 14, Dana, chief of staff and of everything else.
+- Row 14, Dana, two phones and no patience.
+- Row 14, Dana, who answers email in her sleep.
+- Row 14, Dana, the woman waiting for Rook's job.
+- Row 14, Dana, a calendar invite in human form.
+- Row 14, the massive human I call Tiny.
+- Row 14, Tiny, who is not.
+- Row 14, Tiny, a refrigerator in a blazer.
+- Row 14, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 14, Tiny, the largest calm man I've ever seen.
+- Row 14, Felix, an analyst held together by coffee.
+- Row 14, Felix, typing like the laptop owes him money.
+- Row 14, young Felix, who hasn't slept since the merger.
+- Row 14, Felix, the only one here doing any work.
+- Row 14, Felix, a nervous system with a lanyard.
+- Row 14, crypto prophet Chase.
+- Row 14, Chase, twenty-two and already insufferable.
+- Row 14, Chase, founder of nothing.
+- Row 14, Chase, still talking.
+- Row 14, the reclining visionary, Chase.
+- Row 14, Alice, who did not ask.
+- Row 14, Alice, trapped at the window.
+- Row 14, Alice, studying the exit card for a reason.
+- Row 14, poor Alice.
+- Row 14, Alice, the most patient woman in economy.
+- Row 14, influencer extraordinaire Kenzie.
+- Row 14, Kenzie, on take eleven.
+- Row 14, Kenzie, filming a day in her life, which is this.
+- Row 14, Kenzie, live to an audience of nine.
+- Row 14, content creator Kenzie.
 - Row 15, Rook.
 - Row 15, Dana.
 - Row 15, Tiny.
 - Row 15, Felix.
-- Row 15, a woman, thirties.
-- Row 15, a big man, forties.
-- Row 15, a young man, twenties.
+- Row 15, Chase.
+- Row 15, Alice.
+- Row 15, Kenzie.
+- Row 15, Rook, the man who put a subscription on your flashlight.
+- Row 15, Tobias Rook, chief executive of everything he can see.
+- Row 15, Rook, a haircut with a stock price.
+- Row 15, Rook, who has never carried his own bag.
+- Row 15, the CEO, Rook, drinking something older than Felix.
+- Row 15, Dana, chief of staff and of everything else.
+- Row 15, Dana, two phones and no patience.
+- Row 15, Dana, who answers email in her sleep.
+- Row 15, Dana, the woman waiting for Rook's job.
+- Row 15, Dana, a calendar invite in human form.
+- Row 15, the massive human I call Tiny.
+- Row 15, Tiny, who is not.
+- Row 15, Tiny, a refrigerator in a blazer.
+- Row 15, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 15, Tiny, the largest calm man I've ever seen.
+- Row 15, Felix, an analyst held together by coffee.
+- Row 15, Felix, typing like the laptop owes him money.
+- Row 15, young Felix, who hasn't slept since the merger.
+- Row 15, Felix, the only one here doing any work.
+- Row 15, Felix, a nervous system with a lanyard.
+- Row 15, crypto prophet Chase.
+- Row 15, Chase, twenty-two and already insufferable.
+- Row 15, Chase, founder of nothing.
+- Row 15, Chase, still talking.
+- Row 15, the reclining visionary, Chase.
+- Row 15, Alice, who did not ask.
+- Row 15, Alice, trapped at the window.
+- Row 15, Alice, studying the exit card for a reason.
+- Row 15, poor Alice.
+- Row 15, Alice, the most patient woman in economy.
+- Row 15, influencer extraordinaire Kenzie.
+- Row 15, Kenzie, on take eleven.
+- Row 15, Kenzie, filming a day in her life, which is this.
+- Row 15, Kenzie, live to an audience of nine.
+- Row 15, content creator Kenzie.
 - Row 16, Rook.
 - Row 16, Dana.
 - Row 16, Tiny.
 - Row 16, Felix.
-- Row 16, a woman, thirties.
-- Row 16, a big man, forties.
-- Row 16, a young man, twenties.
+- Row 16, Chase.
+- Row 16, Alice.
+- Row 16, Kenzie.
+- Row 16, Rook, the man who put a subscription on your flashlight.
+- Row 16, Tobias Rook, chief executive of everything he can see.
+- Row 16, Rook, a haircut with a stock price.
+- Row 16, Rook, who has never carried his own bag.
+- Row 16, the CEO, Rook, drinking something older than Felix.
+- Row 16, Dana, chief of staff and of everything else.
+- Row 16, Dana, two phones and no patience.
+- Row 16, Dana, who answers email in her sleep.
+- Row 16, Dana, the woman waiting for Rook's job.
+- Row 16, Dana, a calendar invite in human form.
+- Row 16, the massive human I call Tiny.
+- Row 16, Tiny, who is not.
+- Row 16, Tiny, a refrigerator in a blazer.
+- Row 16, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 16, Tiny, the largest calm man I've ever seen.
+- Row 16, Felix, an analyst held together by coffee.
+- Row 16, Felix, typing like the laptop owes him money.
+- Row 16, young Felix, who hasn't slept since the merger.
+- Row 16, Felix, the only one here doing any work.
+- Row 16, Felix, a nervous system with a lanyard.
+- Row 16, crypto prophet Chase.
+- Row 16, Chase, twenty-two and already insufferable.
+- Row 16, Chase, founder of nothing.
+- Row 16, Chase, still talking.
+- Row 16, the reclining visionary, Chase.
+- Row 16, Alice, who did not ask.
+- Row 16, Alice, trapped at the window.
+- Row 16, Alice, studying the exit card for a reason.
+- Row 16, poor Alice.
+- Row 16, Alice, the most patient woman in economy.
+- Row 16, influencer extraordinaire Kenzie.
+- Row 16, Kenzie, on take eleven.
+- Row 16, Kenzie, filming a day in her life, which is this.
+- Row 16, Kenzie, live to an audience of nine.
+- Row 16, content creator Kenzie.
 - Row 17, Rook.
 - Row 17, Dana.
 - Row 17, Tiny.
 - Row 17, Felix.
-- Row 17, a woman, thirties.
-- Row 17, a big man, forties.
-- Row 17, a young man, twenties.
+- Row 17, Chase.
+- Row 17, Alice.
+- Row 17, Kenzie.
+- Row 17, Rook, the man who put a subscription on your flashlight.
+- Row 17, Tobias Rook, chief executive of everything he can see.
+- Row 17, Rook, a haircut with a stock price.
+- Row 17, Rook, who has never carried his own bag.
+- Row 17, the CEO, Rook, drinking something older than Felix.
+- Row 17, Dana, chief of staff and of everything else.
+- Row 17, Dana, two phones and no patience.
+- Row 17, Dana, who answers email in her sleep.
+- Row 17, Dana, the woman waiting for Rook's job.
+- Row 17, Dana, a calendar invite in human form.
+- Row 17, the massive human I call Tiny.
+- Row 17, Tiny, who is not.
+- Row 17, Tiny, a refrigerator in a blazer.
+- Row 17, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 17, Tiny, the largest calm man I've ever seen.
+- Row 17, Felix, an analyst held together by coffee.
+- Row 17, Felix, typing like the laptop owes him money.
+- Row 17, young Felix, who hasn't slept since the merger.
+- Row 17, Felix, the only one here doing any work.
+- Row 17, Felix, a nervous system with a lanyard.
+- Row 17, crypto prophet Chase.
+- Row 17, Chase, twenty-two and already insufferable.
+- Row 17, Chase, founder of nothing.
+- Row 17, Chase, still talking.
+- Row 17, the reclining visionary, Chase.
+- Row 17, Alice, who did not ask.
+- Row 17, Alice, trapped at the window.
+- Row 17, Alice, studying the exit card for a reason.
+- Row 17, poor Alice.
+- Row 17, Alice, the most patient woman in economy.
+- Row 17, influencer extraordinaire Kenzie.
+- Row 17, Kenzie, on take eleven.
+- Row 17, Kenzie, filming a day in her life, which is this.
+- Row 17, Kenzie, live to an audience of nine.
+- Row 17, content creator Kenzie.
 - Row 18, Rook.
 - Row 18, Dana.
 - Row 18, Tiny.
 - Row 18, Felix.
-- Row 18, a woman, thirties.
-- Row 18, a big man, forties.
-- Row 18, a young man, twenties.
+- Row 18, Chase.
+- Row 18, Alice.
+- Row 18, Kenzie.
+- Row 18, Rook, the man who put a subscription on your flashlight.
+- Row 18, Tobias Rook, chief executive of everything he can see.
+- Row 18, Rook, a haircut with a stock price.
+- Row 18, Rook, who has never carried his own bag.
+- Row 18, the CEO, Rook, drinking something older than Felix.
+- Row 18, Dana, chief of staff and of everything else.
+- Row 18, Dana, two phones and no patience.
+- Row 18, Dana, who answers email in her sleep.
+- Row 18, Dana, the woman waiting for Rook's job.
+- Row 18, Dana, a calendar invite in human form.
+- Row 18, the massive human I call Tiny.
+- Row 18, Tiny, who is not.
+- Row 18, Tiny, a refrigerator in a blazer.
+- Row 18, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 18, Tiny, the largest calm man I've ever seen.
+- Row 18, Felix, an analyst held together by coffee.
+- Row 18, Felix, typing like the laptop owes him money.
+- Row 18, young Felix, who hasn't slept since the merger.
+- Row 18, Felix, the only one here doing any work.
+- Row 18, Felix, a nervous system with a lanyard.
+- Row 18, crypto prophet Chase.
+- Row 18, Chase, twenty-two and already insufferable.
+- Row 18, Chase, founder of nothing.
+- Row 18, Chase, still talking.
+- Row 18, the reclining visionary, Chase.
+- Row 18, Alice, who did not ask.
+- Row 18, Alice, trapped at the window.
+- Row 18, Alice, studying the exit card for a reason.
+- Row 18, poor Alice.
+- Row 18, Alice, the most patient woman in economy.
+- Row 18, influencer extraordinaire Kenzie.
+- Row 18, Kenzie, on take eleven.
+- Row 18, Kenzie, filming a day in her life, which is this.
+- Row 18, Kenzie, live to an audience of nine.
+- Row 18, content creator Kenzie.
 - Row 19, Rook.
 - Row 19, Dana.
 - Row 19, Tiny.
 - Row 19, Felix.
-- Row 19, a woman, thirties.
-- Row 19, a big man, forties.
-- Row 19, a young man, twenties.
+- Row 19, Chase.
+- Row 19, Alice.
+- Row 19, Kenzie.
+- Row 19, Rook, the man who put a subscription on your flashlight.
+- Row 19, Tobias Rook, chief executive of everything he can see.
+- Row 19, Rook, a haircut with a stock price.
+- Row 19, Rook, who has never carried his own bag.
+- Row 19, the CEO, Rook, drinking something older than Felix.
+- Row 19, Dana, chief of staff and of everything else.
+- Row 19, Dana, two phones and no patience.
+- Row 19, Dana, who answers email in her sleep.
+- Row 19, Dana, the woman waiting for Rook's job.
+- Row 19, Dana, a calendar invite in human form.
+- Row 19, the massive human I call Tiny.
+- Row 19, Tiny, who is not.
+- Row 19, Tiny, a refrigerator in a blazer.
+- Row 19, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 19, Tiny, the largest calm man I've ever seen.
+- Row 19, Felix, an analyst held together by coffee.
+- Row 19, Felix, typing like the laptop owes him money.
+- Row 19, young Felix, who hasn't slept since the merger.
+- Row 19, Felix, the only one here doing any work.
+- Row 19, Felix, a nervous system with a lanyard.
+- Row 19, crypto prophet Chase.
+- Row 19, Chase, twenty-two and already insufferable.
+- Row 19, Chase, founder of nothing.
+- Row 19, Chase, still talking.
+- Row 19, the reclining visionary, Chase.
+- Row 19, Alice, who did not ask.
+- Row 19, Alice, trapped at the window.
+- Row 19, Alice, studying the exit card for a reason.
+- Row 19, poor Alice.
+- Row 19, Alice, the most patient woman in economy.
+- Row 19, influencer extraordinaire Kenzie.
+- Row 19, Kenzie, on take eleven.
+- Row 19, Kenzie, filming a day in her life, which is this.
+- Row 19, Kenzie, live to an audience of nine.
+- Row 19, content creator Kenzie.
 - Row 20, Rook.
 - Row 20, Dana.
 - Row 20, Tiny.
 - Row 20, Felix.
-- Row 20, a woman, thirties.
-- Row 20, a big man, forties.
-- Row 20, a young man, twenties.
+- Row 20, Chase.
+- Row 20, Alice.
+- Row 20, Kenzie.
+- Row 20, Rook, the man who put a subscription on your flashlight.
+- Row 20, Tobias Rook, chief executive of everything he can see.
+- Row 20, Rook, a haircut with a stock price.
+- Row 20, Rook, who has never carried his own bag.
+- Row 20, the CEO, Rook, drinking something older than Felix.
+- Row 20, Dana, chief of staff and of everything else.
+- Row 20, Dana, two phones and no patience.
+- Row 20, Dana, who answers email in her sleep.
+- Row 20, Dana, the woman waiting for Rook's job.
+- Row 20, Dana, a calendar invite in human form.
+- Row 20, the massive human I call Tiny.
+- Row 20, Tiny, who is not.
+- Row 20, Tiny, a refrigerator in a blazer.
+- Row 20, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 20, Tiny, the largest calm man I've ever seen.
+- Row 20, Felix, an analyst held together by coffee.
+- Row 20, Felix, typing like the laptop owes him money.
+- Row 20, young Felix, who hasn't slept since the merger.
+- Row 20, Felix, the only one here doing any work.
+- Row 20, Felix, a nervous system with a lanyard.
+- Row 20, crypto prophet Chase.
+- Row 20, Chase, twenty-two and already insufferable.
+- Row 20, Chase, founder of nothing.
+- Row 20, Chase, still talking.
+- Row 20, the reclining visionary, Chase.
+- Row 20, Alice, who did not ask.
+- Row 20, Alice, trapped at the window.
+- Row 20, Alice, studying the exit card for a reason.
+- Row 20, poor Alice.
+- Row 20, Alice, the most patient woman in economy.
+- Row 20, influencer extraordinaire Kenzie.
+- Row 20, Kenzie, on take eleven.
+- Row 20, Kenzie, filming a day in her life, which is this.
+- Row 20, Kenzie, live to an audience of nine.
+- Row 20, content creator Kenzie.
 - Row 21, Rook.
 - Row 21, Dana.
 - Row 21, Tiny.
 - Row 21, Felix.
-- Row 21, a woman, thirties.
-- Row 21, a big man, forties.
-- Row 21, a young man, twenties.
+- Row 21, Chase.
+- Row 21, Alice.
+- Row 21, Kenzie.
+- Row 21, Rook, the man who put a subscription on your flashlight.
+- Row 21, Tobias Rook, chief executive of everything he can see.
+- Row 21, Rook, a haircut with a stock price.
+- Row 21, Rook, who has never carried his own bag.
+- Row 21, the CEO, Rook, drinking something older than Felix.
+- Row 21, Dana, chief of staff and of everything else.
+- Row 21, Dana, two phones and no patience.
+- Row 21, Dana, who answers email in her sleep.
+- Row 21, Dana, the woman waiting for Rook's job.
+- Row 21, Dana, a calendar invite in human form.
+- Row 21, the massive human I call Tiny.
+- Row 21, Tiny, who is not.
+- Row 21, Tiny, a refrigerator in a blazer.
+- Row 21, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 21, Tiny, the largest calm man I've ever seen.
+- Row 21, Felix, an analyst held together by coffee.
+- Row 21, Felix, typing like the laptop owes him money.
+- Row 21, young Felix, who hasn't slept since the merger.
+- Row 21, Felix, the only one here doing any work.
+- Row 21, Felix, a nervous system with a lanyard.
+- Row 21, crypto prophet Chase.
+- Row 21, Chase, twenty-two and already insufferable.
+- Row 21, Chase, founder of nothing.
+- Row 21, Chase, still talking.
+- Row 21, the reclining visionary, Chase.
+- Row 21, Alice, who did not ask.
+- Row 21, Alice, trapped at the window.
+- Row 21, Alice, studying the exit card for a reason.
+- Row 21, poor Alice.
+- Row 21, Alice, the most patient woman in economy.
+- Row 21, influencer extraordinaire Kenzie.
+- Row 21, Kenzie, on take eleven.
+- Row 21, Kenzie, filming a day in her life, which is this.
+- Row 21, Kenzie, live to an audience of nine.
+- Row 21, content creator Kenzie.
 - Row 22, Rook.
 - Row 22, Dana.
 - Row 22, Tiny.
 - Row 22, Felix.
-- Row 22, a woman, thirties.
-- Row 22, a big man, forties.
-- Row 22, a young man, twenties.
+- Row 22, Chase.
+- Row 22, Alice.
+- Row 22, Kenzie.
+- Row 22, Rook, the man who put a subscription on your flashlight.
+- Row 22, Tobias Rook, chief executive of everything he can see.
+- Row 22, Rook, a haircut with a stock price.
+- Row 22, Rook, who has never carried his own bag.
+- Row 22, the CEO, Rook, drinking something older than Felix.
+- Row 22, Dana, chief of staff and of everything else.
+- Row 22, Dana, two phones and no patience.
+- Row 22, Dana, who answers email in her sleep.
+- Row 22, Dana, the woman waiting for Rook's job.
+- Row 22, Dana, a calendar invite in human form.
+- Row 22, the massive human I call Tiny.
+- Row 22, Tiny, who is not.
+- Row 22, Tiny, a refrigerator in a blazer.
+- Row 22, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 22, Tiny, the largest calm man I've ever seen.
+- Row 22, Felix, an analyst held together by coffee.
+- Row 22, Felix, typing like the laptop owes him money.
+- Row 22, young Felix, who hasn't slept since the merger.
+- Row 22, Felix, the only one here doing any work.
+- Row 22, Felix, a nervous system with a lanyard.
+- Row 22, crypto prophet Chase.
+- Row 22, Chase, twenty-two and already insufferable.
+- Row 22, Chase, founder of nothing.
+- Row 22, Chase, still talking.
+- Row 22, the reclining visionary, Chase.
+- Row 22, Alice, who did not ask.
+- Row 22, Alice, trapped at the window.
+- Row 22, Alice, studying the exit card for a reason.
+- Row 22, poor Alice.
+- Row 22, Alice, the most patient woman in economy.
+- Row 22, influencer extraordinaire Kenzie.
+- Row 22, Kenzie, on take eleven.
+- Row 22, Kenzie, filming a day in her life, which is this.
+- Row 22, Kenzie, live to an audience of nine.
+- Row 22, content creator Kenzie.
 - Row 23, Rook.
 - Row 23, Dana.
 - Row 23, Tiny.
 - Row 23, Felix.
-- Row 23, a woman, thirties.
-- Row 23, a big man, forties.
-- Row 23, a young man, twenties.
+- Row 23, Chase.
+- Row 23, Alice.
+- Row 23, Kenzie.
+- Row 23, Rook, the man who put a subscription on your flashlight.
+- Row 23, Tobias Rook, chief executive of everything he can see.
+- Row 23, Rook, a haircut with a stock price.
+- Row 23, Rook, who has never carried his own bag.
+- Row 23, the CEO, Rook, drinking something older than Felix.
+- Row 23, Dana, chief of staff and of everything else.
+- Row 23, Dana, two phones and no patience.
+- Row 23, Dana, who answers email in her sleep.
+- Row 23, Dana, the woman waiting for Rook's job.
+- Row 23, Dana, a calendar invite in human form.
+- Row 23, the massive human I call Tiny.
+- Row 23, Tiny, who is not.
+- Row 23, Tiny, a refrigerator in a blazer.
+- Row 23, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 23, Tiny, the largest calm man I've ever seen.
+- Row 23, Felix, an analyst held together by coffee.
+- Row 23, Felix, typing like the laptop owes him money.
+- Row 23, young Felix, who hasn't slept since the merger.
+- Row 23, Felix, the only one here doing any work.
+- Row 23, Felix, a nervous system with a lanyard.
+- Row 23, crypto prophet Chase.
+- Row 23, Chase, twenty-two and already insufferable.
+- Row 23, Chase, founder of nothing.
+- Row 23, Chase, still talking.
+- Row 23, the reclining visionary, Chase.
+- Row 23, Alice, who did not ask.
+- Row 23, Alice, trapped at the window.
+- Row 23, Alice, studying the exit card for a reason.
+- Row 23, poor Alice.
+- Row 23, Alice, the most patient woman in economy.
+- Row 23, influencer extraordinaire Kenzie.
+- Row 23, Kenzie, on take eleven.
+- Row 23, Kenzie, filming a day in her life, which is this.
+- Row 23, Kenzie, live to an audience of nine.
+- Row 23, content creator Kenzie.
 - Row 24, Rook.
 - Row 24, Dana.
 - Row 24, Tiny.
 - Row 24, Felix.
-- Row 24, a woman, thirties.
-- Row 24, a big man, forties.
-- Row 24, a young man, twenties.
+- Row 24, Chase.
+- Row 24, Alice.
+- Row 24, Kenzie.
+- Row 24, Rook, the man who put a subscription on your flashlight.
+- Row 24, Tobias Rook, chief executive of everything he can see.
+- Row 24, Rook, a haircut with a stock price.
+- Row 24, Rook, who has never carried his own bag.
+- Row 24, the CEO, Rook, drinking something older than Felix.
+- Row 24, Dana, chief of staff and of everything else.
+- Row 24, Dana, two phones and no patience.
+- Row 24, Dana, who answers email in her sleep.
+- Row 24, Dana, the woman waiting for Rook's job.
+- Row 24, Dana, a calendar invite in human form.
+- Row 24, the massive human I call Tiny.
+- Row 24, Tiny, who is not.
+- Row 24, Tiny, a refrigerator in a blazer.
+- Row 24, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 24, Tiny, the largest calm man I've ever seen.
+- Row 24, Felix, an analyst held together by coffee.
+- Row 24, Felix, typing like the laptop owes him money.
+- Row 24, young Felix, who hasn't slept since the merger.
+- Row 24, Felix, the only one here doing any work.
+- Row 24, Felix, a nervous system with a lanyard.
+- Row 24, crypto prophet Chase.
+- Row 24, Chase, twenty-two and already insufferable.
+- Row 24, Chase, founder of nothing.
+- Row 24, Chase, still talking.
+- Row 24, the reclining visionary, Chase.
+- Row 24, Alice, who did not ask.
+- Row 24, Alice, trapped at the window.
+- Row 24, Alice, studying the exit card for a reason.
+- Row 24, poor Alice.
+- Row 24, Alice, the most patient woman in economy.
+- Row 24, influencer extraordinaire Kenzie.
+- Row 24, Kenzie, on take eleven.
+- Row 24, Kenzie, filming a day in her life, which is this.
+- Row 24, Kenzie, live to an audience of nine.
+- Row 24, content creator Kenzie.
 - Row 25, Rook.
 - Row 25, Dana.
 - Row 25, Tiny.
 - Row 25, Felix.
-- Row 25, a woman, thirties.
-- Row 25, a big man, forties.
-- Row 25, a young man, twenties.
+- Row 25, Chase.
+- Row 25, Alice.
+- Row 25, Kenzie.
+- Row 25, Rook, the man who put a subscription on your flashlight.
+- Row 25, Tobias Rook, chief executive of everything he can see.
+- Row 25, Rook, a haircut with a stock price.
+- Row 25, Rook, who has never carried his own bag.
+- Row 25, the CEO, Rook, drinking something older than Felix.
+- Row 25, Dana, chief of staff and of everything else.
+- Row 25, Dana, two phones and no patience.
+- Row 25, Dana, who answers email in her sleep.
+- Row 25, Dana, the woman waiting for Rook's job.
+- Row 25, Dana, a calendar invite in human form.
+- Row 25, the massive human I call Tiny.
+- Row 25, Tiny, who is not.
+- Row 25, Tiny, a refrigerator in a blazer.
+- Row 25, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 25, Tiny, the largest calm man I've ever seen.
+- Row 25, Felix, an analyst held together by coffee.
+- Row 25, Felix, typing like the laptop owes him money.
+- Row 25, young Felix, who hasn't slept since the merger.
+- Row 25, Felix, the only one here doing any work.
+- Row 25, Felix, a nervous system with a lanyard.
+- Row 25, crypto prophet Chase.
+- Row 25, Chase, twenty-two and already insufferable.
+- Row 25, Chase, founder of nothing.
+- Row 25, Chase, still talking.
+- Row 25, the reclining visionary, Chase.
+- Row 25, Alice, who did not ask.
+- Row 25, Alice, trapped at the window.
+- Row 25, Alice, studying the exit card for a reason.
+- Row 25, poor Alice.
+- Row 25, Alice, the most patient woman in economy.
+- Row 25, influencer extraordinaire Kenzie.
+- Row 25, Kenzie, on take eleven.
+- Row 25, Kenzie, filming a day in her life, which is this.
+- Row 25, Kenzie, live to an audience of nine.
+- Row 25, content creator Kenzie.
 - Row 26, Rook.
 - Row 26, Dana.
 - Row 26, Tiny.
 - Row 26, Felix.
-- Row 26, a woman, thirties.
-- Row 26, a big man, forties.
-- Row 26, a young man, twenties.
+- Row 26, Chase.
+- Row 26, Alice.
+- Row 26, Kenzie.
+- Row 26, Rook, the man who put a subscription on your flashlight.
+- Row 26, Tobias Rook, chief executive of everything he can see.
+- Row 26, Rook, a haircut with a stock price.
+- Row 26, Rook, who has never carried his own bag.
+- Row 26, the CEO, Rook, drinking something older than Felix.
+- Row 26, Dana, chief of staff and of everything else.
+- Row 26, Dana, two phones and no patience.
+- Row 26, Dana, who answers email in her sleep.
+- Row 26, Dana, the woman waiting for Rook's job.
+- Row 26, Dana, a calendar invite in human form.
+- Row 26, the massive human I call Tiny.
+- Row 26, Tiny, who is not.
+- Row 26, Tiny, a refrigerator in a blazer.
+- Row 26, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 26, Tiny, the largest calm man I've ever seen.
+- Row 26, Felix, an analyst held together by coffee.
+- Row 26, Felix, typing like the laptop owes him money.
+- Row 26, young Felix, who hasn't slept since the merger.
+- Row 26, Felix, the only one here doing any work.
+- Row 26, Felix, a nervous system with a lanyard.
+- Row 26, crypto prophet Chase.
+- Row 26, Chase, twenty-two and already insufferable.
+- Row 26, Chase, founder of nothing.
+- Row 26, Chase, still talking.
+- Row 26, the reclining visionary, Chase.
+- Row 26, Alice, who did not ask.
+- Row 26, Alice, trapped at the window.
+- Row 26, Alice, studying the exit card for a reason.
+- Row 26, poor Alice.
+- Row 26, Alice, the most patient woman in economy.
+- Row 26, influencer extraordinaire Kenzie.
+- Row 26, Kenzie, on take eleven.
+- Row 26, Kenzie, filming a day in her life, which is this.
+- Row 26, Kenzie, live to an audience of nine.
+- Row 26, content creator Kenzie.
 - Row 27, Rook.
 - Row 27, Dana.
 - Row 27, Tiny.
 - Row 27, Felix.
-- Row 27, a woman, thirties.
-- Row 27, a big man, forties.
-- Row 27, a young man, twenties.
+- Row 27, Chase.
+- Row 27, Alice.
+- Row 27, Kenzie.
+- Row 27, Rook, the man who put a subscription on your flashlight.
+- Row 27, Tobias Rook, chief executive of everything he can see.
+- Row 27, Rook, a haircut with a stock price.
+- Row 27, Rook, who has never carried his own bag.
+- Row 27, the CEO, Rook, drinking something older than Felix.
+- Row 27, Dana, chief of staff and of everything else.
+- Row 27, Dana, two phones and no patience.
+- Row 27, Dana, who answers email in her sleep.
+- Row 27, Dana, the woman waiting for Rook's job.
+- Row 27, Dana, a calendar invite in human form.
+- Row 27, the massive human I call Tiny.
+- Row 27, Tiny, who is not.
+- Row 27, Tiny, a refrigerator in a blazer.
+- Row 27, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 27, Tiny, the largest calm man I've ever seen.
+- Row 27, Felix, an analyst held together by coffee.
+- Row 27, Felix, typing like the laptop owes him money.
+- Row 27, young Felix, who hasn't slept since the merger.
+- Row 27, Felix, the only one here doing any work.
+- Row 27, Felix, a nervous system with a lanyard.
+- Row 27, crypto prophet Chase.
+- Row 27, Chase, twenty-two and already insufferable.
+- Row 27, Chase, founder of nothing.
+- Row 27, Chase, still talking.
+- Row 27, the reclining visionary, Chase.
+- Row 27, Alice, who did not ask.
+- Row 27, Alice, trapped at the window.
+- Row 27, Alice, studying the exit card for a reason.
+- Row 27, poor Alice.
+- Row 27, Alice, the most patient woman in economy.
+- Row 27, influencer extraordinaire Kenzie.
+- Row 27, Kenzie, on take eleven.
+- Row 27, Kenzie, filming a day in her life, which is this.
+- Row 27, Kenzie, live to an audience of nine.
+- Row 27, content creator Kenzie.
 - Row 28, Rook.
 - Row 28, Dana.
 - Row 28, Tiny.
 - Row 28, Felix.
-- Row 28, a woman, thirties.
-- Row 28, a big man, forties.
-- Row 28, a young man, twenties.
+- Row 28, Chase.
+- Row 28, Alice.
+- Row 28, Kenzie.
+- Row 28, Rook, the man who put a subscription on your flashlight.
+- Row 28, Tobias Rook, chief executive of everything he can see.
+- Row 28, Rook, a haircut with a stock price.
+- Row 28, Rook, who has never carried his own bag.
+- Row 28, the CEO, Rook, drinking something older than Felix.
+- Row 28, Dana, chief of staff and of everything else.
+- Row 28, Dana, two phones and no patience.
+- Row 28, Dana, who answers email in her sleep.
+- Row 28, Dana, the woman waiting for Rook's job.
+- Row 28, Dana, a calendar invite in human form.
+- Row 28, the massive human I call Tiny.
+- Row 28, Tiny, who is not.
+- Row 28, Tiny, a refrigerator in a blazer.
+- Row 28, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 28, Tiny, the largest calm man I've ever seen.
+- Row 28, Felix, an analyst held together by coffee.
+- Row 28, Felix, typing like the laptop owes him money.
+- Row 28, young Felix, who hasn't slept since the merger.
+- Row 28, Felix, the only one here doing any work.
+- Row 28, Felix, a nervous system with a lanyard.
+- Row 28, crypto prophet Chase.
+- Row 28, Chase, twenty-two and already insufferable.
+- Row 28, Chase, founder of nothing.
+- Row 28, Chase, still talking.
+- Row 28, the reclining visionary, Chase.
+- Row 28, Alice, who did not ask.
+- Row 28, Alice, trapped at the window.
+- Row 28, Alice, studying the exit card for a reason.
+- Row 28, poor Alice.
+- Row 28, Alice, the most patient woman in economy.
+- Row 28, influencer extraordinaire Kenzie.
+- Row 28, Kenzie, on take eleven.
+- Row 28, Kenzie, filming a day in her life, which is this.
+- Row 28, Kenzie, live to an audience of nine.
+- Row 28, content creator Kenzie.
 - Row 29, Rook.
 - Row 29, Dana.
 - Row 29, Tiny.
 - Row 29, Felix.
-- Row 29, a woman, thirties.
-- Row 29, a big man, forties.
-- Row 29, a young man, twenties.
+- Row 29, Chase.
+- Row 29, Alice.
+- Row 29, Kenzie.
+- Row 29, Rook, the man who put a subscription on your flashlight.
+- Row 29, Tobias Rook, chief executive of everything he can see.
+- Row 29, Rook, a haircut with a stock price.
+- Row 29, Rook, who has never carried his own bag.
+- Row 29, the CEO, Rook, drinking something older than Felix.
+- Row 29, Dana, chief of staff and of everything else.
+- Row 29, Dana, two phones and no patience.
+- Row 29, Dana, who answers email in her sleep.
+- Row 29, Dana, the woman waiting for Rook's job.
+- Row 29, Dana, a calendar invite in human form.
+- Row 29, the massive human I call Tiny.
+- Row 29, Tiny, who is not.
+- Row 29, Tiny, a refrigerator in a blazer.
+- Row 29, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 29, Tiny, the largest calm man I've ever seen.
+- Row 29, Felix, an analyst held together by coffee.
+- Row 29, Felix, typing like the laptop owes him money.
+- Row 29, young Felix, who hasn't slept since the merger.
+- Row 29, Felix, the only one here doing any work.
+- Row 29, Felix, a nervous system with a lanyard.
+- Row 29, crypto prophet Chase.
+- Row 29, Chase, twenty-two and already insufferable.
+- Row 29, Chase, founder of nothing.
+- Row 29, Chase, still talking.
+- Row 29, the reclining visionary, Chase.
+- Row 29, Alice, who did not ask.
+- Row 29, Alice, trapped at the window.
+- Row 29, Alice, studying the exit card for a reason.
+- Row 29, poor Alice.
+- Row 29, Alice, the most patient woman in economy.
+- Row 29, influencer extraordinaire Kenzie.
+- Row 29, Kenzie, on take eleven.
+- Row 29, Kenzie, filming a day in her life, which is this.
+- Row 29, Kenzie, live to an audience of nine.
+- Row 29, content creator Kenzie.
 - Row 30, Rook.
 - Row 30, Dana.
 - Row 30, Tiny.
 - Row 30, Felix.
-- Row 30, a woman, thirties.
-- Row 30, a big man, forties.
-- Row 30, a young man, twenties.
+- Row 30, Chase.
+- Row 30, Alice.
+- Row 30, Kenzie.
+- Row 30, Rook, the man who put a subscription on your flashlight.
+- Row 30, Tobias Rook, chief executive of everything he can see.
+- Row 30, Rook, a haircut with a stock price.
+- Row 30, Rook, who has never carried his own bag.
+- Row 30, the CEO, Rook, drinking something older than Felix.
+- Row 30, Dana, chief of staff and of everything else.
+- Row 30, Dana, two phones and no patience.
+- Row 30, Dana, who answers email in her sleep.
+- Row 30, Dana, the woman waiting for Rook's job.
+- Row 30, Dana, a calendar invite in human form.
+- Row 30, the massive human I call Tiny.
+- Row 30, Tiny, who is not.
+- Row 30, Tiny, a refrigerator in a blazer.
+- Row 30, Rook's bodyguard, Tiny, reading about gentle parenting.
+- Row 30, Tiny, the largest calm man I've ever seen.
+- Row 30, Felix, an analyst held together by coffee.
+- Row 30, Felix, typing like the laptop owes him money.
+- Row 30, young Felix, who hasn't slept since the merger.
+- Row 30, Felix, the only one here doing any work.
+- Row 30, Felix, a nervous system with a lanyard.
+- Row 30, crypto prophet Chase.
+- Row 30, Chase, twenty-two and already insufferable.
+- Row 30, Chase, founder of nothing.
+- Row 30, Chase, still talking.
+- Row 30, the reclining visionary, Chase.
+- Row 30, Alice, who did not ask.
+- Row 30, Alice, trapped at the window.
+- Row 30, Alice, studying the exit card for a reason.
+- Row 30, poor Alice.
+- Row 30, Alice, the most patient woman in economy.
+- Row 30, influencer extraordinaire Kenzie.
+- Row 30, Kenzie, on take eleven.
+- Row 30, Kenzie, filming a day in her life, which is this.
+- Row 30, Kenzie, live to an audience of nine.
+- Row 30, content creator Kenzie.
 - The rear galley, by the exit, Rook.
 - The rear galley, by the exit, Dana.
 - The rear galley, by the exit, Tiny.
 - The rear galley, by the exit, Felix.
-- The rear galley, by the exit, a woman, thirties.
-- The rear galley, by the exit, a big man, forties.
-- The rear galley, by the exit, a young man, twenties.
+- The rear galley, by the exit, Chase.
+- The rear galley, by the exit, Alice.
+- The rear galley, by the exit, Kenzie.
+- The rear galley, by the exit, Rook, the man who put a subscription on your flashlight.
+- The rear galley, by the exit, Tobias Rook, chief executive of everything he can see.
+- The rear galley, by the exit, Rook, a haircut with a stock price.
+- The rear galley, by the exit, Rook, who has never carried his own bag.
+- The rear galley, by the exit, the CEO, Rook, drinking something older than Felix.
+- The rear galley, by the exit, Dana, chief of staff and of everything else.
+- The rear galley, by the exit, Dana, two phones and no patience.
+- The rear galley, by the exit, Dana, who answers email in her sleep.
+- The rear galley, by the exit, Dana, the woman waiting for Rook's job.
+- The rear galley, by the exit, Dana, a calendar invite in human form.
+- The rear galley, by the exit, the massive human I call Tiny.
+- The rear galley, by the exit, Tiny, who is not.
+- The rear galley, by the exit, Tiny, a refrigerator in a blazer.
+- The rear galley, by the exit, Rook's bodyguard, Tiny, reading about gentle parenting.
+- The rear galley, by the exit, Tiny, the largest calm man I've ever seen.
+- The rear galley, by the exit, Felix, an analyst held together by coffee.
+- The rear galley, by the exit, Felix, typing like the laptop owes him money.
+- The rear galley, by the exit, young Felix, who hasn't slept since the merger.
+- The rear galley, by the exit, Felix, the only one here doing any work.
+- The rear galley, by the exit, Felix, a nervous system with a lanyard.
+- The rear galley, by the exit, crypto prophet Chase.
+- The rear galley, by the exit, Chase, twenty-two and already insufferable.
+- The rear galley, by the exit, Chase, founder of nothing.
+- The rear galley, by the exit, Chase, still talking.
+- The rear galley, by the exit, the reclining visionary, Chase.
+- The rear galley, by the exit, Alice, who did not ask.
+- The rear galley, by the exit, Alice, trapped at the window.
+- The rear galley, by the exit, Alice, studying the exit card for a reason.
+- The rear galley, by the exit, poor Alice.
+- The rear galley, by the exit, Alice, the most patient woman in economy.
+- The rear galley, by the exit, influencer extraordinaire Kenzie.
+- The rear galley, by the exit, Kenzie, on take eleven.
+- The rear galley, by the exit, Kenzie, filming a day in her life, which is this.
+- The rear galley, by the exit, Kenzie, live to an audience of nine.
+- The rear galley, by the exit, content creator Kenzie.
 - Sofia and the drinks cart, row 1.
 - Sofia and the drinks cart, row 2.
 - Sofia and the drinks cart, row 3.
@@ -3245,10 +3761,14 @@ Total: 3677 clips, 109454 characters.
 
 ## Tobias Rook, CEO
 
-48 fixed sentences, 0 sentences with a slot (a name, row or direction).
+52 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Yes?
+- Make it quick, marshal.
+- I'm billing someone for this.
+- What is it now?
 - Unhand me.
 - This jacket has a waiting list.
 - You asked me that already.
@@ -3300,10 +3820,14 @@ Total: 3677 clips, 109454 characters.
 
 ## Dana Voss, chief of staff
 
-46 fixed sentences, 0 sentences with a slot (a name, row or direction).
+50 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Yes, marshal?
+- You have ninety seconds.
+- I've started the clock.
+- Go ahead.
 - Take your hand off me, marshal.
 - I bill by the bruise.
 - Asked and answered, marshal.
@@ -3353,10 +3877,13 @@ Total: 3677 clips, 109454 characters.
 
 ## Tiny, bodyguard
 
-59 fixed sentences, 0 sentences with a slot (a name, row or direction).
+62 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Marshal.
+- What can I do for you, marshal?
+- I'm listening.
 - Alright.
 - You got me.
 - Good grip.
@@ -3419,11 +3946,16 @@ Total: 3677 clips, 109454 characters.
 
 ## Felix, analyst
 
-58 fixed sentences, 0 sentences with a slot (a name, row or direction).
+63 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
 - Oh.
+- Hi.
+- Am I in trouble?
+- Yes?
+- Sorry.
+- Is this about the laptop?
 - Okay.
 - I'm being held.
 - This is the most attention I've had all year.
@@ -3484,10 +4016,13 @@ Total: 3677 clips, 109454 characters.
 
 ## Sofia, flight attendant
 
-80 fixed sentences, 30 sentences with a slot (a name, row or direction).
+83 fixed sentences, 30 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- What do you need, honey?
+- Talk to me, marshal.
+- Yes, hon?
 - Honey, I told you that already.
 - I only do repeats for first class.
 - You're scaring my passengers, marshal.
