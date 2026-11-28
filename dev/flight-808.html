@@ -60,7 +60,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 </style>
 
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.27.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.28.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -300,13 +300,14 @@ function newState(){
 /* ---------- audio ---------- */
 var cartRoll=null, murG=null;
 function setMurmur(){ if(PREVIEW) return; if(murG) murG.gain.setTargetAtTime([0,0.05,0.1,0.17,0.22][S?S.alarm:0],AC.currentTime,0.8) }
-var AC=null, master=null, noiseBuf=null, humNodes=null, engBus=null, bedGain=null, ENGINE_ROW=12;
+var AC=null, master=null, voiceBus=null, noiseBuf=null, humNodes=null, engBus=null, bedGain=null, ENGINE_ROW=12;
 function setEngine(){ var v=+$("engvol").value/100; try{ localStorage.setItem("f808_eng",$("engvol").value) }catch(e){} if(engBus) engBus.gain.value=v*v*0.96 } /* 0.96, not 1.6: the engine keeps its old loudness now that the master runs hotter */
 function initAudio(){
  AC=new (window.AudioContext||window.webkitAudioContext)();
  /* Everything goes through one limiter, so the mix can be pushed loud for a phone speaker or a car without clipping when voices and effects pile up. */
  master=AC.createGain(); master.gain.value=1.5;
- try{ var lim=AC.createDynamicsCompressor(); lim.threshold.value=-8; lim.knee.value=6; lim.ratio.value=14; lim.attack.value=0.003; lim.release.value=0.18; master.connect(lim); lim.connect(AC.destination) }catch(e){ master.connect(AC.destination) }
+ try{ voiceBus=AC.createGain(); voiceBus.gain.value=1.25; var vc=AC.createDynamicsCompressor(); vc.threshold.value=-30; vc.knee.value=12; vc.ratio.value=8; vc.attack.value=0.004; vc.release.value=0.12; voiceBus.connect(vc); vc.connect(master) }catch(e){ voiceBus=master }
+ try{ var lim=AC.createDynamicsCompressor(); lim.threshold.value=-4; lim.knee.value=6; lim.ratio.value=14; lim.attack.value=0.003; lim.release.value=0.18; master.connect(lim); lim.connect(AC.destination) }catch(e){ master.connect(AC.destination) }
  noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);
  var d=noiseBuf.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
  engBus=AC.createGain(); engBus.connect(master); setEngine();
@@ -352,12 +353,12 @@ function playSample(kind,dest,gain){
  var s=AC.createBufferSource(), g=AC.createGain(); s.buffer=a[i]; g.gain.value=gain||1; s.connect(g); g.connect(dest); s.start(); return true;
 }
 function noiseSrc(loop){var s=AC.createBufferSource(); s.buffer=noiseBuf; s.loop=!!loop; return s}
-function panner(z,x,y){
+function panner(z,x,y,dest){
  var p=AC.createPanner(); p.panningModel=panModel(); p.distanceModel="inverse"; p.refDistance=1; p.rolloffFactor=1.25; p.maxDistance=10000; /* people and objects fade 25% faster with distance than the plain inverse law */
- setPos(p,wide(x||0),y||0,z*FT); p.connect(master); return p;
+ setPos(p,wide(x||0),y||0,z*FT); p.connect(dest||master); return p;
 }
-function emitter(z,x,y){
- var p=panner(z,x,y), f=AC.createBiquadFilter(), dm=Math.abs(z-S.p.z)*FT; f.type="lowpass"; f.frequency.value=Math.max(900,18000/(1+dm/4)); f.Q.value=0.3; f.connect(p); return f;
+function emitter(z,x,y,dest){
+ var p=panner(z,x,y,dest), f=AC.createBiquadFilter(), dm=Math.abs(z-S.p.z)*FT; f.type="lowpass"; f.frequency.value=Math.max(900,18000/(1+dm/4)); f.Q.value=0.3; f.connect(p); return f;
 }
 /* Headphones get true 3D placement. Over speakers (a car, a room) that placement collapses toward the middle, so speaker mode uses plain left-right panning and pushes each side of the aisle further out. */
 var SPK_MODE=false; try{ SPK_MODE=localStorage.getItem("f808_spk")==="1" }catch(e){}
@@ -897,11 +898,11 @@ function getLive(who,id,text,low){
 }
 var PEND={}; /* one request per line, even when it is asked for twice at once */
 function getClip(who,id,text,low){ if(VBUF[id]) return Promise.resolve(VBUF[id]); if(PEND[id]) return PEND[id]; var p=HAVE[id]?getBuf(who,id):getLive(who,id,text,low), d=function(){ delete PEND[id] }; PEND[id]=p; p.then(d,d); return p }
-function phoneOut(){ var hp=AC.createBiquadFilter(), lp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=420; lp.type="lowpass"; lp.frequency.value=3300; hp.connect(lp); lp.connect(master); return hp }
+function phoneOut(){ var hp=AC.createBiquadFilter(), lp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=420; lp.type="lowpass"; lp.frequency.value=3300; hp.connect(lp); lp.connect(voiceBus); return hp }
 /* ---------- voice levels ----------
    Recorded and generated clips come back at very different loudness from one voice to the next, so each clip is measured once and scaled to the same level before any mixing.
    After that the mix is deliberate: the person I am talking with is the loudest voice, the marshal's own narration sits under them, and overheard chatter falls off with distance. */
-var VOICE_RMS=0.2, LEVEL={me:1.0,talk:3.0,phone:1.4}, TALKFADE=0.5, VVOL=1; /* TALKFADE: how much of the normal distance fade the person I am talking with keeps. 0 = none, 1 = the same as everything else */
+var VOICE_RMS=0.2, LEVEL={me:1.5,talk:3.4,phone:1.6}, TALKFADE=0.5, VVOL=1; /* TALKFADE: how much of the normal distance fade the person I am talking with keeps. 0 = none, 1 = the same as everything else */
 function loud(b){
  if(b._k) return b._k;
  var d=b.getChannelData(0), n=d.length, step=Math.max(1,Math.floor(n/60000)), sum=0, cnt=0, i, v;
@@ -914,7 +915,8 @@ function playBuf(b,who,flat){
  return new Promise(function(res){
   var s=AC.createBufferSource(), g=AC.createGain(), x=who==="marisol"?0:AMBC[who]?AMBC[who].x:-0.6; s.buffer=b;
   g.gain.value=VVOL*loud(b)*(who==="me"?LEVEL.me:flat?LEVEL.phone:LEVEL.talk/Math.pow(Math.max(0.3,distLoss(zOf(who),wide(x))),1-TALKFADE)); s.connect(g);
-  g.connect(who==="me"?master:flat?phoneOut():emitter(zOf(who),who==="marisol"?0:AMBC[who]?AMBC[who].x:-0.6,0));
+  g.connect(who==="me"?voiceBus:flat?phoneOut():emitter(zOf(who),who==="marisol"?0:AMBC[who]?AMBC[who].x:-0.6,0,voiceBus));
+  $("vout").textContent="recorded or ElevenLabs clips, through the game's mixer (clip gain "+loud(b).toFixed(1)+", slider "+VVOL.toFixed(1)+")";
   s.onended=function(){ if(curSrc===s) curSrc=null; res() }; curSrc=s; s.start() });
 }
 function motif(who){ if(!S||who==="me"||AMBC[who]) return; var c=CAST[who]; if(!c||!c.motif) return; sfx(c.motif, who==="marisol"?S.cart.z:S.ch[who].z) }
@@ -953,7 +955,7 @@ function speakNow(it,tok){
  return Promise.resolve();
 }
 function ttsOne(it,tries){
- var c=CAST[it.who]||AMBC[it.who]; motif(it.who);
+ var c=CAST[it.who]||AMBC[it.who]; motif(it.who); $("vout").textContent="Claude voices (the game cannot change their volume; the Voice slider has no effect)";
  return tts.speak([{text:it.text,voice:c.voice,rate:c.rate,language:"en"}]).catch(function(e){
   var code=e&&e.code;
   if(code==="busy"&&tries<4) return new Promise(function(r){ setTimeout(r,700) }).then(function(){ return ttsOne(it,tries+1) });
@@ -964,6 +966,7 @@ function ttsOne(it,tries){
 }
 function browserOne(it){
  return new Promise(function(res){
+  $("vout").textContent="browser voices (the game cannot change their volume; the Voice slider has no effect)";
   var c=CAST[it.who]||AMBC[it.who], u=new SpeechSynthesisUtterance(it.text), done=false, fin=function(){ if(!done){ done=true; res() } };
   u.lang="en-US"; u.rate=c.rate; u.pitch=c.pitch; u.onstart=function(){ motif(it.who) }; u.onend=fin; u.onerror=fin;
   setTimeout(fin,4000+it.text.length*90); window.speechSynthesis.speak(u) });
@@ -1298,7 +1301,7 @@ function ambPlay(gid,l){
  var id=hash(l.who+"|"+l.text); if(!ambCan(l.who,id)) return new Promise(function(r){ setTimeout(r,300) });
  return getClip(l.who,id,l.text,true).then(function(b){ return new Promise(function(res){
   var st=S.amb[gid]; if(!st||st.hold||S.over) return res();
-  var s=AC.createBufferSource(), g=AC.createGain(), c=AMBC[l.who], gain=c?c.g:1.9, done=false; s.buffer=b; gain*=loud(b)*VVOL; g.gain.value=gain; s.connect(g); g.connect(emitter(zOf(l.who),c?c.x:(l.who==="marisol"?0:-0.6),0));
+  var s=AC.createBufferSource(), g=AC.createGain(), c=AMBC[l.who], gain=c?c.g:1.9, done=false; s.buffer=b; gain*=loud(b)*VVOL; g.gain.value=gain; s.connect(g); g.connect(emitter(zOf(l.who),c?c.x:(l.who==="marisol"?0:-0.6),0,voiceBus));
   function fin(){ if(done) return; done=true; res() }
   s.onended=function(){ var i=ambSrcs.indexOf(s); if(i>=0) ambSrcs.splice(i,1); fin() }; s._g=gid; ambSrcs.push(s); s.start();
   if(l.cut){ var d=Math.max(0.3,b.duration-0.42), t0=AC.currentTime; g.gain.setValueAtTime(gain,t0+d); g.gain.linearRampToValueAtTime(0.0001,t0+d+0.16); setTimeout(fin,d*1000) } }) },function(){});
