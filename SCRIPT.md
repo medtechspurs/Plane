@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 5218 clips, 163240 characters.
+Total: 5446 clips, 168483 characters.
 
 ## The Marshal (narrator, player character)
 
-461 fixed sentences, 4087 sentences with a slot (a name, row or direction).
+494 fixed sentences, 4177 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -310,6 +310,39 @@ Total: 5218 clips, 163240 characters.
 - The captain has had enough of me.
 - The engines change pitch and we start down toward the nearest runway, where some very polite men are waiting to take my badge.
 - I'd have to be standing there to tell you more.
+- Ask for a number.
+- Send a text.
+- Make a call.
+- Take out my phone.
+- Put the phone away.
+- Open messages.
+- Open calls.
+- Ask Halo.
+- Open Halo.
+- Open Gleam.
+- Check my contacts.
+- Hang up.
+- Phone away.
+- I hang up.
+- I'm not on a call.
+- Call who?
+- Text who?
+- Whose number?
+- I don't need their number.
+- Not yet.
+- I don't have a number for them.
+- I'd have to ask in person.
+- Sent.
+- No reply.
+- That's not like anybody with a phone.
+- It rings.
+- I can hear it buzzing in a pocket, and nobody's reaching for it.
+- Straight to voicemail.
+- I don't leave one.
+- Kenzie doesn't take calls.
+- I could message her on Gleam.
+- Nobody takes orders over the phone.
+- I'd have to be standing there.
 - Nobody on this plane fits that.
 - One person fits that.
 - I've got two pairs of cuffs and fifty candidates.
@@ -2037,6 +2070,96 @@ Total: 5218 clips, 163240 characters.
 - Talk to the bachelorette party.
 - Talk to the consultants.
 - Talk to the sleepers.
+- Ask Rook for a number.
+- Ask Dana for a number.
+- Ask Tiny for a number.
+- Ask Felix for a number.
+- Ask Sofia for a number.
+- Ask that passenger for a number.
+- Ask Chase for a number.
+- Ask the young man in row 17 for a number.
+- Ask Alice for a number.
+- Ask the young woman in row 17 for a number.
+- Ask Kenzie for a number.
+- Ask the woman filming herself for a number.
+- Ask Walt for a number.
+- Ask the older man in row 14 for a number.
+- Ask June for a number.
+- Ask the older woman in row 14 for a number.
+- Ask Tess for a number.
+- Ask the maid of honor for a number.
+- Ask Megan for a number.
+- Ask the bride for a number.
+- Ask Gus for a number.
+- Ask the other flight attendant for a number.
+- Ask the barefoot man for a number.
+- Ask the man who clapped for a number.
+- Ask the pilots for a number.
+- Ask the men in first class for a number.
+- Ask the women in first class for a number.
+- Ask the bachelorette party for a number.
+- Ask the consultants for a number.
+- Ask the sleepers for a number.
+- Text Rook.
+- Text Dana.
+- Text Tiny.
+- Text Felix.
+- Text Sofia.
+- Text that passenger.
+- Text Chase.
+- Text the young man in row 17.
+- Text Alice.
+- Text the young woman in row 17.
+- Text Kenzie.
+- Text the woman filming herself.
+- Text Walt.
+- Text the older man in row 14.
+- Text June.
+- Text the older woman in row 14.
+- Text Tess.
+- Text the maid of honor.
+- Text Megan.
+- Text the bride.
+- Text Gus.
+- Text the other flight attendant.
+- Text the barefoot man.
+- Text the man who clapped.
+- Text the pilots.
+- Text the men in first class.
+- Text the women in first class.
+- Text the bachelorette party.
+- Text the consultants.
+- Text the sleepers.
+- Call Rook.
+- Call Dana.
+- Call Tiny.
+- Call Felix.
+- Call Sofia.
+- Call that passenger.
+- Call Chase.
+- Call the young man in row 17.
+- Call Alice.
+- Call the young woman in row 17.
+- Call Kenzie.
+- Call the woman filming herself.
+- Call Walt.
+- Call the older man in row 14.
+- Call June.
+- Call the older woman in row 14.
+- Call Tess.
+- Call the maid of honor.
+- Call Megan.
+- Call the bride.
+- Call Gus.
+- Call the other flight attendant.
+- Call the barefoot man.
+- Call the man who clapped.
+- Call the pilots.
+- Call the men in first class.
+- Call the women in first class.
+- Call the bachelorette party.
+- Call the consultants.
+- Call the sleepers.
 - Ask Rook about her bag.
 - Ask Rook about the pendant.
 - Ask Rook about the island.
@@ -4564,7 +4687,7 @@ Total: 5218 clips, 163240 characters.
 
 ## Tobias Rook, CEO
 
-59 fixed sentences, 0 sentences with a slot (a name, row or direction).
+61 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4597,6 +4720,8 @@ Total: 5218 clips, 163240 characters.
 - My briefcase is under the seat.
 - Two latches, no wheels.
 - Wheels are for people who expect to carry their own things.
+- I don't have a number.
+- I have Dana.
 - An idol?
 - Marshal, I prefer the term founder.
 - The green thing?
@@ -4630,7 +4755,7 @@ Total: 5218 clips, 163240 characters.
 
 ## Dana Voss, chief of staff
 
-59 fixed sentences, 0 sentences with a slot (a name, row or direction).
+62 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4667,6 +4792,9 @@ Total: 5218 clips, 163240 characters.
 - My tote is under mine.
 - Neither of us uses the bins.
 - The bins are for the public.
+- It's on my card.
+- Text, don't call.
+- I don't pick up for area codes I can't monetize.
 - An idol?
 - If it isn't on the asset register, it doesn't exist.
 - I keep the register.
@@ -4696,7 +4824,7 @@ Total: 5218 clips, 163240 characters.
 
 ## Tiny, bodyguard
 
-71 fixed sentences, 0 sentences with a slot (a name, row or direction).
+73 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4740,6 +4868,8 @@ Total: 5218 clips, 163240 characters.
 - I lifted it up for her.
 - It's heavier than it should be.
 - I didn't ask.
+- Sure, marshal.
+- I only pick up if it's an emergency or a sandwich.
 - Don't know about any idol, marshal.
 - I guard one man and one paperback.
 - I saw it.
@@ -4774,7 +4904,7 @@ Total: 5218 clips, 163240 characters.
 
 ## Felix, analyst
 
-72 fixed sentences, 0 sentences with a slot (a name, row or direction).
+77 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4819,6 +4949,11 @@ Total: 5218 clips, 163240 characters.
 - It was humming at the gate.
 - I filed a ticket about it.
 - Nobody picked up the ticket.
+- You want my number?
+- Nobody's asked since onboarding.
+- Yes.
+- Please.
+- Text any time.
 - An idol?
 - Is that a product?
 - Nobody tells me about products.
@@ -4853,7 +4988,7 @@ Total: 5218 clips, 163240 characters.
 
 ## Sofia, flight attendant
 
-90 fixed sentences, 30 sentences with a slot (a name, row or direction).
+92 fixed sentences, 30 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4881,6 +5016,8 @@ Total: 5218 clips, 163240 characters.
 - I thought she meant the engines.
 - The cheese box is fourteen dollars.
 - The feeling you get afterward is complimentary.
+- Honey, there's a button over your seat.
+- That's my number.
 - An idol?
 - Honey, the only thing worshipped on this plane is the wifi.
 - I saw it.
@@ -4983,7 +5120,7 @@ Total: 5218 clips, 163240 characters.
 
 ## Chase, 22, crypto (row 17)
 
-43 fixed sentences, 0 sentences with a slot (a name, row or direction).
+50 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5003,6 +5140,13 @@ Total: 5218 clips, 163240 characters.
 - Crypto conference.
 - I'm not speaking, technically.
 - But I'll be talking.
+- I'll do you one better.
+- Here's my number, my Gleam, and my wallet address.
+- Don't lose the wallet address.
+- I did.
+- Down sixty percent.
+- This is what conviction looks like.
+- Not financial advice.
 - The seat is decentralized, bro.
 - So the thing people don't get about money is that it's a story. Okay? It's a story we all agreed on. And I'm basically an author.
 - I dropped out sophomore year. Not because of grades. Because of vision. My grades were also bad, but that's unrelated.
@@ -5033,7 +5177,7 @@ Total: 5218 clips, 163240 characters.
 
 ## Alice (row 17)
 
-24 fixed sentences, 0 sentences with a slot (a name, row or direction).
+27 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5052,6 +5196,9 @@ Total: 5218 clips, 163240 characters.
 - Work.
 - I was going to read on the plane.
 - I brought a book and everything.
+- Yes.
+- Take it.
+- If he's still talking in an hour, call me and say it's urgent.
 - Arrest him.
 - I'm asking nicely.
 - That's interesting, I actually work in
@@ -5248,7 +5395,7 @@ Total: 5218 clips, 163240 characters.
 
 ## Kenzie, filming herself (row 25)
 
-65 fixed sentences, 0 sentences with a slot (a name, row or direction).
+80 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5287,6 +5434,21 @@ Total: 5218 clips, 163240 characters.
 - It was so spiritual.
 - There was this old woman yelling at me the whole time.
 - I think it was a blessing.
+- I don't do numbers.
+- Follow me on Gleam.
+- Kenzie underscore unfiltered.
+- I'll follow back, you seem like content.
+- Day in my life.
+- Still on the plane.
+- Hashtag blessed.
+- Hashtag legroom is a mindset.
+- I was robbed.
+- Video in stories.
+- Hashtag justice for monster guy.
+- The door is open.
+- Still posting.
+- Hashtag live.
+- Hashtag pray for my engagement.
 - My monster guy!
 - They took him right out of my bag.
 - He was going to be a giveaway.

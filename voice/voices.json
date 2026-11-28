@@ -20,7 +20,8 @@
     "posh": "JBFqnCBsd6RMkjVDRZzb",
     "paxm": "bIHbv24MWmeRgasZH58o",
     "paxf": "Xb7hH8MSUJpSbSDYk0k2",
-    "clap": "TX3LPaxmHKxFdv7VOQHJ"
+    "clap": "TX3LPaxmHKxFdv7VOQHJ",
+    "hal": "XrExE9yKIg1WjnnlVkGX"
   },
   "cast_notes": {
     "me": "Air Marshall Real (voice design)",
@@ -41,6 +42,7 @@
     "posh": "George (stock voice, placeholder)",
     "paxm": "Will (stock voice, placeholder)",
     "paxf": "Alice the stock British voice (placeholder)",
-    "clap": "Liam (stock voice, placeholder)"
+    "clap": "Liam (stock voice, placeholder)",
+    "hal": "Halo, the phone assistant (placeholder stock voice: Matilda)"
   }
 }
