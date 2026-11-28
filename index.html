@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.34.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.35.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -105,6 +105,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <li><code>open the bin</code> · <code>take the bag</code></li>
         <li><code>open my phone</code> · <code>ask Dana for her number</code> · <code>text Dana about the idol</code> · <code>call Felix</code> · <code>hang up</code></li>
         <li><code>ask Kenzie for her handle</code> · <code>open Mega Scroller</code> · <code>accept</code> · <code>open Kenzie</code> · <code>play</code> · <code>like</code> · <code>back</code></li>
+        <li><code>record</code> films ten seconds of what's around you, then <code>send it</code> to Kenzie, <code>keep it</code> or <code>delete it</code>. Find the most viral clip.</li>
         <li><code>look at all the women</code> · <code>who is standing</code> · <code>men under 30 behind me</code> · <code>who have I talked to</code> · <code>where are Chase and Kenzie</code></li>
         <li><code>inspect</code> for the layout · <code>inspect passengers</code> for who is where · <code>stop</code> to cut me off</li>
         <li><code>talk to Rook</code>, then just speak · <code>end conversation</code></li>
@@ -298,7 +299,7 @@ function newState(){
  FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,held:false,gone:false,stepT:0}});
  return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0,row:24},ch:ch,
   idol:{z:60,where:"bin",holder:null},binOpen:false,revealed:false,grabStep:0,phone:null,call:null,remote:null,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
-  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,gone:null,kaijuAt:null,klaxOff:0,kaijuWarned:false,talk:null,q:null,mega:{liked:false,told:false,collab:false},small:{},said:{},againI:{},keep:false,pend:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
+  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,gone:null,kaijuAt:null,klaxOff:0,kaijuWarned:false,talk:null,q:null,mega:{liked:false,told:false,collab:false},rec:null,clip:null,small:{},said:{},againI:{},keep:false,pend:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
 }
 
 /* ---------- audio ---------- */
@@ -693,6 +694,7 @@ var D={
  rowLabel:def("me",function(r){return "Row "+r+"."},[ROWS]),
  minute:def("me",function(m){return "Minute "+m+"."},[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]]),
  cartParked:def("me",function(r){return "The drinks cart is parked across the aisle at row "+r+"."},[ROWS]),
+ viral:def("hal",function(n){return "Virality, "+n+" out of ten."},[[0,1,2,3,4,5,6,7,8,9,10]]),
  farWho:def("me",function(n){return n+(n==="The consultants"?" are":" is")+" too far to talk to."},[["Rook","Dana","Tiny","Felix","Sofia","Kenzie","Chase","Alice","Tess","Megan","Walt","June","The consultants"]]),
  here:def("me",function(n){return n+" is right here."},[NAMES.concat(["Kenzie","Chase","Alice"])]),
  hereCuffed:def("me",function(n){return n+" is right here, cuffed."},[NAMES]),
@@ -749,7 +751,7 @@ var M={
  intro2:"Seat 24C. Same coffee, same lukewarm. I've done this flight before, and nobody else seems to have noticed. Minute five is when it starts.",
  help:"I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, check my inventory, use my phone, and wait. That's the whole toolkit. The agency calls it lean.",
  closer1:"I need to get closer.", closer2:"I'd have to walk over there first.", closer3:"Two rows or less, or it's shouting.",
- sales:"I'm in sales.", cAccept:"Accept the follow request.", cDecline:"Decline the follow request.", cAcct:"Open Kenzie's account.", cPlay:"Play the video.", cPlay2:"Play the video with me in it.", cLike:"Like the video.",
+ sales:"I'm in sales.", cRec:"Record a video.", cSend:"Send the clip to Kenzie.", cKeep:"Keep the clip.", cDel:"Delete the clip.", cAccept:"Accept the follow request.", cDecline:"Decline the follow request.", cAcct:"Open Kenzie's account.", cPlay:"Play the video.", cPlay2:"Play the video with me in it.", cLike:"Like the video.",
  cInv:"Check what I'm carrying.", inv2:"Inventory. Two pairs of handcuffs.", inv1:"Inventory. One pair of handcuffs. The other pair is in use.", inv0:"Inventory. No handcuffs. Both pairs are on other people.",
  invRest:"One phone, a Halcyon One, which I did not choose. One badge. One coffee, lukewarm, like the job.",
  nothingWrong:"Nothing's wrong yet. I hate that.",
@@ -878,6 +880,7 @@ function allLines(){
  Object.keys(NUMH).forEach(function(k){ add(k,NUMH[k]) });
  Object.keys(QA).forEach(function(k){ var q=QA[k]; if(q.yes) add(q.who,q.yes); add(q.who,q.no); if(q.other) add(q.who,q.other) });
  Object.keys(MEGA).forEach(function(k){ add("film",MEGA[k]) });
+ Object.keys(REC).forEach(function(k){ add("hal",REC[k].d); add("film",REC[k].k) }); VIEWS.forEach(function(v){ add("hal",v) });
  ["yes","no","thanks"].forEach(function(a){ Object.keys(ANS[a]).forEach(function(k){ add(k,ANS[a][k]) }) });
  Object.keys(OPENB).forEach(function(k){ OPENB[k].forEach(function(x){ add(k,x) }); Object.keys(BGT[k]).forEach(function(q){ add(k,BGT[k][q]) }) });
  Object.keys(HL).forEach(function(k){ add("hal",HL[k]) }); HS.forEach(function(x){ add("hal",x) }); Object.keys(NUMB).forEach(function(k){ add(k,NUMB[k]) }); Object.keys(GP).forEach(function(k){ Object.keys(GP[k]).forEach(function(q){ add(k,GP[k][q]) }) });
@@ -1396,7 +1399,7 @@ function ambRun(gid,lines,ear,z,after){
 }
 var PVhold=null;
 function hold(gid){ if(PREVIEW){ PVhold=gid; return } if(!S||!S.amb||!S.amb[gid]) return; var st=S.amb[gid]; S.touch=gid; if(!st.hold){ st.hold=true; st.broke=true; ambStop(gid) } }
-function megaTick(){ if(S.mega.liked&&!S.mega.told&&!S.over&&!S.gone&&!S.phone&&!S.talk&&Math.abs(AMBC.film.row*3-S.p.z)<=4.5&&S.p.target==null){ S.mega.told=true; hold("film"); say([{who:"film",text:MEGA.likeLater}],false) } }
+function megaTick(){ if(S.rec){ recSample(); if(S.t>=S.rec.end||S.over) recEnd() } if(S.mega.liked&&!S.mega.told&&!S.over&&!S.gone&&!S.phone&&!S.talk&&Math.abs(AMBC.film.row*3-S.p.z)<=4.5&&S.p.target==null){ S.mega.told=true; hold("film"); say([{who:"film",text:MEGA.likeLater}],false) } }
 function ambTick(){ megaTick();
  if(ambBus){ var want=S.talk&&!S.over?AMB_DUCK:1; if(ambBus._w!==want){ ambBus._w=want; ambBus.gain.setTargetAtTime(want,AC.currentTime,0.25) } } /* everyone I am not talking with drops 35% for as long as the conversation lasts */
  if(S.over) return;
@@ -1423,7 +1426,7 @@ function ambAll(f){ KZ.zip.forEach(f); KZ.out.forEach(f); AMB.forEach(function(g
    PAST keeps one line per finished loop. Only the marshal remembers those.
    PEOPLE is everyone aboard: fixed traits here, current state worked out by pState. "Look at all the women", "who is standing" and the like are answered from it. */
 var PAST=[];
-function note(type,o){ if(PREVIEW||!S||!S.ev) return; o=o||{}; o.t=Math.round(S.t*10)/10; o.type=type; S.ev.push(o); if(S.ev.length>800) S.ev.shift() }
+function note(type,o){ if(PREVIEW||!S||!S.ev) return; o=o||{}; recEvent(type,o); o.t=Math.round(S.t*10)/10; o.type=type; S.ev.push(o); if(S.ev.length>800) S.ev.shift() }
 function conv(k){ return S.conv[k]||(S.conv[k]={n:0,topics:{},told:0,ordered:0,cuffed:0,freed:0,freedNew:false,flags:{}}) }
 var PEOPLE=[
  {id:"pilots",g:"x",age:48,n:2,crew:true,pilot:true,row:0,doing:"flying working",line:"Two pilots behind the cockpit door."},
@@ -1520,6 +1523,9 @@ function wifi(){ return S.alarm<3&&!S.gone }
 var HL={
  home:"Halcyon One. Messages, Calls, Mega Scroller.",
  homeOff:"Halcyon One. No connection.",
+ recOn:"Recording. Ten seconds.", recBusy:"Already recording.", recGot:"Got it.", recAsk:"Send it to Kenzie, keep it, or delete it?", recAskSolo:"Keep it, or delete it? You don't follow anyone to send it to.",
+ recSent:"Sent. Kenzie reshared it before she finished watching.", recKept:"Saved to your camera roll. It holds one clip.", recKept2:"That one is already saved.", recDel:"Deleted. It never happened.",
+ recNone:"You have no clip. Say record.", recNoKenzie:"You don't follow anyone to send it to.", recBest:"New personal best.", recNotBest:"Your personal best is still higher.",
  megaReq:"Mega Scroller. One follow request. Kenzie underscore unfiltered. Accept, or decline?",
  megaAcc:"Accepted. You follow one account. Kenzie underscore unfiltered. Say open Kenzie.",
  megaDec:"Declined. She won't be notified. She will, however, sense it.",
@@ -1569,6 +1575,72 @@ var MEGA={
  v1:"Okay, stand there. Hey guys! I'm here with a man who says he's in sales.", v2:"He is so in sales. Okay, now point at the wing. Point at the wing! He's pointing. Iconic. Posting it."
 };
 QA[MEGA.ask]={who:"film",yesDo:megaCollab,no:MEGA.askNo,other:MEGA.askMaybe};
+/* ---------- ten-second clips ----------
+   "Record" films ten seconds of whatever is in view from where I'm standing. The clip is labelled with the single most shareable thing it caught; each subject has a fixed
+   virality score from 0 to 10. I can send it to Kenzie (she reshares it, reacts, and the phone reports the views), keep it, or delete it. A kept clip stays on the phone
+   between loops, which is the only way to post what happens after the wifi dies. The best score so far is remembered. */
+var REC={
+ none:{p:0,d:"Ten seconds of a seat back.",k:"It's a seat. You sent me a seat. I'm posting it as a mood."},
+ clap:{p:1,d:"Ten seconds of a man waiting to clap.",k:"Why is he so ready? I hate it. Posting."},
+ kenzie:{p:2,d:"Ten seconds of Kenzie filming herself.",k:"That's me. That's just me, from a worse angle. I'll allow it."},
+ couple:{p:2,d:"Ten seconds of a crossword being lost.",k:"Old people doing a puzzle. It's giving cozy. It's giving nothing."},
+ hum:{p:3,d:"Ten seconds of an overhead bin, humming.",k:"Is that bin singing? That's my bin. Why is my bag singing? Posting."},
+ bach:{p:3,d:"Ten seconds of a bachelorette party on a schedule.",k:"Sashes always perform. Mid, but reliable."},
+ cart:{p:3,d:"Ten seconds of a drinks cart blocking an aisle.",k:"Relatable travel content. I'd watch four seconds."},
+ chase:{p:4,d:"Ten seconds of a man explaining crypto to a woman reading the safety card.",k:"Oh, he's awful. The internet is going to love hating him."},
+ tiny:{p:5,d:"Ten seconds of an enormous man reading a gentle parenting book.",k:"Stop. Stop! He's so big, and he's learning to validate feelings. This is going to do numbers."},
+ rook:{p:5,d:"Ten seconds of a tech billionaire in economy, rattling ice.",k:"Is that the flashlight guy? In economy? Oh, the comments are going to be so mean."},
+ feet:{p:6,d:"Ten seconds of bare feet on a seat back.",k:"Feet. On the seat. People are going to lose their minds. Rage is my best category."},
+ carry:{p:6,d:"Ten seconds of somebody walking down the aisle with a bag that hums.",k:"Why are they walking like that? Spooky content does so well."},
+ cuffed:{p:6,d:"Ten seconds of a passenger handcuffed to a seat.",k:"Somebody's in handcuffs? On my flight? This is the content I was born for."},
+ panic:{p:6,d:"Ten seconds of a cabin losing its composure.",k:"Everybody's freaking out, and you filmed it instead of helping. Respect."},
+ arrest:{p:7,d:"Ten seconds of a passenger being handcuffed, filmed by the man doing it.",k:"You filmed an arrest? Wait, whose hands are those? Never mind. Posting."},
+ reveal:{p:8,d:"Ten seconds of a glowing green idol coming out of a pink bag.",k:"That's my monster guy! And you got the glow! I'm devastated, and this is my best post ever."},
+ door:{p:8,d:"Ten seconds of an open door at altitude.",k:"Why is that door open? Why does that look like our plane? I'm choosing not to think about it. Posting."},
+ exit:{p:9,d:"Ten seconds of somebody opening the door and leaving.",k:"Somebody just walks out of a plane? When was this? I don't love that. Posting."},
+ kaiju:{p:10,d:"Ten seconds of something enormous under the clouds.",k:"What is that. No, what is that. Is that today? I'm posting it, and then I'm screaming."}
+};
+var VIEWS=["Eleven views. Nine of them are Kenzie.", "Forty views. One comment. It says, why.", "Two hundred views. Mostly accidental.", "Nine hundred views. A bot called it stunning.", "Six thousand views. The comments are arguing about something else.", "Forty thousand views. A brand has asked to use it for free.", "Three hundred thousand views. You have been called a hero and a problem.", "One million views. A morning show wants the footage. They are offering exposure.", "Six million views. Experts are saying it's fake. That means it's working.", "Twenty million views. Governments have questions.", "Ninety million views. You have gone viral. Nobody knows your name. That's the dream."];
+var keptClip=null, bestClip=-1; try{ keptClip=localStorage.getItem("f808_clip")||null; if(!REC[keptClip]) keptClip=null; bestClip=+(localStorage.getItem("f808_best")||-1) }catch(e){}
+function setKept(k){ if(PREVIEW) return; keptClip=k; try{ if(k) localStorage.setItem("f808_clip",k); else localStorage.removeItem("f808_clip") }catch(e){} }
+function inView(z,rows){ return Math.abs(z-S.p.z)<=rows*3+1.4 }
+function recSee(k){ if(S.rec&&REC[k]) S.rec.seen[k]=1 }
+/* what the camera can see right now */
+function recSample(){
+ if(S.gone){ recSee("door"); if(S.kaijuWarned) recSee("kaiju") }
+ if(S.alarm>=3) recSee("panic");
+ if(S.host&&S.phase&&S.phase!=="rise"&&S.idol.holder===S.host&&inView(S.ch[S.host].z,4)) recSee("carry");
+ FOUR.forEach(function(id){ var c=S.ch[id]; if(c.cuffed&&inView(c.z,2)) recSee("cuffed") });
+ if(S.humOn&&S.idol.where==="bin"&&inView(60,2)) recSee("hum");
+ if(inView(81,2)) recSee("feet"); if(inView(87,2)) recSee("clap"); if(inView(42,2)) recSee("couple"); if(inView(51,3)) recSee("chase"); if(inView(66,2)) recSee("kenzie"); if(inView(19.5,2)) recSee("bach");
+ if(inView(S.cart.z,2)) recSee("cart");
+ ["tiny","rook"].forEach(function(id){ var c=S.ch[id]; if(!c.gone&&c.target==null&&!c.follow&&id!==S.host&&inView(c.z,2)) recSee(id) });
+}
+/* things that happen in an instant */
+function recEvent(type,o){
+ if(!S.rec) return;
+ if(type==="cuffed") recSee("arrest");
+ if(type==="revealed"&&inView(60,4)) recSee("reveal");
+ if(type==="exited"&&inView(96,8)) recSee("exit");
+}
+function recStart(){
+ pv(M.cRec); S.keep=true; if(S.rec) return hal("recBusy");
+ S.rec={end:S.t+10,seen:{}}; note("recording",{}); sfx("msg"); hal("recOn");
+}
+function recEnd(){
+ var best="none"; Object.keys(S.rec.seen).forEach(function(k){ if(REC[k].p>REC[best].p) best=k });
+ S.rec=null; S.clip=best; S.phone="clip"; note("recorded",{what:best}); sfx("msg");
+ say([{who:"hal",text:HL.recGot+" "+REC[best].d+" "+(contacts.film?HL.recAsk:HL.recAskSolo)}],false);
+}
+function clipSend(){
+ pv(M.cSend); S.keep=true; var k=S.clip||keptClip; if(!k) return hal("recNone");
+ if(!contacts.film) return hal("recNoKenzie"); if(offline()) return;
+ var fromKept=!S.clip; S.clip=null; if(fromKept) setKept(null); S.phone=null; S.mega.told=true; note("sent",{what:k});
+ var pts=REC[k].p, rec=pts>bestClip; if(rec&&!PREVIEW){ bestClip=pts; try{ localStorage.setItem("f808_best",String(pts)) }catch(e){} }
+ sfx("msg"); say([{who:"hal",text:HL.recSent},{who:"film",text:REC[k].k,flat:!megaNear()},{who:"hal",text:VIEWS[pts]+" "+D.viral(pts)+" "+(rec?HL.recBest:HL.recNotBest)}],true);
+}
+function clipKeep(){ pv(M.cKeep); S.keep=true; if(!S.clip) return hal(keptClip?"recKept2":"recNone"); setKept(S.clip); S.clip=null; S.phone=null; hal("recKept") }
+function clipDelete(){ pv(M.cDel); S.keep=true; if(!S.clip&&!keptClip) return hal("recNone"); if(S.clip) S.clip=null; else setKept(null); S.phone=null; hal("recDel") }
 function megaPending(){ return megaReq&&!contacts.film }
 function megaNear(){ return Math.abs(AMBC.film.row*3-S.p.z)<=TALKFT }
 function megaAccept(yes){
@@ -1655,6 +1727,11 @@ function phoneCmd(t,who){
  if(/\bcontacts\b/.test(t)){ pv(M.cContacts); S.phone=P||"home"; var ks=["dana","tiny","perrin","alice","chase","film"].filter(function(k){ return contacts[k] });
   say(ks.length?[{who:"hal",text:HL.contacts+" "+ks.map(function(k){ return HL["cn_"+k] }).join(" ")}]:[{who:"hal",text:HL.contactsNone}],true); return true }
  if(/\b(mega ?scroll(er|ers|ing)?|scroller|feed|instagram|insta)\b/.test(t)&&(inP||/^(open|check|go to|show|read|use|scroll)\b/.test(t))||inP&&/^scroll\b/.test(t)){ gleam(); return true }
+ if(/^(record|film (this|that|it|a video)|capture (this|that|it|a video)|shoot (this|a video)|take a video|start recording|make a video|video this|post a video|new video)\b/.test(t)&&!who){ recStart(); return true }
+ if(S.clip||keptClip||P==="clip"){
+  if(/^(send|forward|share|post)( it| this| that| the (clip|video)| my (clip|video))?( to (kenzie|her))?$/.test(t)){ clipSend(); return true }
+  if(/^(keep|save)( it| this| that| the (clip|video))?$/.test(t)){ clipKeep(); return true }
+  if(/^(delete|trash|discard|erase)( it| this| that| the (clip|video)| my (clip|video))?$/.test(t)){ clipDelete(); return true } }
  if(P==="gleam"&&megaPending()){ if(/^(accept|yes|yeah|yep|yup|sure|ok|okay|approve|confirm|follow back|add her|allow)\b/.test(t)){ megaAccept(true); return true } if(/^(decline|no|nope|nah|reject|deny|ignore|refuse)\b/.test(t)){ megaAccept(false); return true } }
  if((P==="gleam"||P==="acct")&&contacts.film){
   if(/^(like|heart|love|double tap|thumbs up)\b/.test(t)){ megaLike(); return true }
@@ -1873,6 +1950,7 @@ var EXACT=(function(){
   "(the )?"+C+" (come with me|stay|stay here|sit down|move to "+ROW+")","sofia move the cart to "+ROW,"stop the cart","sofia carry on",
   "open the bin","close the bin","take the bag","climb over the cart","wait [0-9]+ seconds",
   "take out my phone","open my phone","put away my phone","hang up","check mega scroller","open mega scroller","mega scroller","open messages","messages","open calls","calls","hey halo",
+  "record","record this","record a video","start recording","film this","send","send it","send it to kenzie","forward it","forward it to kenzie","send (the|my) (clip|video)( to kenzie)?","keep","keep it","delete","delete it",
   "accept","decline","play","play it","play (the )?video","play (video )?(1|2)","play the (first|second) (one|video)","like","like it","like (the )?video","back","go back","open kenzie","open her account","call "+PT,"end conversation","goodbye"];
  return {cmd:new RegExp("^("+L.join("|")+")$"), talk:new RegExp("^((tell me )?about "+TOP+"|what about "+TOP+"|what s your (handle|number)|what is your (handle|number)|can i (have|get) your (handle|number))$")};
 })();
