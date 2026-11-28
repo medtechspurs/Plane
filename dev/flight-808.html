@@ -60,7 +60,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 </style>
 
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.37.2</span>
+  <h1>Flight 808</h1><span class="ver">v0.38.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -1219,8 +1219,70 @@ var ROWFIX=[[/^(faced|phase|faith|fates|fake|facing|base|fays|faze) (?=(back|bac
  [/\brow (to|too|tu|second)\b(?! (the|my|a|row|\d))/g,"row two"],[/\brow (tree|free|third)\b/g,"row three"],[/\brow (for|fore|fourth)\b(?! (the|my|a|me|\d))/g,"row four"],
  [/\brow (fife|fifth)\b/g,"row five"],[/\brow (sex|sicks|sixth)\b/g,"row six"],[/\brow (ate|eighth)\b/g,"row eight"],[/\brow (nein|ninth)\b/g,"row nine"],[/\brow (tin|tenth)\b/g,"row ten"],
  [/\brow number\b/g,"row"],[/\brow(\d+)\b/g,"row $1"],[/\b(road|rode|roe|rose|role|roll|ro|raw|wrote|rogue|route|grow|bro) (?=(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty)\b)/g,"row "]];
+/* ---------- sound-alike repair ----------
+   One general fix for speech recognition, instead of a patch per mishearing. Every word the game does not know is compared, by how it sounds, with the words the game does know.
+   A word that sounds the same as a known word ("except" for "accept", "Kinsey" for "Kenzie", "idle" for "idol") is replaced outright. A near miss ("stroller" for "scroller")
+   is replaced too, but the command is then repeated back for a yes or no. Words the current screen is waiting for (accept, decline, play, like...) get first claim.
+   Ordinary small words are never touched, and nothing is changed when no known word sounds close. */
+var STOPW={}; "a an the and or but if so to of in on at by for from with without into onto over under up down out off is are am was were be been being it its this that these those i me my mine you your yours he him his she her hers they them their we us our who whom what which when why how not no yes do does did done can could would should will shall may might must have has had just very really too also then than there here now again please okay ok well um uh like about some any all each every one two three four five six seven eight nine ten row rows foot feet seconds second minute minutes let lets get got go goes going want wants need needs say says said tell see sees look hear heard know think make take give put come came went thing things something anything nothing someone anyone everyone people person man woman guy girl time little big more most much many few first last next new old good bad right left front back".split(" ").forEach(function(w){ STOPW[w]=1 });
+var VOCW=null, VOCK=null, lastFix={n:0,loose:false};
+function phon(w){
+ var s=w.toLowerCase().replace(/[^a-z]/g,""); if(!s) return "";
+ s=s.replace(/^(kn|gn|pn|wr)/,function(m){ return m.charAt(1) }).replace(/^wh/,"w").replace(/^x/,"s").replace(/mb$/,"m")
+  .replace(/tch/g,"x").replace(/sch/g,"sk").replace(/ph/g,"f").replace(/ght/g,"t").replace(/([aou])ugh$/,"$1f").replace(/gh/g,"").replace(/ck/g,"k").replace(/sh/g,"x").replace(/ch/g,"x").replace(/th/g,"0").replace(/dg(?=[eiy])/g,"j")
+  .replace(/qu/g,"k").replace(/q/g,"k").replace(/x/g,function(m,i){ return i===0?"x":"ks" }).replace(/c(?=[eiy])/g,"s").replace(/c/g,"k").replace(/g(?=[eiy])/g,"j").replace(/z/g,"s").replace(/v/g,"f").replace(/d/g,"t");
+ var out=/^[aeiou]/.test(s)?"a":"", i, c;
+ for(i=0;i<s.length;i++){ c=s.charAt(i); if("aeiouyhw".indexOf(c)>=0&&!(i===0&&(c==="h"||c==="w"||c==="y"))) continue; if(out.charAt(out.length-1)!==c) out+=c }
+ return out;
+}
+function lev(a,b){ if(a===b) return 0; var m=a.length,n=b.length,i,j,p=[],q; for(j=0;j<=n;j++) p[j]=j; for(i=1;i<=m;i++){ q=[i]; for(j=1;j<=n;j++) q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1)); p=q } return p[n] }
+function vocab(){
+ if(VOCW) return; VOCW={}; VOCK=[];
+ var add=function(str){ String(str).toLowerCase().split(/[^a-z]+/).forEach(function(w){ if(w.length>=3&&!STOPW[w]&&!VOCW[w]){ VOCW[w]=1; VOCK.push([w,phon(w)]) } }) };
+ Object.keys(CAST).forEach(function(k){ (CAST[k].al||[]).forEach(add); add(CAST[k].name) }); Object.keys(PAL).forEach(function(k){ PAL[k].forEach(add) }); BG.forEach(function(b){ (b.al||[]).forEach(add) });
+ add("action walk head step run move turn around face forward forwards backward backwards toward towards rear cockpit galley aisle seat row plane cabin window wing door exit lavatory bathroom "+
+  "look inspect examine check search observe scan listen describe find count list where here near nearby behind ahead beside location position orient bearings layout passengers everyone everybody women men standing seated sitting "+
+  "talk speak ask tell say greet hello conversation goodbye thanks thank appreciate sorry maybe sure fine "+
+  "about yourself himself herself trip travel flight destination vacation business island pendant necklace charm idol statue figurine souvenir monster kaiju green humming hum noise sound notes singing song bag luggage suitcase roller briefcase backpack bin overhead compartment book company cart drinks cheese snack "+
+  "cuff handcuff uncuff unlock arrest detain restrain grab hold release sit stay come follow order move carry resume climb over wait open close shut take pick stop quiet hush skip silence never mind "+
+  "phone smartphone inventory pockets carrying messages message text call calls ring dial hang number digits handle contacts halo mega scroller scroll feed account profile video videos clip "+
+  "accept decline reject approve deny play watch replay like heart back return record recording film capture send forward share post keep save delete trash discard erase stats likes views "+
+  "confirm confirmations yes yeah nope correct wrong cancel help time minute inventory fan sash survey airline laptop trouble");
+}
+function ctxWords(){
+ if(!S) return [];
+ if(S.phone==="gleam"&&megaPending()) return ["accept","decline"];
+ if(S.phone==="clip"||S.clip) return ["send","keep","delete"];
+ if(S.phone==="acct") return ["play","like","back","clip"];
+ if(S.phone==="gleam") return ["open","kenzie","record"];
+ if(S.phone==="home") return ["messages","calls","mega","scroller"];
+ return [];
+}
+/* the best known word for one unknown word, or null */
+var VERB1="walk talk look listen cuff ask tell open wait record play send keep like inspect turn face grab call text accept decline delete".split(" ");
+var SHORTOK={}; VERB1.concat("where cuff bag bin cart hum fan book door seat".split(" ")).forEach(function(w){ SHORTOK[w]=1 });
+function soundAlike(w,first){
+ var k=phon(w); if(k.length<2) return null;
+ var cx=ctxWords(), i, d, best=null, bd=9, bw;
+ for(i=0;i<cx.length;i++){ d=lev(k,phon(cx[i])); if(d===0) return {w:cx[i],loose:false}; if(d===1&&k.length>=3&&d<bd){ best=cx[i]; bd=d } }
+ if(best) return {w:best,loose:true};
+ /* short words: only an exact sound match that starts with the same letter ("cough" for "cuff", "wear" for "where") */
+ for(i=0;i<VOCK.length;i++){ bw=VOCK[i]; if(bw[1]===k&&(k.length>=3||bw[0].charAt(0)===w.charAt(0)&&SHORTOK[bw[0]])) return {w:bw[0],loose:false} }
+ /* the first word of a command is nearly always one of a few verbs, so a near miss there is worth asking about ("wok" for "walk", "lessen" for "listen") */
+ if(first){ for(i=0;i<VERB1.length;i++){ if(VERB1[i].charAt(0)===w.charAt(0)&&lev(k,phon(VERB1[i]))<=1) return {w:VERB1[i],loose:true} } }
+ if(k.length<4) return null;
+ for(i=0;i<VOCK.length;i++){ bw=VOCK[i]; if(bw[1].length>=4&&Math.abs(bw[1].length-k.length)<=1&&lev(k,bw[1])===1&&bw[0].charAt(0)===w.charAt(0)){ return {w:bw[0],loose:true} } }
+ return null;
+}
+function repairWords(s0){
+ vocab(); lastFix={n:0,loose:false};
+ var ws=s0.split(" "), f0=ws[0]==="action"?1:0;
+ return ws.map(function(w,ix){
+  if(w.length<3||/\d/.test(w)||STOPW[w]||VOCW[w]||UNITS[w]!=null||TENS[w]!=null) return w;
+  var r=soundAlike(w,ix===f0); if(!r||r.w===w) return w; lastFix.n++; if(r.loose) lastFix.loose=true; return r.w }).join(" ");
+}
 function norm(raw){
- var s0=raw.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim(); ROWFIX.forEach(function(f){ s0=s0.replace(f[0],f[1]) });
+ var s0=raw.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim(); ROWFIX.forEach(function(f){ s0=s0.replace(f[0],f[1]) }); s0=repairWords(s0);
  var w=s0.split(" "), out=[], i;
  for(i=0;i<w.length;i++){
   if(TENS[w[i]]!=null){ var v=TENS[w[i]]; if(UNITS[w[i+1]]!=null&&UNITS[w[i+1]]<10&&UNITS[w[i+1]]>0){ v+=UNITS[w[i+1]]; i++ } out.push(String(v)) }
@@ -1754,7 +1816,7 @@ function phoneCmd(t,who){
   if(/^(send|forward|share|post)( it| this| that| the (clip|video)| my (clip|video))?( to (kenzie|her))?$/.test(t)){ clipSend(); return true }
   if(/^(keep|save)( it| this| that| the (clip|video))?$/.test(t)){ clipKeep(); return true }
   if(/^(delete|trash|discard|erase)( it| this| that| the (clip|video)| my (clip|video))?$/.test(t)){ clipDelete(); return true } }
- if(P==="gleam"&&megaPending()){ if(/^(accept|yes|yeah|yep|yup|sure|ok|okay|approve|confirm|follow back|add her|allow)\b/.test(t)){ megaAccept(true); return true } if(/^(decline|no|nope|nah|reject|deny|ignore|refuse)\b/.test(t)){ megaAccept(false); return true } }
+ if(P==="gleam"&&megaPending()){ if(/^(yes|yeah|yep|yup|sure|ok|okay)\b|\b(accept|accepted|approve|confirm|follow back|add her|allow)\b/.test(t)&&!/\b(don t|do not|not)\b/.test(t)){ megaAccept(true); return true } if(/^(no|nope|nah)\b|\b(decline|declined|reject|deny|ignore|refuse)\b|\b(don t|do not) accept\b/.test(t)){ megaAccept(false); return true } }
  if((P==="gleam"||P==="acct")&&contacts.film){
   if(/^(like|heart|love|double tap|thumbs up)\b/.test(t)){ megaLike(); return true }
   if(/^(play|watch|view|see|replay|start)\b/.test(t)||/^(video )?(1|2)$/.test(t)||/^(the )?(first|second|new|takeoff) (one|video)$/.test(t)){ if(/\b(my|mine|clip|reshared|reshare|3|third|last|latest|newest|new)\b/.test(t)||/\b(2|second)\b/.test(t)&&!S.mega.collab&&S.mega.sent){ megaClipStats(); return true } megaPlay(/\b(2|second|our|ours|with me|sales)\b/.test(t)?2:1); return true }
@@ -1980,7 +2042,8 @@ var EXACT=(function(){
 function exactCmd(raw){
  var b=raw.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim().replace(/^action /,""), fixed=b; ROWFIX.forEach(function(f){ fixed=fixed.replace(f[0],f[1]) });
  if(fixed!==b) return false; /* the parser had to repair a mishearing */
- var t=norm(raw); return EXACT.cmd.test(t)||APPONLY.test(t)||(!!S.talk&&EXACT.talk.test(t));
+ var t=norm(raw); if(lastFix.loose) return false; /* a word was only a near match, so check with the player */
+ return EXACT.cmd.test(t)||APPONLY.test(t)||(!!S.talk&&EXACT.talk.test(t));
 }
 function confirmGate(raw){
  var t=norm(raw);
