@@ -783,7 +783,7 @@ var TENS={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ni
 var ROWFIX=[[/\b(rowan|rowen|rohan|roan|rowing|rowland|roland|row won|row wan|row juan|row 1st|row first)\b/g,"row one"],[/\brow (on|in|and|an)$/,"row one"],
  [/\brow (to|too|tu|second)\b(?! (the|my|a|row|\d))/g,"row two"],[/\brow (tree|free|third)\b/g,"row three"],[/\brow (for|fore|fourth)\b(?! (the|my|a|me|\d))/g,"row four"],
  [/\brow (fife|fifth)\b/g,"row five"],[/\brow (sex|sicks|sixth)\b/g,"row six"],[/\brow (ate|eighth)\b/g,"row eight"],[/\brow (nein|ninth)\b/g,"row nine"],[/\brow (tin|tenth)\b/g,"row ten"],
- [/\brow number\b/g,"row"],[/\brow(\d+)\b/g,"row $1"],[/\b(road|rode|roe|rose|role|roll|ro|raw|wrote|rogue|route|grow|bro) (?=(\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty)\b)/g,"row "]];
+ [/\brow number\b/g,"row"],[/\brow(\d+)\b/g,"row $1"],[/\b(road|rode|roe|rose|role|roll|ro|raw|wrote|rogue|route|grow|bro) (?=(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty)\b)/g,"row "]];
 function norm(raw){
  var s0=raw.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim(); ROWFIX.forEach(function(f){ s0=s0.replace(f[0],f[1]) });
  var w=s0.split(" "), out=[], i;
