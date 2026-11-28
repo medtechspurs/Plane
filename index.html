@@ -61,7 +61,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.6.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.7.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -104,7 +104,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <li><code>open the bin</code> · <code>take the bag</code></li>
         <li><code>cuff</code> the CEO · <code>uncuff</code></li>
         <li><code>order</code>: "Tiny, move to row 9" · "come with me" · "stay"</li>
-        <li>"Marisol, move the cart to row 26"</li>
+        <li>"Marisol, move the cart to row 26" · "stop the cart" · "Marisol, carry on"</li>
         <li><code>wait</code> 30 seconds · <code>time</code> · <code>where am I</code></li>
       </ul>
     </div>
@@ -233,7 +233,13 @@ var LINES={
   where:"I go where the cart goes, honey. Tell me where you want the cart.",
   park:"Parking it right here. Somebody's going to complain, and it's going to be twenty C.",
   whereRow:"Move it where? Give me a row number.",
-  runOver:"That means running you over, marshal. Stand somewhere else and ask me again."
+  runOver:"That means running you over, marshal. Stand somewhere else and ask me again.",
+  resume:"Back to work. These tiny pretzels won't distribute themselves.",
+  excuse:"Coming through, marshal. The cart has right of way. It's in the manual.",
+  bark1:"Drinks. Snacks. Regret. Anything for you?",
+  bark2:"Cart coming through. Knees and elbows in, please.",
+  bark3:"Chicken or pasta. They're the same, but you get to choose.",
+  bark4:"Sir, the call button is not a suggestion box."
  },
  deflect:[
   "I could do that. I could also retire early. Neither's happening today.",
@@ -264,10 +270,11 @@ function newState(){
  FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,stepT:0}});
  return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0,row:24},ch:ch,
   idol:{z:60,where:"bin",holder:null},binOpen:false,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
-  jumpAt:null,seen:[],chimeT:6,cart:{z:6,target:36,auto:true,clinkT:3},cuffs:2,last:null,motifT:{rook:2,dana:5,tiny:7,perrin:3}};
+  jumpAt:null,seen:[],chimeT:6,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,motifT:{rook:2,dana:5,tiny:7,perrin:3}};
 }
 
 /* ---------- audio ---------- */
+var cartRoll=null;
 var AC=null, master=null, noiseBuf=null, humNodes=null, engBus=null, bedGain=null, ENGINE_ROW=12;
 function setEngine(){ var v=+$("engvol").value/100; try{ localStorage.setItem("f808_eng",$("engvol").value) }catch(e){} if(engBus) engBus.gain.value=v*v*1.6 }
 function initAudio(){
@@ -284,6 +291,9 @@ function initAudio(){
     pn.panningModel="HRTF"; pn.distanceModel="inverse"; pn.refDistance=4; pn.rolloffFactor=1; pn.maxDistance=10000; setPos(pn,x,-1.5,ENGINE_ROW*3*FT);
     eg.gain.value=0.9; src.connect(eg); eg.connect(pn); pn.connect(engBus); src.start(0,x<0?0:7) });
    $("srec").textContent=($("srec").textContent==="none loaded"?"":$("srec").textContent+", ")+"engines" },function(){}) }).catch(function(){});
+ fetch("sfx/cartroll.wav").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(buf){
+   var src=AC.createBufferSource(), g=AC.createGain(), pn=panner(S?S.cart.z:3,0,-0.3); src.buffer=buf; src.loop=true; g.gain.value=0; src.connect(g); g.connect(pn); src.start();
+   cartRoll={g:g,p:pn}; $("srec").textContent=($("srec").textContent==="none loaded"?"":$("srec").textContent+", ")+"cart" },function(){}) }).catch(function(){});
  loadSamples();
  var n2=noiseSrc(true), bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1100; bp.Q.value=0.6;
  var g2=AC.createGain(); g2.gain.value=0.035; n2.connect(bp); bp.connect(g2); g2.connect(master); n2.start();
@@ -650,9 +660,19 @@ function tick(dt){
  var p=S.p, c, r;
  S.t+=dt;
  var k=S.cart;
- if(k.auto&&S.t<90){} else if(k.target!=null){ var kd=Math.sign(k.target-k.z); if(kd){ k.z+=kd*Math.min(Math.abs(k.target-k.z),(k.auto?0.2:1.2)*dt); if(!S.over&&Math.random()<dt*0.9) sfx("cart",k.z,0) } else k.target=null }
+ /* Marisol's plan: prep in the front galley for 30 seconds, then work the aisle front to back, one row at a time:
+    roll a row (3 s), serve it (16 s), repeat. She reaches about row 10 at minute 3, row 20 around minute 6 and the last row around minute 9.
+    An order from the marshal overrides this until he tells her to carry on. The cart never rolls over the player. */
+ if(k.auto&&k.target==null&&S.t>=k.nextAt&&rowOf(k.z)<29) k.target=(Math.round(k.z/3)+1)*3;
+ k.moving=false;
+ if(k.target!=null){ var kd=Math.sign(k.target-k.z), stepc=Math.min(Math.abs(k.target-k.z),(k.auto?1:1.4)*dt), nzc=k.z+kd*stepc;
+  if(!kd){ k.target=null; k.nextAt=S.t+16 }
+  else if((p.z-k.z)*kd>0&&(p.z-nzc)*kd<2.5){ if(!k.warned){ k.warned=true; if(!qRun) say([{who:"marisol",text:LINES.marisol.excuse}],false) } }
+  else { k.z=nzc; k.moving=true; k.warned=false; if(Math.abs(k.target-k.z)<0.01){ k.z=k.target; k.target=null; k.nextAt=S.t+16 } } }
+ if(cartRoll){ setPos(cartRoll.p,0,-0.3,k.z*FT); cartRoll.g.gain.setTargetAtTime(k.moving&&!S.over?1.8:0,AC.currentTime,0.25) }
+ if(k.auto&&S.t>30){ k.barkT-=dt; if(k.barkT<=0){ k.barkT=40+Math.random()*25; if(!qRun&&!Q.length&&!k.moving&&Math.abs(k.z-p.z)<=36&&p.target==null) say([{who:"marisol",text:LINES.marisol["bark"+(1+(k.barkI++%4))]}],false) } }
  S.chimeT-=dt; if(S.chimeT<=0){ S.chimeT=11+Math.random()*9; sfx("chime",90,1.4) }
- k.clinkT-=dt; if(k.clinkT<=0){ k.clinkT=4+Math.random()*4; sfx("cart",k.z,0) }
+ k.clinkT-=dt; if(k.clinkT<=0){ k.clinkT=5+Math.random()*5; if(!k.moving) sfx("cart",k.z,0) }
  if(p.target!=null){
   var tgtRow=rowOf(p.target);
   r=moveToward(p,p.target,WALK,dt); p.stepT-=dt; if(p.stepT<=0){p.stepT=0.62; sfx("mystep")}
@@ -763,7 +783,7 @@ function cap(x){ return x.charAt(0).toUpperCase()+x.slice(1) }
 function findBG(t){ var best=null,pos=1e9; BG.forEach(function(b){ b.al.forEach(function(a){ var m=t.search(new RegExp("\\b"+a+"\\b")); if(m>=0&&m<pos){pos=m;best=b} }) }); return best?{b:best,pos:pos}:null }
 
 function status(id){
- if(id==="marisol") return D.cart(rowOf(S.cart.z))+(S.cart.target!=null&&S.t>=90?" "+M.rolling:"");
+ if(id==="marisol") return D.cart(rowOf(S.cart.z))+(S.cart.moving?" "+M.rolling:"");
  var c=S.ch[id], n=CAST[id].name;
  if(c.cuffed) return D.cuffedAt(n,place(c.z));
  if(id===S.host&&S.phase!=="rise") return D.onFeet(n,place(c.z))+(S.idol.holder===id?" "+(CAST[id].she?M.carryHer:M.carryHim):"");
@@ -835,6 +855,8 @@ function handle(raw){
  if(/\b(help|what can i (do|say)|commands)\b/.test(t)) return me(M.help,true);
  if(/\b(what time|time is it|the time|clock|how long)\b/.test(t)||t==="time") return me(D.minute(Math.min(10,Math.floor(S.t/60)))+" "+(S.t<180?M.nothingWrong:M.humGoing),true);
  if(survey(t,pf)) return;
+ if(/\b(resume|carry on|continue|keep going|back to work|as you were)\b/.test(t)&&(who==="marisol"||/\b(cart|service|serving)\b/.test(t)||(!who&&S.last==="marisol"))){
+  if(Math.abs(S.cart.z-S.p.z)>24) return tooFar("marisol"); S.last="marisol"; S.cart.auto=true; S.cart.target=null; S.cart.nextAt=S.t+2; return say([{who:"marisol",text:LINES.marisol.resume}],true) }
  if(/\bcart\b/.test(t)&&/\b(move|push|bring|take|roll|stop|park|pull|get)\b/.test(t)) return orderCart(t);
  if(/\b(uncuff|unlock|release|free|let .* go)\b/.test(t)) return cuff(who,false);
  if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) return cuff(who,true);

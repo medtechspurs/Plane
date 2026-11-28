@@ -2,7 +2,7 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 1295 clips, 42064 characters.
+Total: 1309 clips, 42382 characters.
 
 ## The Marshal (narrator, player character)
 
@@ -1282,7 +1282,7 @@ Total: 1295 clips, 42064 characters.
 
 ## Marisol, flight attendant
 
-27 fixed sentences, 30 sentences with a slot (a name, row or direction).
+41 fixed sentences, 30 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1313,6 +1313,20 @@ Total: 1295 clips, 42064 characters.
 - Give me a row number.
 - That means running you over, marshal.
 - Stand somewhere else and ask me again.
+- Back to work.
+- These tiny pretzels won't distribute themselves.
+- Coming through, marshal.
+- The cart has right of way.
+- It's in the manual.
+- Drinks.
+- Snacks.
+- Regret.
+- Anything for you?
+- Cart coming through.
+- Knees and elbows in, please.
+- Chicken or pasta.
+- They're the same, but you get to choose.
+- Sir, the call button is not a suggestion box.
 
 ### With a slot (every combination is rendered)
 
