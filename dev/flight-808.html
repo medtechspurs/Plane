@@ -60,7 +60,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 </style>
 
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.37.1</span>
+  <h1>Flight 808</h1><span class="ver">v0.37.2</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -1732,16 +1732,23 @@ function gleam(){
  if(megaPending()) return hal("megaReq");
  hal(contacts.film?"megaHome":"feedNone");
 }
+/* Speech recognition does not know the name "Mega Scroller", so its usual mishearings count as the name. Any of the verbs people use for apps will do, or none at all. */
+var MEGARX=/\b(o?mega ?scroll\w*|megascroll\w*|o?mega ?(scholar|scholars|stroller|strollers|squirrel|roller|rollers|troller|scrawler|crawler|schooler|school|scroll her|scrolling|scrolls?)|make a scroll\w*|meg a scroll\w*|mega store|(the )?scroller( app)?|scrolling app|social media( app)?|instagram|insta)\b/,
+    APPVERB="(please )?(i want to |i d like to |can you |could you |can i |let s |lets |let me |now )?(open|open up|check|go to|go into|get into|click|click on|tap|tap on|press|select|choose|pick|launch|start|pull up|bring up|show|show me|use|enter)?( the| my)? ?",
+    APPONLY=new RegExp("^"+APPVERB+"(o?mega ?scroll\\w*|megascroll\\w*|o?mega ?(scholar|scholars|stroller|strollers|squirrel|roller|rollers|troller|scrawler|crawler|schooler|school|scroll her|scrolling|scrolls?)|make a scroll\\w*|scroller|social media|messages|texts|calls|phone)( app)?( please)?$");
 function phoneCmd(t,who){
  var P=S.phone, x, inP=!!P;
  if(/^(hang up|hang it up|end (the |this )?call)\b/.test(t)){ pv(M.cHang); if(!S.call) return me(M.noCall,true),true; S.call=null; S.remote=null; S.talk=null; S.keep=true; me(M.hung,true); return true }
  if(/\b(number|digits|scroller handle|handle|follow me|add me|contact info)\b/.test(t)&&/\b(your|his|her|their|ask|get|give|have|what s|whats|can i|may i|s)\b/.test(t)&&!/^(open|check|scroll|read|text|call|message)\b/.test(t)){ getNum(phoneTarget(t,who)||S.talk,/\b(handle|scroller|follow|add me)\b/.test(t)&&!/\bnumber\b/.test(t)); return true }
  if(inP&&/^(close|put|lock|pocket|stow|exit)\b/.test(t)&&!/\bbin\b/.test(t)||/^(close|put|lock|pocket|stow)\b.*\b(phone|smartphone)\b/.test(t)){ pv(M.cPhoneOff); S.phone=null; me(M.phoneOff,true); return true }
- if(/\b(messages|texts|texting|messaging)\b/.test(t)&&(inP||/^(open|check|go to|show|read|use)\b/.test(t))){ pv(M.cMsgs); S.phone="msg"; if(!offline()) hal(hasAny()?"msg":"msgNone"); return true }
- if(/\b(calls|calling|dialer|phone app|call app)\b/.test(t)&&(inP||/^(open|check|go to|show|use)\b/.test(t))){ pv(M.cDial); S.phone="dial"; if(!offline()) hal(hasAny()?"dial":"dialNone"); return true }
+ if(/\b(messages|texts|texting|messaging)\b/.test(t)&&(inP||APPONLY.test(t)||/^(open|check|go to|show|read|use)\b/.test(t))){ pv(M.cMsgs); S.phone="msg"; if(!offline()) hal(hasAny()?"msg":"msgNone"); return true }
+ if(/\b(calls|calling|dialer|phone app|call app)\b/.test(t)&&(inP||APPONLY.test(t)||/^(open|check|go to|show|use)\b/.test(t))){ pv(M.cDial); S.phone="dial"; if(!offline()) hal(hasAny()?"dial":"dialNone"); return true }
  if(/\bcontacts\b/.test(t)){ pv(M.cContacts); S.phone=P||"home"; var ks=["dana","tiny","perrin","alice","chase","film"].filter(function(k){ return contacts[k] });
   say(ks.length?[{who:"hal",text:HL.contacts+" "+ks.map(function(k){ return HL["cn_"+k] }).join(" ")}]:[{who:"hal",text:HL.contactsNone}],true); return true }
- if(/\b(mega ?scroll(er|ers|ing)?|scroller|feed|instagram|insta)\b/.test(t)&&(inP||/^(open|check|go to|show|read|use|scroll)\b/.test(t))||inP&&/^scroll\b/.test(t)){ gleam(); return true }
+ if((MEGARX.test(t)||inP&&/^(mega|scroll|feed)\b/.test(t))&&!/^(text|message|dm|send|forward|call|ask|tell|talk|record|play|like|walk|look|inspect)\b/.test(t)&&!/\b(handle|follow)\b/.test(t)||/\bfeed\b/.test(t)&&(inP||/^(open|check|go to|show|read|use|scroll)\b/.test(t))){ gleam(); return true }
+ if(P==="home"&&/^(the )?(option |number )?(1|first)( one| 1| option| app)?$/.test(t)){ pv(M.cMsgs); S.phone="msg"; if(!offline()) hal(hasAny()?"msg":"msgNone"); return true }
+ if(P==="home"&&/^(the )?(option |number )?(2|second)( one| 1| option| app)?$/.test(t)){ pv(M.cDial); S.phone="dial"; if(!offline()) hal(hasAny()?"dial":"dialNone"); return true }
+ if(P==="home"&&/^(the )?(option |number )?(3|third|last)( one| 1| option| app)?$/.test(t)){ gleam(); return true }
  if(/^(record|film (this|that|it|a video)|capture (this|that|it|a video)|shoot (this|a video)|take a video|start recording|make a video|video this|post a video|new video)\b/.test(t)&&!who){ recStart(); return true }
  if(S.clip||keptClip||P==="clip"){
   if(/^(send|forward|share|post)( it| this| that| the (clip|video)| my (clip|video))?( to (kenzie|her))?$/.test(t)){ clipSend(); return true }
@@ -1973,7 +1980,7 @@ var EXACT=(function(){
 function exactCmd(raw){
  var b=raw.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim().replace(/^action /,""), fixed=b; ROWFIX.forEach(function(f){ fixed=fixed.replace(f[0],f[1]) });
  if(fixed!==b) return false; /* the parser had to repair a mishearing */
- var t=norm(raw); return EXACT.cmd.test(t)||(!!S.talk&&EXACT.talk.test(t));
+ var t=norm(raw); return EXACT.cmd.test(t)||APPONLY.test(t)||(!!S.talk&&EXACT.talk.test(t));
 }
 function confirmGate(raw){
  var t=norm(raw);
@@ -2064,7 +2071,7 @@ function handle4(raw){
  if(MOVE.test(t)&&(starts||/^(order|tell|have|make|get|ask)\b/.test(t)&&(/\bto (move|go|come|follow|sit|stay|stop|walk|return|stand)\b/.test(t)||/^(order|have|make|get)\b/.test(t))||(!who&&/^(come with me|follow me|stay|sit down|sit|stay here|stay there)\b/.test(t)))) return order(addr,t);
  if(/^listen\b/.test(t)||/\bhear\b/.test(t)&&!who) return listen();
  if(/^(inspect|look|examine|check|search|observe|study)\b/.test(t)) return inspect(t,who);
- if(/^(open|close|shut)\b/.test(t)) return bin(t);
+ if(/^(open|close|shut)\b/.test(t)&&(/\b(bin|bins|compartment|overhead|locker|luggage|it|that|this)\b/.test(t)||t.split(" ").length===1)) return bin(t);
  if(/^(take|grab|pick up|get the|steal)\b/.test(t)) return take();
  if(/^(wait|hold|pause)\b/.test(t)){ m=t.match(/(\d+)\s*(second|minute)?/); var s=m?(+m[1])*(m[2]==="minute"?60:1):20; pv(M.cWait); S.fast=Math.min(s,120); return me(M.wait,true) }
  if(/^tell\b/.test(t)&&who) return tell(who);
