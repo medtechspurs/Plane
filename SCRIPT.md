@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 2449 clips, 85351 characters.
+Total: 3677 clips, 109454 characters.
 
 ## The Marshal (narrator, player character)
 
-387 fixed sentences, 1614 sentences with a slot (a name, row or direction).
+462 fixed sentences, 2767 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -71,6 +71,86 @@ Total: 2449 clips, 85351 characters.
 - Until now.
 - Move to a row, come with me, or stay put.
 - Those are the options.
+- Should I?
+- Is that right?
+- Yes?
+- Say the word.
+- Go over what I can do.
+- Check the time.
+- Work out where I am.
+- Find the drinks cart.
+- Count the passengers.
+- Look over the passengers.
+- Look over the plane.
+- Describe the whole plane again.
+- Tell Sofia to carry on with the cart.
+- Give Sofia an order about the cart.
+- Tell Sofia to park the cart.
+- Climb over the cart.
+- Listen.
+- Open the overhead bin.
+- Close the overhead bin.
+- Take the bag.
+- Turn around.
+- Face the front of the plane.
+- Face the back of the plane.
+- Let go.
+- Wait a while.
+- Look around me.
+- Look at the overhead bins.
+- Walk to the drinks cart.
+- Walk toward the noise.
+- Walk back to my seat.
+- Walk to the front of the plane.
+- Walk to the back of the plane.
+- Back up a little.
+- Walk on a little way.
+- Look over Rook's people.
+- Look over the crew.
+- Look at those rows.
+- Look at what's ahead of me.
+- Look at what's behind me.
+- Look toward the front.
+- Look at the middle of the cabin.
+- Look toward the back.
+- Look for people like this.
+- Find these people.
+- Look at these people.
+- Cuff whoever is nearest.
+- Take the cuffs off.
+- Grab whoever is nearest.
+- Women.
+- Men.
+- Middle aged.
+- Sixty and over.
+- Under thirty.
+- Seated.
+- On their feet.
+- Walking.
+- Cuffed at some point.
+- In cuffs.
+- Not in cuffs.
+- Following me.
+- In my grip.
+- Went for the bag.
+- Crew.
+- Rook's people.
+- The bachelorette party.
+- The consultants.
+- In first class.
+- In economy.
+- Ahead of me.
+- Behind me.
+- Near me.
+- Toward the back.
+- Toward the front.
+- In the middle.
+- People I've talked to.
+- People I haven't talked to.
+- People I know by name.
+- People I don't know by name.
+- People I've ordered around.
+- Out of their seats.
 - Then what should I do?
 - Alright.
 - What, then?
@@ -189,8 +269,6 @@ Total: 2449 clips, 85351 characters.
 - And two pilots behind a locked cockpit door.
 - And me.
 - The hum is in there too.
-- Ahead of me.
-- Behind me.
 - The front of the plane.
 - The middle of the cabin.
 - The back of the plane.
@@ -234,15 +312,12 @@ Total: 2449 clips, 85351 characters.
 - Sofia, flight attendant.
 - Twenty years of smiling at people who snap their fingers.
 - She pushes that cart like it's a plow and we're the field.
-- I could do that.
-- I could also retire early.
-- Neither's happening today.
-- Not on the list.
-- I can walk, listen, inspect, ask, order, cuff, and open bins.
-- It's a short list, but so is my job description.
-- Tempting.
-- No.
-- The agency trained me for about ten things, and that wasn't one of them.
+- That doesn't make sense to me.
+- I'm confused by that.
+- I don't follow.
+- Try it another way.
+- That's not something I know how to do.
+- Say that again, plainer.
 - Ice rattling in a glass.
 - That's Rook.
 - A phone buzzing.
@@ -1629,6 +1704,1159 @@ Total: 2449 clips, 85351 characters.
 - Twenty-eight.
 - Twenty-nine.
 - Thirty.
+- Walk to row 1.
+- Walk to row 2.
+- Walk to row 3.
+- Walk to row 4.
+- Walk to row 5.
+- Walk to row 6.
+- Walk to row 7.
+- Walk to row 8.
+- Walk to row 9.
+- Walk to row 10.
+- Walk to row 11.
+- Walk to row 12.
+- Walk to row 13.
+- Walk to row 14.
+- Walk to row 15.
+- Walk to row 16.
+- Walk to row 17.
+- Walk to row 18.
+- Walk to row 19.
+- Walk to row 20.
+- Walk to row 21.
+- Walk to row 22.
+- Walk to row 23.
+- Walk to row 24.
+- Walk to row 25.
+- Walk to row 26.
+- Walk to row 27.
+- Walk to row 28.
+- Walk to row 29.
+- Walk to row 30.
+- Walk 1 row forward.
+- Walk 1 row back.
+- Walk 2 rows forward.
+- Walk 2 rows back.
+- Walk 3 rows forward.
+- Walk 3 rows back.
+- Walk 4 rows forward.
+- Walk 4 rows back.
+- Walk 5 rows forward.
+- Walk 5 rows back.
+- Walk 6 rows forward.
+- Walk 6 rows back.
+- Walk 7 rows forward.
+- Walk 7 rows back.
+- Walk 8 rows forward.
+- Walk 8 rows back.
+- Walk 9 rows forward.
+- Walk 9 rows back.
+- Walk 10 rows forward.
+- Walk 10 rows back.
+- Walk 11 rows forward.
+- Walk 11 rows back.
+- Walk 12 rows forward.
+- Walk 12 rows back.
+- Walk 13 rows forward.
+- Walk 13 rows back.
+- Walk 14 rows forward.
+- Walk 14 rows back.
+- Walk 15 rows forward.
+- Walk 15 rows back.
+- Walk 16 rows forward.
+- Walk 16 rows back.
+- Walk 17 rows forward.
+- Walk 17 rows back.
+- Walk 18 rows forward.
+- Walk 18 rows back.
+- Walk 19 rows forward.
+- Walk 19 rows back.
+- Walk 20 rows forward.
+- Walk 20 rows back.
+- Walk 21 rows forward.
+- Walk 21 rows back.
+- Walk 22 rows forward.
+- Walk 22 rows back.
+- Walk 23 rows forward.
+- Walk 23 rows back.
+- Walk 24 rows forward.
+- Walk 24 rows back.
+- Walk 25 rows forward.
+- Walk 25 rows back.
+- Walk 26 rows forward.
+- Walk 26 rows back.
+- Walk 27 rows forward.
+- Walk 27 rows back.
+- Walk 28 rows forward.
+- Walk 28 rows back.
+- Walk 29 rows forward.
+- Walk 29 rows back.
+- Walk 30 rows forward.
+- Walk 30 rows back.
+- Walk over to Rook.
+- Walk over to Dana.
+- Walk over to Tiny.
+- Walk over to Felix.
+- Walk over to the woman in her thirties.
+- Walk over to the big man.
+- Walk over to the young man with the laptop.
+- Walk over to Sofia.
+- Cuff Rook.
+- Cuff Dana.
+- Cuff Tiny.
+- Cuff Felix.
+- Cuff the woman in her thirties.
+- Cuff the big man.
+- Cuff the young man with the laptop.
+- Cuff Sofia.
+- Take the cuffs off Rook.
+- Take the cuffs off Dana.
+- Take the cuffs off Tiny.
+- Take the cuffs off Felix.
+- Take the cuffs off the woman in her thirties.
+- Take the cuffs off the big man.
+- Take the cuffs off the young man with the laptop.
+- Take the cuffs off Sofia.
+- Grab Rook.
+- Grab Dana.
+- Grab Tiny.
+- Grab Felix.
+- Grab the woman in her thirties.
+- Grab the big man.
+- Grab the young man with the laptop.
+- Grab Sofia.
+- Let go of Rook.
+- Let go of Dana.
+- Let go of Tiny.
+- Let go of Felix.
+- Let go of the woman in her thirties.
+- Let go of the big man.
+- Let go of the young man with the laptop.
+- Let go of Sofia.
+- Sit Rook down.
+- Sit Dana down.
+- Sit Tiny down.
+- Sit Felix down.
+- Sit the woman in her thirties down.
+- Sit the big man down.
+- Sit the young man with the laptop down.
+- Sit Sofia down.
+- Look at Rook.
+- Look at Dana.
+- Look at Tiny.
+- Look at Felix.
+- Look at the woman in her thirties.
+- Look at the big man.
+- Look at the young man with the laptop.
+- Look at Sofia.
+- Find Rook.
+- Find Dana.
+- Find Tiny.
+- Find Felix.
+- Find the woman in her thirties.
+- Find the big man.
+- Find the young man with the laptop.
+- Find Sofia.
+- Find that passenger.
+- Find Chase.
+- Find the young man in row 17.
+- Find Alice.
+- Find the young woman in row 17.
+- Find Kenzie.
+- Find the woman filming herself.
+- Find Walt.
+- Find the older man in row 14.
+- Find June.
+- Find the older woman in row 14.
+- Find Tess.
+- Find the maid of honor.
+- Find Megan.
+- Find the bride.
+- Find Gus.
+- Find the other flight attendant.
+- Find the barefoot man.
+- Find the man who clapped.
+- Find the young woman in row 30.
+- Find the pilots.
+- Find the men in first class.
+- Find the women in first class.
+- Find the bachelorette party.
+- Find the consultants.
+- Find the sleepers.
+- Rook.
+- Dana.
+- Tiny.
+- The woman in her thirties.
+- The big man.
+- The young man with the laptop.
+- Sofia.
+- That passenger.
+- The young man in row 17.
+- Alice.
+- The young woman in row 17.
+- Kenzie.
+- The woman filming herself.
+- Walt.
+- The older man in row 14.
+- June.
+- The older woman in row 14.
+- Tess.
+- The maid of honor.
+- Megan.
+- The bride.
+- Gus.
+- The other flight attendant.
+- The barefoot man.
+- The man who clapped.
+- The young woman in row 30.
+- The pilots.
+- The men in first class.
+- The women in first class.
+- The sleepers.
+- Ask Rook about the bag.
+- Ask Rook about the humming.
+- Ask Rook about the book.
+- Ask Rook about the cart.
+- Ask Rook about themselves.
+- Ask Rook about the trip.
+- Ask Rook about Rook.
+- Ask Rook about Dana.
+- Ask Rook about Tiny.
+- Ask Rook about Felix.
+- Ask Rook about the woman in her thirties.
+- Ask Rook about the big man.
+- Ask Rook about the young man with the laptop.
+- Ask Rook about Sofia.
+- Ask Dana about the bag.
+- Ask Dana about the humming.
+- Ask Dana about the book.
+- Ask Dana about the cart.
+- Ask Dana about themselves.
+- Ask Dana about the trip.
+- Ask Dana about Rook.
+- Ask Dana about Dana.
+- Ask Dana about Tiny.
+- Ask Dana about Felix.
+- Ask Dana about the woman in her thirties.
+- Ask Dana about the big man.
+- Ask Dana about the young man with the laptop.
+- Ask Dana about Sofia.
+- Ask Tiny about the bag.
+- Ask Tiny about the humming.
+- Ask Tiny about the book.
+- Ask Tiny about the cart.
+- Ask Tiny about themselves.
+- Ask Tiny about the trip.
+- Ask Tiny about Rook.
+- Ask Tiny about Dana.
+- Ask Tiny about Tiny.
+- Ask Tiny about Felix.
+- Ask Tiny about the woman in her thirties.
+- Ask Tiny about the big man.
+- Ask Tiny about the young man with the laptop.
+- Ask Tiny about Sofia.
+- Ask Felix about the bag.
+- Ask Felix about the humming.
+- Ask Felix about the book.
+- Ask Felix about the cart.
+- Ask Felix about themselves.
+- Ask Felix about the trip.
+- Ask Felix about Rook.
+- Ask Felix about Dana.
+- Ask Felix about Tiny.
+- Ask Felix about Felix.
+- Ask Felix about the woman in her thirties.
+- Ask Felix about the big man.
+- Ask Felix about the young man with the laptop.
+- Ask Felix about Sofia.
+- Ask the woman in her thirties about the bag.
+- Ask the woman in her thirties about the humming.
+- Ask the woman in her thirties about the book.
+- Ask the woman in her thirties about the cart.
+- Ask the woman in her thirties about themselves.
+- Ask the woman in her thirties about the trip.
+- Ask the woman in her thirties about Rook.
+- Ask the woman in her thirties about Dana.
+- Ask the woman in her thirties about Tiny.
+- Ask the woman in her thirties about Felix.
+- Ask the woman in her thirties about the woman in her thirties.
+- Ask the woman in her thirties about the big man.
+- Ask the woman in her thirties about the young man with the laptop.
+- Ask the woman in her thirties about Sofia.
+- Ask the big man about the bag.
+- Ask the big man about the humming.
+- Ask the big man about the book.
+- Ask the big man about the cart.
+- Ask the big man about themselves.
+- Ask the big man about the trip.
+- Ask the big man about Rook.
+- Ask the big man about Dana.
+- Ask the big man about Tiny.
+- Ask the big man about Felix.
+- Ask the big man about the woman in her thirties.
+- Ask the big man about the big man.
+- Ask the big man about the young man with the laptop.
+- Ask the big man about Sofia.
+- Ask the young man with the laptop about the bag.
+- Ask the young man with the laptop about the humming.
+- Ask the young man with the laptop about the book.
+- Ask the young man with the laptop about the cart.
+- Ask the young man with the laptop about themselves.
+- Ask the young man with the laptop about the trip.
+- Ask the young man with the laptop about Rook.
+- Ask the young man with the laptop about Dana.
+- Ask the young man with the laptop about Tiny.
+- Ask the young man with the laptop about Felix.
+- Ask the young man with the laptop about the woman in her thirties.
+- Ask the young man with the laptop about the big man.
+- Ask the young man with the laptop about the young man with the laptop.
+- Ask the young man with the laptop about Sofia.
+- Ask Sofia about the bag.
+- Ask Sofia about the humming.
+- Ask Sofia about the book.
+- Ask Sofia about the cart.
+- Ask Sofia about themselves.
+- Ask Sofia about the trip.
+- Ask Sofia about Rook.
+- Ask Sofia about Dana.
+- Ask Sofia about Tiny.
+- Ask Sofia about Felix.
+- Ask Sofia about the woman in her thirties.
+- Ask Sofia about the big man.
+- Ask Sofia about the young man with the laptop.
+- Ask Sofia about Sofia.
+- Talk to Rook.
+- Talk to Dana.
+- Talk to Tiny.
+- Talk to Felix.
+- Talk to the woman in her thirties.
+- Talk to the big man.
+- Talk to the young man with the laptop.
+- Talk to Sofia.
+- Tell Rook about the humming.
+- Tell Dana about the humming.
+- Tell Tiny about the humming.
+- Tell Felix about the humming.
+- Tell the woman in her thirties about the humming.
+- Tell the big man about the humming.
+- Tell the young man with the laptop about the humming.
+- Tell Sofia about the humming.
+- Order Rook to follow me.
+- Order Dana to follow me.
+- Order Tiny to follow me.
+- Order Felix to follow me.
+- Order the woman in her thirties to follow me.
+- Order the big man to follow me.
+- Order the young man with the laptop to follow me.
+- Order Sofia to follow me.
+- Order Rook to stay put.
+- Order Dana to stay put.
+- Order Tiny to stay put.
+- Order Felix to stay put.
+- Order the woman in her thirties to stay put.
+- Order the big man to stay put.
+- Order the young man with the laptop to stay put.
+- Order Sofia to stay put.
+- Give Rook an order.
+- Give Dana an order.
+- Give Tiny an order.
+- Give Felix an order.
+- Give the woman in her thirties an order.
+- Give the big man an order.
+- Give the young man with the laptop an order.
+- Give Sofia an order.
+- Order Rook to row 1.
+- Order Rook to row 2.
+- Order Rook to row 3.
+- Order Rook to row 4.
+- Order Rook to row 5.
+- Order Rook to row 6.
+- Order Rook to row 7.
+- Order Rook to row 8.
+- Order Rook to row 9.
+- Order Rook to row 10.
+- Order Rook to row 11.
+- Order Rook to row 12.
+- Order Rook to row 13.
+- Order Rook to row 14.
+- Order Rook to row 15.
+- Order Rook to row 16.
+- Order Rook to row 17.
+- Order Rook to row 18.
+- Order Rook to row 19.
+- Order Rook to row 20.
+- Order Rook to row 21.
+- Order Rook to row 22.
+- Order Rook to row 23.
+- Order Rook to row 24.
+- Order Rook to row 25.
+- Order Rook to row 26.
+- Order Rook to row 27.
+- Order Rook to row 28.
+- Order Rook to row 29.
+- Order Rook to row 30.
+- Order Dana to row 1.
+- Order Dana to row 2.
+- Order Dana to row 3.
+- Order Dana to row 4.
+- Order Dana to row 5.
+- Order Dana to row 6.
+- Order Dana to row 7.
+- Order Dana to row 8.
+- Order Dana to row 9.
+- Order Dana to row 10.
+- Order Dana to row 11.
+- Order Dana to row 12.
+- Order Dana to row 13.
+- Order Dana to row 14.
+- Order Dana to row 15.
+- Order Dana to row 16.
+- Order Dana to row 17.
+- Order Dana to row 18.
+- Order Dana to row 19.
+- Order Dana to row 20.
+- Order Dana to row 21.
+- Order Dana to row 22.
+- Order Dana to row 23.
+- Order Dana to row 24.
+- Order Dana to row 25.
+- Order Dana to row 26.
+- Order Dana to row 27.
+- Order Dana to row 28.
+- Order Dana to row 29.
+- Order Dana to row 30.
+- Order Tiny to row 1.
+- Order Tiny to row 2.
+- Order Tiny to row 3.
+- Order Tiny to row 4.
+- Order Tiny to row 5.
+- Order Tiny to row 6.
+- Order Tiny to row 7.
+- Order Tiny to row 8.
+- Order Tiny to row 9.
+- Order Tiny to row 10.
+- Order Tiny to row 11.
+- Order Tiny to row 12.
+- Order Tiny to row 13.
+- Order Tiny to row 14.
+- Order Tiny to row 15.
+- Order Tiny to row 16.
+- Order Tiny to row 17.
+- Order Tiny to row 18.
+- Order Tiny to row 19.
+- Order Tiny to row 20.
+- Order Tiny to row 21.
+- Order Tiny to row 22.
+- Order Tiny to row 23.
+- Order Tiny to row 24.
+- Order Tiny to row 25.
+- Order Tiny to row 26.
+- Order Tiny to row 27.
+- Order Tiny to row 28.
+- Order Tiny to row 29.
+- Order Tiny to row 30.
+- Order Felix to row 1.
+- Order Felix to row 2.
+- Order Felix to row 3.
+- Order Felix to row 4.
+- Order Felix to row 5.
+- Order Felix to row 6.
+- Order Felix to row 7.
+- Order Felix to row 8.
+- Order Felix to row 9.
+- Order Felix to row 10.
+- Order Felix to row 11.
+- Order Felix to row 12.
+- Order Felix to row 13.
+- Order Felix to row 14.
+- Order Felix to row 15.
+- Order Felix to row 16.
+- Order Felix to row 17.
+- Order Felix to row 18.
+- Order Felix to row 19.
+- Order Felix to row 20.
+- Order Felix to row 21.
+- Order Felix to row 22.
+- Order Felix to row 23.
+- Order Felix to row 24.
+- Order Felix to row 25.
+- Order Felix to row 26.
+- Order Felix to row 27.
+- Order Felix to row 28.
+- Order Felix to row 29.
+- Order Felix to row 30.
+- Order the woman in her thirties to row 1.
+- Order the woman in her thirties to row 2.
+- Order the woman in her thirties to row 3.
+- Order the woman in her thirties to row 4.
+- Order the woman in her thirties to row 5.
+- Order the woman in her thirties to row 6.
+- Order the woman in her thirties to row 7.
+- Order the woman in her thirties to row 8.
+- Order the woman in her thirties to row 9.
+- Order the woman in her thirties to row 10.
+- Order the woman in her thirties to row 11.
+- Order the woman in her thirties to row 12.
+- Order the woman in her thirties to row 13.
+- Order the woman in her thirties to row 14.
+- Order the woman in her thirties to row 15.
+- Order the woman in her thirties to row 16.
+- Order the woman in her thirties to row 17.
+- Order the woman in her thirties to row 18.
+- Order the woman in her thirties to row 19.
+- Order the woman in her thirties to row 20.
+- Order the woman in her thirties to row 21.
+- Order the woman in her thirties to row 22.
+- Order the woman in her thirties to row 23.
+- Order the woman in her thirties to row 24.
+- Order the woman in her thirties to row 25.
+- Order the woman in her thirties to row 26.
+- Order the woman in her thirties to row 27.
+- Order the woman in her thirties to row 28.
+- Order the woman in her thirties to row 29.
+- Order the woman in her thirties to row 30.
+- Order the big man to row 1.
+- Order the big man to row 2.
+- Order the big man to row 3.
+- Order the big man to row 4.
+- Order the big man to row 5.
+- Order the big man to row 6.
+- Order the big man to row 7.
+- Order the big man to row 8.
+- Order the big man to row 9.
+- Order the big man to row 10.
+- Order the big man to row 11.
+- Order the big man to row 12.
+- Order the big man to row 13.
+- Order the big man to row 14.
+- Order the big man to row 15.
+- Order the big man to row 16.
+- Order the big man to row 17.
+- Order the big man to row 18.
+- Order the big man to row 19.
+- Order the big man to row 20.
+- Order the big man to row 21.
+- Order the big man to row 22.
+- Order the big man to row 23.
+- Order the big man to row 24.
+- Order the big man to row 25.
+- Order the big man to row 26.
+- Order the big man to row 27.
+- Order the big man to row 28.
+- Order the big man to row 29.
+- Order the big man to row 30.
+- Order the young man with the laptop to row 1.
+- Order the young man with the laptop to row 2.
+- Order the young man with the laptop to row 3.
+- Order the young man with the laptop to row 4.
+- Order the young man with the laptop to row 5.
+- Order the young man with the laptop to row 6.
+- Order the young man with the laptop to row 7.
+- Order the young man with the laptop to row 8.
+- Order the young man with the laptop to row 9.
+- Order the young man with the laptop to row 10.
+- Order the young man with the laptop to row 11.
+- Order the young man with the laptop to row 12.
+- Order the young man with the laptop to row 13.
+- Order the young man with the laptop to row 14.
+- Order the young man with the laptop to row 15.
+- Order the young man with the laptop to row 16.
+- Order the young man with the laptop to row 17.
+- Order the young man with the laptop to row 18.
+- Order the young man with the laptop to row 19.
+- Order the young man with the laptop to row 20.
+- Order the young man with the laptop to row 21.
+- Order the young man with the laptop to row 22.
+- Order the young man with the laptop to row 23.
+- Order the young man with the laptop to row 24.
+- Order the young man with the laptop to row 25.
+- Order the young man with the laptop to row 26.
+- Order the young man with the laptop to row 27.
+- Order the young man with the laptop to row 28.
+- Order the young man with the laptop to row 29.
+- Order the young man with the laptop to row 30.
+- Order Sofia to row 1.
+- Order Sofia to row 2.
+- Order Sofia to row 3.
+- Order Sofia to row 4.
+- Order Sofia to row 5.
+- Order Sofia to row 6.
+- Order Sofia to row 7.
+- Order Sofia to row 8.
+- Order Sofia to row 9.
+- Order Sofia to row 10.
+- Order Sofia to row 11.
+- Order Sofia to row 12.
+- Order Sofia to row 13.
+- Order Sofia to row 14.
+- Order Sofia to row 15.
+- Order Sofia to row 16.
+- Order Sofia to row 17.
+- Order Sofia to row 18.
+- Order Sofia to row 19.
+- Order Sofia to row 20.
+- Order Sofia to row 21.
+- Order Sofia to row 22.
+- Order Sofia to row 23.
+- Order Sofia to row 24.
+- Order Sofia to row 25.
+- Order Sofia to row 26.
+- Order Sofia to row 27.
+- Order Sofia to row 28.
+- Order Sofia to row 29.
+- Order Sofia to row 30.
+- Order Rook to the front of the plane.
+- Order Rook to the back of the plane.
+- Order Dana to the front of the plane.
+- Order Dana to the back of the plane.
+- Order Tiny to the front of the plane.
+- Order Tiny to the back of the plane.
+- Order Felix to the front of the plane.
+- Order Felix to the back of the plane.
+- Order the woman in her thirties to the front of the plane.
+- Order the woman in her thirties to the back of the plane.
+- Order the big man to the front of the plane.
+- Order the big man to the back of the plane.
+- Order the young man with the laptop to the front of the plane.
+- Order the young man with the laptop to the back of the plane.
+- Order Sofia to the front of the plane.
+- Order Sofia to the back of the plane.
+- Have Sofia move the cart to row 1.
+- Have Sofia move the cart to row 2.
+- Have Sofia move the cart to row 3.
+- Have Sofia move the cart to row 4.
+- Have Sofia move the cart to row 5.
+- Have Sofia move the cart to row 6.
+- Have Sofia move the cart to row 7.
+- Have Sofia move the cart to row 8.
+- Have Sofia move the cart to row 9.
+- Have Sofia move the cart to row 10.
+- Have Sofia move the cart to row 11.
+- Have Sofia move the cart to row 12.
+- Have Sofia move the cart to row 13.
+- Have Sofia move the cart to row 14.
+- Have Sofia move the cart to row 15.
+- Have Sofia move the cart to row 16.
+- Have Sofia move the cart to row 17.
+- Have Sofia move the cart to row 18.
+- Have Sofia move the cart to row 19.
+- Have Sofia move the cart to row 20.
+- Have Sofia move the cart to row 21.
+- Have Sofia move the cart to row 22.
+- Have Sofia move the cart to row 23.
+- Have Sofia move the cart to row 24.
+- Have Sofia move the cart to row 25.
+- Have Sofia move the cart to row 26.
+- Have Sofia move the cart to row 27.
+- Have Sofia move the cart to row 28.
+- Have Sofia move the cart to row 29.
+- Have Sofia move the cart to row 30.
+- Look at row 1.
+- Look at row 2.
+- Look at row 3.
+- Look at row 4.
+- Look at row 5.
+- Look at row 6.
+- Look at row 7.
+- Look at row 8.
+- Look at row 9.
+- Look at row 10.
+- Look at row 11.
+- Look at row 12.
+- Look at row 13.
+- Look at row 14.
+- Look at row 15.
+- Look at row 16.
+- Look at row 17.
+- Look at row 18.
+- Look at row 19.
+- Look at row 20.
+- Look at row 21.
+- Look at row 22.
+- Look at row 23.
+- Look at row 24.
+- Look at row 25.
+- Look at row 26.
+- Look at row 27.
+- Look at row 28.
+- Look at row 29.
+- Look at row 30.
+- From row 0.
+- From row 1.
+- From row 2.
+- From row 3.
+- From row 4.
+- From row 5.
+- From row 6.
+- From row 7.
+- From row 8.
+- From row 9.
+- From row 10.
+- From row 11.
+- From row 12.
+- From row 13.
+- From row 14.
+- From row 15.
+- From row 16.
+- From row 17.
+- From row 18.
+- From row 19.
+- From row 20.
+- From row 21.
+- From row 22.
+- From row 23.
+- From row 24.
+- From row 25.
+- From row 26.
+- From row 27.
+- From row 28.
+- From row 29.
+- From row 30.
+- From row 31.
+- From row 32.
+- From row 33.
+- From row 34.
+- From row 35.
+- From row 36.
+- From row 37.
+- From row 38.
+- From row 39.
+- From row 40.
+- To row 0.
+- To row 1.
+- To row 2.
+- To row 3.
+- To row 4.
+- To row 5.
+- To row 6.
+- To row 7.
+- To row 8.
+- To row 9.
+- To row 10.
+- To row 11.
+- To row 12.
+- To row 13.
+- To row 14.
+- To row 15.
+- To row 16.
+- To row 17.
+- To row 18.
+- To row 19.
+- To row 20.
+- To row 21.
+- To row 22.
+- To row 23.
+- To row 24.
+- To row 25.
+- To row 26.
+- To row 27.
+- To row 28.
+- To row 29.
+- To row 30.
+- To row 31.
+- To row 32.
+- To row 33.
+- To row 34.
+- To row 35.
+- To row 36.
+- To row 37.
+- To row 38.
+- To row 39.
+- To row 40.
+- In row 0.
+- In row 1.
+- In row 2.
+- In row 3.
+- In row 4.
+- In row 5.
+- In row 6.
+- In row 7.
+- In row 8.
+- In row 9.
+- In row 10.
+- In row 11.
+- In row 12.
+- In row 13.
+- In row 14.
+- In row 15.
+- In row 16.
+- In row 17.
+- In row 18.
+- In row 19.
+- In row 20.
+- In row 21.
+- In row 22.
+- In row 23.
+- In row 24.
+- In row 25.
+- In row 26.
+- In row 27.
+- In row 28.
+- In row 29.
+- In row 30.
+- In row 31.
+- In row 32.
+- In row 33.
+- In row 34.
+- In row 35.
+- In row 36.
+- In row 37.
+- In row 38.
+- In row 39.
+- In row 40.
+- Look at those passengers.
+- Look at first class.
+- Look at the bachelorette party.
+- Look at the consultants.
+- Look at the older couple.
+- Look at the two in row 17.
+- Look at the woman filming herself.
+- Look at the barefoot man.
+- Look at the man who clapped.
+- Look at the young woman in row 30.
+- Look at the other flight attendant.
+- Look at the pilots.
+- Talk to those passengers.
+- Talk to first class.
+- Talk to the bachelorette party.
+- Talk to the consultants.
+- Talk to the older couple.
+- Talk to the two in row 17.
+- Talk to the woman filming herself.
+- Talk to the barefoot man.
+- Talk to the man who clapped.
+- Talk to the young woman in row 30.
+- Talk to the other flight attendant.
+- Talk to the pilots.
+- Under 1.
+- Under 2.
+- Under 3.
+- Under 4.
+- Under 5.
+- Under 6.
+- Under 7.
+- Under 8.
+- Under 9.
+- Under 10.
+- Under 11.
+- Under 12.
+- Under 13.
+- Under 14.
+- Under 15.
+- Under 16.
+- Under 17.
+- Under 18.
+- Under 19.
+- Under 20.
+- Under 21.
+- Under 22.
+- Under 23.
+- Under 24.
+- Under 25.
+- Under 26.
+- Under 27.
+- Under 28.
+- Under 29.
+- Under 30.
+- Under 31.
+- Under 32.
+- Under 33.
+- Under 34.
+- Under 35.
+- Under 36.
+- Under 37.
+- Under 38.
+- Under 39.
+- Under 40.
+- Under 41.
+- Under 42.
+- Under 43.
+- Under 44.
+- Under 45.
+- Under 46.
+- Under 47.
+- Under 48.
+- Under 49.
+- Under 50.
+- Under 51.
+- Under 52.
+- Under 53.
+- Under 54.
+- Under 55.
+- Under 56.
+- Under 57.
+- Under 58.
+- Under 59.
+- Under 60.
+- Under 61.
+- Under 62.
+- Under 63.
+- Under 64.
+- Under 65.
+- Under 66.
+- Under 67.
+- Under 68.
+- Under 69.
+- Under 70.
+- Under 71.
+- Under 72.
+- Under 73.
+- Under 74.
+- Under 75.
+- Under 76.
+- Under 77.
+- Under 78.
+- Under 79.
+- Under 80.
+- Under 81.
+- Under 82.
+- Under 83.
+- Under 84.
+- Under 85.
+- Under 86.
+- Under 87.
+- Under 88.
+- Under 89.
+- Under 90.
+- Under 91.
+- Under 92.
+- Under 93.
+- Under 94.
+- Under 95.
+- Under 96.
+- Under 97.
+- Under 98.
+- Under 99.
+- Over 1.
+- Over 2.
+- Over 3.
+- Over 4.
+- Over 5.
+- Over 6.
+- Over 7.
+- Over 8.
+- Over 9.
+- Over 10.
+- Over 11.
+- Over 12.
+- Over 13.
+- Over 14.
+- Over 15.
+- Over 16.
+- Over 17.
+- Over 18.
+- Over 19.
+- Over 20.
+- Over 21.
+- Over 22.
+- Over 23.
+- Over 24.
+- Over 25.
+- Over 26.
+- Over 27.
+- Over 28.
+- Over 29.
+- Over 30.
+- Over 31.
+- Over 32.
+- Over 33.
+- Over 34.
+- Over 35.
+- Over 36.
+- Over 37.
+- Over 38.
+- Over 39.
+- Over 40.
+- Over 41.
+- Over 42.
+- Over 43.
+- Over 44.
+- Over 45.
+- Over 46.
+- Over 47.
+- Over 48.
+- Over 49.
+- Over 50.
+- Over 51.
+- Over 52.
+- Over 53.
+- Over 54.
+- Over 55.
+- Over 56.
+- Over 57.
+- Over 58.
+- Over 59.
+- Over 60.
+- Over 61.
+- Over 62.
+- Over 63.
+- Over 64.
+- Over 65.
+- Over 66.
+- Over 67.
+- Over 68.
+- Over 69.
+- Over 70.
+- Over 71.
+- Over 72.
+- Over 73.
+- Over 74.
+- Over 75.
+- Over 76.
+- Over 77.
+- Over 78.
+- Over 79.
+- Over 80.
+- Over 81.
+- Over 82.
+- Over 83.
+- Over 84.
+- Over 85.
+- Over 86.
+- Over 87.
+- Over 88.
+- Over 89.
+- Over 90.
+- Over 91.
+- Over 92.
+- Over 93.
+- Over 94.
+- Over 95.
+- Over 96.
+- Over 97.
+- Over 98.
+- Over 99.
+- At least 1.
+- At least 2.
+- At least 3.
+- At least 4.
+- At least 5.
+- At least 6.
+- At least 7.
+- At least 8.
+- At least 9.
+- At least 10.
+- At least 11.
+- At least 12.
+- At least 13.
+- At least 14.
+- At least 15.
+- At least 16.
+- At least 17.
+- At least 18.
+- At least 19.
+- At least 20.
+- At least 21.
+- At least 22.
+- At least 23.
+- At least 24.
+- At least 25.
+- At least 26.
+- At least 27.
+- At least 28.
+- At least 29.
+- At least 30.
+- At least 31.
+- At least 32.
+- At least 33.
+- At least 34.
+- At least 35.
+- At least 36.
+- At least 37.
+- At least 38.
+- At least 39.
+- At least 40.
+- At least 41.
+- At least 42.
+- At least 43.
+- At least 44.
+- At least 45.
+- At least 46.
+- At least 47.
+- At least 48.
+- At least 49.
+- At least 50.
+- At least 51.
+- At least 52.
+- At least 53.
+- At least 54.
+- At least 55.
+- At least 56.
+- At least 57.
+- At least 58.
+- At least 59.
+- At least 60.
+- At least 61.
+- At least 62.
+- At least 63.
+- At least 64.
+- At least 65.
+- At least 66.
+- At least 67.
+- At least 68.
+- At least 69.
+- At least 70.
+- At least 71.
+- At least 72.
+- At least 73.
+- At least 74.
+- At least 75.
+- At least 76.
+- At least 77.
+- At least 78.
+- At least 79.
+- At least 80.
+- At least 81.
+- At least 82.
+- At least 83.
+- At least 84.
+- At least 85.
+- At least 86.
+- At least 87.
+- At least 88.
+- At least 89.
+- At least 90.
+- At least 91.
+- At least 92.
+- At least 93.
+- At least 94.
+- At least 95.
+- At least 96.
+- At least 97.
+- At least 98.
+- At least 99.
+- In their teens.
+- In their twenties.
+- In their thirties.
+- In their forties.
+- In their fifties.
+- In their sixties.
+- In their seventies.
+- In their eighties.
+- In their nineties.
+- Holding a bag.
+- Holding a phone.
+- Holding a laptop.
+- Holding a drink.
+- Holding a book.
+- Holding a camera.
+- Holding a crossword.
+- Holding a pen.
+- Holding a pendant.
+- Holding the cart.
+- Holding the safety card.
+- Holding almonds.
+- Holding a sash.
+- Typing.
+- Reading.
+- Filming.
+- Drinking.
+- Talking.
+- Working.
+- Serving.
+- Texting.
+- Sleeping.
 - 2 people fit that.
 - 3 people fit that.
 - 4 people fit that.
