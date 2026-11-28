@@ -60,7 +60,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 </style>
 
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.38.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.38.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -1798,8 +1798,11 @@ function gleam(){
 var MEGARX=/\b(o?mega ?scroll\w*|megascroll\w*|o?mega ?(scholar|scholars|stroller|strollers|squirrel|roller|rollers|troller|scrawler|crawler|schooler|school|scroll her|scrolling|scrolls?)|make a scroll\w*|meg a scroll\w*|mega store|(the )?scroller( app)?|scrolling app|social media( app)?|instagram|insta)\b/,
     APPVERB="(please )?(i want to |i d like to |can you |could you |can i |let s |lets |let me |now )?(open|open up|check|go to|go into|get into|click|click on|tap|tap on|press|select|choose|pick|launch|start|pull up|bring up|show|show me|use|enter)?( the| my)? ?",
     APPONLY=new RegExp("^"+APPVERB+"(o?mega ?scroll\\w*|megascroll\\w*|o?mega ?(scholar|scholars|stroller|strollers|squirrel|roller|rollers|troller|scrawler|crawler|schooler|school|scroll her|scrolling|scrolls?)|make a scroll\\w*|scroller|social media|messages|texts|calls|phone)( app)?( please)?$");
+var PHONEON=/^(open|open up|turn on|switch on|unlock|wake|wake up|take out|get out|pull out|check|use)( the| my| your)? (phone|smartphone|cell|cell phone)$/, PHONEOFF=/^(close|turn off|switch off|shut|shut off|lock|put away|put down|stow|pocket)( the| my| your)? (phone|smartphone|cell|cell phone)$|^put( the| my| your)? (phone|smartphone) (away|down)$/;
 function phoneCmd(t,who){
  var P=S.phone, x, inP=!!P;
+ if(PHONEON.test(t)){ pv(M.cPhone); S.phone="home"; S.keep=true; hal(wifi()?"home":"homeOff"); return true }
+ if(PHONEOFF.test(t)){ pv(M.cPhoneOff); S.phone=null; S.keep=true; me(M.phoneOff,true); return true }
  if(/^(hang up|hang it up|end (the |this )?call)\b/.test(t)){ pv(M.cHang); if(!S.call) return me(M.noCall,true),true; S.call=null; S.remote=null; S.talk=null; S.keep=true; me(M.hung,true); return true }
  if(/\b(number|digits|scroller handle|handle|follow me|add me|contact info)\b/.test(t)&&/\b(your|his|her|their|ask|get|give|have|what s|whats|can i|may i|s)\b/.test(t)&&!/^(open|check|scroll|read|text|call|message)\b/.test(t)){ getNum(phoneTarget(t,who)||S.talk,/\b(handle|scroller|follow|add me)\b/.test(t)&&!/\bnumber\b/.test(t)); return true }
  if(inP&&/^(close|put|lock|pocket|stow|exit)\b/.test(t)&&!/\bbin\b/.test(t)||/^(close|put|lock|pocket|stow)\b.*\b(phone|smartphone)\b/.test(t)){ pv(M.cPhoneOff); S.phone=null; me(M.phoneOff,true); return true }
@@ -2042,7 +2045,8 @@ var EXACT=(function(){
 function exactCmd(raw){
  var b=raw.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim().replace(/^action /,""), fixed=b; ROWFIX.forEach(function(f){ fixed=fixed.replace(f[0],f[1]) });
  if(fixed!==b) return false; /* the parser had to repair a mishearing */
- var t=norm(raw); if(lastFix.loose) return false; /* a word was only a near match, so check with the player */
+ var t=norm(raw); if(lastFix.loose) return false;
+ if(PHONEON.test(t)||PHONEOFF.test(t)) return true; /* a word was only a near match, so check with the player */
  return EXACT.cmd.test(t)||APPONLY.test(t)||(!!S.talk&&EXACT.talk.test(t));
 }
 function confirmGate(raw){
