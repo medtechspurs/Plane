@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.16.2</span>
+  <h1>Flight 808</h1><span class="ver">v0.16.3</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -296,12 +296,12 @@ function initAudio(){
  var d=noiseBuf.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
  engBus=AC.createGain(); engBus.connect(master); setEngine();
  var n=noiseSrc(true), lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=170;
- var g=AC.createGain(); g.gain.value=0.5; bedGain=g; n.connect(lp); lp.connect(g); g.connect(engBus); n.start();
+ var g=AC.createGain(); g.gain.value=0.25; bedGain=g; n.connect(lp); lp.connect(g); g.connect(engBus); n.start();
  fetch("sfx/engine.wav").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(buf){
-   bedGain.gain.value=0.07; /* the synthetic drone drops to a faint bed once the real engines are running */
+   bedGain.gain.value=0.035; /* the synthetic drone drops to a faint bed once the real engines are running */
    [-5,5].forEach(function(x){ var src=AC.createBufferSource(), pn=AC.createPanner(), eg=AC.createGain(); src.buffer=buf; src.loop=true;
     pn.panningModel="HRTF"; pn.distanceModel="inverse"; pn.refDistance=4; pn.rolloffFactor=1; pn.maxDistance=10000; setPos(pn,x,-1.5,ENGINE_ROW*3*FT);
-    eg.gain.value=0.9; src.connect(eg); eg.connect(pn); pn.connect(engBus); src.start(0,x<0?0:7) });
+    eg.gain.value=0.45; src.connect(eg); eg.connect(pn); pn.connect(engBus); src.start(0,x<0?0:7) });
    $("srec").textContent=($("srec").textContent==="none loaded"?"":$("srec").textContent+", ")+"engines" },function(){}) }).catch(function(){});
  (function(){ var mn=noiseSrc(true), mb=AC.createBiquadFilter(), ml=AC.createOscillator(), mlg=AC.createGain(); mb.type="bandpass"; mb.frequency.value=480; mb.Q.value=0.9;
   murG=AC.createGain(); murG.gain.value=0; ml.frequency.value=0.35; mlg.gain.value=140; ml.connect(mlg); mlg.connect(mb.frequency); ml.start(); mn.connect(mb); mb.connect(murG); murG.connect(master); mn.start() })();
@@ -338,7 +338,7 @@ function playSample(kind,dest,gain){
 }
 function noiseSrc(loop){var s=AC.createBufferSource(); s.buffer=noiseBuf; s.loop=!!loop; return s}
 function panner(z,x,y){
- var p=AC.createPanner(); p.panningModel="HRTF"; p.distanceModel="inverse"; p.refDistance=1; p.rolloffFactor=1; p.maxDistance=10000;
+ var p=AC.createPanner(); p.panningModel="HRTF"; p.distanceModel="inverse"; p.refDistance=1; p.rolloffFactor=1.25; p.maxDistance=10000; /* people and objects fade 25% faster with distance than the plain inverse law */
  setPos(p,x||0,y||0,z*FT); p.connect(master); return p;
 }
 function emitter(z,x,y){
@@ -391,9 +391,9 @@ function sfx(kind,z,x,y){ if(PREVIEW) return;
 function startHum(){
  if(!AC||humNodes) return;
  var p=panner(S.idol.z,0.5,0.6), lp=AC.createBiquadFilter(), g=AC.createGain(), lfo=AC.createOscillator(), lg=AC.createGain(), os=[];
- lp.type="lowpass"; lp.frequency.value=420; g.gain.value=0.0001; g.gain.exponentialRampToValueAtTime(1.1,AC.currentTime+4);
+ lp.type="lowpass"; lp.frequency.value=420; g.gain.value=0.0001; g.gain.exponentialRampToValueAtTime(0.385,AC.currentTime+4);
  [110,165.4,220.6].forEach(function(f,i){var o=AC.createOscillator(); o.type=i?"sine":"triangle"; o.frequency.value=f; o.connect(lp); o.start(); os.push(o)});
- lfo.frequency.value=0.7; lg.gain.value=0.35; lfo.connect(lg); lg.connect(g.gain); lfo.start(); os.push(lfo);
+ lfo.frequency.value=0.7; lg.gain.value=0.12; lfo.connect(lg); lg.connect(g.gain); lfo.start(); os.push(lfo);
  lp.connect(g); g.connect(p); humNodes={p:p,lp:lp,g:g,os:os};
 }
 function stopHum(){ if(!humNodes) return; try{humNodes.os.forEach(function(o){o.stop()}); humNodes.g.disconnect()}catch(e){} humNodes=null }
