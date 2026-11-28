@@ -1,6 +1,6 @@
 # Flight 808: handoff notes
 
-Read this first when picking the project up in a new chat. Current build: **v0.26.1** (the version is shown on the front page).
+Read this first when picking the project up in a new chat. Current build: **v0.27.0** (the version is shown on the front page).
 
 ## What it is
 An all-audio, hands-free, voice-controlled time-loop mystery in an airplane cabin. The player is an undercover air marshal in seat 24C. A humming idol possesses the nearest of CEO Tobias Rook's group (Rook, Dana, Tiny, Felix); the host takes it and walks out the rear door, and two minutes later a kaiju takes the plane and the loop resets. Restraining the host makes the possession jump to the next nearest after 30 seconds.
@@ -25,7 +25,7 @@ Workflow for every change: edit the source, bump the version on the front page, 
 - Always show a version number on the front page.
 - Nothing has been heard by the assistant: mixes, timings and speech-recognition behaviour are unverified until John reports them.
 
-## State of the design (v0.26.1)
+## State of the design (v0.27.0)
 - Seating: Tiny 18, Dana 19, Rook 20, Kenzie alone at 22, marshal 24C, Felix 25. Rows 21 and 23 are empty so Kenzie has her own row. Possession order by distance from the bin over row 20 is unchanged (Rook, Dana, Tiny, Felix).
 - Arriving somewhere, the marshal says "X is right here" only for people in that same row, Kenzie, Chase and Alice included. "What's going on here" / "who is here" / "look here" describe the row he is standing in.
 - Small talk ("how are you", "what's up") has four answers per speaker, by moment: before the hum, humming, idol seen, door open (`SMALLT`, `smallLine`). Asked again in the same moment it gives a short "still fine" line; the possessed host still answers with their host line.
@@ -34,6 +34,7 @@ Workflow for every change: edit the source, bump the version on the front page, 
 - Quick orientation: "where am I", "what row am I on", "which way am I facing" and the like (`WHEREME`) always answer with just "Row N, facing the front/back of the plane" (plus the hum direction once it is on). They never trigger the plane overview, even on the first ask, and do not end a conversation.
 - Talk range: talking, asking, telling, asking for a number and giving orders (cart orders included) need the marshal within two rows (`TALKFT`, 7.4 feet). Further off he says "X is too far to talk to. That's N rows ahead of/behind me. I need to get closer." Texts and calls are exempt. A conversation drops if the two end up more than about three rows apart.
 - Voice levels: every clip is loudness-matched on first play (`loud`, speech-only RMS to `VOICE_RMS`). `LEVEL` sets the mix: conversation partner loudest, keeping half the normal distance fade (`TALKFADE`), marshal narration under them, overheard chatter by its per-speaker `g` and distance (Chase lowered to 1.5). No ducking. Unheard by the assistant.
+- Loudness: v0.26.0 set the voice target (`VOICE_RMS`) far too low and made every voice quiet; fixed in v0.27.0 (0.2, measured over speech only). Master runs at 1.5 into a limiter; engine gain was scaled down to keep its old level. A Voice volume slider (`voxvol`, saved per browser) scales all voices. Real clip loudness has still never been measured by the assistant.
 - Timing: hum at minute 5, loop ends at minute 14, two minutes between someone leaving by the rear door and the kaiju.
 - Every command is confirmed by the marshal repeating it back (pre-written lines); unparseable input gets "that doesn't make sense to me".
 - Conversation mode: "talk to X" opens it; free speech goes to that person; anything else ends it.
