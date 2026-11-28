@@ -1,12 +1,12 @@
-# Flight 808: every spoken line (v0.10.0)
+# Flight 808: every spoken line (v0.12.0)
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 2277 clips, 79533 characters.
+Total: 2284 clips, 79598 characters.
 
 ## The Marshal (narrator, player character)
 
-363 fixed sentences, 1478 sentences with a slot (a name, row or direction).
+370 fixed sentences, 1478 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -106,7 +106,7 @@ Total: 2277 clips, 79533 characters.
 - Too far.
 - I'd have to shout, and shouting is how you end up as a video.
 - Fourteen-dollar cheese, zero clearance.
-- I'd have to ask Marisol to move it.
+- I'd have to ask Sofia to move it.
 - Same bag, new direction.
 - There.
 - Under the engine noise.
@@ -167,7 +167,7 @@ Total: 2277 clips, 79533 characters.
 - Rook, the CEO.
 - Dana, his chief of staff.
 - Tiny, his bodyguard.
-- And Perrin, an analyst.
+- And Felix, an analyst.
 - Two flight attendants.
 - And two pilots behind a locked cockpit door.
 - And me.
@@ -209,12 +209,12 @@ Total: 2277 clips, 79533 characters.
 - They call him Tiny, because irony is free.
 - Six foot six, neck like a fire hydrant, reading a paperback on gentle parenting.
 - I decide not to ask.
-- Perrin.
+- Felix.
 - Analyst.
 - Typing like the laptop owes him money.
 - His lanyard is from a conference three years ago.
 - Nobody's told him it ended.
-- Marisol, flight attendant.
+- Sofia, flight attendant.
 - Twenty years of smiling at people who snap their fingers.
 - She pushes that cart like it's a plow and we're the field.
 - I could do that.
@@ -233,9 +233,9 @@ Total: 2277 clips, 79533 characters.
 - Leather creaking.
 - That's Tiny.
 - Frantic typing.
-- That's Perrin.
+- That's Felix.
 - Bottles clinking.
-- That's Marisol's cart.
+- That's Sofia's cart.
 - That's the woman in her thirties.
 - That's the big man.
 - That's the young man with the laptop.
@@ -246,20 +246,28 @@ Total: 2277 clips, 79533 characters.
 - Two pilots behind the cockpit door.
 - Four men in first class, fifties, rows 1 to 4.
 - Three women in first class, around fifty, rows 1 to 4.
-- Six women in the bachelorette party, late twenties, rows 6 and 7.
+- The maid of honor, a woman in her late twenties, row 6, running the schedule.
+- Tess, the maid of honor, row 6, running the schedule.
+- The bride, a woman in her late twenties, row 7.
+- Brooke, the bride, row 7.
+- Four more women in the bachelorette party, late twenties, rows 6 and 7.
 - Two consultants, men in their thirties, rows 10 and 11.
 - Two consultants, women in their thirties, rows 10 and 11.
 - A man around seventy, row 14, with a crossword.
+- Walt, around seventy, row 14, with a crossword.
 - A woman around seventy, row 14, with the almonds.
+- June, around seventy, row 14, with the almonds.
 - A man in his early twenties, row 17, talking.
 - Chase, twenty-two, row 17, talking.
 - A woman in her early twenties, row 17, holding the safety card.
 - Alice, early twenties, row 17, holding the safety card.
 - A woman in her twenties, row 25, filming herself on her phone.
+- Kenzie, twenties, row 25, filming herself on her phone.
 - A barefoot man in his thirties, row 27.
 - A man in his forties, row 29, the one who clapped at takeoff.
 - A young woman, about nineteen, row 30, holding a pendant.
 - The other flight attendant, a man in his fifties, on the jump seat in the rear galley.
+- Gus, the other flight attendant, on the jump seat in the rear galley.
 - And about twenty more asleep under blankets, men and women, all through economy.
 - First class, rows one to four.
 - Seven people, real glassware, and a curtain.
@@ -357,7 +365,6 @@ Total: 2277 clips, 79533 characters.
 - Not yet.
 - A young woman with a pendant, at the window at row 30.
 - That's over at row 30.
-- Gus, the other flight attendant, on the jump seat in the rear galley.
 - Doing a sudoku and guarding the coffee like it's a bond vault.
 - He has the stillness of a man who's been yelled at by professionals.
 - Gus holds up one finger without looking up from his sudoku.
@@ -472,38 +479,38 @@ Total: 2277 clips, 79533 characters.
 - Tiny is seated at row 29.
 - Tiny is seated at row 30.
 - Tiny is seated at the rear galley, by the exit.
-- Perrin is seated at the front galley, by the cockpit door.
-- Perrin is seated at row 1.
-- Perrin is seated at row 2.
-- Perrin is seated at row 3.
-- Perrin is seated at row 4.
-- Perrin is seated at row 5.
-- Perrin is seated at row 6.
-- Perrin is seated at row 7.
-- Perrin is seated at row 8.
-- Perrin is seated at row 9.
-- Perrin is seated at row 10.
-- Perrin is seated at row 11.
-- Perrin is seated at row 12.
-- Perrin is seated at row 13.
-- Perrin is seated at row 14.
-- Perrin is seated at row 15.
-- Perrin is seated at row 16.
-- Perrin is seated at row 17.
-- Perrin is seated at row 18.
-- Perrin is seated at row 19.
-- Perrin is seated at row 20.
-- Perrin is seated at row 21.
-- Perrin is seated at row 22.
-- Perrin is seated at row 23.
-- Perrin is seated at row 24.
-- Perrin is seated at row 25.
-- Perrin is seated at row 26.
-- Perrin is seated at row 27.
-- Perrin is seated at row 28.
-- Perrin is seated at row 29.
-- Perrin is seated at row 30.
-- Perrin is seated at the rear galley, by the exit.
+- Felix is seated at the front galley, by the cockpit door.
+- Felix is seated at row 1.
+- Felix is seated at row 2.
+- Felix is seated at row 3.
+- Felix is seated at row 4.
+- Felix is seated at row 5.
+- Felix is seated at row 6.
+- Felix is seated at row 7.
+- Felix is seated at row 8.
+- Felix is seated at row 9.
+- Felix is seated at row 10.
+- Felix is seated at row 11.
+- Felix is seated at row 12.
+- Felix is seated at row 13.
+- Felix is seated at row 14.
+- Felix is seated at row 15.
+- Felix is seated at row 16.
+- Felix is seated at row 17.
+- Felix is seated at row 18.
+- Felix is seated at row 19.
+- Felix is seated at row 20.
+- Felix is seated at row 21.
+- Felix is seated at row 22.
+- Felix is seated at row 23.
+- Felix is seated at row 24.
+- Felix is seated at row 25.
+- Felix is seated at row 26.
+- Felix is seated at row 27.
+- Felix is seated at row 28.
+- Felix is seated at row 29.
+- Felix is seated at row 30.
+- Felix is seated at the rear galley, by the exit.
 - The woman in her thirties is seated at the front galley, by the cockpit door.
 - The woman in her thirties is seated at row 1.
 - The woman in her thirties is seated at row 2.
@@ -696,38 +703,38 @@ Total: 2277 clips, 79533 characters.
 - Tiny is cuffed to a seat at row 29.
 - Tiny is cuffed to a seat at row 30.
 - Tiny is cuffed to a seat at the rear galley, by the exit.
-- Perrin is cuffed to a seat at the front galley, by the cockpit door.
-- Perrin is cuffed to a seat at row 1.
-- Perrin is cuffed to a seat at row 2.
-- Perrin is cuffed to a seat at row 3.
-- Perrin is cuffed to a seat at row 4.
-- Perrin is cuffed to a seat at row 5.
-- Perrin is cuffed to a seat at row 6.
-- Perrin is cuffed to a seat at row 7.
-- Perrin is cuffed to a seat at row 8.
-- Perrin is cuffed to a seat at row 9.
-- Perrin is cuffed to a seat at row 10.
-- Perrin is cuffed to a seat at row 11.
-- Perrin is cuffed to a seat at row 12.
-- Perrin is cuffed to a seat at row 13.
-- Perrin is cuffed to a seat at row 14.
-- Perrin is cuffed to a seat at row 15.
-- Perrin is cuffed to a seat at row 16.
-- Perrin is cuffed to a seat at row 17.
-- Perrin is cuffed to a seat at row 18.
-- Perrin is cuffed to a seat at row 19.
-- Perrin is cuffed to a seat at row 20.
-- Perrin is cuffed to a seat at row 21.
-- Perrin is cuffed to a seat at row 22.
-- Perrin is cuffed to a seat at row 23.
-- Perrin is cuffed to a seat at row 24.
-- Perrin is cuffed to a seat at row 25.
-- Perrin is cuffed to a seat at row 26.
-- Perrin is cuffed to a seat at row 27.
-- Perrin is cuffed to a seat at row 28.
-- Perrin is cuffed to a seat at row 29.
-- Perrin is cuffed to a seat at row 30.
-- Perrin is cuffed to a seat at the rear galley, by the exit.
+- Felix is cuffed to a seat at the front galley, by the cockpit door.
+- Felix is cuffed to a seat at row 1.
+- Felix is cuffed to a seat at row 2.
+- Felix is cuffed to a seat at row 3.
+- Felix is cuffed to a seat at row 4.
+- Felix is cuffed to a seat at row 5.
+- Felix is cuffed to a seat at row 6.
+- Felix is cuffed to a seat at row 7.
+- Felix is cuffed to a seat at row 8.
+- Felix is cuffed to a seat at row 9.
+- Felix is cuffed to a seat at row 10.
+- Felix is cuffed to a seat at row 11.
+- Felix is cuffed to a seat at row 12.
+- Felix is cuffed to a seat at row 13.
+- Felix is cuffed to a seat at row 14.
+- Felix is cuffed to a seat at row 15.
+- Felix is cuffed to a seat at row 16.
+- Felix is cuffed to a seat at row 17.
+- Felix is cuffed to a seat at row 18.
+- Felix is cuffed to a seat at row 19.
+- Felix is cuffed to a seat at row 20.
+- Felix is cuffed to a seat at row 21.
+- Felix is cuffed to a seat at row 22.
+- Felix is cuffed to a seat at row 23.
+- Felix is cuffed to a seat at row 24.
+- Felix is cuffed to a seat at row 25.
+- Felix is cuffed to a seat at row 26.
+- Felix is cuffed to a seat at row 27.
+- Felix is cuffed to a seat at row 28.
+- Felix is cuffed to a seat at row 29.
+- Felix is cuffed to a seat at row 30.
+- Felix is cuffed to a seat at the rear galley, by the exit.
 - The woman in her thirties is cuffed to a seat at the front galley, by the cockpit door.
 - The woman in her thirties is cuffed to a seat at row 1.
 - The woman in her thirties is cuffed to a seat at row 2.
@@ -920,38 +927,38 @@ Total: 2277 clips, 79533 characters.
 - Tiny is on his feet at row 29.
 - Tiny is on his feet at row 30.
 - Tiny is on his feet at the rear galley, by the exit.
-- Perrin is on his feet at the front galley, by the cockpit door.
-- Perrin is on his feet at row 1.
-- Perrin is on his feet at row 2.
-- Perrin is on his feet at row 3.
-- Perrin is on his feet at row 4.
-- Perrin is on his feet at row 5.
-- Perrin is on his feet at row 6.
-- Perrin is on his feet at row 7.
-- Perrin is on his feet at row 8.
-- Perrin is on his feet at row 9.
-- Perrin is on his feet at row 10.
-- Perrin is on his feet at row 11.
-- Perrin is on his feet at row 12.
-- Perrin is on his feet at row 13.
-- Perrin is on his feet at row 14.
-- Perrin is on his feet at row 15.
-- Perrin is on his feet at row 16.
-- Perrin is on his feet at row 17.
-- Perrin is on his feet at row 18.
-- Perrin is on his feet at row 19.
-- Perrin is on his feet at row 20.
-- Perrin is on his feet at row 21.
-- Perrin is on his feet at row 22.
-- Perrin is on his feet at row 23.
-- Perrin is on his feet at row 24.
-- Perrin is on his feet at row 25.
-- Perrin is on his feet at row 26.
-- Perrin is on his feet at row 27.
-- Perrin is on his feet at row 28.
-- Perrin is on his feet at row 29.
-- Perrin is on his feet at row 30.
-- Perrin is on his feet at the rear galley, by the exit.
+- Felix is on his feet at the front galley, by the cockpit door.
+- Felix is on his feet at row 1.
+- Felix is on his feet at row 2.
+- Felix is on his feet at row 3.
+- Felix is on his feet at row 4.
+- Felix is on his feet at row 5.
+- Felix is on his feet at row 6.
+- Felix is on his feet at row 7.
+- Felix is on his feet at row 8.
+- Felix is on his feet at row 9.
+- Felix is on his feet at row 10.
+- Felix is on his feet at row 11.
+- Felix is on his feet at row 12.
+- Felix is on his feet at row 13.
+- Felix is on his feet at row 14.
+- Felix is on his feet at row 15.
+- Felix is on his feet at row 16.
+- Felix is on his feet at row 17.
+- Felix is on his feet at row 18.
+- Felix is on his feet at row 19.
+- Felix is on his feet at row 20.
+- Felix is on his feet at row 21.
+- Felix is on his feet at row 22.
+- Felix is on his feet at row 23.
+- Felix is on his feet at row 24.
+- Felix is on his feet at row 25.
+- Felix is on his feet at row 26.
+- Felix is on his feet at row 27.
+- Felix is on his feet at row 28.
+- Felix is on his feet at row 29.
+- Felix is on his feet at row 30.
+- Felix is on his feet at the rear galley, by the exit.
 - The woman in her thirties is on her feet at the front galley, by the cockpit door.
 - The woman in her thirties is on her feet at row 1.
 - The woman in her thirties is on her feet at row 2.
@@ -1051,47 +1058,47 @@ Total: 2277 clips, 79533 characters.
 - Rook is following me.
 - Dana is following me.
 - Tiny is following me.
-- Perrin is following me.
+- Felix is following me.
 - The woman in her thirties is following me.
 - The big man is following me.
 - The young man with the laptop is following me.
 - Rook is walking up the aisle.
 - Dana is walking up the aisle.
 - Tiny is walking up the aisle.
-- Perrin is walking up the aisle.
+- Felix is walking up the aisle.
 - The woman in her thirties is walking up the aisle.
 - The big man is walking up the aisle.
 - The young man with the laptop is walking up the aisle.
-- Marisol has the drinks cart at row 1.
-- Marisol has the drinks cart at row 2.
-- Marisol has the drinks cart at row 3.
-- Marisol has the drinks cart at row 4.
-- Marisol has the drinks cart at row 5.
-- Marisol has the drinks cart at row 6.
-- Marisol has the drinks cart at row 7.
-- Marisol has the drinks cart at row 8.
-- Marisol has the drinks cart at row 9.
-- Marisol has the drinks cart at row 10.
-- Marisol has the drinks cart at row 11.
-- Marisol has the drinks cart at row 12.
-- Marisol has the drinks cart at row 13.
-- Marisol has the drinks cart at row 14.
-- Marisol has the drinks cart at row 15.
-- Marisol has the drinks cart at row 16.
-- Marisol has the drinks cart at row 17.
-- Marisol has the drinks cart at row 18.
-- Marisol has the drinks cart at row 19.
-- Marisol has the drinks cart at row 20.
-- Marisol has the drinks cart at row 21.
-- Marisol has the drinks cart at row 22.
-- Marisol has the drinks cart at row 23.
-- Marisol has the drinks cart at row 24.
-- Marisol has the drinks cart at row 25.
-- Marisol has the drinks cart at row 26.
-- Marisol has the drinks cart at row 27.
-- Marisol has the drinks cart at row 28.
-- Marisol has the drinks cart at row 29.
-- Marisol has the drinks cart at row 30.
+- Sofia has the drinks cart at row 1.
+- Sofia has the drinks cart at row 2.
+- Sofia has the drinks cart at row 3.
+- Sofia has the drinks cart at row 4.
+- Sofia has the drinks cart at row 5.
+- Sofia has the drinks cart at row 6.
+- Sofia has the drinks cart at row 7.
+- Sofia has the drinks cart at row 8.
+- Sofia has the drinks cart at row 9.
+- Sofia has the drinks cart at row 10.
+- Sofia has the drinks cart at row 11.
+- Sofia has the drinks cart at row 12.
+- Sofia has the drinks cart at row 13.
+- Sofia has the drinks cart at row 14.
+- Sofia has the drinks cart at row 15.
+- Sofia has the drinks cart at row 16.
+- Sofia has the drinks cart at row 17.
+- Sofia has the drinks cart at row 18.
+- Sofia has the drinks cart at row 19.
+- Sofia has the drinks cart at row 20.
+- Sofia has the drinks cart at row 21.
+- Sofia has the drinks cart at row 22.
+- Sofia has the drinks cart at row 23.
+- Sofia has the drinks cart at row 24.
+- Sofia has the drinks cart at row 25.
+- Sofia has the drinks cart at row 26.
+- Sofia has the drinks cart at row 27.
+- Sofia has the drinks cart at row 28.
+- Sofia has the drinks cart at row 29.
+- Sofia has the drinks cart at row 30.
 - I'm at the front galley, by the cockpit door, facing the front of the plane.
 - I'm at the front galley, by the cockpit door, facing the back of the plane.
 - I'm at row 1, facing the front of the plane.
@@ -1360,154 +1367,154 @@ Total: 2277 clips, 79533 characters.
 - Rook is right here.
 - Dana is right here.
 - Tiny is right here.
-- Perrin is right here.
+- Felix is right here.
 - The woman in her thirties is right here.
 - The big man is right here.
 - The young man with the laptop is right here.
 - Rook is right here, cuffed.
 - Dana is right here, cuffed.
 - Tiny is right here, cuffed.
-- Perrin is right here, cuffed.
+- Felix is right here, cuffed.
 - The woman in her thirties is right here, cuffed.
 - The big man is right here, cuffed.
 - The young man with the laptop is right here, cuffed.
 - Rook doesn't even slow down.
 - Dana doesn't even slow down.
 - Tiny doesn't even slow down.
-- Perrin doesn't even slow down.
+- Felix doesn't even slow down.
 - The woman in her thirties doesn't even slow down.
 - The big man doesn't even slow down.
 - The young man with the laptop doesn't even slow down.
 - Order Rook to do what?
 - Order Dana to do what?
 - Order Tiny to do what?
-- Order Perrin to do what?
+- Order Felix to do what?
 - Order the woman in her thirties to do what?
 - Order the big man to do what?
 - Order the young man with the laptop to do what?
 - Rook is cuffed to a seat.
 - Dana is cuffed to a seat.
 - Tiny is cuffed to a seat.
-- Perrin is cuffed to a seat.
+- Felix is cuffed to a seat.
 - The woman in her thirties is cuffed to a seat.
 - The big man is cuffed to a seat.
 - The young man with the laptop is cuffed to a seat.
 - Rook isn't cuffed.
 - Dana isn't cuffed.
 - Tiny isn't cuffed.
-- Perrin isn't cuffed.
+- Felix isn't cuffed.
 - The woman in her thirties isn't cuffed.
 - The big man isn't cuffed.
 - The young man with the laptop isn't cuffed.
 - I unlock Rook.
 - I unlock Dana.
 - I unlock Tiny.
-- I unlock Perrin.
+- I unlock Felix.
 - I unlock the woman in her thirties.
 - I unlock the big man.
 - I unlock the young man with the laptop.
 - Rook is already cuffed.
 - Dana is already cuffed.
 - Tiny is already cuffed.
-- Perrin is already cuffed.
+- Felix is already cuffed.
 - The woman in her thirties is already cuffed.
 - The big man is already cuffed.
 - The young man with the laptop is already cuffed.
 - Rook is now part of the furniture.
 - Dana is now part of the furniture.
 - Tiny is now part of the furniture.
-- Perrin is now part of the furniture.
+- Felix is now part of the furniture.
 - The woman in her thirties is now part of the furniture.
 - The big man is now part of the furniture.
 - The young man with the laptop is now part of the furniture.
 - It's in Rook's hands.
 - It's in Dana's hands.
 - It's in Tiny's hands.
-- It's in Perrin's hands.
+- It's in Felix's hands.
 - It's in the woman in her thirties's hands.
 - It's in the big man's hands.
 - It's in the young man with the laptop's hands.
 - Rook is pulling a bag down like it's any other Tuesday.
 - Dana is pulling a bag down like it's any other Tuesday.
 - Tiny is pulling a bag down like it's any other Tuesday.
-- Perrin is pulling a bag down like it's any other Tuesday.
+- Felix is pulling a bag down like it's any other Tuesday.
 - The woman in her thirties is pulling a bag down like it's any other Tuesday.
 - The big man is pulling a bag down like it's any other Tuesday.
 - The young man with the laptop is pulling a bag down like it's any other Tuesday.
 - Rook reaches the cart, stops, and turns around without a word.
 - Dana reaches the cart, stops, and turns around without a word.
 - Tiny reaches the cart, stops, and turns around without a word.
-- Perrin reaches the cart, stops, and turns around without a word.
+- Felix reaches the cart, stops, and turns around without a word.
 - The woman in her thirties reaches the cart, stops, and turns around without a word.
 - The big man reaches the cart, stops, and turns around without a word.
 - The young man with the laptop reaches the cart, stops, and turns around without a word.
 - Rook steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - Dana steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - Tiny steps out of an airplane holding a carry-on, and for once nobody charges a fee.
-- Perrin steps out of an airplane holding a carry-on, and for once nobody charges a fee.
+- Felix steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - The woman in her thirties steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - The big man steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - The young man with the laptop steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - Rook walks into the cockpit like there's a meeting in there.
 - Dana walks into the cockpit like there's a meeting in there.
 - Tiny walks into the cockpit like there's a meeting in there.
-- Perrin walks into the cockpit like there's a meeting in there.
+- Felix walks into the cockpit like there's a meeting in there.
 - The woman in her thirties walks into the cockpit like there's a meeting in there.
 - The big man walks into the cockpit like there's a meeting in there.
 - The young man with the laptop walks into the cockpit like there's a meeting in there.
 - And under Rook's breath, five notes, over and over, like a jingle for something you can't buy.
 - And under Dana's breath, five notes, over and over, like a jingle for something you can't buy.
 - And under Tiny's breath, five notes, over and over, like a jingle for something you can't buy.
-- And under Perrin's breath, five notes, over and over, like a jingle for something you can't buy.
+- And under Felix's breath, five notes, over and over, like a jingle for something you can't buy.
 - And under the woman in her thirties's breath, five notes, over and over, like a jingle for something you can't buy.
 - And under the big man's breath, five notes, over and over, like a jingle for something you can't buy.
 - And under the young man with the laptop's breath, five notes, over and over, like a jingle for something you can't buy.
 - Rook is cuffed to a seat, and now Rook wants the same bag.
 - Rook is cuffed to a seat, and now Dana wants the same bag.
 - Rook is cuffed to a seat, and now Tiny wants the same bag.
-- Rook is cuffed to a seat, and now Perrin wants the same bag.
+- Rook is cuffed to a seat, and now Felix wants the same bag.
 - Rook is cuffed to a seat, and now the woman in her thirties wants the same bag.
 - Rook is cuffed to a seat, and now the big man wants the same bag.
 - Rook is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - Dana is cuffed to a seat, and now Rook wants the same bag.
 - Dana is cuffed to a seat, and now Dana wants the same bag.
 - Dana is cuffed to a seat, and now Tiny wants the same bag.
-- Dana is cuffed to a seat, and now Perrin wants the same bag.
+- Dana is cuffed to a seat, and now Felix wants the same bag.
 - Dana is cuffed to a seat, and now the woman in her thirties wants the same bag.
 - Dana is cuffed to a seat, and now the big man wants the same bag.
 - Dana is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - Tiny is cuffed to a seat, and now Rook wants the same bag.
 - Tiny is cuffed to a seat, and now Dana wants the same bag.
 - Tiny is cuffed to a seat, and now Tiny wants the same bag.
-- Tiny is cuffed to a seat, and now Perrin wants the same bag.
+- Tiny is cuffed to a seat, and now Felix wants the same bag.
 - Tiny is cuffed to a seat, and now the woman in her thirties wants the same bag.
 - Tiny is cuffed to a seat, and now the big man wants the same bag.
 - Tiny is cuffed to a seat, and now the young man with the laptop wants the same bag.
-- Perrin is cuffed to a seat, and now Rook wants the same bag.
-- Perrin is cuffed to a seat, and now Dana wants the same bag.
-- Perrin is cuffed to a seat, and now Tiny wants the same bag.
-- Perrin is cuffed to a seat, and now Perrin wants the same bag.
-- Perrin is cuffed to a seat, and now the woman in her thirties wants the same bag.
-- Perrin is cuffed to a seat, and now the big man wants the same bag.
-- Perrin is cuffed to a seat, and now the young man with the laptop wants the same bag.
+- Felix is cuffed to a seat, and now Rook wants the same bag.
+- Felix is cuffed to a seat, and now Dana wants the same bag.
+- Felix is cuffed to a seat, and now Tiny wants the same bag.
+- Felix is cuffed to a seat, and now Felix wants the same bag.
+- Felix is cuffed to a seat, and now the woman in her thirties wants the same bag.
+- Felix is cuffed to a seat, and now the big man wants the same bag.
+- Felix is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - The woman in her thirties is cuffed to a seat, and now Rook wants the same bag.
 - The woman in her thirties is cuffed to a seat, and now Dana wants the same bag.
 - The woman in her thirties is cuffed to a seat, and now Tiny wants the same bag.
-- The woman in her thirties is cuffed to a seat, and now Perrin wants the same bag.
+- The woman in her thirties is cuffed to a seat, and now Felix wants the same bag.
 - The woman in her thirties is cuffed to a seat, and now the woman in her thirties wants the same bag.
 - The woman in her thirties is cuffed to a seat, and now the big man wants the same bag.
 - The woman in her thirties is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - The big man is cuffed to a seat, and now Rook wants the same bag.
 - The big man is cuffed to a seat, and now Dana wants the same bag.
 - The big man is cuffed to a seat, and now Tiny wants the same bag.
-- The big man is cuffed to a seat, and now Perrin wants the same bag.
+- The big man is cuffed to a seat, and now Felix wants the same bag.
 - The big man is cuffed to a seat, and now the woman in her thirties wants the same bag.
 - The big man is cuffed to a seat, and now the big man wants the same bag.
 - The big man is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - The young man with the laptop is cuffed to a seat, and now Rook wants the same bag.
 - The young man with the laptop is cuffed to a seat, and now Dana wants the same bag.
 - The young man with the laptop is cuffed to a seat, and now Tiny wants the same bag.
-- The young man with the laptop is cuffed to a seat, and now Perrin wants the same bag.
+- The young man with the laptop is cuffed to a seat, and now Felix wants the same bag.
 - The young man with the laptop is cuffed to a seat, and now the woman in her thirties wants the same bag.
 - The young man with the laptop is cuffed to a seat, and now the big man wants the same bag.
 - The young man with the laptop is cuffed to a seat, and now the young man with the laptop wants the same bag.
@@ -1603,257 +1610,257 @@ Total: 2277 clips, 79533 characters.
 - The front galley, by the cockpit door, Rook.
 - The front galley, by the cockpit door, Dana.
 - The front galley, by the cockpit door, Tiny.
-- The front galley, by the cockpit door, Perrin.
+- The front galley, by the cockpit door, Felix.
 - The front galley, by the cockpit door, a woman, thirties.
 - The front galley, by the cockpit door, a big man, forties.
 - The front galley, by the cockpit door, a young man, twenties.
 - Row 1, Rook.
 - Row 1, Dana.
 - Row 1, Tiny.
-- Row 1, Perrin.
+- Row 1, Felix.
 - Row 1, a woman, thirties.
 - Row 1, a big man, forties.
 - Row 1, a young man, twenties.
 - Row 2, Rook.
 - Row 2, Dana.
 - Row 2, Tiny.
-- Row 2, Perrin.
+- Row 2, Felix.
 - Row 2, a woman, thirties.
 - Row 2, a big man, forties.
 - Row 2, a young man, twenties.
 - Row 3, Rook.
 - Row 3, Dana.
 - Row 3, Tiny.
-- Row 3, Perrin.
+- Row 3, Felix.
 - Row 3, a woman, thirties.
 - Row 3, a big man, forties.
 - Row 3, a young man, twenties.
 - Row 4, Rook.
 - Row 4, Dana.
 - Row 4, Tiny.
-- Row 4, Perrin.
+- Row 4, Felix.
 - Row 4, a woman, thirties.
 - Row 4, a big man, forties.
 - Row 4, a young man, twenties.
 - Row 5, Rook.
 - Row 5, Dana.
 - Row 5, Tiny.
-- Row 5, Perrin.
+- Row 5, Felix.
 - Row 5, a woman, thirties.
 - Row 5, a big man, forties.
 - Row 5, a young man, twenties.
 - Row 6, Rook.
 - Row 6, Dana.
 - Row 6, Tiny.
-- Row 6, Perrin.
+- Row 6, Felix.
 - Row 6, a woman, thirties.
 - Row 6, a big man, forties.
 - Row 6, a young man, twenties.
 - Row 7, Rook.
 - Row 7, Dana.
 - Row 7, Tiny.
-- Row 7, Perrin.
+- Row 7, Felix.
 - Row 7, a woman, thirties.
 - Row 7, a big man, forties.
 - Row 7, a young man, twenties.
 - Row 8, Rook.
 - Row 8, Dana.
 - Row 8, Tiny.
-- Row 8, Perrin.
+- Row 8, Felix.
 - Row 8, a woman, thirties.
 - Row 8, a big man, forties.
 - Row 8, a young man, twenties.
 - Row 9, Rook.
 - Row 9, Dana.
 - Row 9, Tiny.
-- Row 9, Perrin.
+- Row 9, Felix.
 - Row 9, a woman, thirties.
 - Row 9, a big man, forties.
 - Row 9, a young man, twenties.
 - Row 10, Rook.
 - Row 10, Dana.
 - Row 10, Tiny.
-- Row 10, Perrin.
+- Row 10, Felix.
 - Row 10, a woman, thirties.
 - Row 10, a big man, forties.
 - Row 10, a young man, twenties.
 - Row 11, Rook.
 - Row 11, Dana.
 - Row 11, Tiny.
-- Row 11, Perrin.
+- Row 11, Felix.
 - Row 11, a woman, thirties.
 - Row 11, a big man, forties.
 - Row 11, a young man, twenties.
 - Row 12, Rook.
 - Row 12, Dana.
 - Row 12, Tiny.
-- Row 12, Perrin.
+- Row 12, Felix.
 - Row 12, a woman, thirties.
 - Row 12, a big man, forties.
 - Row 12, a young man, twenties.
 - Row 13, Rook.
 - Row 13, Dana.
 - Row 13, Tiny.
-- Row 13, Perrin.
+- Row 13, Felix.
 - Row 13, a woman, thirties.
 - Row 13, a big man, forties.
 - Row 13, a young man, twenties.
 - Row 14, Rook.
 - Row 14, Dana.
 - Row 14, Tiny.
-- Row 14, Perrin.
+- Row 14, Felix.
 - Row 14, a woman, thirties.
 - Row 14, a big man, forties.
 - Row 14, a young man, twenties.
 - Row 15, Rook.
 - Row 15, Dana.
 - Row 15, Tiny.
-- Row 15, Perrin.
+- Row 15, Felix.
 - Row 15, a woman, thirties.
 - Row 15, a big man, forties.
 - Row 15, a young man, twenties.
 - Row 16, Rook.
 - Row 16, Dana.
 - Row 16, Tiny.
-- Row 16, Perrin.
+- Row 16, Felix.
 - Row 16, a woman, thirties.
 - Row 16, a big man, forties.
 - Row 16, a young man, twenties.
 - Row 17, Rook.
 - Row 17, Dana.
 - Row 17, Tiny.
-- Row 17, Perrin.
+- Row 17, Felix.
 - Row 17, a woman, thirties.
 - Row 17, a big man, forties.
 - Row 17, a young man, twenties.
 - Row 18, Rook.
 - Row 18, Dana.
 - Row 18, Tiny.
-- Row 18, Perrin.
+- Row 18, Felix.
 - Row 18, a woman, thirties.
 - Row 18, a big man, forties.
 - Row 18, a young man, twenties.
 - Row 19, Rook.
 - Row 19, Dana.
 - Row 19, Tiny.
-- Row 19, Perrin.
+- Row 19, Felix.
 - Row 19, a woman, thirties.
 - Row 19, a big man, forties.
 - Row 19, a young man, twenties.
 - Row 20, Rook.
 - Row 20, Dana.
 - Row 20, Tiny.
-- Row 20, Perrin.
+- Row 20, Felix.
 - Row 20, a woman, thirties.
 - Row 20, a big man, forties.
 - Row 20, a young man, twenties.
 - Row 21, Rook.
 - Row 21, Dana.
 - Row 21, Tiny.
-- Row 21, Perrin.
+- Row 21, Felix.
 - Row 21, a woman, thirties.
 - Row 21, a big man, forties.
 - Row 21, a young man, twenties.
 - Row 22, Rook.
 - Row 22, Dana.
 - Row 22, Tiny.
-- Row 22, Perrin.
+- Row 22, Felix.
 - Row 22, a woman, thirties.
 - Row 22, a big man, forties.
 - Row 22, a young man, twenties.
 - Row 23, Rook.
 - Row 23, Dana.
 - Row 23, Tiny.
-- Row 23, Perrin.
+- Row 23, Felix.
 - Row 23, a woman, thirties.
 - Row 23, a big man, forties.
 - Row 23, a young man, twenties.
 - Row 24, Rook.
 - Row 24, Dana.
 - Row 24, Tiny.
-- Row 24, Perrin.
+- Row 24, Felix.
 - Row 24, a woman, thirties.
 - Row 24, a big man, forties.
 - Row 24, a young man, twenties.
 - Row 25, Rook.
 - Row 25, Dana.
 - Row 25, Tiny.
-- Row 25, Perrin.
+- Row 25, Felix.
 - Row 25, a woman, thirties.
 - Row 25, a big man, forties.
 - Row 25, a young man, twenties.
 - Row 26, Rook.
 - Row 26, Dana.
 - Row 26, Tiny.
-- Row 26, Perrin.
+- Row 26, Felix.
 - Row 26, a woman, thirties.
 - Row 26, a big man, forties.
 - Row 26, a young man, twenties.
 - Row 27, Rook.
 - Row 27, Dana.
 - Row 27, Tiny.
-- Row 27, Perrin.
+- Row 27, Felix.
 - Row 27, a woman, thirties.
 - Row 27, a big man, forties.
 - Row 27, a young man, twenties.
 - Row 28, Rook.
 - Row 28, Dana.
 - Row 28, Tiny.
-- Row 28, Perrin.
+- Row 28, Felix.
 - Row 28, a woman, thirties.
 - Row 28, a big man, forties.
 - Row 28, a young man, twenties.
 - Row 29, Rook.
 - Row 29, Dana.
 - Row 29, Tiny.
-- Row 29, Perrin.
+- Row 29, Felix.
 - Row 29, a woman, thirties.
 - Row 29, a big man, forties.
 - Row 29, a young man, twenties.
 - Row 30, Rook.
 - Row 30, Dana.
 - Row 30, Tiny.
-- Row 30, Perrin.
+- Row 30, Felix.
 - Row 30, a woman, thirties.
 - Row 30, a big man, forties.
 - Row 30, a young man, twenties.
 - The rear galley, by the exit, Rook.
 - The rear galley, by the exit, Dana.
 - The rear galley, by the exit, Tiny.
-- The rear galley, by the exit, Perrin.
+- The rear galley, by the exit, Felix.
 - The rear galley, by the exit, a woman, thirties.
 - The rear galley, by the exit, a big man, forties.
 - The rear galley, by the exit, a young man, twenties.
-- Marisol and the drinks cart, row 1.
-- Marisol and the drinks cart, row 2.
-- Marisol and the drinks cart, row 3.
-- Marisol and the drinks cart, row 4.
-- Marisol and the drinks cart, row 5.
-- Marisol and the drinks cart, row 6.
-- Marisol and the drinks cart, row 7.
-- Marisol and the drinks cart, row 8.
-- Marisol and the drinks cart, row 9.
-- Marisol and the drinks cart, row 10.
-- Marisol and the drinks cart, row 11.
-- Marisol and the drinks cart, row 12.
-- Marisol and the drinks cart, row 13.
-- Marisol and the drinks cart, row 14.
-- Marisol and the drinks cart, row 15.
-- Marisol and the drinks cart, row 16.
-- Marisol and the drinks cart, row 17.
-- Marisol and the drinks cart, row 18.
-- Marisol and the drinks cart, row 19.
-- Marisol and the drinks cart, row 20.
-- Marisol and the drinks cart, row 21.
-- Marisol and the drinks cart, row 22.
-- Marisol and the drinks cart, row 23.
-- Marisol and the drinks cart, row 24.
-- Marisol and the drinks cart, row 25.
-- Marisol and the drinks cart, row 26.
-- Marisol and the drinks cart, row 27.
-- Marisol and the drinks cart, row 28.
-- Marisol and the drinks cart, row 29.
-- Marisol and the drinks cart, row 30.
+- Sofia and the drinks cart, row 1.
+- Sofia and the drinks cart, row 2.
+- Sofia and the drinks cart, row 3.
+- Sofia and the drinks cart, row 4.
+- Sofia and the drinks cart, row 5.
+- Sofia and the drinks cart, row 6.
+- Sofia and the drinks cart, row 7.
+- Sofia and the drinks cart, row 8.
+- Sofia and the drinks cart, row 9.
+- Sofia and the drinks cart, row 10.
+- Sofia and the drinks cart, row 11.
+- Sofia and the drinks cart, row 12.
+- Sofia and the drinks cart, row 13.
+- Sofia and the drinks cart, row 14.
+- Sofia and the drinks cart, row 15.
+- Sofia and the drinks cart, row 16.
+- Sofia and the drinks cart, row 17.
+- Sofia and the drinks cart, row 18.
+- Sofia and the drinks cart, row 19.
+- Sofia and the drinks cart, row 20.
+- Sofia and the drinks cart, row 21.
+- Sofia and the drinks cart, row 22.
+- Sofia and the drinks cart, row 23.
+- Sofia and the drinks cart, row 24.
+- Sofia and the drinks cart, row 25.
+- Sofia and the drinks cart, row 26.
+- Sofia and the drinks cart, row 27.
+- Sofia and the drinks cart, row 28.
+- Sofia and the drinks cart, row 29.
+- Sofia and the drinks cart, row 30.
 
 ## Tobias Rook, CEO
 
@@ -1887,7 +1894,7 @@ Total: 2277 clips, 79533 characters.
 - A daughter who has read my will.
 - Tiny is family.
 - Salaried family.
-- Perrin?
+- Felix?
 - Is that the laptop one?
 - Great kid.
 - Probably.
@@ -1939,7 +1946,7 @@ Total: 2277 clips, 79533 characters.
 - His bag is above twenty.
 - Mine is under my seat, like an adult's.
 - Tiny is the only person on this plane with a real job.
-- Perrin is very talented.
+- Felix is very talented.
 - I've told him so, in a calendar invite.
 - If that's a ringtone, it isn't one of ours.
 - Ours cost four ninety-nine.
@@ -1996,7 +2003,7 @@ Total: 2277 clips, 79533 characters.
 - I get paid not to ask.
 - Miss Voss scares me.
 - I once bench-pressed a motorcycle.
-- Perrin's a good kid.
+- Felix's a good kid.
 - He needs a sandwich and a hug.
 - I offered both.
 - Thought that was my tinnitus.
@@ -2021,7 +2028,7 @@ Total: 2277 clips, 79533 characters.
 - Both.
 - Water. I'm working.
 
-## Perrin, analyst
+## Felix, analyst
 
 54 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
@@ -2048,7 +2055,7 @@ Total: 2277 clips, 79533 characters.
 - I'm an analyst.
 - I'm between burnouts right now, so it's a great time to talk.
 - He called me a rock star once.
-- Then he called me Peter.
+- Then he called me Phil.
 - I'm here to make slides about synergy in a region I can't name.
 - I have unlimited vacation, which I'm told is a kind of poetry.
 - Mine's the backpack with the dead lanyard.
@@ -2082,7 +2089,7 @@ Total: 2277 clips, 79533 characters.
 - Coffee. Please. As much as is legal.
 - The deck isn't done.
 
-## Marisol, flight attendant
+## Sofia, flight attendant
 
 80 fixed sentences, 30 sentences with a slot (a name, row or direction).
 

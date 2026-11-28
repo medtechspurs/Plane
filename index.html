@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.11.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.12.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -75,7 +75,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
       <div id="brief">
         <h2>You are the air marshal in seat 24C.</h2>
         <p>The cabin is a single aisle, rows 1 to 30. Everything in it makes a sound, placed around your head, and gets louder as you walk toward it. Around minute 3 something on this plane starts to go wrong. When the loop ends you wake up back in 24C and keep what you learned.</p>
-        <p>Speak or type short commands. People you can deal with: <b>the CEO</b> (Rook), <b>the chief of staff</b> (Dana), <b>the bodyguard</b> (Tiny), <b>the analyst</b> (Perrin) and <b>the flight attendant</b> (Marisol, with the drinks cart).</p>
+        <p>Speak or type short commands. People you can deal with: <b>the CEO</b> (Rook), <b>the chief of staff</b> (Dana), <b>the bodyguard</b> (Tiny), <b>the analyst</b> (Felix) and <b>the flight attendant</b> (Sofia, with the drinks cart).</p>
         <p class="muted">Hands-free: after you press Start, the microphone stays open. Say <b>"action"</b>, then your command, for example "action, walk to row 20". The word "action" is optional when you start with a command word like walk, listen, inspect or ask; other speech is ignored. On an iPhone, turn off silent mode or the sound effects will be muted. This build covers act one only, and the voices are placeholders.</p>
         <button class="go" id="start">Start the flight</button>
       </div>
@@ -103,11 +103,11 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <li><code>ask</code> the analyst about the bag</li>
         <li><code>tell</code> Dana about the humming</li>
         <li><code>open the bin</code> · <code>take the bag</code></li>
-        <li><code>look at all the women</code> · <code>who is standing</code> · <code>men under 30 behind me</code> · <code>who have I talked to</code></li>
+        <li><code>look at all the women</code> · <code>who is standing</code> · <code>men under 30 behind me</code> · <code>who have I talked to</code> · <code>where are Chase and Kenzie</code></li>
         <li><code>inspect</code> for the layout · <code>inspect passengers</code> for who is where · <code>stop</code> to cut me off</li>
         <li><code>cuff</code> the CEO · <code>uncuff</code> · <code>climb over the cart</code></li>
         <li><code>order</code>: "Tiny, move to row 9" · "come with me" · "stay"</li>
-        <li>"Marisol, move the cart to row 26" · "stop the cart" · "Marisol, carry on"</li>
+        <li>"Sofia, move the cart to row 26" · "stop the cart" · "Sofia, carry on"</li>
         <li><code>wait</code> 30 seconds · <code>time</code> · <code>where am I</code></li>
       </ul>
     </div>
@@ -153,10 +153,10 @@ var CAST={
   al:["dana","dayna","donna","voss","chief of staff","chief","ambitious"],heard:"A phone buzzing"},
  tiny:{name:"Tiny",full:"Tiny",row:18,voice:"rounded",rate:0.78,pitch:0.3,motif:"creak",she:false,
   al:["tiny","bodyguard","body guard","guard","lionel","big guy","security"],heard:"Leather creaking"},
- perrin:{name:"Perrin",full:"Perrin",row:23,voice:"airy",rate:1.22,pitch:1.3,motif:"typing",she:false,
-  al:["perrin","parent","parents","karen","perry","perrine","peron","parran","paran","perin","darren","baron","heron","erin","aaron","perrin s","pair in","perin","parent","paren","analyst","nerd","laptop guy","laptop"],heard:"Frantic typing"},
- marisol:{name:"Marisol",full:"Marisol",voice:"airy",rate:0.95,pitch:1.15,motif:"cart",she:true,
-  al:["marisol","flight attendant","attendant","stewardess","steward","hostess"],heard:"Bottles clinking on the cart"}
+ perrin:{name:"Felix",full:"Felix",row:23,voice:"airy",rate:1.22,pitch:1.3,motif:"typing",she:false,
+  al:["felix","feelix","feliks","felicks","feliz","phoenix","helix","felix s","perrin","analyst","nerd","laptop guy","laptop"],heard:"Frantic typing"},
+ marisol:{name:"Sofia",full:"Sofia",voice:"airy",rate:0.95,pitch:1.15,motif:"cart",she:true,
+  al:["sofia","sophia","sophie","sofie","sofia s","sophia s","marisol","flight attendant","attendant","stewardess","steward","hostess"],heard:"Bottles clinking on the cart"}
 };
 var FOUR=["rook","dana","tiny","perrin"];
 
@@ -165,8 +165,8 @@ var LINES={
   rook:"Tobias Rook. Runs Halcyon, the phone company that put a subscription on your flashlight. Cashmere hoodie, a watch that costs more than my car, and a glass of ice he keeps rattling like he's summoning a waiter from another dimension.",
   dana:"Dana Voss, chief of staff. Thirty-three, two phones, zero blinks. She's been smiling at Rook for an hour the way an heir smiles at a cough.",
   tiny:"They call him Tiny, because irony is free. Six foot six, neck like a fire hydrant, reading a paperback on gentle parenting. I decide not to ask.",
-  perrin:"Perrin. Analyst. Typing like the laptop owes him money. His lanyard is from a conference three years ago. Nobody's told him it ended.",
-  marisol:"Marisol, flight attendant. Twenty years of smiling at people who snap their fingers. She pushes that cart like it's a plow and we're the field."
+  perrin:"Felix. Analyst. Typing like the laptop owes him money. His lanyard is from a conference three years ago. Nobody's told him it ended.",
+  marisol:"Sofia, flight attendant. Twenty years of smiling at people who snap their fingers. She pushes that cart like it's a plow and we're the field."
  },
  rook:{
   again:"You asked me that already. I charge double for reruns.", freed:"Oh, now you want to chat. My wrist has retained counsel.", alarm:"You're making a scene, marshal. I respect it, but I would have hired someone to do it.", odd:"Acting strange? Everyone acts strange around me. It's the money.", nohum:"Humming? No. You may be thinking of my aura.",
@@ -175,7 +175,7 @@ var LINES={
   bag:"Carry-on's overhead. Row twenty. Why, are you with the airline? Tell them the wifi is a human rights issue.",
   dana:"Dana is like a daughter to me. A daughter who has read my will.",
   tiny:"Tiny is family. Salaried family.",
-  perrin:"Perrin? Is that the laptop one? Great kid. Probably.",
+  perrin:"Felix? Is that the laptop one? Great kid. Probably.",
   hum:"I don't hear anything. I pay people to hear things.",
   tellhum:"Humming? I don't hum. Humming is unbilled.",
   def:"I'd love to help, but my time is billed in units you can't afford.",
@@ -190,7 +190,7 @@ var LINES={
   trip:"He's finding himself. I'm finding the exits. Professionally speaking.",
   bag:"His bag is above twenty. Mine is under my seat, like an adult's.",
   tiny:"Tiny is the only person on this plane with a real job.",
-  perrin:"Perrin is very talented. I've told him so, in a calendar invite.",
+  perrin:"Felix is very talented. I've told him so, in a calendar invite.",
   hum:"If that's a ringtone, it isn't one of ours. Ours cost four ninety-nine.",
   tellhum:"People hum, marshal. It's what we do instead of screaming.",
   def:"I don't have bandwidth for that. I barely have bandwidth for him.",
@@ -205,7 +205,7 @@ var LINES={
   trip:"Going where he goes. That's the whole job. It's very freeing.",
   bag:"Boss's bag is up over twenty. I lifted it in. It's heavier than it should be. I didn't ask. I get paid not to ask.",
   dana:"Miss Voss scares me. I once bench-pressed a motorcycle.",
-  perrin:"Perrin's a good kid. He needs a sandwich and a hug. I offered both.",
+  perrin:"Felix's a good kid. He needs a sandwich and a hug. I offered both.",
   hum:"Thought that was my tinnitus. Nice to have company.",
   book:"Chapter six. Turns out you're not supposed to say because I said so. Wish somebody told my old man.",
   tellhum:"Everybody's humming something, marshal. Doesn't mean they know the words.",
@@ -217,7 +217,7 @@ var LINES={
  perrin:{
   again:"I said this already. It's fine. Nobody retains anything I say. It's sort of my brand.", freed:"Thanks for uncuffing me. That's the nicest thing a supervisor has done all quarter.", alarm:"People are looking at us. I don't do well with visibility.", odd:"They walked past me humming. Nobody at this company hums. Humming implies an inner life.", rookCuffed:"You cuffed Mister Rook? Does that mean the offsite is cancelled? Don't answer. Let me have this.", nohum:"Not yet. I mean, no. Why did I say not yet?",
   self:"I'm an analyst. I'm between burnouts right now, so it's a great time to talk.",
-  rook:"He called me a rock star once. Then he called me Peter.",
+  rook:"He called me a rock star once. Then he called me Phil.",
   trip:"I'm here to make slides about synergy in a region I can't name. I have unlimited vacation, which I'm told is a kind of poetry.",
   bag:"Mine's the backpack with the dead lanyard. His is overhead, row twenty. It hums at night. I filed a ticket about it. Nobody picked up the ticket.",
   dana:"Dana replies to my emails with a single letter. Usually K. Once it was just a period.",
@@ -263,8 +263,8 @@ var FACT={
  refuse:"The one with the bag is the only person who ignores my orders.",
  touch:"Touching that bag myself is a very bad idea.",
  heavy:"Tiny says Rook's bag is heavier than it should be.",
- nighthum:"Perrin says Rook's bag hums at night.",
- islands:"Marisol: we cross the little islands around minute 3.",
+ nighthum:"Felix says Rook's bag hums at night.",
+ islands:"Sofia: we cross the little islands around minute 3.",
  cartblock:"The drinks cart blocks the whole aisle. For everybody.",
  alarm:"Climbing, rummaging in bins and cuffing people alarm the cabin. At four, the captain lands the plane.",
  pendant:"The young woman in row 30 has a pendant that seems to chime."
@@ -385,10 +385,10 @@ function stopHum(){ if(!humNodes) return; try{humNodes.os.forEach(function(o){o.
    BG (background passengers) or D (sentences with a slot, each with a finite list of values).
    allLines() enumerates every possible sentence, which is what gets pre-rendered as audio. */
 var PL=["the front galley, by the cockpit door"], DIRS=["right beside me"], ROWS=[], DESC={dana:"The woman in her thirties",tiny:"The big man",perrin:"The young man with the laptop"}, POI={dana:"a woman, thirties",tiny:"a big man, forties",perrin:"a young man, twenties"},
- NAMES=["Rook","Dana","Tiny","Perrin",DESC.dana,DESC.tiny,DESC.perrin], POIL=["Rook","Dana","Tiny","Perrin",POI.dana,POI.tiny,POI.perrin], DD=[];
+ NAMES=["Rook","Dana","Tiny","Felix",DESC.dana,DESC.tiny,DESC.perrin], POIL=["Rook","Dana","Tiny","Felix",POI.dana,POI.tiny,POI.perrin], DD=[];
 /* A name is introduced the moment anyone says it, the player included. Until then the marshal describes the person instead. This carries across loops and visits. */
 var known={}; try{ known=JSON.parse(localStorage.getItem("f808_known")||"{}")||{} }catch(e){}
-var KNOWRX={dana:/\b(dana|dayna|voss)\b/i,tiny:/\btiny\b/i,perrin:/\b(perrin|parent|karen|perry|darren)\b/i,crypto:/\b(chase|alice)\b/i};
+var KNOWRX={dana:/\b(dana|dayna|voss)\b/i,tiny:/\btiny\b/i,perrin:/\b(felix|feliks|feliz|phoenix|helix)\b/i,kenzie:/\b(kenzie|kensie|mackenzie)\b/i,walt:/\bwalt\b/i,june:/\bjune\b/i,tess:/\btess\b/i,brooke:/\bbrooke\b/i,gus:/\bgus\b/i,crypto:/\b(chase|alice)\b/i};
 function know(k){ if(known[k]) return; known[k]=1; try{ localStorage.setItem("f808_known",JSON.stringify(known)) }catch(e){} }
 function hearNames(t){ Object.keys(KNOWRX).forEach(function(k){ if(!known[k]&&KNOWRX[k].test(t)) know(k) }) }
 function nm(id){ var c=CAST[id]; return !DESC[id]||known[id]?c.name:DESC[id] }
@@ -403,7 +403,7 @@ var D={
  onFeet:def("me",function(n,p){return n+" is on "+(n==="Dana"||n===DESC.dana?"her":"his")+" feet at "+p+"."},[NAMES,PL]),
  following:def("me",function(n){return n+" is following me."},[NAMES]),
  walking:def("me",function(n){return n+" is walking up the aisle."},[NAMES]),
- cart:def("me",function(r){return "Marisol has the drinks cart at row "+r+"."},[ROWS]),
+ cart:def("me",function(r){return "Sofia has the drinks cart at row "+r+"."},[ROWS]),
  imAt:def("me",function(p,f){return "I'm at "+p+", facing the "+f+" of the plane."},[PL,["front","back"]]),
  humIs:def("me",function(d){return "The hum is "+d+"."},[DIRS]),
  thats:def("me",function(d){return "That's "+d+"."},[DIRS]),
@@ -429,7 +429,7 @@ var D={
  pass:def("me",function(r){return NUMW[r]+"."},[ROWS]),
  qn:def("me",function(n){return n+" people fit that."},[(function(){ var a=[],i; for(i=2;i<=60;i++) a.push(i); return a })()],1.15),
  poi:def("me",function(p,d){return cap(p)+", "+d+"."},[PL,POIL],1.15),
- poiCart:def("me",function(r){return "Marisol and the drinks cart, row "+r+"."},[ROWS],1.15),
+ poiCart:def("me",function(r){return "Sofia and the drinks cart, row "+r+"."},[ROWS],1.15),
  cartTo:def("marisol",function(r){return "Cart to row "+r+"."},[ROWS])
 };
 var M={
@@ -460,7 +460,7 @@ var M={
  furnitureOp:"The furniture has opinions about that.",
  untilNow:"Everyone on this plane has done what I said. Until now.",
  orderOpts:"Move to a row, come with me, or stay put. Those are the options.",
- notMarisol:"I'm not cuffing the one person on this plane who works harder than I do.",
+ notSofia:"I'm not cuffing the one person on this plane who works harder than I do.",
  cuffWho:"Cuff who?",
  armsReach:"I need to be within arm's reach, and my arms are standard issue.",
  yet:"Yet.",
@@ -479,7 +479,7 @@ var M={
  rolling:"It's rolling.",
  gus:"The other flight attendant is on the jump seat in the rear galley.",
  tooFar:"Too far. I'd have to shout, and shouting is how you end up as a video.",
- cartBlock2:"Fourteen-dollar cheese, zero clearance. I'd have to ask Marisol to move it.",
+ cartBlock2:"Fourteen-dollar cheese, zero clearance. I'd have to ask Sofia to move it.",
  sameBag:"Same bag, new direction.",
  humStart:"There. Under the engine noise. Something's humming, and it isn't the plumbing.",
  latch20:"Bin latch, row 20.",
@@ -504,7 +504,7 @@ var M={
  ov3:"Then the Halcyon people, the ones worth watching.",
  ov4:"Toward the back, a woman filming herself at twenty-five, a barefoot man at twenty-seven, a guy at twenty-nine who clapped at takeoff, and a young woman at the window in row thirty. Now the crew.",
  count:"About fifty passengers, counting the ones asleep under blankets. Seven in first class, the rest in economy. Two flight attendants, two pilots, and one air marshal nobody's supposed to count.",
- halcyon:"The Halcyon people. Four of them, travelling together. Rook, the CEO. Dana, his chief of staff. Tiny, his bodyguard. And Perrin, an analyst.",
+ halcyon:"The Halcyon people. Four of them, travelling together. Rook, the CEO. Dana, his chief of staff. Tiny, his bodyguard. And Felix, an analyst.",
  crew1:"Two flight attendants.", crew2:"And two pilots behind a locked cockpit door.",
  andMe:"And me.", humThere:"The hum is in there too.",
  zAhead:"Ahead of me.", zBehind:"Behind me.", zFront:"The front of the plane.", zMid:"The middle of the cabin.", zBack:"The back of the plane.", zRange:"Here's who's there.",
@@ -520,7 +520,7 @@ var M={
 };
 var HEARDU={dana:"A phone buzzing. That's the woman in her thirties.",tiny:"Leather creaking. That's the big man.",perrin:"Frantic typing. That's the young man with the laptop."};
 function heardOf(id){ return HEARDU[id]&&!known[id]?HEARDU[id]:HEARD[id] }
-var HEARD={rook:"Ice rattling in a glass. That's Rook.",dana:"A phone buzzing. That's Dana.",tiny:"Leather creaking. That's Tiny.",perrin:"Frantic typing. That's Perrin.",marisol:"Bottles clinking. That's Marisol's cart."};
+var HEARD={rook:"Ice rattling in a glass. That's Rook.",dana:"A phone buzzing. That's Dana.",tiny:"Leather creaking. That's Tiny.",perrin:"Frantic typing. That's Felix.",marisol:"Bottles clinking. That's Sofia's cart."};
 function bgAt(b,u){ var sh=b.shortU&&(u||u==null&&!known[b.id])?b.shortU:b.short; return sh.charAt(0).toUpperCase()+sh.slice(1)+" at "+b.at+"." }
 function bgFar(b){ return "That's over at "+b.at+"." }
 function allLines(){
@@ -710,7 +710,7 @@ function tick(dt){
  var p=S.p, c, r;
  S.t+=dt;
  var k=S.cart;
- /* Marisol's plan: prep in the front galley for 30 seconds, then work the aisle front to back, one row at a time:
+ /* Sofia's plan: prep in the front galley for 30 seconds, then work the aisle front to back, one row at a time:
     roll a row (3 s), serve it (16 s), repeat. She reaches about row 10 at minute 3, row 20 around minute 6 and the last row around minute 9.
     An order from the marshal overrides this until he tells her to carry on. The cart never rolls over the player. */
  if(k.auto&&k.target==null&&S.t>=k.nextAt&&rowOf(k.z)<29) k.target=(Math.round(k.z/3)+1)*3;
@@ -765,7 +765,7 @@ function mutter(row){
  Q.push(it); if(!qRun) runQ();
 }
 /* Alarm: 0 to 4, never shown, only heard. It rises on climbing (+1), rummaging in a bin (+1) and cuffing (+1 if they hold the bag, +2 if not).
-   2: Marisol parks the cart for good. 3: seatbelt sign, cockpit sealed, passengers refuse to move. 4: the captain lands the plane. */
+   2: Sofia parks the cart for good. 3: seatbelt sign, cockpit sealed, passengers refuse to move. 4: the captain lands the plane. */
 function raise(n){
  var old=S.alarm; S.alarm=Math.min(4,old+n); if(S.alarm===old) return [];
  learn("alarm"); setMurmur(); note("alarm",{level:S.alarm}); var L=[{who:"me",text:M["al"+S.alarm]}];
@@ -816,7 +816,7 @@ function tooFar(id){ me(status(id)+" "+M.tooFar,true) }
 /* ---------- the cabin survey ---------- */
 /* ---------- ambient cabin talk ----------
    Background passengers talk among themselves on their own sound channel, from their seats. You only hear a beat if you are close when it starts.
-   Each group runs the same script at the same pace every loop. Talking to a group (or to Marisol) silences it until you walk off or do something unrelated.
+   Each group runs the same script at the same pace every loop. Talking to a group (or to Sofia) silences it until you walk off or do something unrelated.
    Every line here is one clip, spoken whole. A line marked cut is talked over by the next one. */
 function A(w,t,c){ return {who:w,text:t,cut:!!c,amb:true} }
 var AMBC={
@@ -892,7 +892,7 @@ var AMB=[
   [A("film","Okay, looking out the window. Thoughtful. Thoughtful. And, cut.")]
  ]}
 ];
-/* Marisol's service: what she asks at each row, and what she gets back. Rows not listed draw from SVCGEN in turn. */
+/* Sofia's service: what she asks at each row, and what she gets back. Rows not listed draw from SVCGEN in turn. */
 var SV={pc:"Pretzels or cookies?",dr:"Something to drink?",and:"And to drink?"};
 var SVCROW={
  1:[A("marisol","Champagne or sparkling water?"),A("posh","Whichever one costs you more.")],
@@ -980,23 +980,25 @@ var PEOPLE=[
  {id:"pilots",g:"x",age:48,n:2,crew:true,pilot:true,row:0,doing:"flying working",line:"Two pilots behind the cockpit door."},
  {id:"fcm",g:"m",age:55,n:4,group:"first",row:2,hold:["drink","glass","wine"],doing:"drinking sleeping",line:"Four men in first class, fifties, rows 1 to 4."},
  {id:"fcf",g:"f",age:50,n:3,group:"first",row:3,hold:["drink","glass","wine"],doing:"drinking sleeping",line:"Three women in first class, around fifty, rows 1 to 4."},
- {id:"bach",g:"f",age:28,n:6,group:"bach",conv:"bach",row:6.5,hold:["drink","sash"],doing:"talking drinking",line:"Six women in the bachelorette party, late twenties, rows 6 and 7."},
+ {id:"tess",g:"f",age:29,group:"bach",conv:"bach",kn:"tess",row:6,hold:["drink","sash"],doing:"talking drinking",line:"The maid of honor, a woman in her late twenties, row 6, running the schedule.",lineK:"Tess, the maid of honor, row 6, running the schedule."},
+ {id:"brooke",g:"f",age:28,group:"bach",conv:"bach",kn:"brooke",row:7,hold:["drink","sash"],doing:"talking drinking",line:"The bride, a woman in her late twenties, row 7.",lineK:"Brooke, the bride, row 7."},
+ {id:"bach",g:"f",age:28,n:4,group:"bach",conv:"bach",row:6.5,hold:["drink","sash"],doing:"talking drinking",line:"Four more women in the bachelorette party, late twenties, rows 6 and 7."},
  {id:"conm",g:"m",age:34,n:2,group:"cons",conv:"cons",row:10,hold:["laptop","computer"],doing:"working typing talking",line:"Two consultants, men in their thirties, rows 10 and 11."},
  {id:"conf",g:"f",age:33,n:2,group:"cons",conv:"cons",row:11,hold:["laptop","computer"],doing:"working typing talking",line:"Two consultants, women in their thirties, rows 10 and 11."},
- {id:"walt",g:"m",age:71,group:"couple",conv:"couple",row:14,hold:["crossword","pen"],doing:"reading writing",line:"A man around seventy, row 14, with a crossword."},
- {id:"june",g:"f",age:69,group:"couple",conv:"couple",row:14,hold:["almond","snack"],doing:"reading",line:"A woman around seventy, row 14, with the almonds."},
+ {id:"walt",g:"m",age:71,group:"couple",conv:"couple",row:14,hold:["crossword","pen"],doing:"reading writing",kn:"walt",line:"A man around seventy, row 14, with a crossword.",lineK:"Walt, around seventy, row 14, with a crossword."},
+ {id:"june",g:"f",age:69,group:"couple",conv:"couple",row:14,hold:["almond","snack"],doing:"reading",kn:"june",line:"A woman around seventy, row 14, with the almonds.",lineK:"June, around seventy, row 14, with the almonds."},
  {id:"chase",g:"m",age:22,conv:"crypto",kn:"crypto",row:17,doing:"talking",line:"A man in his early twenties, row 17, talking.",lineK:"Chase, twenty-two, row 17, talking."},
  {id:"alice",g:"f",age:23,conv:"crypto",kn:"crypto",row:17,hold:["card"],doing:"reading",line:"A woman in her early twenties, row 17, holding the safety card.",lineK:"Alice, early twenties, row 17, holding the safety card."},
  {id:"tiny",g:"m",age:44,group:"halcyon",hold:["book","paperback"],doing:"reading"},
  {id:"rook",g:"m",age:51,group:"halcyon",hold:["glass","ice","drink"],doing:"drinking"},
  {id:"dana",g:"f",age:33,group:"halcyon",hold:["phone"],doing:"working texting"},
  {id:"perrin",g:"m",age:26,group:"halcyon",hold:["laptop","computer"],doing:"typing working"},
- {id:"kenzie",g:"f",age:24,conv:"film",row:25,hold:["phone","camera"],doing:"filming talking",line:"A woman in her twenties, row 25, filming herself on her phone."},
+ {id:"kenzie",g:"f",age:24,conv:"film",row:25,hold:["phone","camera"],doing:"filming talking",kn:"kenzie",line:"A woman in her twenties, row 25, filming herself on her phone.",lineK:"Kenzie, twenties, row 25, filming herself on her phone."},
  {id:"bare",g:"m",age:36,conv:"bare",row:27,doing:"",line:"A barefoot man in his thirties, row 27."},
  {id:"clap",g:"m",age:45,conv:"clap",row:29,doing:"",line:"A man in his forties, row 29, the one who clapped at takeoff."},
  {id:"girl",g:"f",age:19,conv:"girl",row:30,hold:["pendant","necklace"],doing:"",line:"A young woman, about nineteen, row 30, holding a pendant."},
  {id:"marisol",g:"f",age:52,crew:true,hold:["cart"],doing:"working serving"},
- {id:"gus",g:"m",age:54,crew:true,conv:"gus",row:31,doing:"reading",line:"The other flight attendant, a man in his fifties, on the jump seat in the rear galley."},
+ {id:"gus",g:"m",age:54,crew:true,conv:"gus",row:31,doing:"reading",kn:"gus",line:"The other flight attendant, a man in his fifties, on the jump seat in the rear galley.",lineK:"Gus, the other flight attendant, on the jump seat in the rear galley."},
  {id:"sleepers",g:"x",age:40,n:20,row:19,doing:"sleeping",line:"And about twenty more asleep under blankets, men and women, all through economy."}
 ];
 function pState(p){
@@ -1080,20 +1082,20 @@ var BG=[
  {id:"first",rows:[1,4],n:7,al:["first class","business class","front cabin","curtain"],short:"seven people in first class",at:"rows 1 to 4",
   look:"First class, rows one to four. Seven people, real glassware, and a curtain. Two A is asleep in an eye mask that says hustle. Three C has been swirling the same wine for an hour like it's going to confess. They boarded first and they'll get off first, and that's the whole product.",
   talk:"I lean past the curtain. A man asks if I'm his refill. I tell him I'm federal. He asks if federal comes in a red."},
- {id:"bach",rows:[6,7],n:6,al:["bachelorette","bachelorettes","bridal","bride","sashes","party"],short:"a bachelorette party of six",at:"rows 6 and 7",
+ {id:"bach",rows:[6,7],n:6,al:["bachelorette","bachelorettes","bridal","bride","sashes","party","tess","brooke","maid of honor"],short:"a bachelorette party of six",at:"rows 6 and 7",
   look:"Rows six and seven. A bachelorette party, six of them, matching sashes. The bride's says bride. The others say things I'd have to file a report about. They're on their third round and their first argument.",
   talk:"I ask how the trip's going. The maid of honor says it's the best weekend of their lives, in the voice of a hostage reading a statement."},
  {id:"cons",rows:[10,11],n:4,al:["consultants","consultant","quarter zips","quarter zip","slide"],short:"four consultants in matching quarter-zips",at:"rows 10 and 11",
   look:"Rows ten and eleven. Four consultants in the same quarter-zip. Four laptops, one slide. They've been aligning on it since takeoff. The slide says alignment.",
   talk:"I ask what they do. One says they help companies discover what they already know. Another one bills me for the question."},
- {id:"couple",rows:[14,14],n:2,al:["retired couple","old couple","couple","crossword","elderly"],short:"a retired couple doing a crossword",at:"row 14",
+ {id:"couple",rows:[14,14],n:2,al:["retired couple","old couple","couple","crossword","elderly","walt","walter","june"],short:"a retired couple doing a crossword",at:"row 14",
   look:"Row fourteen. A retired couple doing the crossword in pen. Forty years married, I'd guess. They communicate in single words and one shared bag of almonds. It's the only functional organization on this aircraft.",
   talk:"I ask if they've noticed anything odd. She says, the price of the cheese. He says, seven letters, starts with R. Robbery."},
  {id:"crypto",rows:[17,17],n:2,al:["crypto bro","crypto","chase","alice","recliner","reclined","reclining"],short:"Chase, twenty-two, explaining crypto to Alice, who did not ask",shortU:"a young man explaining crypto to a woman who did not ask",at:"row 17",
   look:"Row seventeen. Chase. Twenty-two, reclined all the way into a stranger's lap, explaining crypto to her. His hoodie says founder. There is no company. Her name is Alice. I caught it the one time he let her finish a sentence. She's reading the emergency exit card like it's a brochure. Frankly, so am I.",
   talk:"I ask Chase to put his seat up.",
   talkL:[{who:"me",text:"I ask Chase to put his seat up."},{who:"chase",text:"The seat is decentralized, bro."},{who:"me",text:"Alice looks at me like I'm the last lifeboat."},{who:"alice",text:"Arrest him. I'm asking nicely."}]},
- {id:"film",rows:[25,25],n:1,al:["influencer","filming","filmer","vlogger","camera","video"],short:"a woman filming herself",at:"row 25",
+ {id:"film",rows:[25,25],n:1,al:["influencer","filming","filmer","vlogger","camera","video","kenzie","kensie","mackenzie"],short:"a woman filming herself",at:"row 25",
   look:"Row twenty-five. A woman filming a day in my life video in which nothing has happened for four hours. She's done nine takes of looking out the window. The window hasn't improved.",
   talk:"She asks if I'll be in the video. I say I'm undercover. She says, honestly, same, and points the camera back at her own face."},
  {id:"bare",rows:[27,27],n:1,al:["barefoot","bare feet","shoes","shoeless"],short:"a barefoot man",at:"row 27",
@@ -1114,6 +1116,25 @@ var BG=[
 ];
 var EMPTY=["Empty seats and one of those thin blue blankets nobody admits to using.","Nobody worth a second look. Somebody asleep with their mouth open, dreaming of legroom.","A few sleepers and a seat-back screen playing a movie to no one."];
 function cap(x){ return x.charAt(0).toUpperCase()+x.slice(1) }
+var BGBY={}; BG.forEach(function(b){ BGBY[b.id]=b });
+/* several people named in one breath: "look at Chase and Kenzie", "where are Dana and the couple" */
+var PAL={chase:["chase"],alice:["alice","alison"],kenzie:["kenzie","kensie","mackenzie","kinsey","influencer","vlogger"],walt:["walt","walter"],june:["june"],tess:["tess","tessa","maid of honor"],brooke:["brooke","brook","bride"],
+ gus:["gus"],bare:["barefoot man","barefoot guy"],clap:["clapper"],girl:["girl with the pendant","young woman"],pilots:["pilots","captain"]};
+function findPeople(t){
+ var out=[]; PEOPLE.forEach(function(p){ var al=PAL[p.id]||(CAST[p.id]&&CAST[p.id].al)||[], pos=-1;
+  al.forEach(function(a){ var m=t.search(new RegExp("\\b"+a+"\\b")); if(m>=0&&(pos<0||m<pos)) pos=m }); if(pos>=0) out.push({p:p,pos:pos}) });
+ return out.sort(function(a,b){ return a.pos-b.pos }).map(function(x){ return x.p });
+}
+function multi(ps,where){
+ var L=[], seen={};
+ ps.forEach(function(p){
+  if(p.kn&&KNOWRX[p.kn]) know(p.kn);
+  if(where||!(S.ch[p.id]||p.id==="marisol"||BGBY[p.conv])){ L.push(pLine(p)); return }
+  if(S.ch[p.id]||p.id==="marisol"){ if(DESC[p.id]) know(p.id); L.push(LINES.inspect[p.id]+" "+status(p.id)); return }
+  if(seen[p.conv]) return; seen[p.conv]=1; hold(p.conv); L.push(BGBY[p.conv].look) });
+ note("looked",{text:ps.map(function(p){ return p.id }).join(" and ")});
+ say(L.map(function(x){ return {who:"me",text:x} }),true); return true;
+}
 function findBG(t){ var best=null,pos=1e9; BG.forEach(function(b){ b.al.forEach(function(a){ var m=t.search(new RegExp("\\b"+a+"\\b")); if(m>=0&&m<pos){pos=m;best=b} }) }); return best?{b:best,pos:pos}:null }
 
 function status(id){
@@ -1164,6 +1185,9 @@ function survey(t,pf){
  var look=/^(inspect|look|examine|check|search|observe|study|scan|survey|describe|show|see)\b/.test(t)||/\b(who is|who s|whos|who are|what is|what s|whats|anyone|anybody|tell me about|what about)\b/.test(t);
  if(!who&&(look||/\b(who|whom|which|how many|list|find|count|any|is there|are there)\b/.test(t))&&/\b(all|every|everyone|everybody|anyone|anybody|passengers|people|persons|women|men|ladies|guys|gentlemen|females|males|girls|boys|who|whos|which|how many|crew)\b/.test(t)
    &&(!findBG(t)||/\b(all|every|women|men|ladies|guys|females|males|passengers|people|everyone|anyone|which|how many)\b/.test(t))&&query(t)) return true;
+ var ps=findPeople(t), wh=/\bwhere\b/.test(t);
+ if(ps.length>=2&&(look||wh)) return multi(ps,wh);
+ if(ps.length===1&&wh&&!who) return multi(ps,true);
  if(/\bhow many\b/.test(t)){ me(M.count,true); return true }
  if(!who&&!/\b(attendants|halcyon|his people|ceo s people)\b/.test(t)&&(look&&/\b(passengers?|people|everyone|everybody)\b/.test(t)||/\b(where is everyone|where is everybody|where s everyone|where are they|who is on (this|the) plane|who s on (this|the) plane)\b/.test(t))){ passengers(); return true }
  if(t==="look"||/\b(where am i|what do i see|my location|where are we|lay of the land|layout|where is everyone|where is everybody|where s everyone|where are they|who is on (this|the) plane|who s on (this|the) plane)\b/.test(t)||
@@ -1335,7 +1359,7 @@ function orderCart(t){
  k.auto=false; k.target=tz; say([{who:"marisol",text:D.cartTo(row)+" "+LINES.marisol.ok}],true);
 }
 function cuff(who,on){
- if(!who) who=S.last||nearest(6); if(!who||who==="marisol") return me(who?M.notMarisol:M.cuffWho,true);
+ if(!who) who=S.last||nearest(6); if(!who||who==="marisol") return me(who?M.notSofia:M.cuffWho,true);
  var c=S.ch[who], n=nm(who);
  if(!near(who,6)) return me(status(who)+" "+M.armsReach,true);
  if(!on){ if(!c.cuffed) return me(D.notCuffed(n)+" "+M.yet,true); c.cuffed=false; S.cuffs++; conv(who).freed++; conv(who).freedNew=true; note("uncuffed",{who:who}); sfxLog("cuff","cuffs come off",c.z); upd(); return me(D.unlock(n)+" "+(CAST[who].she?M.rubHer:M.rubHim),true) }
