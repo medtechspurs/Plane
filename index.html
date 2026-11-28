@@ -61,7 +61,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.2.1</span>
+  <h1>Flight 808</h1><span class="ver">v0.3.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -93,6 +93,8 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
     <div class="card">
       <h3>What you can do</h3>
       <ul>
+        <li><code>look around</code> · "who's in row 14" · "inspect the consultants"</li>
+        <li>"where is Dana" · "how many passengers" · "look behind me"</li>
         <li><code>walk</code> forward 10 feet · to row 20 · to the bodyguard</li>
         <li><code>turn around</code></li>
         <li><code>listen</code></li>
@@ -236,17 +238,19 @@ var FACT={
  heavy:"Tiny says Rook's bag is heavier than it should be.",
  nighthum:"Perrin says Rook's bag hums at night.",
  islands:"Marisol: we cross the little islands around minute 3.",
- cartblock:"The drinks cart blocks the whole aisle. For everybody."
+ cartblock:"The drinks cart blocks the whole aisle. For everybody.",
+ pendant:"The young woman in row 30 has a pendant that seems to chime."
 };
 
 /* ---------- state ---------- */
+var seenOverview=false, emptyI=0;
 var S=null, facts={}, loopN=0, started=false, sliceDone=false, micOn=false, deflectI=0;
 function newState(){
  var ch={};
  FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,stepT:0}});
  return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0},ch:ch,
   idol:{z:60,where:"bin",holder:null},binOpen:false,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
-  jumpAt:null,seen:[],cart:{z:6,target:36,auto:true,clinkT:3},cuffs:2,last:null,motifT:{rook:2,dana:5,tiny:7,perrin:3}};
+  jumpAt:null,seen:[],chimeT:6,cart:{z:6,target:36,auto:true,clinkT:3},cuffs:2,last:null,motifT:{rook:2,dana:5,tiny:7,perrin:3}};
 }
 
 /* ---------- audio ---------- */
@@ -299,6 +303,7 @@ function sfx(kind,z,x,y){
   case "step": burst(d,{type:"lowpass",freq:160,dur:.09,gain:1.3}); break;
   case "heel": burst(d,{freq:2100,q:2,dur:.025,gain:1.1}); burst(d,{type:"lowpass",freq:200,dur:.06,gain:.6}); break;
   case "mystep": burst(d,{type:"lowpass",freq:130,dur:.08,gain:.5}); break;
+  case "chime": tone(d,{freq:1976,dur:1.4,gain:.22,att:.005}); tone(d,{freq:2960,dur:1.1,gain:.1,att:.005}); break;
   case "tones": for(i=0;i<5;i++) tone(d,{freq:NOTES[i],dur:.42,gain:.5,att:.06,at:i*.45}); break;
   case "swell": tone(d,{freq:110,to:220,dur:1.6,gain:.9,att:.8}); tone(d,{freq:165,to:330,dur:1.6,gain:.6,att:.8}); break;
   case "alarm": for(i=0;i<8;i++) tone(d,{freq:i%2?660:880,wave:"square",dur:.24,gain:.3,at:i*.25}); burst(master,{type:"lowpass",freq:900,dur:5,gain:1.6,att:2,at:1.2}); break;
@@ -399,6 +404,7 @@ function tick(dt){
  // cart
  var k=S.cart;
  if(k.auto&&S.t<90){} else if(k.target!=null){ var kd=Math.sign(k.target-k.z); if(kd){ k.z+=kd*Math.min(Math.abs(k.target-k.z),(k.auto?0.2:1.2)*dt); if(!S.over&&Math.random()<dt*0.9) sfx("cart",k.z,0) } else k.target=null }
+ S.chimeT-=dt; if(S.chimeT<=0){ S.chimeT=11+Math.random()*9; sfx("chime",90,1.4) }
  k.clinkT-=dt; if(k.clinkT<=0){ k.clinkT=4+Math.random()*4; sfx("cart",k.z,0) }
  // player
  if(p.target!=null){
@@ -464,6 +470,116 @@ function nearest(ft){ var best=null,bd=ft; ["rook","dana","tiny","perrin","maris
 function deflect(){ me(LINES.deflect[deflectI++%LINES.deflect.length],true) }
 function tooFar(id){ me(CAST[id].name+" is at "+place(zOf(id))+". Too far. I'd have to shout, and shouting is how you end up as a video.",true) }
 
+/* ---------- the cabin survey ---------- */
+var BG=[
+ {id:"first",rows:[1,4],n:7,al:["first class","business class","front cabin","curtain"],short:"seven people in first class",at:"rows 1 to 4",
+  look:"First class, rows one to four. Seven people, real glassware, and a curtain. Two A is asleep in an eye mask that says hustle. Three C has been swirling the same wine for an hour like it's going to confess. They boarded first and they'll get off first, and that's the whole product.",
+  talk:"I lean past the curtain. A man asks if I'm his refill. I tell him I'm federal. He asks if federal comes in a red."},
+ {id:"bach",rows:[6,7],n:6,al:["bachelorette","bachelorettes","bridal","bride","sashes","party"],short:"a bachelorette party of six",at:"rows 6 and 7",
+  look:"Rows six and seven. A bachelorette party, six of them, matching sashes. The bride's says bride. The others say things I'd have to file a report about. They're on their third round and their first argument.",
+  talk:"I ask how the trip's going. The maid of honor says it's the best weekend of their lives, in the voice of a hostage reading a statement."},
+ {id:"cons",rows:[10,11],n:4,al:["consultants","consultant","quarter zips","quarter zip","slide"],short:"four consultants in matching quarter-zips",at:"rows 10 and 11",
+  look:"Rows ten and eleven. Four consultants in the same quarter-zip. Four laptops, one slide. They've been aligning on it since takeoff. The slide says alignment.",
+  talk:"I ask what they do. One says they help companies discover what they already know. Another one bills me for the question."},
+ {id:"couple",rows:[14,14],n:2,al:["retired couple","old couple","couple","crossword","elderly"],short:"a retired couple doing a crossword",at:"row 14",
+  look:"Row fourteen. A retired couple doing the crossword in pen. Forty years married, I'd guess. They communicate in single words and one shared bag of almonds. It's the only functional organization on this aircraft.",
+  talk:"I ask if they've noticed anything odd. She says, the price of the cheese. He says, seven letters, starts with R. Robbery."},
+ {id:"crypto",rows:[17,17],n:2,al:["crypto","recliner","reclined","reclining"],short:"a man explaining crypto to a stranger",at:"row 17",
+  look:"Row seventeen. A man who's reclined all the way into a stranger's lap and is explaining crypto to her. She's reading the emergency exit card like it's a brochure. Frankly, so am I.",
+  talk:"I ask him to put his seat up. He says the seat is decentralized. The woman next to him mouths two words at me. Arrest him."},
+ {id:"film",rows:[25,25],n:1,al:["influencer","filming","filmer","vlogger","camera","video"],short:"a woman filming herself",at:"row 25",
+  look:"Row twenty-five. A woman filming a day in my life video in which nothing has happened for four hours. She's done nine takes of looking out the window. The window hasn't improved.",
+  talk:"She asks if I'll be in the video. I say I'm undercover. She says, honestly, same, and points the camera back at her own face."},
+ {id:"bare",rows:[27,27],n:1,al:["barefoot","bare feet","shoes","shoeless"],short:"a barefoot man",at:"row 27",
+  look:"Row twenty-seven. Barefoot. On a plane. Feet up on the seat in front. Some men just want to watch the world burn.",
+  talk:"I ask where his shoes are. He says shoes are a construct. I tell him so is the no-fly list."},
+ {id:"clap",rows:[29,29],n:1,al:["clapper","clapped","clapping","claps"],short:"the guy who clapped at takeoff",at:"row 29",
+  look:"Row twenty-nine. The guy who clapped at takeoff. He's saving it up for the landing too, I can tell. Hands resting on his knees like loaded weapons.",
+  talk:"I ask why he claps. He says somebody has to thank the pilot. I say that's what the salary's for."},
+ {id:"girl",rows:[30,30],n:1,al:["young woman","pendant","necklace","girl","charm","chime"],short:"a young woman with a pendant, at the window",at:"row 30",
+  look:"Row thirty, the window. A young woman with a little pendant on a cord. She keeps touching it. Every so often it catches the light, and I'd swear it makes a sound. Like a glass tapped once, a long way off.",
+  talk:"I say hello. She smiles, says hello back, and closes her hand over the pendant. Not hiding it. More like keeping it warm. I don't have a reason to push. Not yet."},
+ {id:"gus",rows:[31,31],n:1,al:["gus","other attendant","second attendant","other flight attendant","jump seat"],short:"Gus, the other flight attendant, on the jump seat",at:"the rear galley",
+  look:"Gus, the other flight attendant, on the jump seat in the rear galley. Doing a sudoku and guarding the coffee like it's a bond vault. He has the stillness of a man who's been yelled at by professionals.",
+  talk:"Gus holds up one finger without looking up from his sudoku. I respect a man on break."},
+ {id:"pilots",rows:[0,0],n:2,al:["pilots","pilot","captain","cockpit","flight deck"],short:"two pilots behind a locked door",at:"the cockpit",
+  look:"The cockpit door. Reinforced, locked from the inside, two pilots behind it I'll never meet. Their job is to keep that door shut no matter what happens back here. My job is whatever happens back here.",
+  talk:"I knock on the cockpit door. Nothing. That's the correct answer, and I'd have been worried by any other."}
+];
+var EMPTY=["Empty seats and one of those thin blue blankets nobody admits to using.","Nobody worth a second look. Somebody asleep with their mouth open, dreaming of legroom.","A few sleepers and a seat-back screen playing a movie to no one."];
+function cap(x){ return x.charAt(0).toUpperCase()+x.slice(1) }
+function findBG(t){ var best=null,pos=1e9; BG.forEach(function(b){ b.al.forEach(function(a){ var m=t.search(new RegExp("\\b"+a+"\\b")); if(m>=0&&m<pos){pos=m;best=b} }) }); return best?{b:best,pos:pos}:null }
+function status(id){
+ if(id==="marisol") return "Marisol has the drinks cart at row "+rowOf(S.cart.z)+(S.cart.target!=null&&S.t>=90?", and it's rolling":"");
+ var c=S.ch[id], n=CAST[id].name, her=CAST[id].she?"her":"his";
+ if(c.cuffed) return n+" is cuffed to a seat at "+place(c.z);
+ if(id===S.host&&S.phase!=="rise") return n+" is on "+her+" feet at "+place(c.z)+(S.idol.holder===id?", carrying a bag":"");
+ if(c.follow) return n+" is following me";
+ if(c.target!=null) return n+" is walking toward "+place(c.target);
+ return n+" is seated at "+place(c.z);
+}
+function castLine(){ return FOUR.map(status).join(". ")+"." }
+function crewLine(){ return status("marisol")+". Gus is on the jump seat in the rear galley." }
+function meLine(){ return "I'm at "+place(S.p.z)+", facing the "+(S.p.face<0?"front":"back")+" of the plane." }
+function humLine(){ return S.humOn?" The hum is "+dirTo(S.idol.z)+".":"" }
+function overview(forceFull){
+ var L=[];
+ if(forceFull||!seenOverview){
+  L.push("Lay of the land. One aisle, thirty rows, three seats on either side. At the very front, the cockpit door, then a galley. Rows one to four are first class, behind a curtain that does more for class division than most tax policy. Economy runs from row five back to row thirty. Behind that, the rear galley, two lavatories, and the rear exit.");
+  L.push("It's a red-eye, and it's half empty. About fifty passengers, two flight attendants, and two pilots. Front to back: seven people in first class. A bachelorette party of six around rows six and seven. Four consultants in matching quarter-zips at ten and eleven. A retired couple at fourteen. A man at seventeen explaining crypto to a stranger. The rest are asleep under blankets.");
+  L.push("Then the Halcyon people, the ones worth watching. "+castLine());
+  L.push("Toward the back: a woman filming herself at twenty-five, a barefoot man at twenty-seven, a guy at twenty-nine who clapped at takeoff, and a young woman at the window in row thirty. Crew: "+crewLine());
+  L.push(meLine()+humLine()+" I can ask about any row, any group, or any one of them.");
+ } else {
+  L.push("Same plane. First class up front. Bachelorettes at six, consultants at ten, the couple at fourteen, crypto at seventeen. "+castLine()+" Behind them, the filmer, the barefoot man, the clapper, and the girl with the pendant. "+crewLine()+" "+meLine()+humLine());
+ }
+ seenOverview=true;
+ say(L.map(function(x){return {who:"me",text:x}}),true);
+}
+function rowsReport(lo,hi,label){
+ lo=Math.max(0,Math.min(31,lo)); hi=Math.max(lo,Math.min(31,hi));
+ var bgs=BG.filter(function(b){ return b.rows[0]<=hi&&b.rows[1]>=lo }), items=[], cast=[];
+ FOUR.forEach(function(id){ var r=rowOf(S.ch[id].z); if(r>=lo&&r<=hi) cast.push(status(id)) });
+ if(lo===hi&&bgs.length===1&&!cast.length) return me(bgs[0].look,true);
+ bgs.forEach(function(b){ items.push(cap(b.short)+" at "+b.at) });
+ items=items.concat(cast);
+ var cr=rowOf(S.cart.z); if(cr>=lo&&cr<=hi) items.push(status("marisol"));
+ var mr=rowOf(S.p.z); if(mr>=lo&&mr<=hi&&S.p.z>=2.5&&S.p.z<=91) items.push("And me, at row "+mr);
+ if(S.humOn){ var ir=rowOf(S.idol.z); if(ir>=lo&&ir<=hi) items.push("The hum is coming from row "+ir) }
+ if(!items.length) return me(label+". "+EMPTY[emptyI++%EMPTY.length],true);
+ me(label+". "+items.join(". ")+".",true);
+}
+function survey(t,pf){
+ if(/^(walk|go|head|step|run|move|turn|face|back up)\b/.test(t)) return false;
+ var who=pf?pf.id:null, m, p=S.p, myRow=rowOf(p.z);
+ var look=/^(inspect|look|examine|check|search|observe|study|scan|survey|describe|show|see)\b/.test(t)||/\b(who is|who s|whos|who are|what is|what s|whats|anyone|anybody|tell me about|what about)\b/.test(t);
+ if(/\bhow many\b/.test(t)){ me("About fifty passengers, counting the ones asleep under blankets. Seven in first class, the rest in economy. Two flight attendants, two pilots, and one air marshal nobody's supposed to count.",true); return true }
+ if(t==="look"||/\b(where am i|what do i see|my location|where are we|lay of the land|layout|where is everyone|where is everybody|where s everyone|where are they|who is on (this|the) plane|who s on (this|the) plane)\b/.test(t)||
+   (look&&!who&&/\b(plane|plan|cabin|around|everyone|everybody|everything|passengers|aircraft|whole)\b/.test(t)&&!/\battendants\b/.test(t))){ overview(/\b(full|again|in detail|complete|layout|everything)\b/.test(t)); return true }
+ if(/\bwhere\b/.test(t)&&who){ me(status(who)+(who==="marisol"?"":". That's "+dirTo(zOf(who)))+".",true); return true }
+ var bg=findBG(t);
+ if(bg&&(!pf||bg.pos<pf.pos)){ var b=bg.b, bz=b.id==="gus"?93:b.id==="pilots"?0:(b.rows[0]+b.rows[1])*1.5;
+  if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) me("I've got two pairs of cuffs and fifty candidates. I'm saving them for someone who earns it.",true);
+  else if(/^(order|have|make)\b/.test(t)) me("Not my problem. I save the orders for people who matter to the case.",true);
+  else if(/^(ask|talk|speak|question|say|greet|tell)\b/.test(t)&&!/^tell me\b/.test(t)){
+   if(Math.abs(bz-p.z)>18) me("That's "+b.at+". Too far to chat from here. I'd have to shout, and shouting is how you end up as a video.",true);
+   else me(b.talk,true) }
+  else { me(b.look,true); if(b.id==="girl") learn("pendant") }
+  return true }
+ if(look&&/\b(halcyon|entourage|employees|his people|ceo s people|the four|his team|their team|the group|suits)\b/.test(t)){ me("The Halcyon people. Four of them, travelling together. Rook, the CEO. Dana, his chief of staff. Tiny, his bodyguard. And Perrin, an analyst. "+castLine(),true); return true }
+ if(/\b(crew|flight attendants|attendants|stewardesses|stewards|staff)\b/.test(t)){ me("Two flight attendants. "+crewLine()+" And two pilots behind a locked cockpit door.",true); return true }
+ if(look&&(m=t.match(/rows? (\d+)(?: (?:to|through|thru|and|or) (?:row )?(\d+))?/))){ var a=+m[1], z=m[2]?+m[2]:a; if(z<a){var q=a;a=z;z=q} rowsReport(a,z,a===z?"Row "+a:"Rows "+a+" to "+z); return true }
+ if(look&&!who){
+  if(/\b(in front of me|ahead)\b/.test(t)){ if(p.face<0) rowsReport(Math.max(1,myRow-8),myRow-1,"Ahead of me"); else rowsReport(myRow+1,Math.min(31,myRow+8),"Ahead of me"); return true }
+  if(/\bbehind\b/.test(t)){ if(p.face<0) rowsReport(myRow+1,Math.min(31,myRow+8),"Behind me"); else rowsReport(Math.max(1,myRow-8),myRow-1,"Behind me"); return true }
+  if(/\b(front|forward)\b/.test(t)){ rowsReport(0,9,"The front of the plane"); return true }
+  if(/\b(middle|mid)\b/.test(t)){ rowsReport(10,19,"The middle of the cabin"); return true }
+  if(/\b(back|rear|tail)\b/.test(t)){ rowsReport(24,31,"The back of the plane"); return true }
+ }
+ if(/^(tell me about|describe|who is|who s|whos|what about)\b/.test(t)&&who){ inspect(t,who); return true }
+ return false;
+}
+
 function handle(raw){
  if(!started||!raw.trim()) return;
  log("you","you",raw.trim());
@@ -471,9 +587,9 @@ function handle(raw){
  var t=norm(raw), pf=findPerson(t), who=pf?pf.id:null, m;
  var MOVE=/\b(move|go|come|follow|sit|stay|stop|walk|switch|get|return|stand|wait here|back to)\b/;
  var starts=pf&&pf.pos<=4;
- if(/\b(help|what can i (do|say)|commands)\b/.test(t)) return me("I can walk, turn around, listen, inspect, ask, tell, open a bin, take, cuff, give orders, and wait. That's the whole toolkit. The agency calls it lean.",true);
+ if(/\b(help|what can i (do|say)|commands)\b/.test(t)) return me("I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, and wait. That's the whole toolkit. The agency calls it lean.",true);
  if(/\b(what time|time is it|the time|clock|how long)\b/.test(t)||t==="time") return me("Minute "+Math.floor(S.t/60)+", "+Math.floor(S.t%60)+" seconds. "+(S.t<180?"Nothing's wrong yet. I hate that.":"The hum's still going."),true);
- if(/\b(where am i|look around|what do i see|my location|where are we)\b/.test(t)) return look(true);
+ if(survey(t,pf)) return;
  if(/\bcart\b/.test(t)&&/\b(move|push|bring|take|roll|stop|park|pull|get)\b/.test(t)) return orderCart(t);
  if(/\b(uncuff|unlock|release|free|let .* go)\b/.test(t)) return cuff(who,false);
  if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) return cuff(who,true);
@@ -515,14 +631,14 @@ function walk(t,who){
  p.after=function(){ look(true) };
 }
 function inspect(t,who){
- if(who){ if(!near(who,18)) return tooFar(who); var x=LINES.inspect[who]; if(who!=="marisol"&&S.ch[who].cuffed) x+=" Currently cuffed, and taking it personally."; return me(x,true) }
+ if(who){ var x=LINES.inspect[who]; if(who!=="marisol"&&S.ch[who].cuffed) x+=" Currently cuffed, and taking it personally."; return me(x+" "+status(who)+".",true) }
  if(/\b(bin|bins|overhead|bag|bags|luggage)\b/.test(t)){
   if(Math.abs(S.p.z-60)>5) return me("These bins are just bins. Roller bags, duty-free, one guitar nobody will play."+(S.humOn?" The hum isn't coming from here.":""),true);
   if(S.humOn&&S.idol.where==="bin"){ learn("bin20"); return me("The bin over row twenty. The door's vibrating. Whatever's humming is in there with a dozen roller bags, and I don't like how much I want to open it.",true) }
   return me("The bin over row twenty. Closed. A dozen bags behind that door and no reason to pick one. Yet.",true);
  }
- if(/\bcart\b/.test(t)) return me("The drinks cart. Tiny bottles, tiny cans, big prices. It fills the aisle wall to wall.",true);
- look(true);
+ if(/\bcart\b/.test(t)) return me("The drinks cart. Tiny bottles, tiny cans, big prices. It fills the aisle wall to wall. Right now it's at row "+rowOf(S.cart.z)+".",true);
+ overview(false);
 }
 function listen(){
  var L=[], p=S.p, d, heard=[];
@@ -690,6 +806,7 @@ function wireDictation(d){
  d.onPartial(function(e){ if(e.text) $("cmd").value=(buf+" "+e.text).trim() });
  d.onFinal(function(e){ if(hf){ heard(e.text); return } buf+=e.text; $("cmd").value=buf.trim(); clearTimeout(sendT); sendT=setTimeout(function(){ if(dict.active()) dict.stop().then(submitBuf,submitBuf) },900) });
 }
+window.__t={handle:handle,begin:begin};
 $("start").addEventListener("click",begin);
 $("send").addEventListener("click",function(){ var v=$("cmd").value; $("cmd").value=""; buf=""; handle(v) });
 $("cmd").addEventListener("keydown",function(e){ if(e.key==="Enter"){ var v=$("cmd").value; $("cmd").value=""; buf=""; handle(v) } });
