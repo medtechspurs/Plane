@@ -60,7 +60,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 </style>
 
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.29.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.30.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -105,7 +105,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <li><code>look at all the women</code> · <code>who is standing</code> · <code>men under 30 behind me</code> · <code>who have I talked to</code> · <code>where are Chase and Kenzie</code></li>
         <li><code>inspect</code> for the layout · <code>inspect passengers</code> for who is where · <code>stop</code> to cut me off</li>
         <li><code>talk to Rook</code>, then just speak · <code>end conversation</code></li>
-        <li>After each command I repeat it back: answer <code>yes</code> or <code>no</code> · <code>confirmations off</code></li>
+        <li>Word-for-word commands like these run at once. Anything looser I repeat back: answer <code>yes</code> or <code>no</code> · <code>confirmations off</code></li>
         <li><code>grab</code> / <code>detain</code> Dana · <code>let go</code> · <code>sit her down</code></li>
         <li><code>cuff</code> the CEO · <code>uncuff</code> · <code>climb over the cart</code></li>
         <li><code>order</code>: "Tiny, move to row 9" · "come with me" · "stay"</li>
@@ -121,7 +121,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
       <div class="row"><label for="voice">Voices</label>
         <select id="voice"><option value="tts">Claude voices</option><option value="browser">Browser voices</option><option value="none">Text only</option></select></div>
       <div class="row"><label><input type="checkbox" id="spk"> Playing through speakers or a car (stronger left and right)</label></div>
-      <div class="row"><label><input type="checkbox" id="confirm" checked> Repeat each command back and wait for yes or no</label></div>
+      <div class="row"><label><input type="checkbox" id="confirm" checked> Ask yes or no before acting, unless the command is word-for-word one I expect</label></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="hf" checked> Hands-free: say "action", then the command</label></div>
       <div class="row" style="margin-top:8px">Voice input: <b id="vin">checking…</b></div>
       <div class="row" style="margin-top:8px"><label for="voxvol">Voice volume</label> <input id="voxvol" type="range" min="0" max="100" value="60" style="flex:1 1 100px;min-width:0"></div>
@@ -1724,6 +1724,28 @@ var YES=/^(yes|yeah|yep|yup|yea|ya|correct|right|that s right|thats right|do it|
     NO=/^(no|nope|nah|wrong|negative|cancel|incorrect|not that|that s wrong|thats wrong|no no|don t|do not)( no| thanks| thank you| that s wrong)?$/;
 function setConfirm(v){ if(PREVIEW) return; confirmOn=!!v; try{ localStorage.setItem("f808_confirm",v?"1":"0") }catch(e){} if($("confirm")) $("confirm").checked=confirmOn; if(S) S.pend=null }
 /* returns true when the command has been dealt with here (asked back, refused, or a setting changed) */
+/* ---------- word-for-word commands skip the question ----------
+   A command that arrives exactly in one of the expected forms, with a proper name and nothing repaired or left over, is carried out at once.
+   Anything else (an alias or a mishearing the parser had to patch, extra words, a looser phrasing) is still repeated back for a yes or no. */
+var EXACT=(function(){
+ var C="(rook|dana|tiny|felix|ceo|chief of staff|bodyguard|analyst)", P="(rook|dana|tiny|felix|sofia|kenzie|chase|alice|tess|megan|walt|june|ceo|chief of staff|bodyguard|analyst|flight attendant)", PT="(the )?"+P,
+     ROW="row ([1-9]|[12][0-9]|30)", TOP="(the bag|his bag|her bag|the idol|the humming|the hum|the trip|himself|herself|yourself|the island|the pendant|the book|the cart|the company|"+PT+")";
+ var L=["look around","look","inspect","inspect (the )?plane","inspect (the )?passengers","listen","inventory","check my inventory","time","what time is it","help","where am i","what row am i (on|in|at)","turn around",
+  "face (the )?(front|back)( of the plane)?","face (forward|forwards|backward|backwards)",
+  "(walk|go) to "+ROW,"walk (forward|back|backward|backwards) [0-9]+ feet","(walk|go) to "+PT,"(walk|go) to the (front|back|cart|bin)",
+  "talk to "+PT,"(("+PT+" )?how are you( doing)?)","(("+PT+" )?what s up)","ask "+PT+" about "+TOP,"tell "+PT+" about the humming","ask "+PT+" for (his|her|their) number",
+  "(inspect|look at) "+PT,"where is "+PT,"(inspect|look at) "+ROW,"inspect the (bin|cart)","where is the cart",
+  "(cuff|uncuff|grab|detain) "+PT,"let go","let (him|her) go","sit (him|her) down",
+  "(the )?"+C+" (come with me|stay|stay here|sit down|move to "+ROW+")","sofia move the cart to "+ROW,"stop the cart","sofia carry on",
+  "open the bin","close the bin","take the bag","climb over the cart","wait [0-9]+ seconds",
+  "take out my phone","put away my phone","hang up","check mega scroller","hey halo","call "+PT,"end conversation","goodbye"];
+ return {cmd:new RegExp("^("+L.join("|")+")$"), talk:new RegExp("^((tell me )?about "+TOP+"|what about "+TOP+")$")};
+})();
+function exactCmd(raw){
+ var b=raw.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim().replace(/^action /,""), fixed=b; ROWFIX.forEach(function(f){ fixed=fixed.replace(f[0],f[1]) });
+ if(fixed!==b) return false; /* the parser had to repair a mishearing */
+ var t=norm(raw); return EXACT.cmd.test(t)||(!!S.talk&&EXACT.talk.test(t));
+}
 function confirmGate(raw){
  var t=norm(raw);
  if(/\b(confirm|confirming|confirmations?|double check|checking)\b/.test(t)&&/\b(off|stop|no more|disable|quit)\b/.test(t)){ setConfirm(false); me(M.cOff,true); return true }
@@ -1734,6 +1756,7 @@ function confirmGate(raw){
  if(!confirmOn) return false;
  if(S.ask&&(YES.test(t)||NO.test(t)||/^(take|bring|leave)\b/.test(t))) return false;
  if(YES.test(t)||NO.test(t)){ me(M.cWhat,true); return true }
+ if(exactCmd(raw)){ note("auto",{text:raw.trim()}); return false }
  hearNames(raw); var r=rehearse(raw);
  if(r.hold) hold(r.hold);
  if(r.none===2){ me([M.cv1,M.cv2,M.cv3,M.cv4,M.cv5][cvI++%5],true); return true }

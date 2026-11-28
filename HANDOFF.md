@@ -1,6 +1,6 @@
 # Flight 808: handoff notes
 
-Read this first when picking the project up in a new chat. Current build: **v0.29.0** (the version is shown on the front page).
+Read this first when picking the project up in a new chat. Current build: **v0.30.0** (the version is shown on the front page).
 
 ## What it is
 An all-audio, hands-free, voice-controlled time-loop mystery in an airplane cabin. The player is an undercover air marshal in seat 24C. A humming idol possesses the nearest of CEO Tobias Rook's group (Rook, Dana, Tiny, Felix); the host takes it and walks out the rear door, and two minutes later a kaiju takes the plane and the loop resets. Restraining the host makes the possession jump to the next nearest after 30 seconds.
@@ -25,7 +25,7 @@ Workflow for every change: edit the source, bump the version on the front page, 
 - Always show a version number on the front page.
 - Nothing has been heard by the assistant: mixes, timings and speech-recognition behaviour are unverified until John reports them.
 
-## State of the design (v0.29.0)
+## State of the design (v0.30.0)
 - Seating: Tiny 18, Dana 19, Rook 20, Kenzie alone at 22, marshal 24C, Felix 25. Rows 21 and 23 are empty so Kenzie has her own row. Possession order by distance from the bin over row 20 is unchanged (Rook, Dana, Tiny, Felix).
 - Arriving somewhere, the marshal says "X is right here" only for people in that same row, Kenzie, Chase and Alice included. "What's going on here" / "who is here" / "look here" describe the row he is standing in.
 - Small talk ("how are you", "what's up") has four answers per speaker, by moment: before the hum, humming, idol seen, door open (`SMALLT`, `smallLine`). Asked again in the same moment it gives a short "still fine" line; the possessed host still answers with their host line.
@@ -38,7 +38,7 @@ Workflow for every change: edit the source, bump the version on the front page, 
 - Quiet on iPhone: iOS lowers Web Audio output while the microphone is capturing (WebKit bug 236219, open as of iOS 26.4), and hands-free keeps the mic open, so a web page cannot reach full volume there. v0.28.0 puts all voices on a `voiceBus` with a compressor (denser, louder speech under the same peak ceiling) and raises the marshal. "Voice output" in the settings card now says which path the last line used; browser/Claude fallback voices ignore the game's gains. The native app is the real fix.
 - Speaker mode bug (fixed v0.29.0): the "speakers or a car" option multiplies sideways positions by 4 for stronger left-right, which also put a person beside you 4.4 m away, about as quiet as someone five rows off. Now the widened position only pans; loudness comes from the real distance (`SPKN`, `spkOne`, updated in `updListener`). Voice compression moved from the shared bus to each clip (`voiceIn`), because a shared compressor levelled far voices up to near ones.
 - Timing: hum at minute 5, loop ends at minute 14, two minutes between someone leaving by the rear door and the kaiju.
-- Every command is confirmed by the marshal repeating it back (pre-written lines); unparseable input gets "that doesn't make sense to me".
+- Confirmation: a command that matches an expected form word-for-word (`EXACT`, `exactCmd`: canonical verbs, proper names only, no mishearing repairs, nothing left over) runs at once. Anything else is repeated back for yes/no; unparseable input gets "that doesn't make sense to me". "Confirmations off" still disables asking entirely.
 - Conversation mode: "talk to X" opens it; free speech goes to that person; anything else ends it.
 - Names: the marshal uses names with rotating epithets until he has spoken to someone.
 - Opening look: layout sentence, the bachelorette party (Megan, Tess, plus Priya, Carmen, Lauren, Harper), Chase, Alice, Tiny, Rook, Dana, Kenzie, Felix, the cart. Minor passengers (first class, consultants, Walt and June, barefoot man, clapper) are only described from their own row.
