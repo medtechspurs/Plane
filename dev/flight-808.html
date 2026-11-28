@@ -60,7 +60,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 </style>
 
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.37.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.37.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -303,7 +303,7 @@ function newState(){
 /* ---------- audio ---------- */
 var cartRoll=null, murG=null;
 function setMurmur(){ if(PREVIEW) return; if(murG) murG.gain.setTargetAtTime([0,0.05,0.1,0.17,0.22][S?S.alarm:0],AC.currentTime,0.8) }
-var AC=null, master=null, outBus=null, meBus=null, voiceBus=null, ambBus=null, AMB_DUCK=0.65, PHONE_DUCK=0.5, noiseBuf=null, humNodes=null, engBus=null, bedGain=null, ENGINE_ROW=12;
+var AC=null, master=null, outBus=null, meBus=null, talkBus=null, PHONE_TALK=0.75, voiceBus=null, ambBus=null, AMB_DUCK=0.65, PHONE_DUCK=0.5, noiseBuf=null, humNodes=null, engBus=null, bedGain=null, ENGINE_ROW=12;
 function setEngine(){ var v=+$("engvol").value/100; try{ localStorage.setItem("f808_eng",$("engvol").value) }catch(e){} if(engBus) engBus.gain.value=v*v*0.96 } /* 0.96, not 1.6: the engine keeps its old loudness now that the master runs hotter */
 function initAudio(){
  AC=new (window.AudioContext||window.webkitAudioContext)();
@@ -312,6 +312,7 @@ function initAudio(){
     meBus carries what stays at full level then: the phone's own audio and the marshal's voice. */
  outBus=AC.createGain(); outBus.gain.value=1.5; master=AC.createGain(); master.gain.value=1; master.connect(outBus);
  meBus=AC.createGain(); meBus.gain.value=1.25; meBus.connect(outBus);
+ talkBus=AC.createGain(); talkBus.gain.value=1.25; talkBus.connect(outBus); /* whoever is speaking to me directly: only drops to 75% while the phone is out */
  voiceBus=AC.createGain(); voiceBus.gain.value=1.25; voiceBus.connect(master);
  ambBus=AC.createGain(); ambBus.gain.value=1; ambBus.connect(voiceBus); /* overheard voices; turned down while I am in a conversation */
  try{ var lim=AC.createDynamicsCompressor(); lim.threshold.value=-4; lim.knee.value=6; lim.ratio.value=14; lim.attack.value=0.003; lim.release.value=0.18; outBus.connect(lim); lim.connect(AC.destination) }catch(e){ outBus.connect(AC.destination) }
@@ -990,7 +991,7 @@ function voiceIn(s,b){ var pre=AC.createGain(); pre.gain.value=loud(b); s.connec
 function talkEmitter(who,x){
  var p=AC.createPanner(), dz=(zOf(who)-S.p.z)*FT, side=(x<0?-1:1)*(SPK_MODE?0.8:0.55);
  p.panningModel=panModel(); p.distanceModel="inverse"; p.refDistance=1; p.rolloffFactor=0;
- setPos(p,side,0,S.p.z*FT+(Math.abs(dz)<1?S.p.face*1.0:dz)); p.connect(voiceBus); p._out=p; return p;
+ setPos(p,side,0,S.p.z*FT+(Math.abs(dz)<1?S.p.face*1.0:dz)); p.connect(talkBus); p._out=p; return p;
 }
 function distLoss(z,x){ var dz=(z-S.p.z)*FT, d=Math.sqrt(dz*dz+x*x); return 1/(1+1.25*Math.max(0,d-1)) }
 function playBuf(b,who,flat){
@@ -1401,7 +1402,7 @@ function ambRun(gid,lines,ear,z,after){
 }
 var PVhold=null;
 function hold(gid){ if(PREVIEW){ PVhold=gid; return } if(!S||!S.amb||!S.amb[gid]) return; var st=S.amb[gid]; S.touch=gid; if(!st.hold){ st.hold=true; st.broke=true; ambStop(gid) } }
-function megaTick(){ if(master){ var pw=S.phone&&!S.over?PHONE_DUCK:1; if(master._w!==pw){ master._w=pw; master.gain.setTargetAtTime(pw,AC.currentTime,0.2) } } /* the cabin drops by half while the phone is out */
+function megaTick(){ if(master){ var pw=S.phone&&!S.over?PHONE_DUCK:1; if(master._w!==pw){ master._w=pw; master.gain.setTargetAtTime(pw,AC.currentTime,0.2); talkBus.gain.setTargetAtTime(1.25*(pw<1?PHONE_TALK:1),AC.currentTime,0.2) } } /* the cabin drops by half while the phone is out */
  if(S.rec){ recSample(); if(S.t>=S.rec.end||S.over) recEnd() } if(S.mega.liked&&!S.mega.told&&!S.over&&!S.gone&&!S.phone&&!S.talk&&Math.abs(AMBC.film.row*3-S.p.z)<=4.5&&S.p.target==null){ S.mega.told=true; hold("film"); say([{who:"film",text:MEGA.likeLater}],false) } }
 function ambTick(){ megaTick();
  if(ambBus){ var want=S.talk&&!S.over?AMB_DUCK:1; if(ambBus._w!==want){ ambBus._w=want; ambBus.gain.setTargetAtTime(want,AC.currentTime,0.25) } } /* everyone I am not talking with drops 35% for as long as the conversation lasts */
