@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.12.6</span>
+  <h1>Flight 808</h1><span class="ver">v0.12.7</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -97,7 +97,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <li><code>look around</code> · "who's in row 14" · "inspect the consultants"</li>
         <li>"where is Dana" · "how many passengers" · "look behind me"</li>
         <li><code>walk</code> forward 10 feet · to row 20 · to the bodyguard</li>
-        <li><code>turn around</code></li>
+        <li><code>turn around</code> · <code>face backwards</code> · <code>face the front of the plane</code></li>
         <li><code>listen</code></li>
         <li><code>inspect</code> the CEO · the bin</li>
         <li><code>ask</code> the analyst about the bag</li>
@@ -456,6 +456,7 @@ var M={
  humGoing:"The hum's still going.",
  askWho:"Ask who? I know the CEO, his chief of staff, the bodyguard, the analyst, and the flight attendant. Everyone else is just legroom.",
  wait:"I wait. It's most of the job.",
+ faceFA:"I'm already facing the front of the plane.", faceBA:"I'm already facing the back of the plane.",
  turnF:"I turn around. Now I'm facing the front of the plane.",
  turnB:"I turn around. Now I'm facing the back of the plane.",
  sideways:"It's an aisle. There's forward and there's back. The airline charges extra for sideways.",
@@ -817,7 +818,7 @@ function grabRemark(id){
 var UNITS={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
 var TENS={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
 /* The phone's speech recognition cannot be told what words to expect, so the usual mishearings of "row" and a number are repaired here. */
-var ROWFIX=[[/\b(rowan|rowen|rohan|roan|rowing|rowland|roland|row won|row wan|row juan|row 1st|row first)\b/g,"row one"],[/\brow (on|in|and|an)$/,"row one"],
+var ROWFIX=[[/^(faced|phase|faith|fates|fake|facing|base|fays|faze) (?=(back|backward|backwards|forward|forwards|front|toward|towards|to|the|rear)\b)/,"face "],[/^facebook words$/,"face backwards"],[/\b(rowan|rowen|rohan|roan|rowing|rowland|roland|row won|row wan|row juan|row 1st|row first)\b/g,"row one"],[/\brow (on|in|and|an)$/,"row one"],
  [/\brow (to|too|tu|second)\b(?! (the|my|a|row|\d))/g,"row two"],[/\brow (tree|free|third)\b/g,"row three"],[/\brow (for|fore|fourth)\b(?! (the|my|a|me|\d))/g,"row four"],
  [/\brow (fife|fifth)\b/g,"row five"],[/\brow (sex|sicks|sixth)\b/g,"row six"],[/\brow (ate|eighth)\b/g,"row eight"],[/\brow (nein|ninth)\b/g,"row nine"],[/\brow (tin|tenth)\b/g,"row ten"],
  [/\brow number\b/g,"row"],[/\brow(\d+)\b/g,"row $1"],[/\b(road|rode|roe|rose|role|roll|ro|raw|wrote|rogue|route|grow|bro) (?=(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty)\b)/g,"row "]];
@@ -1287,7 +1288,11 @@ function look(replace){
 }
 function walk(t,who){
  var p=S.p, m, tgt=null, back=false;
- if(/\bturn (around|back)\b|^turn$|about face/.test(t)){ p.face=-p.face; updListener(); return me(p.face<0?M.turnF:M.turnB,true) }
+ if(/^(face|turn|look|spin|rotate)\b/.test(t)&&/\b(front|forward|forwards|cockpit|nose|back|backward|backwards|rear|aft|tail|behind)\b/.test(t)&&!/\bturn (around|back)$/.test(t)&&!/\brow \d/.test(t)&&!/^look\b.*\b(at|for|in)\b/.test(t)){
+  var want=/\b(front|forward|forwards|cockpit|nose)\b/.test(t)?-1:1;
+  if(p.face===want) return me(want<0?M.faceFA:M.faceBA,true);
+  p.face=want; updListener(); return me(want<0?M.faceF:M.faceB,true) }
+ if(/\bturn (around|back)\b|^turn$|about face|other way|opposite (way|direction)|^(spin|rotate)\b/.test(t)){ p.face=-p.face; updListener(); return me(p.face<0?M.turnF:M.turnB,true) }
  if(/\bturn (left|right)\b/.test(t)) return me(M.sideways,true);
  if(/^face\b|^turn\b/.test(t)){ if(/front|forward|cockpit/.test(t)) p.face=-1; else if(/back|rear|aft/.test(t)) p.face=1; else return deflect(); updListener(); return me(p.face<0?M.faceF:M.faceB,true) }
  if((m=t.match(/row (\d+)/))) tgt=Math.max(1,Math.min(30,+m[1]))*3;

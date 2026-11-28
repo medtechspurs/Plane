@@ -17,6 +17,8 @@
 {"id":"60459736","who":"me","text":"Everyone else is just legroom.","kind":"fixed"},
 {"id":"614af8d5","who":"me","text":"I wait.","kind":"fixed"},
 {"id":"ec3f0574","who":"me","text":"It's most of the job.","kind":"fixed"},
+{"id":"c1d4f570","who":"me","text":"I'm already facing the front of the plane.","kind":"fixed"},
+{"id":"f92db462","who":"me","text":"I'm already facing the back of the plane.","kind":"fixed"},
 {"id":"99d8a066","who":"me","text":"I turn around.","kind":"fixed"},
 {"id":"985c936c","who":"me","text":"Now I'm facing the front of the plane.","kind":"fixed"},
 {"id":"2c22e8b6","who":"me","text":"Now I'm facing the back of the plane.","kind":"fixed"},

@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 2346 clips, 82050 characters.
+Total: 2348 clips, 82133 characters.
 
 ## The Marshal (narrator, player character)
 
-368 fixed sentences, 1542 sentences with a slot (a name, row or direction).
+370 fixed sentences, 1542 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -29,6 +29,8 @@ Total: 2346 clips, 82050 characters.
 - Everyone else is just legroom.
 - I wait.
 - It's most of the job.
+- I'm already facing the front of the plane.
+- I'm already facing the back of the plane.
 - I turn around.
 - Now I'm facing the front of the plane.
 - Now I'm facing the back of the plane.
