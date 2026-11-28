@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 4926 clips, 153562 characters.
+Total: 4956 clips, 154425 characters.
 
 ## The Marshal (narrator, player character)
 
-459 fixed sentences, 3898 sentences with a slot (a name, row or direction).
+459 fixed sentences, 3928 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1424,6 +1424,36 @@ Total: 4926 clips, 153562 characters.
 - Walk over to Tiny.
 - Walk over to Felix.
 - Walk over to Sofia.
+- Walk over to that passenger.
+- Walk over to Chase.
+- Walk over to the young man in row 17.
+- Walk over to Alice.
+- Walk over to the young woman in row 17.
+- Walk over to Kenzie.
+- Walk over to the woman filming herself.
+- Walk over to Walt.
+- Walk over to the older man in row 14.
+- Walk over to June.
+- Walk over to the older woman in row 14.
+- Walk over to Tess.
+- Walk over to the maid of honor.
+- Walk over to Megan.
+- Walk over to the bride.
+- Walk over to Gus.
+- Walk over to the other flight attendant.
+- Walk over to the barefoot man.
+- Walk over to the man who clapped.
+- Walk over to the young woman in row 30.
+- Walk over to the pilots.
+- Walk over to the men in first class.
+- Walk over to the women in first class.
+- Walk over to the bachelorette party.
+- Walk over to the consultants.
+- Walk over to the sleepers.
+- Walk over to those passengers.
+- Walk over to first class.
+- Walk over to Walt and June.
+- Walk over to Chase and Alice.
 - Cuff Rook.
 - Cuff Dana.
 - Cuff Tiny.
