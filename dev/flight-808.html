@@ -60,7 +60,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 </style>
 
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.28.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.29.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -306,7 +306,7 @@ function initAudio(){
  AC=new (window.AudioContext||window.webkitAudioContext)();
  /* Everything goes through one limiter, so the mix can be pushed loud for a phone speaker or a car without clipping when voices and effects pile up. */
  master=AC.createGain(); master.gain.value=1.5;
- try{ voiceBus=AC.createGain(); voiceBus.gain.value=1.25; var vc=AC.createDynamicsCompressor(); vc.threshold.value=-30; vc.knee.value=12; vc.ratio.value=8; vc.attack.value=0.004; vc.release.value=0.12; voiceBus.connect(vc); vc.connect(master) }catch(e){ voiceBus=master }
+ voiceBus=AC.createGain(); voiceBus.gain.value=1.25; voiceBus.connect(master);
  try{ var lim=AC.createDynamicsCompressor(); lim.threshold.value=-4; lim.knee.value=6; lim.ratio.value=14; lim.attack.value=0.003; lim.release.value=0.18; master.connect(lim); lim.connect(AC.destination) }catch(e){ master.connect(AC.destination) }
  noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);
  var d=noiseBuf.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
@@ -355,7 +355,11 @@ function playSample(kind,dest,gain){
 function noiseSrc(loop){var s=AC.createBufferSource(); s.buffer=noiseBuf; s.loop=!!loop; return s}
 function panner(z,x,y,dest){
  var p=AC.createPanner(); p.panningModel=panModel(); p.distanceModel="inverse"; p.refDistance=1; p.rolloffFactor=1.25; p.maxDistance=10000; /* people and objects fade 25% faster with distance than the plain inverse law */
- setPos(p,wide(x||0),y||0,z*FT); p.connect(dest||master); return p;
+ setPos(p,wide(x||0),y||0,z*FT);
+ if(SPK_MODE){ /* the widened position is used for left-right only; loudness comes from the real distance, kept up to date as I walk */
+  p.rolloffFactor=0; var dg=AC.createGain(); p.connect(dg); dg.connect(dest||master); p._dg=dg; p._x=x||0; p._y=y||0; p._t=AC.currentTime; SPKN.push(p); spkOne(p) }
+ else p.connect(dest||master);
+ return p;
 }
 function emitter(z,x,y,dest){
  var p=panner(z,x,y,dest), f=AC.createBiquadFilter(), dm=Math.abs(z-S.p.z)*FT; f.type="lowpass"; f.frequency.value=Math.max(900,18000/(1+dm/4)); f.Q.value=0.3; f.connect(p); return f;
@@ -365,9 +369,12 @@ var SPK_MODE=false; try{ SPK_MODE=localStorage.getItem("f808_spk")==="1" }catch(
 function panModel(){ return SPK_MODE?"equalpower":"HRTF" }
 function wide(x){ return SPK_MODE?x*4:x }
 function setSpeakers(v){ SPK_MODE=!!v; try{ localStorage.setItem("f808_spk",v?"1":"0") }catch(e){} }
-function setPos(p,x,y,z){ if(p.positionX){p.positionX.value=x;p.positionY.value=y;p.positionZ.value=z}else p.setPosition(x,y,z) }
+var SPKN=[];
+function spkOne(p){ if(!S){ p._dg.gain.value=1; return } var dz=p._z-S.p.z*FT, d=Math.sqrt(dz*dz+p._x*p._x+p._y*p._y); p._dg.gain.value=1/(1+1.25*Math.max(0,d-1)) }
+function spkUpdate(){ if(!SPKN.length||!S) return; var now=AC.currentTime; SPKN=SPKN.filter(function(p){ return p._keep||now-p._t<90 }); SPKN.forEach(spkOne) }
+function setPos(p,x,y,z){ p._z=z; if(p._dg){ p._x=x/4; p._y=y } if(p.positionX){p.positionX.value=x;p.positionY.value=y;p.positionZ.value=z}else p.setPosition(x,y,z) }
 function updListener(){
- if(!AC) return; var L=AC.listener, z=S.p.z*FT, f=S.p.face;
+ if(!AC) return; spkUpdate(); var L=AC.listener, z=S.p.z*FT, f=S.p.face;
  if(L.positionX){L.positionX.value=0;L.positionY.value=0;L.positionZ.value=z;L.forwardX.value=0;L.forwardY.value=0;L.forwardZ.value=f;L.upX.value=0;L.upY.value=1;L.upZ.value=0}
  else{L.setPosition(0,0,z);L.setOrientation(0,0,f,0,1,0)}
 }
@@ -910,11 +917,14 @@ function loud(b){
  var rms=cnt>200?Math.sqrt(sum/cnt):0; b._k=rms>0?Math.max(0.6,Math.min(5,VOICE_RMS/rms)):1; return b._k;
 }
 /* how much the panner will take off a voice at this spot, so speech inside talking range can be played as if the person were beside me */
+/* each voice clip gets its own compressor ahead of its level and distance, so speech is dense and loud but near stays louder than far */
+function voiceIn(s,b){ var pre=AC.createGain(); pre.gain.value=loud(b); s.connect(pre);
+ try{ var c=AC.createDynamicsCompressor(); c.threshold.value=-30; c.knee.value=12; c.ratio.value=8; c.attack.value=0.004; c.release.value=0.12; pre.connect(c); return c }catch(e){ return pre } }
 function distLoss(z,x){ var dz=(z-S.p.z)*FT, d=Math.sqrt(dz*dz+x*x); return 1/(1+1.25*Math.max(0,d-1)) }
 function playBuf(b,who,flat){
  return new Promise(function(res){
   var s=AC.createBufferSource(), g=AC.createGain(), x=who==="marisol"?0:AMBC[who]?AMBC[who].x:-0.6; s.buffer=b;
-  g.gain.value=VVOL*loud(b)*(who==="me"?LEVEL.me:flat?LEVEL.phone:LEVEL.talk/Math.pow(Math.max(0.3,distLoss(zOf(who),wide(x))),1-TALKFADE)); s.connect(g);
+  g.gain.value=VVOL*(who==="me"?LEVEL.me:flat?LEVEL.phone:LEVEL.talk/Math.pow(Math.max(0.3,distLoss(zOf(who),x)),1-TALKFADE)); voiceIn(s,b).connect(g);
   g.connect(who==="me"?voiceBus:flat?phoneOut():emitter(zOf(who),who==="marisol"?0:AMBC[who]?AMBC[who].x:-0.6,0,voiceBus));
   $("vout").textContent="recorded or ElevenLabs clips, through the game's mixer (clip gain "+loud(b).toFixed(1)+", slider "+VVOL.toFixed(1)+")";
   s.onended=function(){ if(curSrc===s) curSrc=null; res() }; curSrc=s; s.start() });
@@ -1052,7 +1062,7 @@ function tick(dt){
   if(!kd){ k.target=null; k.nextAt=S.t+16; if(k.auto) serve() }
   else if((p.z-k.z)*kd>0&&(p.z-nzc)*kd<2.5){ if(!k.warned){ k.warned=true; if(!qRun) say([{who:"marisol",text:LINES.marisol.excuse}],false) } }
   else { k.z=nzc; k.moving=true; k.warned=false; if(Math.abs(k.target-k.z)<0.01){ k.z=k.target; k.target=null; k.nextAt=S.t+16; if(k.auto) serve() } } }
- if(cartRoll){ setPos(cartRoll.p,0,-0.3,k.z*FT); cartRoll.g.gain.setTargetAtTime(k.moving&&!S.over?1.8:0,AC.currentTime,0.25) }
+ if(cartRoll){ cartRoll.p._keep=true; setPos(cartRoll.p,0,-0.3,k.z*FT); if(cartRoll.p._dg) spkOne(cartRoll.p); cartRoll.g.gain.setTargetAtTime(k.moving&&!S.over?1.8:0,AC.currentTime,0.25) }
  ambTick(); if(S.talk&&(S.talk==="marisol"?Math.abs(S.cart.z-S.p.z)>TALKFT+3:AMBC[S.talk]?Math.abs(AMBC[S.talk].row*3-S.p.z)>TALKFT+3:!near(S.talk,TALKFT+3))&&S.call!==S.talk) S.talk=null;
  if(S.call&&!wifi()){ S.call=null; S.remote=null; S.talk=null; say([{who:"hal",text:HL.dropped}],false) }
  S.chimeT-=dt; if(S.chimeT<=0){ S.chimeT=11+Math.random()*9; sfx("chime",66,1.1) }
@@ -1089,7 +1099,7 @@ function tick(dt){
   log("sfx","sound","a low hum begins, "+dirTo(60).replace(" me"," you"));
   me(M.humStart,false) }
  if(S.jumpAt!=null&&S.t>=S.jumpAt){ S.jumpAt=null; sfx("swell",S.idol.z,0,0); pickHost(); learn("jump") }
- if(humNodes) setPos(humNodes.p,S.idol.where==="bin"?0.5:0,S.idol.where==="bin"?0.6:0,S.idol.z*FT);
+ if(humNodes){ humNodes.p._keep=true; setPos(humNodes.p,wide(S.idol.where==="bin"?0.5:0),S.idol.where==="bin"?0.6:0,S.idol.z*FT); if(humNodes.p._dg) spkOne(humNodes.p) }
  if(S.kaijuAt!=null&&!S.over){
   if(S.klaxOff&&S.t>=S.klaxOff){ S.klaxOff=0; klaxonOff() }
   if(!S.kaijuWarned&&S.t>=S.kaijuAt-50){ S.kaijuWarned=true; say([{who:"me",text:M.rearMid}],false) }
@@ -1301,7 +1311,7 @@ function ambPlay(gid,l){
  var id=hash(l.who+"|"+l.text); if(!ambCan(l.who,id)) return new Promise(function(r){ setTimeout(r,300) });
  return getClip(l.who,id,l.text,true).then(function(b){ return new Promise(function(res){
   var st=S.amb[gid]; if(!st||st.hold||S.over) return res();
-  var s=AC.createBufferSource(), g=AC.createGain(), c=AMBC[l.who], gain=c?c.g:1.9, done=false; s.buffer=b; gain*=loud(b)*VVOL; g.gain.value=gain; s.connect(g); g.connect(emitter(zOf(l.who),c?c.x:(l.who==="marisol"?0:-0.6),0,voiceBus));
+  var s=AC.createBufferSource(), g=AC.createGain(), c=AMBC[l.who], gain=c?c.g:1.9, done=false; s.buffer=b; gain*=VVOL; g.gain.value=gain; voiceIn(s,b).connect(g); g.connect(emitter(zOf(l.who),c?c.x:(l.who==="marisol"?0:-0.6),0,voiceBus));
   function fin(){ if(done) return; done=true; res() }
   s.onended=function(){ var i=ambSrcs.indexOf(s); if(i>=0) ambSrcs.splice(i,1); fin() }; s._g=gid; ambSrcs.push(s); s.start();
   if(l.cut){ var d=Math.max(0.3,b.duration-0.42), t0=AC.currentTime; g.gain.setValueAtTime(gain,t0+d); g.gain.linearRampToValueAtTime(0.0001,t0+d+0.16); setTimeout(fin,d*1000) } }) },function(){});
