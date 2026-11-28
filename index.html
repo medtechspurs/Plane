@@ -61,7 +61,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.2.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.2.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -75,7 +75,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <h2>You are the air marshal in seat 24C.</h2>
         <p>The cabin is a single aisle, rows 1 to 30. Everything in it makes a sound, placed around your head, and gets louder as you walk toward it. Around minute 3 something on this plane starts to go wrong. When the loop ends you wake up back in 24C and keep what you learned.</p>
         <p>Speak or type short commands. People you can deal with: <b>the CEO</b> (Rook), <b>the chief of staff</b> (Dana), <b>the bodyguard</b> (Tiny), <b>the analyst</b> (Perrin) and <b>the flight attendant</b> (Marisol, with the drinks cart).</p>
-        <p class="muted">Hands-free: after you press Start, the microphone stays open. Say <b>"action"</b>, then your command, for example "action, walk to row 20". Anything said without "action" is ignored. On an iPhone, turn off silent mode or the sound effects will be muted. This build covers act one only, and the voices are placeholders.</p>
+        <p class="muted">Hands-free: after you press Start, the microphone stays open. Say <b>"action"</b>, then your command, for example "action, walk to row 20". The word "action" is optional when you start with a command word like walk, listen, inspect or ask; other speech is ignored. On an iPhone, turn off silent mode or the sound effects will be muted. This build covers act one only, and the voices are placeholders.</p>
         <button class="go" id="start">Start the flight</button>
       </div>
     </div>
@@ -645,7 +645,9 @@ function heard(text){
   if(cmd){ armed=false; hint(""); handle(cmd) }
   else { armed=true; if(AC) tone(master,{freq:880,dur:.12,gain:.25}); clearTimeout(armT); armT=setTimeout(function(){armed=false; hint("")},7000); hint("Go ahead.") } }
  else if(armed){ armed=false; clearTimeout(armT); $("cmd").value=""; hint(""); handle(s) }
- else hint('Heard "'+s.slice(0,60)+'". Say "action" first.');
+ else { var n=norm(s), pf=findPerson(n); $("cmd").value="";
+  if(/^(walk|go|head|step|run|turn|face|listen|inspect|look|examine|check|ask|tell|talk|open|close|shut|take|grab|cuff|handcuff|uncuff|arrest|order|wait|where|time|help|come|follow|stay)\b/.test(n)||(pf&&pf.pos<=4)){ hint(""); handle(s) }
+  else hint('Heard "'+s.slice(0,60)+'" and ignored it. Start with a command word, or say "action" first.') }
 }
 function startRec(){
  if(!SRC) return;
