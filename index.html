@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.12.1</span>
+  <h1>Flight 808</h1><span class="ver">v0.12.2</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -309,7 +309,7 @@ function initAudio(){
  var n2=noiseSrc(true), bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1100; bp.Q.value=0.6;
  var g2=AC.createGain(); g2.gain.value=0.035; n2.connect(bp); bp.connect(g2); g2.connect(master); n2.start();
 }
-var SAMPLES={ice:["sfx/ice1.mp3","sfx/ice2.mp3","sfx/ice3.mp3","sfx/ice4.mp3","sfx/ice5.mp3","sfx/ice6.mp3"],typing:["sfx/typing1.mp3","sfx/typing2.mp3","sfx/typing3.mp3","sfx/typing4.mp3","sfx/typing5.mp3","sfx/typing6.mp3"],door:["sfx/exitdoor.mp3"],rush:["sfx/airrush.mp3"]}, BUF={}, lastPick={};
+var SAMPLES={ice:["sfx/ice1.mp3","sfx/ice2.mp3","sfx/ice3.mp3","sfx/ice4.mp3","sfx/ice5.mp3","sfx/ice6.mp3"],typing:["sfx/typing1.mp3","sfx/typing2.mp3","sfx/typing3.mp3","sfx/typing4.mp3","sfx/typing5.mp3","sfx/typing6.mp3"],door:["sfx/exitdoor.mp3"],rush:["sfx/airrush.mp3"],portal:["sfx/portal.mp3"]}, BUF={}, lastPick={};
 function loadSamples(){
  Object.keys(SAMPLES).forEach(function(k){ BUF[k]=[]; SAMPLES[k].forEach(function(u){
   fetch(u).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(b){ BUF[k].push(b); $("srec").textContent=Object.keys(BUF).map(function(q){return q+" "+BUF[q].length+"/"+SAMPLES[q].length}).join(", ") },function(){}) }).catch(function(){}) }) });
@@ -501,7 +501,6 @@ var M={
  self1:"The hum stops being a sound and starts being a suggestion. A very good suggestion. I pick up the bag. I've never been so sure of anything in my life.",
  self2:"That's how I know it isn't me.",
  timeout:"Ten minutes. The hum gets tired of asking nicely. Every head in the cabin turns to look at me at the same moment, and every one of them is humming.",
- seat:"And then, seat 24C. Lukewarm coffee.",
  pl1:"Thirty rows, one aisle. Cockpit at the front. One lavatory up front, two at the back. Emergency exits over the wing at rows 15 and 16, and a door at each end.",
  pl2:"People of interest, front to back. First class in rows 1 to 4, a bachelorette party at 6 and 7, four consultants at 10 and 11, an older couple at 14.",
  pl3:"Row 17, a young man talking and a young woman who can't leave.", pl3k:"Row 17, Chase and Alice.",
@@ -707,10 +706,17 @@ function endLoop(kind,who){
  else if(kind==="divert"){ sfx("ding"); sfx("bank"); L=[M.al4] }
  else { sfx("drown"); L=[M.timeout] }
  if(kind!=="divert") setTimeout(function(){sfx("kaiju")},5200);
- L.push(M.seat);
  say(L.map(function(t){return {who:"me",text:t}}),true);
  log("sys","loop","Loop "+loopN+" ended at "+fmt(S.t)+". The next one starts in a moment.");
- setTimeout(startLoop,19000);
+ resetSoon();
+}
+/* the loop resets once the marshal has finished describing how it ended (at least 7 seconds, at most 45), with the pull of the time portal just before */
+function resetSoon(){
+ var my=S, t0=Date.now();
+ (function wait(){ if(S!==my) return; var el=Date.now()-t0;
+  if(el<7000||((qRun||Q.length)&&el<45000)) return setTimeout(wait,300);
+  stopSpeech();
+  if(AC&&BUF.portal&&BUF.portal.length){ playSample("portal",master,1.1); setTimeout(function(){ if(S===my) startLoop() },1300) } else startLoop() })();
 }
 function fmt(t){ var m=Math.floor(t/60), s=Math.floor(t%60); return m+":"+(s<10?"0":"")+s }
 

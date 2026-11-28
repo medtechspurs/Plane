@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 2284 clips, 79598 characters.
+Total: 2282 clips, 79563 characters.
 
 ## The Marshal (narrator, player character)
 
-370 fixed sentences, 1478 sentences with a slot (a name, row or direction).
+368 fixed sentences, 1478 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -136,8 +136,6 @@ Total: 2284 clips, 79598 characters.
 - Ten minutes.
 - The hum gets tired of asking nicely.
 - Every head in the cabin turns to look at me at the same moment, and every one of them is humming.
-- And then, seat 24C.
-- Lukewarm coffee.
 - Thirty rows, one aisle.
 - Cockpit at the front.
 - One lavatory up front, two at the back.

@@ -124,8 +124,6 @@
 {"id":"a43aa6bd","who":"me","text":"Ten minutes.","kind":"fixed"},
 {"id":"ed043281","who":"me","text":"The hum gets tired of asking nicely.","kind":"fixed"},
 {"id":"7783058e","who":"me","text":"Every head in the cabin turns to look at me at the same moment, and every one of them is humming.","kind":"fixed"},
-{"id":"aec6ef4b","who":"me","text":"And then, seat 24C.","kind":"fixed"},
-{"id":"cc335bd9","who":"me","text":"Lukewarm coffee.","kind":"fixed"},
 {"id":"40b3ea74","who":"me","text":"Thirty rows, one aisle.","kind":"fixed","speed":1.15},
 {"id":"8e0b5b67","who":"me","text":"Cockpit at the front.","kind":"fixed","speed":1.15},
 {"id":"87ca0038","who":"me","text":"One lavatory up front, two at the back.","kind":"fixed","speed":1.15},
