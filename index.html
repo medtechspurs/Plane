@@ -61,7 +61,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.4.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.5.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -119,6 +119,10 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
       <div class="row" style="margin-top:8px">Voice input: <b id="vin">checking…</b></div>
       <div class="row" id="asrow" style="margin-top:8px" hidden><label for="asess">Audio session (test)</label>
         <select id="asess"><option value="auto">auto</option><option value="playback">playback</option><option value="play-and-record">play-and-record</option><option value="ambient">ambient</option><option value="transient">transient</option></select></div>
+      <div class="row" style="margin-top:8px"><label for="elkey">ElevenLabs key</label>
+        <input id="elkey" type="password" autocomplete="off" placeholder="paste API key" style="flex:1 1 110px;min-width:0;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:5px 8px">
+        <button id="elsave" style="padding:5px 10px">Save</button></div>
+      <div class="row" style="margin-top:4px">Live voices: <b id="elstat">off, no key saved</b></div>
       <div class="row" style="margin-top:4px">Recorded voices: <b id="vrec">checking…</b></div>
       <div class="row" style="margin-top:4px">Recorded sounds: <b id="srec">none loaded</b></div>
       <div class="row" style="margin-top:4px">Voice output: <b id="vout">checking…</b></div>
@@ -487,12 +491,42 @@ function clipIds(who,text){ return sentences(text).map(function(s){ return hash(
 function loadManifest(){
  fetch("voice/manifest.json").then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){
   (j.ids||[]).forEach(function(id){ HAVE[id]=1 }); haveN=(j.ids||[]).length; $("vrec").textContent=haveN?haveN+" clips":"none yet" }).catch(function(){ $("vrec").textContent="none yet" });
+ fetch("voice/voices.json").then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ EL.cfg=j; EL.model=j.model_id||"eleven_multilingual_v2"; elRefresh() }).catch(function(){ if(EL.key) elStatus("this copy of the game has no voice list, so live voices are off here") });
 }
 function getBuf(who,id){
  if(VBUF[id]) return Promise.resolve(VBUF[id]);
  return fetch("voice/"+who+"/"+id+".mp3").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() })
   .then(function(ab){ return new Promise(function(res,rej){ AC.decodeAudioData(ab,res,rej) }) }).then(function(b){ VBUF[id]=b; return b });
 }
+/* live voices: with the player's own ElevenLabs key, a sentence with no recorded clip is generated on first use and kept on this device */
+var EL={key:"",cfg:null,model:"",dead:false,made:0}, IDB=null;
+try{ EL.key=localStorage.getItem("f808_elkey")||"" }catch(e){}
+function elStatus(t){ $("elstat").textContent=t }
+function liveOn(){ return !!(EL.key&&EL.cfg&&!EL.dead) }
+function elRefresh(){ elStatus(EL.dead?"key rejected, check it and save again":!EL.key?"off, no key saved":!EL.cfg?"key saved, waiting for the voice list":"on"+(EL.made?", "+EL.made+" new lines this session":"")) }
+function idb(){
+ if(IDB) return IDB;
+ IDB=new Promise(function(res){ try{ var r=indexedDB.open("f808",1); r.onupgradeneeded=function(){ r.result.createObjectStore("clips") }; r.onsuccess=function(){ res(r.result) }; r.onerror=function(){ res(null) } }catch(e){ res(null) } });
+ return IDB;
+}
+function idbGet(id){ return idb().then(function(db){ if(!db) return null; return new Promise(function(res){ try{ var q=db.transaction("clips").objectStore("clips").get(id); q.onsuccess=function(){ res(q.result||null) }; q.onerror=function(){ res(null) } }catch(e){ res(null) } }) }) }
+function idbPut(id,ab){ idb().then(function(db){ if(!db) return; try{ db.transaction("clips","readwrite").objectStore("clips").put(ab,id) }catch(e){} }) }
+function elFetch(who,text,retried){
+ return fetch("https://api.elevenlabs.io/v1/text-to-speech/"+EL.cfg.voices[who]+"?output_format="+(EL.cfg.output_format||"mp3_44100_128"),
+  {method:"POST",headers:{"xi-api-key":EL.key,"Content-Type":"application/json","Accept":"audio/mpeg"},body:JSON.stringify({text:text,model_id:EL.model})})
+ .then(function(r){
+  if(r.ok){ EL.made++; elRefresh(); return r.arrayBuffer() }
+  return r.text().then(function(tx){
+   if((r.status===400||r.status===422)&&!retried&&EL.model!=="eleven_multilingual_v2"){ EL.model="eleven_multilingual_v2"; return elFetch(who,text,true) }
+   if(r.status===401||r.status===403) EL.dead=true;
+   elStatus("ElevenLabs said "+r.status+": "+tx.slice(0,140)); throw new Error("el") }) },
+  function(e){ elStatus("could not reach ElevenLabs from this page ("+(e&&e.message||"network")+")"); throw e });
+}
+function getLive(who,id,text){
+ return idbGet(id).then(function(ab){ if(ab) return ab.slice(0); return elFetch(who,text).then(function(ab2){ idbPut(id,ab2.slice(0)); return ab2 }) })
+  .then(function(ab){ return new Promise(function(res,rej){ AC.decodeAudioData(ab,res,rej) }) }).then(function(b){ VBUF[id]=b; return b });
+}
+function getClip(who,id,text){ if(VBUF[id]) return Promise.resolve(VBUF[id]); if(HAVE[id]) return getBuf(who,id); return getLive(who,id,text) }
 function playBuf(b,who){
  return new Promise(function(res){
   var s=AC.createBufferSource(), g=AC.createGain(); s.buffer=b; g.gain.value=who==="me"?1.1:2.4; s.connect(g);
@@ -520,10 +554,13 @@ function runQ(){
 }
 function speakItem(it,tok){
  if(vmode==="none") return Promise.resolve();
- var ids=clipIds(it.who,it.text);
- if(AC&&ids.length&&ids.every(function(id){ return HAVE[id] })){
-  motif(it.who); ids.slice(1).forEach(function(id){ getBuf(it.who,id).catch(function(){}) });
-  return ids.reduce(function(p,id){ return p.then(function(){ if(tok!==qTok) return; return getBuf(it.who,id).then(function(b){ if(tok!==qTok) return; return playBuf(b,it.who) },function(){}) }) },Promise.resolve());
+ var ids=clipIds(it.who,it.text), sents=sentences(it.text), live=liveOn();
+ if(AC&&ids.length&&ids.every(function(id){ return HAVE[id]||VBUF[id]||live })){
+  ids.slice(1).forEach(function(id,i){ getClip(it.who,id,sents[i+1]).catch(function(){}) });
+  var played=0;
+  return ids.reduce(function(p,id,i){ return p.then(function(stop){ if(stop||tok!==qTok) return true;
+    return getClip(it.who,id,sents[i]).then(function(b){ if(tok!==qTok) return true; if(!played) motif(it.who); played++; return playBuf(b,it.who) },
+     function(){ if(played||tok!==qTok) return true; return (window.speechSynthesis?browserOne(it):Promise.resolve()).then(function(){ return true }) }) }) },Promise.resolve(false));
  }
  if(vmode==="tts"&&tts) return ttsOne(it,0);
  if(window.speechSynthesis) return browserOne(it);
@@ -991,6 +1028,8 @@ $("send").addEventListener("click",function(){ var v=$("cmd").value; $("cmd").va
 $("cmd").addEventListener("keydown",function(e){ if(e.key==="Enter"){ var v=$("cmd").value; $("cmd").value=""; buf=""; handle(v) } });
 $("mic").addEventListener("click",micToggle);
 $("stopv").addEventListener("click",hush);
+$("elsave").addEventListener("click",function(){ EL.key=$("elkey").value.trim(); EL.dead=false; $("elkey").value=""; try{ if(EL.key) localStorage.setItem("f808_elkey",EL.key); else localStorage.removeItem("f808_elkey") }catch(e){} elRefresh(); if(!EL.cfg) loadManifest() });
+elRefresh();
 document.addEventListener("keydown",function(e){ if(e.code==="Space"&&!e.repeat&&started&&document.activeElement!==$("cmd")&&dict){ e.preventDefault(); micToggle() } });
 $("voice").addEventListener("change",function(){ hush(); vmode=$("voice").value; if(vmode==="tts"&&!tts){ vmode="browser"; $("voice").value=vmode } });
 $("mapon").addEventListener("change",function(){ $("map").hidden=!$("mapon").checked; if(S) upd() });
