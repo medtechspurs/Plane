@@ -61,7 +61,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.7.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.8.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -102,7 +102,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <li><code>ask</code> the analyst about the bag</li>
         <li><code>tell</code> Dana about the humming</li>
         <li><code>open the bin</code> · <code>take the bag</code></li>
-        <li><code>cuff</code> the CEO · <code>uncuff</code></li>
+        <li><code>cuff</code> the CEO · <code>uncuff</code> · <code>climb over the cart</code></li>
         <li><code>order</code>: "Tiny, move to row 9" · "come with me" · "stay"</li>
         <li>"Marisol, move the cart to row 26" · "stop the cart" · "Marisol, carry on"</li>
         <li><code>wait</code> 30 seconds · <code>time</code> · <code>where am I</code></li>
@@ -176,7 +176,7 @@ var LINES={
   def:"I'd love to help, but my time is billed in units you can't afford.",
   host:"Just grabbing something from my bag. Relax, marshal. It's a carry-on, not a coup.",
   cuffed:"You've cuffed me to a seat in economy. My lawyers are going to name a wing of their office after you.",
-  ok:"Fine. But I'm expensing the walk."
+  ok:"Fine. But I'm expensing the walk.", seated:"The captain said stay seated. For once I'm delighted to comply."
  },
  dana:{
   self:"Chief of staff. It means I do his job, and he does the podcast.",
@@ -190,7 +190,7 @@ var LINES={
   def:"I don't have bandwidth for that. I barely have bandwidth for him.",
   host:"I'm securing a company asset. It's called initiative. It's on my vision board.",
   cuffed:"Love your energy. Let's circle back when I'm not attached to an armrest.",
-  ok:"Moving. Note that I'm doing it faster than he would."
+  ok:"Moving. Note that I'm doing it faster than he would.", seated:"The seatbelt sign is on. I don't break rules I can't monetize."
  },
  tiny:{
   self:"Lionel. But Tiny's fine. I do security. Mostly I stand near him and look like a consequence.",
@@ -205,7 +205,7 @@ var LINES={
   def:"I'm gonna pass on that one, marshal. Respectfully.",
   host:"Boss wanted it. I'm just bringing the boss his bag.",
   cuffed:"These are small. I'm not complaining. I'm just letting you know I could complain.",
-  ok:"Yes, marshal.", okFar:"Yes, marshal. Boss, holler if you need me.", sit:"Sitting."
+  ok:"Yes, marshal.", okFar:"Yes, marshal. Boss, holler if you need me.", sit:"Sitting.", seated:"Captain says sit, marshal. I'm sitting."
  },
  perrin:{
   self:"I'm an analyst. I'm between burnouts right now, so it's a great time to talk.",
@@ -219,7 +219,7 @@ var LINES={
   def:"That's outside my scope. Most things are. It's the only thing protecting me.",
   host:"It says it's a deliverable. I don't question deliverables. I just carry them toward the deadline.",
   cuffed:"Honestly, this is the most boundaries anyone's ever set with me.",
-  ok:"Sure. I do whatever the last person told me. It's my whole career."
+  ok:"Sure. I do whatever the last person told me. It's my whole career.", seated:"I can't. The sign is on. I love a sign."
  },
  marisol:{
   self:"Twenty years up here. I once watched a man try to pay for gin with a business card.",
@@ -234,6 +234,8 @@ var LINES={
   park:"Parking it right here. Somebody's going to complain, and it's going to be twenty C.",
   whereRow:"Move it where? Give me a row number.",
   runOver:"That means running you over, marshal. Stand somewhere else and ask me again.",
+  noMove:"Not while you're acting like that, marshal. The cart stays put.",
+  park2:"Marshal. I'm parking this cart right here until you calm down.",
   resume:"Back to work. These tiny pretzels won't distribute themselves.",
   excuse:"Coming through, marshal. The cart has right of way. It's in the manual.",
   bark1:"Drinks. Snacks. Regret. Anything for you?",
@@ -259,6 +261,7 @@ var FACT={
  nighthum:"Perrin says Rook's bag hums at night.",
  islands:"Marisol: we cross the little islands around minute 3.",
  cartblock:"The drinks cart blocks the whole aisle. For everybody.",
+ alarm:"Climbing, rummaging in bins and cuffing people alarm the cabin. At four, the captain lands the plane.",
  pendant:"The young woman in row 30 has a pendant that seems to chime."
 };
 
@@ -270,11 +273,12 @@ function newState(){
  FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,stepT:0}});
  return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0,row:24},ch:ch,
   idol:{z:60,where:"bin",holder:null},binOpen:false,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
-  jumpAt:null,seen:[],chimeT:6,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,motifT:{rook:2,dana:5,tiny:7,perrin:3}};
+  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,motifT:{rook:2,dana:5,tiny:7,perrin:3}};
 }
 
 /* ---------- audio ---------- */
-var cartRoll=null;
+var cartRoll=null, murG=null;
+function setMurmur(){ if(murG) murG.gain.setTargetAtTime([0,0.05,0.1,0.17,0.22][S?S.alarm:0],AC.currentTime,0.8) }
 var AC=null, master=null, noiseBuf=null, humNodes=null, engBus=null, bedGain=null, ENGINE_ROW=12;
 function setEngine(){ var v=+$("engvol").value/100; try{ localStorage.setItem("f808_eng",$("engvol").value) }catch(e){} if(engBus) engBus.gain.value=v*v*1.6 }
 function initAudio(){
@@ -291,6 +295,8 @@ function initAudio(){
     pn.panningModel="HRTF"; pn.distanceModel="inverse"; pn.refDistance=4; pn.rolloffFactor=1; pn.maxDistance=10000; setPos(pn,x,-1.5,ENGINE_ROW*3*FT);
     eg.gain.value=0.9; src.connect(eg); eg.connect(pn); pn.connect(engBus); src.start(0,x<0?0:7) });
    $("srec").textContent=($("srec").textContent==="none loaded"?"":$("srec").textContent+", ")+"engines" },function(){}) }).catch(function(){});
+ (function(){ var mn=noiseSrc(true), mb=AC.createBiquadFilter(), ml=AC.createOscillator(), mlg=AC.createGain(); mb.type="bandpass"; mb.frequency.value=480; mb.Q.value=0.9;
+  murG=AC.createGain(); murG.gain.value=0; ml.frequency.value=0.35; mlg.gain.value=140; ml.connect(mlg); mlg.connect(mb.frequency); ml.start(); mn.connect(mb); mb.connect(murG); murG.connect(master); mn.start() })();
  fetch("sfx/cartroll.wav").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(buf){
    var src=AC.createBufferSource(), g=AC.createGain(), pn=panner(S?S.cart.z:3,0,-0.3); src.buffer=buf; src.loop=true; g.gain.value=0; src.connect(g); g.connect(pn); src.start();
    cartRoll={g:g,p:pn}; $("srec").textContent=($("srec").textContent==="none loaded"?"":$("srec").textContent+", ")+"cart" },function(){}) }).catch(function(){});
@@ -350,6 +356,7 @@ function sfx(kind,z,x,y){
   case "heel": burst(d,{freq:2100,q:2,dur:.025,gain:1.1}); burst(d,{type:"lowpass",freq:200,dur:.06,gain:.6}); break;
   case "mystep": burst(d,{type:"lowpass",freq:130,dur:.08,gain:.5}); break;
   case "chime": tone(d,{freq:1976,dur:1.4,gain:.22,att:.005}); tone(d,{freq:2960,dur:1.1,gain:.1,att:.005}); break;
+  case "ding": tone(d,{freq:880,dur:.9,gain:.5,att:.01}); tone(d,{freq:660,dur:1.1,gain:.5,att:.01,at:.45}); break;
   case "tones": for(i=0;i<5;i++) tone(d,{freq:NOTES[i],dur:.42,gain:.5,att:.06,at:i*.45}); break;
   case "swell": tone(d,{freq:110,to:220,dur:1.6,gain:.9,att:.8}); tone(d,{freq:165,to:330,dur:1.6,gain:.6,att:.8}); break;
   case "alarm": for(i=0;i<8;i++) tone(d,{freq:i%2?660:880,wave:"square",dur:.24,gain:.3,at:i*.25}); burst(master,{type:"lowpass",freq:900,dur:5,gain:1.6,att:2,at:1.2}); break;
@@ -472,17 +479,23 @@ var M={
  timeout:"Ten minutes. The hum gets tired of asking nicely. Every head in the cabin turns to look at me at the same moment, and every one of them is humming.",
  seat:"And then, seat 24C. Lukewarm coffee.",
  ov1:"Lay of the land. One aisle, thirty rows, three seats on either side. At the very front, the cockpit door, then a galley. Rows one to four are first class, behind a curtain that does more for class division than most tax policy. Economy runs from row five back to row thirty. Behind that, the rear galley, two lavatories, and the rear exit.",
- ov2:"It's a red-eye, and it's half empty. About fifty passengers, two flight attendants, and two pilots. Front to back, seven people in first class. A bachelorette party of six around rows six and seven. Four consultants in matching quarter-zips at ten and eleven. A retired couple at fourteen. A man at seventeen explaining crypto to a stranger. The rest are asleep under blankets.",
+ ov2:"It's a red-eye, and it's half empty. About fifty passengers, two flight attendants, and two pilots. Front to back, seven people in first class. A bachelorette party of six around rows six and seven. Four consultants in matching quarter-zips at ten and eleven. A retired couple at fourteen. A twenty-two-year-old named Chase in row seventeen, explaining crypto to a stranger. The rest are asleep under blankets.",
  ov3:"Then the Halcyon people, the ones worth watching.",
  ov4:"Toward the back, a woman filming herself at twenty-five, a barefoot man at twenty-seven, a guy at twenty-nine who clapped at takeoff, and a young woman at the window in row thirty. Now the crew.",
  askAny:"I can ask about any row, any group, or any one of them.",
- ovb1:"Same plane. First class up front. Bachelorettes at six, consultants at ten, the couple at fourteen, crypto at seventeen.",
+ ovb1:"Same plane. First class up front. Bachelorettes at six, consultants at ten, the couple at fourteen, Chase the crypto kid in row seventeen.",
  ovb2:"Behind them, the filmer, the barefoot man, the clapper, and the girl with the pendant.",
  count:"About fifty passengers, counting the ones asleep under blankets. Seven in first class, the rest in economy. Two flight attendants, two pilots, and one air marshal nobody's supposed to count.",
  halcyon:"The Halcyon people. Four of them, travelling together. Rook, the CEO. Dana, his chief of staff. Tiny, his bodyguard. And Perrin, an analyst.",
  crew1:"Two flight attendants.", crew2:"And two pilots behind a locked cockpit door.",
  andMe:"And me.", humThere:"The hum is in there too.",
  zAhead:"Ahead of me.", zBehind:"Behind me.", zFront:"The front of the plane.", zMid:"The middle of the cabin.", zBack:"The back of the plane.", zRange:"Here's who's there.",
+ climb:"I climb over the drinks cart like a man who has given up on dignity. It rattles. So does everyone watching.",
+ climbNo:"Nothing here to climb over but strangers, and I'm not that kind of marshal.",
+ al1:"That's one. A few heads turn. Nobody says anything. Yet.",
+ al2:"That's two. The crew is watching me now.",
+ al3:"That's three. The seatbelt sign chimes on. The captain is on the intercom asking everyone to stay seated, and I hear the cockpit door lock. He means me.",
+ al4:"That's four. The captain has had enough of me. The engines change pitch and we start down toward the nearest runway, where some very polite men are waiting to take my badge.",
  bgCuff:"I've got two pairs of cuffs and fifty candidates. I'm saving them for someone who earns it.",
  bgOrder:"Not my problem. I save the orders for people who matter to the case."
 };
@@ -647,8 +660,9 @@ function endLoop(kind,who){
  if(kind==="rear"){ sfx("alarm",94); L=[M.rear1+" "+D.stepsOut(n),M.rear2] }
  else if(kind==="cockpit"){ sfx("bank"); L=[D.cockpit(n)+" "+M.cock1,M.cock2] }
  else if(kind==="self"){ sfx("drown"); learn("touch"); L=[M.self1,M.self2] }
+ else if(kind==="divert"){ sfx("ding"); sfx("bank"); L=[M.al4] }
  else { sfx("drown"); L=[M.timeout] }
- setTimeout(function(){sfx("kaiju")},5200);
+ if(kind!=="divert") setTimeout(function(){sfx("kaiju")},5200);
  L.push(M.seat);
  say(L.map(function(t){return {who:"me",text:t}}),true);
  log("sys","loop","Loop "+loopN+" ended at "+fmt(S.t)+". The next one starts in a moment.");
@@ -687,8 +701,8 @@ function tick(dt){
      if(S.idol.where==="bin"){ S.binOpen=true; if(humNodes) humNodes.lp.frequency.value=1800; sfxLog("latch","an overhead bin latch clicks open",60) }
      grabRemark(id) } }
    else if(S.phase==="grab"){ if(S.t>=S.grabAt){ S.idol.where="held"; S.idol.holder=id; if(humNodes) humNodes.lp.frequency.value=1800;
-     S.exitZ=S.idol.z>=48?96:0; if((k.z-c.z)*(S.exitZ-c.z)>0) { S.exitZ=96-S.exitZ; S.flipped=true } S.phase="exit" } }
-   else if(S.phase==="exit"){ tgt=S.exitZ }
+     S.exitZ=(S.idol.z>=48||S.alarm>=3)?96:0; if((k.z-c.z)*(S.exitZ-c.z)>0) { S.exitZ=96-S.exitZ; S.flipped=true } S.phase="exit" } }
+   else if(S.phase==="exit"){ if(S.exitZ===0&&S.alarm>=3) S.exitZ=96; tgt=S.exitZ }
   } else if(c.follow){ tgt=p.z-p.face*3; if(Math.abs(tgt-c.z)<0.5) tgt=null; sp=3.6 }
   if(tgt!=null){
    r=moveToward(c,tgt,sp,dt); c.stepT-=dt; if(c.stepT<=0){ c.stepT=id===S.host?0.62:0.5; sfx(id==="dana"?"heel":"step",c.z,0) }
@@ -713,6 +727,21 @@ function mutter(row){
  var it={who:"me",text:D.pass(row),pass:true};
  log("me",CAST.me.name,it.text); if(window.__t&&window.__t.onSay) window.__t.onSay(it);
  Q.push(it); if(!qRun) runQ();
+}
+/* Alarm: 0 to 4, never shown, only heard. It rises on climbing (+1), rummaging in a bin (+1) and cuffing (+1 if they hold the bag, +2 if not).
+   2: Marisol parks the cart for good. 3: seatbelt sign, cockpit sealed, passengers refuse to move. 4: the captain lands the plane. */
+function raise(n){
+ var old=S.alarm; S.alarm=Math.min(4,old+n); if(S.alarm===old) return [];
+ learn("alarm"); setMurmur(); var L=[{who:"me",text:M["al"+S.alarm]}];
+ if(old<2&&S.alarm>=2){ S.cart.auto=false; S.cart.target=null; if(S.alarm<4) L.push({who:"marisol",text:LINES.marisol.park2}) }
+ if(old<3&&S.alarm>=3){ sfx("ding"); FOUR.forEach(function(id){ var c=S.ch[id]; c.follow=false; if(id!==S.host) c.target=null }) }
+ return L;
+}
+function alarmSay(text,n){ var x=raise(n); if(S.alarm>=4) return endLoop("divert"); say([{who:"me",text:text}].concat(x),true) }
+function climb(){
+ var k=S.cart, p=S.p; if(Math.abs(k.z-p.z)>6) return me(M.climbNo,true);
+ var nz=Math.max(1,Math.min(95,k.z+(p.z>k.z?-3:3))); p.target=null; p.after=null; p.face=Math.sign(nz-p.z)||p.face; p.z=nz; p.row=rowOf(nz); updListener(); sfx("cart",k.z,0);
+ alarmSay(M.climb,1);
 }
 function grabRemark(id){
  var n=CAST[id].name, k=S.seen.length;
@@ -756,9 +785,9 @@ var BG=[
  {id:"couple",rows:[14,14],n:2,al:["retired couple","old couple","couple","crossword","elderly"],short:"a retired couple doing a crossword",at:"row 14",
   look:"Row fourteen. A retired couple doing the crossword in pen. Forty years married, I'd guess. They communicate in single words and one shared bag of almonds. It's the only functional organization on this aircraft.",
   talk:"I ask if they've noticed anything odd. She says, the price of the cheese. He says, seven letters, starts with R. Robbery."},
- {id:"crypto",rows:[17,17],n:2,al:["crypto","recliner","reclined","reclining"],short:"a man explaining crypto to a stranger",at:"row 17",
-  look:"Row seventeen. A man who's reclined all the way into a stranger's lap and is explaining crypto to her. She's reading the emergency exit card like it's a brochure. Frankly, so am I.",
-  talk:"I ask him to put his seat up. He says the seat is decentralized. The woman next to him mouths two words at me. Arrest him."},
+ {id:"crypto",rows:[17,17],n:2,al:["crypto bro","crypto","chase","recliner","reclined","reclining"],short:"Chase, a twenty-two-year-old explaining crypto to a stranger",at:"row 17",
+  look:"Row seventeen. Chase. Twenty-two, reclined all the way into a stranger's lap, explaining crypto to her. His hoodie says founder. There is no company. She's reading the emergency exit card like it's a brochure. Frankly, so am I.",
+  talk:"I ask Chase to put his seat up. He says the seat is decentralized, bro. The woman next to him mouths two words at me. Arrest him."},
  {id:"film",rows:[25,25],n:1,al:["influencer","filming","filmer","vlogger","camera","video"],short:"a woman filming herself",at:"row 25",
   look:"Row twenty-five. A woman filming a day in my life video in which nothing has happened for four hours. She's done nine takes of looking out the window. The window hasn't improved.",
   talk:"She asks if I'll be in the video. I say I'm undercover. She says, honestly, same, and points the camera back at her own face."},
@@ -856,8 +885,9 @@ function handle(raw){
  if(/\b(what time|time is it|the time|clock|how long)\b/.test(t)||t==="time") return me(D.minute(Math.min(10,Math.floor(S.t/60)))+" "+(S.t<180?M.nothingWrong:M.humGoing),true);
  if(survey(t,pf)) return;
  if(/\b(resume|carry on|continue|keep going|back to work|as you were)\b/.test(t)&&(who==="marisol"||/\b(cart|service|serving)\b/.test(t)||(!who&&S.last==="marisol"))){
-  if(Math.abs(S.cart.z-S.p.z)>24) return tooFar("marisol"); S.last="marisol"; S.cart.auto=true; S.cart.target=null; S.cart.nextAt=S.t+2; return say([{who:"marisol",text:LINES.marisol.resume}],true) }
+  if(Math.abs(S.cart.z-S.p.z)>24) return tooFar("marisol"); S.last="marisol"; if(S.alarm>=2) return say([{who:"marisol",text:LINES.marisol.noMove}],true); S.cart.auto=true; S.cart.target=null; S.cart.nextAt=S.t+2; return say([{who:"marisol",text:LINES.marisol.resume}],true) }
  if(/\bcart\b/.test(t)&&/\b(move|push|bring|take|roll|stop|park|pull|get)\b/.test(t)) return orderCart(t);
+ if(/^(climb|vault|jump|hop|squeeze|crawl|step over)\b/.test(t)) return climb();
  if(/\b(uncuff|unlock|release|free|let .* go)\b/.test(t)) return cuff(who,false);
  if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) return cuff(who,true);
  if(/^(walk|go|head|step|run|turn|face|back up|move)\b/.test(t)&&!(who&&/\b(tell|order|have|make)\b/.test(t))&&!(who&&starts)) return walk(t,who);
@@ -948,6 +978,7 @@ function order(who,t){
  if(!near(who,18)) return tooFar(who); S.last=who; var c=S.ch[who], n=CAST[who].name, m;
  if(c.cuffed) return me(D.cuffedSeat(n)+" "+M.furnitureOp,true);
  if(who===S.host&&S.phase!=="rise"){ learn("refuse"); return say([{who:who,text:LINES[who].host},{who:"me",text:D.noSlow(n)+" "+M.untilNow}],true) }
+ if(S.alarm>=3) return say([{who:who,text:LINES[who].seated}],true);
  var ok=LINES[who].ok;
  if(/\b(come|follow)\b/.test(t)){ c.follow=true; c.target=null; return say([{who:who,text:ok}],true) }
  if((m=t.match(/row (\d+)/))||/\b(front|back|rear)\b/.test(t)){ c.follow=false; c.target=m?Math.max(1,Math.min(30,+m[1]))*3:(/front/.test(t)?3:90);
@@ -957,6 +988,7 @@ function order(who,t){
 }
 function orderCart(t){
  if(Math.abs(S.cart.z-S.p.z)>24) return tooFar("marisol"); var m=t.match(/row (\d+)/), k=S.cart; S.last="marisol";
+ if(S.alarm>=2) return say([{who:"marisol",text:LINES.marisol.noMove}],true);
  if(/\bstop|park\b/.test(t)&&!m){ k.auto=false; k.target=null; return say([{who:"marisol",text:LINES.marisol.park}],true) }
  if(!m&&/\bfront\b/.test(t)) m=[0,2]; if(!m&&/\b(back|rear)\b/.test(t)) m=[0,29];
  if(!m) return say([{who:"marisol",text:LINES.marisol.whereRow}],true);
@@ -971,18 +1003,20 @@ function cuff(who,on){
  if(!on){ if(!c.cuffed) return me(D.notCuffed(n)+" "+M.yet,true); c.cuffed=false; S.cuffs++; sfxLog("cuff","cuffs come off",c.z); upd(); return me(D.unlock(n)+" "+(CAST[who].she?M.rubHer:M.rubHim),true) }
  if(c.cuffed) return me(D.already(n)+" "+M.thorough,true);
  if(S.cuffs<1) return me(M.outOfCuffs,true);
+ var al=(S.idol.holder===who&&S.idol.where==="held")?1:2;
  S.cuffs--; c.cuffed=true; c.follow=false; c.target=null; sfxLog("cuff","handcuffs ratchet shut",c.z); upd();
  var L=[{who:"me",text:M.cuffsOn+" "+D.furniture(n)},{who:who,text:LINES[who].cuffed}];
  if(who===S.host){ if(S.idol.holder===who&&S.idol.where==="held"){ S.idol.where="floor"; S.idol.holder=null; L.push({who:"me",text:M.bagDrops}) }
   S.host=null; S.phase=null; S.jumpAt=S.t+30 }
+ L=L.concat(raise(al)); if(S.alarm>=4) return endLoop("divert");
  say(L,true);
 }
 function bin(t){
  if(/^(close|shut)/.test(t)){ S.binOpen=false; return me(M.binShut,true) }
- if(Math.abs(S.p.z-60)>5) return me(M.binOther,true);
+ if(Math.abs(S.p.z-60)>5) return alarmSay(M.binOther,1);
  if(S.humOn&&S.idol.where==="bin") return endLoop("self");
  if(S.humOn) return me(M.binShort,true);
- me(M.binOpenPre,true);
+ alarmSay(M.binOpenPre,1);
 }
 function take(){
  if(S.humOn&&S.idol.where!=="held"&&Math.abs(S.p.z-S.idol.z)<6) return endLoop("self");
@@ -993,10 +1027,10 @@ function take(){
 /* ---------- loop control ---------- */
 function upd(){
  $("clk").textContent=fmt(S.t); $("cuffn").textContent=S.cuffs; $("loopn").textContent=loopN;
- if(!$("map").hidden){ var a=["You r"+rowOf(S.p.z)+(S.p.face<0?" ^front":" vback")]; FOUR.forEach(function(id){a.push(CAST[id].name+" r"+rowOf(S.ch[id].z)+(S.ch[id].cuffed?" cuffed":"")+(id===S.host?" *":""))}); a.push("Cart r"+rowOf(S.cart.z)); a.push("Bag r"+rowOf(S.idol.z)+" "+S.idol.where); $("map").textContent=a.join(" · ") }
+ if(!$("map").hidden){ var a=["You r"+rowOf(S.p.z)+(S.p.face<0?" ^front":" vback")]; FOUR.forEach(function(id){a.push(CAST[id].name+" r"+rowOf(S.ch[id].z)+(S.ch[id].cuffed?" cuffed":"")+(id===S.host?" *":""))}); a.push("Cart r"+rowOf(S.cart.z)); a.push("Alarm "+S.alarm+"/4"); a.push("Bag r"+rowOf(S.idol.z)+" "+S.idol.where); $("map").textContent=a.join(" · ") }
 }
 function startLoop(){
- loopN++; stopHum(); S=newState(); $("clock").classList.remove("hot"); updListener(); upd();
+ loopN++; stopHum(); S=newState(); setMurmur(); $("clock").classList.remove("hot"); updListener(); upd();
  log("sys","loop","Loop "+loopN+" begins. Seat 24C, facing the front.");
  me(loopN===1?M.intro1:M.intro2,loopN===1);
 }

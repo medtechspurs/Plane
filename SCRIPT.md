@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 1309 clips, 42382 characters.
+Total: 1341 clips, 43416 characters.
 
 ## The Marshal (narrator, player character)
 
-321 fixed sentences, 793 sentences with a slot (a name, row or direction).
+340 fixed sentences, 793 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -150,7 +150,7 @@ Total: 1309 clips, 42382 characters.
 - A bachelorette party of six around rows six and seven.
 - Four consultants in matching quarter-zips at ten and eleven.
 - A retired couple at fourteen.
-- A man at seventeen explaining crypto to a stranger.
+- A twenty-two-year-old named Chase in row seventeen, explaining crypto to a stranger.
 - The rest are asleep under blankets.
 - Then the Halcyon people, the ones worth watching.
 - Toward the back, a woman filming herself at twenty-five, a barefoot man at twenty-seven, a guy at twenty-nine who clapped at takeoff, and a young woman at the window in row thirty.
@@ -158,7 +158,7 @@ Total: 1309 clips, 42382 characters.
 - I can ask about any row, any group, or any one of them.
 - Same plane.
 - First class up front.
-- Bachelorettes at six, consultants at ten, the couple at fourteen, crypto at seventeen.
+- Bachelorettes at six, consultants at ten, the couple at fourteen, Chase the crypto kid in row seventeen.
 - Behind them, the filmer, the barefoot man, the clapper, and the girl with the pendant.
 - About fifty passengers, counting the ones asleep under blankets.
 - Seven in first class, the rest in economy.
@@ -179,6 +179,22 @@ Total: 1309 clips, 42382 characters.
 - The middle of the cabin.
 - The back of the plane.
 - Here's who's there.
+- I climb over the drinks cart like a man who has given up on dignity.
+- It rattles.
+- So does everyone watching.
+- Nothing here to climb over but strangers, and I'm not that kind of marshal.
+- That's one.
+- A few heads turn.
+- Nobody says anything.
+- That's two.
+- The crew is watching me now.
+- That's three.
+- The seatbelt sign chimes on.
+- The captain is on the intercom asking everyone to stay seated, and I hear the cockpit door lock.
+- He means me.
+- That's four.
+- The captain has had enough of me.
+- The engines change pitch and we start down toward the nearest runway, where some very polite men are waiting to take my badge.
 - I've got two pairs of cuffs and fifty candidates.
 - I'm saving them for someone who earns it.
 - Not my problem.
@@ -265,14 +281,17 @@ Total: 1309 clips, 42382 characters.
 - A retired couple doing a crossword at row 14.
 - That's over at row 14.
 - Row seventeen.
-- A man who's reclined all the way into a stranger's lap and is explaining crypto to her.
+- Chase.
+- Twenty-two, reclined all the way into a stranger's lap, explaining crypto to her.
+- His hoodie says founder.
+- There is no company.
 - She's reading the emergency exit card like it's a brochure.
 - Frankly, so am I.
-- I ask him to put his seat up.
-- He says the seat is decentralized.
+- I ask Chase to put his seat up.
+- He says the seat is decentralized, bro.
 - The woman next to him mouths two words at me.
 - Arrest him.
-- A man explaining crypto to a stranger at row 17.
+- Chase, a twenty-two-year-old explaining crypto to a stranger at row 17.
 - That's over at row 17.
 - Row twenty-five.
 - A woman filming a day in my life video in which nothing has happened for four hours.
@@ -1130,7 +1149,7 @@ Total: 1309 clips, 42382 characters.
 
 ## Tobias Rook, CEO
 
-31 fixed sentences, 0 sentences with a slot (a name, row or direction).
+33 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1165,10 +1184,12 @@ Total: 1309 clips, 42382 characters.
 - My lawyers are going to name a wing of their office after you.
 - Fine.
 - But I'm expensing the walk.
+- The captain said stay seated.
+- For once I'm delighted to comply.
 
 ## Dana Voss, chief of staff
 
-25 fixed sentences, 0 sentences with a slot (a name, row or direction).
+27 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1197,10 +1218,12 @@ Total: 1309 clips, 42382 characters.
 - Let's circle back when I'm not attached to an armrest.
 - Moving.
 - Note that I'm doing it faster than he would.
+- The seatbelt sign is on.
+- I don't break rules I can't monetize.
 
 ## Tiny, bodyguard
 
-37 fixed sentences, 0 sentences with a slot (a name, row or direction).
+39 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1241,10 +1264,12 @@ Total: 1309 clips, 42382 characters.
 - Yes, marshal.
 - Boss, holler if you need me.
 - Sitting.
+- Captain says sit, marshal.
+- I'm sitting.
 
 ## Perrin, analyst
 
-31 fixed sentences, 0 sentences with a slot (a name, row or direction).
+34 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1279,10 +1304,13 @@ Total: 1309 clips, 42382 characters.
 - Sure.
 - I do whatever the last person told me.
 - It's my whole career.
+- I can't.
+- The sign is on.
+- I love a sign.
 
 ## Marisol, flight attendant
 
-41 fixed sentences, 30 sentences with a slot (a name, row or direction).
+45 fixed sentences, 30 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1313,6 +1341,10 @@ Total: 1309 clips, 42382 characters.
 - Give me a row number.
 - That means running you over, marshal.
 - Stand somewhere else and ask me again.
+- Not while you're acting like that, marshal.
+- The cart stays put.
+- Marshal.
+- I'm parking this cart right here until you calm down.
 - Back to work.
 - These tiny pretzels won't distribute themselves.
 - Coming through, marshal.
