@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.17.2</span>
+  <h1>Flight 808</h1><span class="ver">v0.17.3</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -121,6 +121,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
     <div class="card">
       <div class="row"><label for="voice">Voices</label>
         <select id="voice"><option value="tts">Claude voices</option><option value="browser">Browser voices</option><option value="none">Text only</option></select></div>
+      <div class="row"><label><input type="checkbox" id="spk"> Playing through speakers or a car (stronger left and right)</label></div>
       <div class="row"><label><input type="checkbox" id="confirm" checked> Repeat each command back and wait for yes or no</label></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="hf" checked> Hands-free: say "action", then the command</label></div>
       <div class="row" style="margin-top:8px">Voice input: <b id="vin">checking…</b></div>
@@ -300,7 +301,7 @@ function initAudio(){
  fetch("sfx/engine.wav").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(buf){
    bedGain.gain.value=0.035; /* the synthetic drone drops to a faint bed once the real engines are running */
    [-5,5].forEach(function(x){ var src=AC.createBufferSource(), pn=AC.createPanner(), eg=AC.createGain(); src.buffer=buf; src.loop=true;
-    pn.panningModel="HRTF"; pn.distanceModel="inverse"; pn.refDistance=4; pn.rolloffFactor=1; pn.maxDistance=10000; setPos(pn,x,-1.5,ENGINE_ROW*3*FT);
+    pn.panningModel=panModel(); pn.distanceModel="inverse"; pn.refDistance=4; pn.rolloffFactor=1; pn.maxDistance=10000; setPos(pn,x,-1.5,ENGINE_ROW*3*FT);
     eg.gain.value=0.45; src.connect(eg); eg.connect(pn); pn.connect(engBus); src.start(0,x<0?0:7) });
    $("srec").textContent=($("srec").textContent==="none loaded"?"":$("srec").textContent+", ")+"engines" },function(){}) }).catch(function(){});
  (function(){ var mn=noiseSrc(true), mb=AC.createBiquadFilter(), ml=AC.createOscillator(), mlg=AC.createGain(); mb.type="bandpass"; mb.frequency.value=480; mb.Q.value=0.9;
@@ -338,12 +339,17 @@ function playSample(kind,dest,gain){
 }
 function noiseSrc(loop){var s=AC.createBufferSource(); s.buffer=noiseBuf; s.loop=!!loop; return s}
 function panner(z,x,y){
- var p=AC.createPanner(); p.panningModel="HRTF"; p.distanceModel="inverse"; p.refDistance=1; p.rolloffFactor=1.25; p.maxDistance=10000; /* people and objects fade 25% faster with distance than the plain inverse law */
- setPos(p,x||0,y||0,z*FT); p.connect(master); return p;
+ var p=AC.createPanner(); p.panningModel=panModel(); p.distanceModel="inverse"; p.refDistance=1; p.rolloffFactor=1.25; p.maxDistance=10000; /* people and objects fade 25% faster with distance than the plain inverse law */
+ setPos(p,wide(x||0),y||0,z*FT); p.connect(master); return p;
 }
 function emitter(z,x,y){
  var p=panner(z,x,y), f=AC.createBiquadFilter(), dm=Math.abs(z-S.p.z)*FT; f.type="lowpass"; f.frequency.value=Math.max(900,18000/(1+dm/4)); f.Q.value=0.3; f.connect(p); return f;
 }
+/* Headphones get true 3D placement. Over speakers (a car, a room) that placement collapses toward the middle, so speaker mode uses plain left-right panning and pushes each side of the aisle further out. */
+var SPK_MODE=false; try{ SPK_MODE=localStorage.getItem("f808_spk")==="1" }catch(e){}
+function panModel(){ return SPK_MODE?"equalpower":"HRTF" }
+function wide(x){ return SPK_MODE?x*4:x }
+function setSpeakers(v){ SPK_MODE=!!v; try{ localStorage.setItem("f808_spk",v?"1":"0") }catch(e){} }
 function setPos(p,x,y,z){ if(p.positionX){p.positionX.value=x;p.positionY.value=y;p.positionZ.value=z}else p.setPosition(x,y,z) }
 function updListener(){
  if(!AC) return; var L=AC.listener, z=S.p.z*FT, f=S.p.face;
@@ -1818,6 +1824,7 @@ $("engvol").addEventListener("input",setEngine);
 $("elsave").addEventListener("click",function(){ EL.key=$("elkey").value.trim(); EL.dead=false; $("elkey").value=""; try{ if(EL.key) localStorage.setItem("f808_elkey",EL.key); else localStorage.removeItem("f808_elkey") }catch(e){} elRefresh(); if(!EL.cfg){ readyP=null; loadManifest() } });
 elRefresh(); loadManifest();
 document.addEventListener("keydown",function(e){ if(e.code==="Space"&&!e.repeat&&started&&document.activeElement!==$("cmd")&&dict){ e.preventDefault(); micToggle() } });
+$("spk").checked=SPK_MODE; $("spk").addEventListener("change",function(){ setSpeakers($("spk").checked) });
 $("confirm").checked=confirmOn; $("confirm").addEventListener("change",function(){ setConfirm($("confirm").checked) });
 $("voice").addEventListener("change",function(){ hush(); vmode=$("voice").value; if(vmode==="tts"&&!tts){ vmode="browser"; $("voice").value=vmode } });
 $("mapon").addEventListener("change",function(){ $("map").hidden=!$("mapon").checked; if(S) upd() });
