@@ -61,7 +61,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.5.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.5.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -503,7 +503,7 @@ var EL={key:"",cfg:null,model:"",dead:false,made:0}, IDB=null;
 try{ EL.key=localStorage.getItem("f808_elkey")||"" }catch(e){}
 function elStatus(t){ $("elstat").textContent=t }
 function liveOn(){ return !!(EL.key&&EL.cfg&&!EL.dead) }
-function elRefresh(){ elStatus(EL.dead?"key rejected, check it and save again":!EL.key?"off, no key saved":!EL.cfg?"key saved, waiting for the voice list":"on"+(EL.made?", "+EL.made+" new lines this session":"")) }
+function elRefresh(){ $("elkey").placeholder=EL.key?"key saved, ends in "+EL.key.slice(-4):"paste API key"; $("elsave").textContent=EL.key?"Replace":"Save"; elStatus(EL.dead?"key rejected, check it and save again":!EL.key?"off, no key saved":!EL.cfg?"key saved, waiting for the voice list":"on"+(EL.made?", "+EL.made+" new lines this session":"")) }
 function idb(){
  if(IDB) return IDB;
  IDB=new Promise(function(res){ try{ var r=indexedDB.open("f808",1); r.onupgradeneeded=function(){ r.result.createObjectStore("clips") }; r.onsuccess=function(){ res(r.result) }; r.onerror=function(){ res(null) } }catch(e){ res(null) } });
