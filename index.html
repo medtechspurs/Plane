@@ -61,7 +61,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.3.2</span>
+  <h1>Flight 808</h1><span class="ver">v0.3.3</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -117,6 +117,8 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <select id="voice"><option value="tts">Claude voices</option><option value="browser">Browser voices</option><option value="none">Text only</option></select></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="hf" checked> Hands-free: say "action", then the command</label></div>
       <div class="row" style="margin-top:8px">Voice input: <b id="vin">checking…</b></div>
+      <div class="row" id="asrow" style="margin-top:8px" hidden><label for="asess">Audio session (test)</label>
+        <select id="asess"><option value="auto">auto</option><option value="playback">playback</option><option value="play-and-record">play-and-record</option><option value="ambient">ambient</option><option value="transient">transient</option></select></div>
       <div class="row" style="margin-top:4px">Recorded sounds: <b id="srec">none loaded</b></div>
       <div class="row" style="margin-top:4px">Voice output: <b id="vout">checking…</b></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="mapon"> Show positions (spoils the listening)</label></div>
@@ -831,6 +833,8 @@ document.addEventListener("keydown",function(e){ if(e.code==="Space"&&!e.repeat&
 $("voice").addEventListener("change",function(){ hush(); vmode=$("voice").value; if(vmode==="tts"&&!tts){ vmode=window.speechSynthesis?"browser":"none"; $("voice").value=vmode } });
 $("mapon").addEventListener("change",function(){ $("map").hidden=!$("mapon").checked; if(S) upd() });
 
+if(navigator.audioSession){ $("asrow").hidden=false; try{ $("asess").value=navigator.audioSession.type||"auto" }catch(e){}
+ $("asess").addEventListener("change",function(){ try{ navigator.audioSession.type=$("asess").value; hint("Audio session set to "+navigator.audioSession.type+".") }catch(e){ hint("This browser refused that audio session type.") } }) }
 vmode=window.speechSynthesis?"browser":"none"; $("voice").value=vmode;
 $("vout").textContent=vmode==="browser"?"browser voices":"text only";
 function noDict(){
