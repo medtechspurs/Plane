@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.18.1</span>
+  <h1>Flight 808</h1><span class="ver">v0.18.2</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -701,10 +701,10 @@ var M={
  og1:"Rows 1 to 4, first class, asleep or drinking.", og6:"Rows 6 and 7, a bachelorette party of six, led by Megan, the bride, and Tess, her maid of honor.", og10:"Rows 10 and 11, four consultants in matching quarter-zips.",
  og27:"Row 27, a man with no shoes and no shame.", og29:"Row 29, the man who clapped at takeoff.", og31:"Rear galley, Gus, the other flight attendant.",
  plb:"Thirty rows. Cockpit forward, exits at 15 and 16 and at both ends.",
- pa1:"About fifty on board, and half of them are asleep. Seven in first class, rows one to four. A bachelorette party of six at rows six and seven. Four consultants in matching quarter-zips at ten and eleven. A retired couple doing a crossword at fourteen.",
+ pa1:"About fifty on board, and half of them are asleep. Most of them I'd have to walk past to tell you anything about. A bachelorette party of six at rows six and seven.",
  pa2k:"At seventeen, Chase, still talking, and Alice, still trapped. At twenty-two, Kenzie, filming herself.",
  ov3:"Then the Halcyon people, the ones worth watching.",
- ov4:"Toward the back, a barefoot man at twenty-seven and a guy at twenty-nine who clapped at takeoff. Now the crew.",
+ ov4:"Now the crew.",
  count:"About fifty passengers, counting the ones asleep under blankets. Seven in first class, the rest in economy. Two flight attendants, two pilots, and one air marshal nobody's supposed to count.",
  halcyon:"The Halcyon people. Four of them, travelling together. Rook, the CEO. Dana, his chief of staff. Tiny, his bodyguard. And Felix, an analyst.",
  crew1:"Two flight attendants.", crew2:"And two pilots behind a locked cockpit door.",
@@ -716,7 +716,7 @@ var M={
  al2:"That's two. The crew is watching me now.",
  al3:"That's three. The seatbelt sign chimes on. The captain is on the intercom asking everyone to stay seated, and I hear the cockpit door lock. He means me.",
  al4:"That's four. The captain has had enough of me. The engines change pitch and we start down toward the nearest runway, where some very polite men are waiting to take my badge.",
- qNone:"Nobody on this plane fits that.", qOne:"One person fits that.",
+ minorFar:"I'd have to be standing there to tell you more.", qNone:"Nobody on this plane fits that.", qOne:"One person fits that.",
  bgCuff:"I've got two pairs of cuffs and fifty candidates. I'm saving them for someone who earns it.",
  bgOrder:"Not my problem. I save the orders for people who matter to the case."
 };
@@ -1318,11 +1318,15 @@ function parseFilters(t){
 }
 function pLine(p){ if(S.ch[p.id]||p.id==="marisol") return status(p.id); var e=ep(p.id); return e?D.poi("row "+p.row,e):p.lineK||p.line }
 /* answers "look at all the women passengers", "who is standing", "men under 30 behind me". Returns false when the words name no trait, so other commands still work. */
+/* minor passengers are only described when the marshal is standing at their row */
+var MINOR={first:1,cons:1,couple:1,bare:1,clap:1};
+function minorHidden(bid){ var b=MINOR[bid]&&BGBY[bid]; return !!b&&(S.p.z<b.rows[0]*3-4.5||S.p.z>b.rows[1]*3+4.5) }
 function query(t){
  var q=parseFilters(t); if(q.n<1) return false; pv([M.cQuery].concat(q.labels));
  var hits=PEOPLE.map(function(p){ return {p:p,o:pState(p)} }).filter(function(x){
   if(x.o.g==="x"&&q.strict) return false;
   if(x.o.pilot&&!/\b(crew|staff|pilots)\b/.test(t)) return false;
+  if(minorHidden(x.p.conv||x.p.group)||x.p.id==="sleepers") return false;
   return q.F.every(function(f){ return f(x.o) }) }).sort(function(a,b){ return a.o.z-b.o.z });
  note("looked",{text:t,found:hits.map(function(x){ return x.p.id })});
  if(!hits.length){ me(M.qNone,true); return true }
@@ -1388,7 +1392,7 @@ function multi(ps,where){
  ps.forEach(function(p){
   if(where||!(S.ch[p.id]||p.id==="marisol"||BGBY[p.conv])){ L.push(pLine(p)); return }
   if(S.ch[p.id]||p.id==="marisol"){ if(DESC[p.id]) know(p.id); L.push(LINES.inspect[p.id]+" "+status(p.id)); return }
-  if(seen[p.conv]) return; seen[p.conv]=1; hold(p.conv); L.push(BGBY[p.conv].look) });
+  if(seen[p.conv]) return; seen[p.conv]=1; if(minorHidden(p.conv)){ L.push(bgFar(BGBY[p.conv])+" "+M.minorFar); return } hold(p.conv); L.push(BGBY[p.conv].look) });
  note("looked",{text:ps.map(function(p){ return p.id }).join(" and ")});
  say(L.map(function(x){ return {who:"me",text:x} }),true); return true;
 }
@@ -1432,7 +1436,7 @@ function passengers(){
 }
 function rowsReport(lo,hi,label){
  lo=Math.max(0,Math.min(31,lo)); hi=Math.max(lo,Math.min(31,hi));
- var bgs=BG.filter(function(b){ return b.rows[0]<=hi&&b.rows[1]>=lo }), items=[], cast=[], cids=[];
+ var bgs=BG.filter(function(b){ return b.rows[0]<=hi&&b.rows[1]>=lo&&!minorHidden(b.id) }), items=[], cast=[], cids=[];
  FOUR.forEach(function(id){ var r=rowOf(S.ch[id].z); if(r>=lo&&r<=hi){ cast.push(status(id)); cids.push(id) } });
  if(lo===hi&&!bgs.length&&cids.length===1) return inspect("",cids[0]);
  if(lo===hi&&bgs.length===1&&!cast.length) return hold(bgs[0].id),me(bgs[0].look,true);
@@ -1467,7 +1471,7 @@ function survey(t,pf){
   else if(/^(ask|talk|speak|question|say|greet|tell)\b/.test(t)&&!/^tell me\b/.test(t)||t.split(" ").length<=2&&findPeople(t).length&&bgSpeaker(b,t)){
    var spk=bgSpeaker(b,t), tb0=topicB(t,spk); if(spk){ if(S.talk===spk&&tb0||tb0&&tb0!=="small"&&tb0!=="self"){ if(S.talk!==spk&&!bgTooFar(spk)&&!PREVIEW) S.talk=spk; sayToB(spk,t) } else converseB(spk); return true }
    pv(D.cTalkG(BGCL[b.id]||"those passengers")); if(Math.abs(bz-p.z)>18) me(bgFar(b)+" "+M.tooFar,true); else { hold(b.id); know(b.id); conv(b.id).n++; note("asked",{who:b.id}); if(b.talkL) say(b.talkL,true); else me(b.talk,true) } }
-  else { pv(D.cLookG(BGCL[b.id]||"those passengers")); hold(b.id); me(b.look,true); if(b.id==="film") learn("pendant") }
+  else { pv(D.cLookG(BGCL[b.id]||"those passengers")); if(minorHidden(b.id)) me(bgFar(b)+" "+M.minorFar,true); else { hold(b.id); me(b.look,true); if(b.id==="film") learn("pendant") } }
   return true }
  if(look&&/\b(halcyon|entourage|employees|his people|ceo s people|the four|his team|their team|the group|suits)\b/.test(t)){ pv(M.cHalcyon); me(M.halcyon+" "+castLine(),true); return true }
  if(/\b(crew|flight attendants|attendants|stewardesses|stewards|staff)\b/.test(t)){ pv(M.cCrew); me(M.crew1+" "+crewLine()+" "+M.crew2,true); return true }

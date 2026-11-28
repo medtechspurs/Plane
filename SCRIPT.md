@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 5220 clips, 163373 characters.
+Total: 5218 clips, 163240 characters.
 
 ## The Marshal (narrator, player character)
 
-463 fixed sentences, 4087 sentences with a slot (a name, row or direction).
+461 fixed sentences, 4087 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -270,14 +270,11 @@ Total: 5220 clips, 163373 characters.
 - Thirty rows.
 - Cockpit forward, exits at 15 and 16 and at both ends.
 - About fifty on board, and half of them are asleep.
-- Seven in first class, rows one to four.
+- Most of them I'd have to walk past to tell you anything about.
 - A bachelorette party of six at rows six and seven.
-- Four consultants in matching quarter-zips at ten and eleven.
-- A retired couple doing a crossword at fourteen.
 - At seventeen, Chase, still talking, and Alice, still trapped.
 - At twenty-two, Kenzie, filming herself.
 - Then the Halcyon people, the ones worth watching.
-- Toward the back, a barefoot man at twenty-seven and a guy at twenty-nine who clapped at takeoff.
 - Now the crew.
 - About fifty passengers, counting the ones asleep under blankets.
 - Seven in first class, the rest in economy.
@@ -312,6 +309,7 @@ Total: 5220 clips, 163373 characters.
 - That's four.
 - The captain has had enough of me.
 - The engines change pitch and we start down toward the nearest runway, where some very polite men are waiting to take my badge.
+- I'd have to be standing there to tell you more.
 - Nobody on this plane fits that.
 - One person fits that.
 - I've got two pairs of cuffs and fifty candidates.
