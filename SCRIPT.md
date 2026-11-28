@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 5037 clips, 156869 characters.
+Total: 5218 clips, 163264 characters.
 
 ## The Marshal (narrator, player character)
 
-467 fixed sentences, 3969 sentences with a slot (a name, row or direction).
+461 fixed sentences, 4087 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -195,10 +195,17 @@ Total: 5037 clips, 156869 characters.
 - Roller bags, a duty-free bag of gin, a neck pillow shaped like regret.
 - Nothing humming.
 - I close it.
-- The bin over row 20 is open and one bag short.
+- The bin over row 20 is open, and the pink roller in it is unzipped and lighter than it was.
+- Two brass latches.
+- It goes into his briefcase, and the glow goes with it.
+- The hum doesn't.
+- It goes into her tote, under a laptop and a contingency plan.
+- The glow goes out.
+- It goes into his gym bag, next to the paperback.
+- It goes into his backpack, between two chargers.
 - I open the bin over row 20.
 - A dozen bags.
-- One of them is warm.
+- The pink roller covered in stickers is warm.
 - I don't love that.
 - But I can't go through strangers' luggage on a hunch.
 - That's the T S A's job.
@@ -245,7 +252,7 @@ Total: 5037 clips, 156869 characters.
 - Something under it has been waiting a long time, and it is not charging a fee either.
 - The hum stops being a sound and starts being a suggestion.
 - A very good suggestion.
-- I pick up the bag.
+- I unzip the pink bag and pick the thing up.
 - I've never been so sure of anything in my life.
 - That's how I know it isn't me.
 - Fourteen minutes.
@@ -260,7 +267,6 @@ Total: 5037 clips, 156869 characters.
 - Rows 10 and 11, four consultants in matching quarter-zips.
 - Row 27, a man with no shoes and no shame.
 - Row 29, the man who clapped at takeoff.
-- Row 30, a young woman holding a pendant.
 - Rear galley, Gus, the other flight attendant.
 - Thirty rows.
 - Cockpit forward, exits at 15 and 16 and at both ends.
@@ -270,8 +276,9 @@ Total: 5037 clips, 156869 characters.
 - Four consultants in matching quarter-zips at ten and eleven.
 - A retired couple doing a crossword at fourteen.
 - At seventeen, Chase, still talking, and Alice, still trapped.
+- At twenty-two, Kenzie, filming herself.
 - Then the Halcyon people, the ones worth watching.
-- Toward the back, a woman filming herself at twenty-five, a barefoot man at twenty-seven, a guy at twenty-nine who clapped at takeoff, and a young woman at the window in row thirty.
+- Toward the back, a barefoot man at twenty-seven and a guy at twenty-nine who clapped at takeoff.
 - Now the crew.
 - About fifty passengers, counting the ones asleep under blankets.
 - Seven in first class, the rest in economy.
@@ -361,10 +368,9 @@ Total: 5037 clips, 156869 characters.
 - June, around seventy, row 14, with the almonds.
 - Chase, twenty-two, row 17, talking.
 - Alice, early twenties, row 17, holding the safety card.
-- Kenzie, twenties, row 25, filming herself on her phone.
+- Kenzie, twenties, row 22, filming herself on her phone.
 - A barefoot man in his thirties, row 27.
 - A man in his forties, row 29, the one who clapped at takeoff.
-- A young woman, about nineteen, row 30, holding a pendant.
 - Gus, the other flight attendant, on the jump seat in the rear galley.
 - And about twenty more asleep under blankets, men and women, all through economy.
 - First class, rows one to four.
@@ -421,15 +427,16 @@ Total: 5037 clips, 156869 characters.
 - Alice looks at me like I'm the last lifeboat.
 - Chase, twenty-two, explaining crypto to Alice, who did not ask at row 17.
 - That's over at row 17.
-- Row twenty-five.
-- A woman filming a day in my life video in which nothing has happened for four hours.
-- She's done nine takes of looking out the window.
-- The window hasn't improved.
+- Row twenty-two.
+- Kenzie, filming a day in my life video in which nothing has happened for four hours.
+- She wears a little pendant on a cord.
+- Every so often it catches the light, and I'd swear it makes a sound.
+- Like a glass tapped once, a long way off.
 - She asks if I'll be in the video.
 - I say I'm undercover.
 - She says, honestly, same, and points the camera back at her own face.
-- A woman filming herself at row 25.
-- That's over at row 25.
+- A woman filming herself at row 22.
+- That's over at row 22.
 - Row twenty-seven.
 - Barefoot.
 - On a plane.
@@ -449,19 +456,6 @@ Total: 5037 clips, 156869 characters.
 - I say that's what the salary's for.
 - The guy who clapped at takeoff at row 29.
 - That's over at row 29.
-- Row thirty, the window.
-- A young woman with a little pendant on a cord.
-- She keeps touching it.
-- Every so often it catches the light, and I'd swear it makes a sound.
-- Like a glass tapped once, a long way off.
-- I say hello.
-- She smiles, says hello back, and closes her hand over the pendant.
-- Not hiding it.
-- More like keeping it warm.
-- I don't have a reason to push.
-- Not yet.
-- A young woman with a pendant, at the window at row 30.
-- That's over at row 30.
 - Doing a sudoku and guarding the coffee like it's a bond vault.
 - He has the stillness of a man who's been yelled at by professionals.
 - Gus holds up one finger without looking up from his sudoku.
@@ -1277,18 +1271,25 @@ Total: 5037 clips, 156869 characters.
 - It's in Dana's hands.
 - It's in Tiny's hands.
 - It's in Felix's hands.
-- Rook is pulling a bag down like it's any other Tuesday.
-- Dana is pulling a bag down like it's any other Tuesday.
-- Tiny is pulling a bag down like it's any other Tuesday.
-- Felix is pulling a bag down like it's any other Tuesday.
+- Rook is pulling a pink roller bag down like it's any other Tuesday.
+- Dana is pulling a pink roller bag down like it's any other Tuesday.
+- Tiny is pulling a pink roller bag down like it's any other Tuesday.
+- Felix is pulling a pink roller bag down like it's any other Tuesday.
+- Rook unzips it and lifts out something green, about the size of a fist.
+- It glows.
+- It has teeth.
+- The whole cabin sees it.
+- Dana unzips it and lifts out something green, about the size of a fist.
+- Tiny unzips it and lifts out something green, about the size of a fist.
+- Felix unzips it and lifts out something green, about the size of a fist.
 - Rook reaches the cart, stops, and turns around without a word.
 - Dana reaches the cart, stops, and turns around without a word.
 - Tiny reaches the cart, stops, and turns around without a word.
 - Felix reaches the cart, stops, and turns around without a word.
-- Rook steps out of an airplane holding a carry-on, and for once nobody charges a fee.
-- Dana steps out of an airplane holding a carry-on, and for once nobody charges a fee.
-- Tiny steps out of an airplane holding a carry-on, and for once nobody charges a fee.
-- Felix steps out of an airplane holding a carry-on, and for once nobody charges a fee.
+- Rook steps out of an airplane holding a bag, and for once nobody charges a fee.
+- Dana steps out of an airplane holding a bag, and for once nobody charges a fee.
+- Tiny steps out of an airplane holding a bag, and for once nobody charges a fee.
+- Felix steps out of an airplane holding a bag, and for once nobody charges a fee.
 - Rook walks into the cockpit like there's a meeting in there.
 - Dana walks into the cockpit like there's a meeting in there.
 - Tiny walks into the cockpit like there's a meeting in there.
@@ -1457,7 +1458,6 @@ Total: 5037 clips, 156869 characters.
 - Walk over to the other flight attendant.
 - Walk over to the barefoot man.
 - Walk over to the man who clapped.
-- Walk over to the young woman in row 30.
 - Walk over to the pilots.
 - Walk over to the men in first class.
 - Walk over to the women in first class.
@@ -1522,7 +1522,6 @@ Total: 5037 clips, 156869 characters.
 - Find the other flight attendant.
 - Find the barefoot man.
 - Find the man who clapped.
-- Find the young woman in row 30.
 - Find the pilots.
 - Find the men in first class.
 - Find the women in first class.
@@ -1551,11 +1550,11 @@ Total: 5037 clips, 156869 characters.
 - The other flight attendant.
 - The barefoot man.
 - The man who clapped.
-- The young woman in row 30.
 - The pilots.
 - The men in first class.
 - The women in first class.
 - The sleepers.
+- Ask Rook about the idol.
 - Ask Rook about the bag.
 - Ask Rook about the humming.
 - Ask Rook about the book.
@@ -1567,6 +1566,7 @@ Total: 5037 clips, 156869 characters.
 - Ask Rook about Tiny.
 - Ask Rook about Felix.
 - Ask Rook about Sofia.
+- Ask Dana about the idol.
 - Ask Dana about the bag.
 - Ask Dana about the humming.
 - Ask Dana about the book.
@@ -1578,6 +1578,7 @@ Total: 5037 clips, 156869 characters.
 - Ask Dana about Tiny.
 - Ask Dana about Felix.
 - Ask Dana about Sofia.
+- Ask Tiny about the idol.
 - Ask Tiny about the bag.
 - Ask Tiny about the humming.
 - Ask Tiny about the book.
@@ -1589,6 +1590,7 @@ Total: 5037 clips, 156869 characters.
 - Ask Tiny about Tiny.
 - Ask Tiny about Felix.
 - Ask Tiny about Sofia.
+- Ask Felix about the idol.
 - Ask Felix about the bag.
 - Ask Felix about the humming.
 - Ask Felix about the book.
@@ -1600,6 +1602,7 @@ Total: 5037 clips, 156869 characters.
 - Ask Felix about Tiny.
 - Ask Felix about Felix.
 - Ask Felix about Sofia.
+- Ask Sofia about the idol.
 - Ask Sofia about the bag.
 - Ask Sofia about the humming.
 - Ask Sofia about the book.
@@ -2003,7 +2006,6 @@ Total: 5037 clips, 156869 characters.
 - Ask the other flight attendant how they're doing.
 - Ask the barefoot man how they're doing.
 - Ask the man who clapped how they're doing.
-- Ask the young woman in row 30 how they're doing.
 - Ask the pilots how they're doing.
 - Ask the men in first class how they're doing.
 - Ask the women in first class how they're doing.
@@ -2029,91 +2031,202 @@ Total: 5037 clips, 156869 characters.
 - Talk to the other flight attendant.
 - Talk to the barefoot man.
 - Talk to the man who clapped.
-- Talk to the young woman in row 30.
 - Talk to the pilots.
 - Talk to the men in first class.
 - Talk to the women in first class.
 - Talk to the bachelorette party.
 - Talk to the consultants.
 - Talk to the sleepers.
+- Ask Rook about her bag.
+- Ask Rook about the pendant.
+- Ask Rook about the island.
+- Ask Dana about her bag.
+- Ask Dana about the pendant.
+- Ask Dana about the island.
+- Ask Tiny about her bag.
+- Ask Tiny about the pendant.
+- Ask Tiny about the island.
+- Ask Felix about her bag.
+- Ask Felix about the pendant.
+- Ask Felix about the island.
+- Ask Sofia about her bag.
+- Ask Sofia about the pendant.
+- Ask Sofia about the island.
 - Ask that passenger about themselves.
 - Ask that passenger about the humming.
 - Ask that passenger about the trip.
+- Ask that passenger about the idol.
+- Ask that passenger about her bag.
+- Ask that passenger about the pendant.
+- Ask that passenger about the island.
 - Ask Chase about themselves.
 - Ask Chase about the humming.
 - Ask Chase about the trip.
+- Ask Chase about the idol.
+- Ask Chase about her bag.
+- Ask Chase about the pendant.
+- Ask Chase about the island.
 - Ask the young man in row 17 about themselves.
 - Ask the young man in row 17 about the humming.
 - Ask the young man in row 17 about the trip.
+- Ask the young man in row 17 about the idol.
+- Ask the young man in row 17 about her bag.
+- Ask the young man in row 17 about the pendant.
+- Ask the young man in row 17 about the island.
 - Ask Alice about themselves.
 - Ask Alice about the humming.
 - Ask Alice about the trip.
+- Ask Alice about the idol.
+- Ask Alice about her bag.
+- Ask Alice about the pendant.
+- Ask Alice about the island.
 - Ask the young woman in row 17 about themselves.
 - Ask the young woman in row 17 about the humming.
 - Ask the young woman in row 17 about the trip.
+- Ask the young woman in row 17 about the idol.
+- Ask the young woman in row 17 about her bag.
+- Ask the young woman in row 17 about the pendant.
+- Ask the young woman in row 17 about the island.
 - Ask Kenzie about themselves.
 - Ask Kenzie about the humming.
 - Ask Kenzie about the trip.
+- Ask Kenzie about the idol.
+- Ask Kenzie about her bag.
+- Ask Kenzie about the pendant.
+- Ask Kenzie about the island.
 - Ask the woman filming herself about themselves.
 - Ask the woman filming herself about the humming.
 - Ask the woman filming herself about the trip.
+- Ask the woman filming herself about the idol.
+- Ask the woman filming herself about her bag.
+- Ask the woman filming herself about the pendant.
+- Ask the woman filming herself about the island.
 - Ask Walt about themselves.
 - Ask Walt about the humming.
 - Ask Walt about the trip.
+- Ask Walt about the idol.
+- Ask Walt about her bag.
+- Ask Walt about the pendant.
+- Ask Walt about the island.
 - Ask the older man in row 14 about themselves.
 - Ask the older man in row 14 about the humming.
 - Ask the older man in row 14 about the trip.
+- Ask the older man in row 14 about the idol.
+- Ask the older man in row 14 about her bag.
+- Ask the older man in row 14 about the pendant.
+- Ask the older man in row 14 about the island.
 - Ask June about themselves.
 - Ask June about the humming.
 - Ask June about the trip.
+- Ask June about the idol.
+- Ask June about her bag.
+- Ask June about the pendant.
+- Ask June about the island.
 - Ask the older woman in row 14 about themselves.
 - Ask the older woman in row 14 about the humming.
 - Ask the older woman in row 14 about the trip.
+- Ask the older woman in row 14 about the idol.
+- Ask the older woman in row 14 about her bag.
+- Ask the older woman in row 14 about the pendant.
+- Ask the older woman in row 14 about the island.
 - Ask Tess about themselves.
 - Ask Tess about the humming.
 - Ask Tess about the trip.
+- Ask Tess about the idol.
+- Ask Tess about her bag.
+- Ask Tess about the pendant.
+- Ask Tess about the island.
 - Ask the maid of honor about themselves.
 - Ask the maid of honor about the humming.
 - Ask the maid of honor about the trip.
+- Ask the maid of honor about the idol.
+- Ask the maid of honor about her bag.
+- Ask the maid of honor about the pendant.
+- Ask the maid of honor about the island.
 - Ask Megan about themselves.
 - Ask Megan about the humming.
 - Ask Megan about the trip.
+- Ask Megan about the idol.
+- Ask Megan about her bag.
+- Ask Megan about the pendant.
+- Ask Megan about the island.
 - Ask the bride about themselves.
 - Ask the bride about the humming.
 - Ask the bride about the trip.
+- Ask the bride about the idol.
+- Ask the bride about her bag.
+- Ask the bride about the pendant.
+- Ask the bride about the island.
 - Ask Gus about themselves.
 - Ask Gus about the humming.
 - Ask Gus about the trip.
+- Ask Gus about the idol.
+- Ask Gus about her bag.
+- Ask Gus about the pendant.
+- Ask Gus about the island.
 - Ask the other flight attendant about themselves.
 - Ask the other flight attendant about the humming.
 - Ask the other flight attendant about the trip.
+- Ask the other flight attendant about the idol.
+- Ask the other flight attendant about her bag.
+- Ask the other flight attendant about the pendant.
+- Ask the other flight attendant about the island.
 - Ask the barefoot man about themselves.
 - Ask the barefoot man about the humming.
 - Ask the barefoot man about the trip.
+- Ask the barefoot man about the idol.
+- Ask the barefoot man about her bag.
+- Ask the barefoot man about the pendant.
+- Ask the barefoot man about the island.
 - Ask the man who clapped about themselves.
 - Ask the man who clapped about the humming.
 - Ask the man who clapped about the trip.
-- Ask the young woman in row 30 about themselves.
-- Ask the young woman in row 30 about the humming.
-- Ask the young woman in row 30 about the trip.
+- Ask the man who clapped about the idol.
+- Ask the man who clapped about her bag.
+- Ask the man who clapped about the pendant.
+- Ask the man who clapped about the island.
 - Ask the pilots about themselves.
 - Ask the pilots about the humming.
 - Ask the pilots about the trip.
+- Ask the pilots about the idol.
+- Ask the pilots about her bag.
+- Ask the pilots about the pendant.
+- Ask the pilots about the island.
 - Ask the men in first class about themselves.
 - Ask the men in first class about the humming.
 - Ask the men in first class about the trip.
+- Ask the men in first class about the idol.
+- Ask the men in first class about her bag.
+- Ask the men in first class about the pendant.
+- Ask the men in first class about the island.
 - Ask the women in first class about themselves.
 - Ask the women in first class about the humming.
 - Ask the women in first class about the trip.
+- Ask the women in first class about the idol.
+- Ask the women in first class about her bag.
+- Ask the women in first class about the pendant.
+- Ask the women in first class about the island.
 - Ask the bachelorette party about themselves.
 - Ask the bachelorette party about the humming.
 - Ask the bachelorette party about the trip.
+- Ask the bachelorette party about the idol.
+- Ask the bachelorette party about her bag.
+- Ask the bachelorette party about the pendant.
+- Ask the bachelorette party about the island.
 - Ask the consultants about themselves.
 - Ask the consultants about the humming.
 - Ask the consultants about the trip.
+- Ask the consultants about the idol.
+- Ask the consultants about her bag.
+- Ask the consultants about the pendant.
+- Ask the consultants about the island.
 - Ask the sleepers about themselves.
 - Ask the sleepers about the humming.
 - Ask the sleepers about the trip.
+- Ask the sleepers about the idol.
+- Ask the sleepers about her bag.
+- Ask the sleepers about the pendant.
+- Ask the sleepers about the island.
 - Look at those passengers.
 - Look at first class.
 - Look at the bachelorette party.
@@ -2123,7 +2236,6 @@ Total: 5037 clips, 156869 characters.
 - Look at Kenzie.
 - Look at the barefoot man.
 - Look at the man who clapped.
-- Look at the young woman in row 30.
 - Look at the other flight attendant.
 - Look at the pilots.
 - Talk to those passengers.
@@ -4452,7 +4564,7 @@ Total: 5037 clips, 156869 characters.
 
 ## Tobias Rook, CEO
 
-54 fixed sentences, 0 sentences with a slot (a name, row or direction).
+59 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4482,10 +4594,15 @@ Total: 5037 clips, 156869 characters.
 - Family visit, a few deals.
 - I'm reconnecting with my roots.
 - My assistant found them for me.
-- Carry-on's overhead.
-- Row twenty.
-- Why, are you with the airline?
-- Tell them the wifi is a human rights issue.
+- My briefcase is under the seat.
+- Two latches, no wheels.
+- Wheels are for people who expect to carry their own things.
+- An idol?
+- Marshal, I prefer the term founder.
+- The green thing?
+- I've never wanted anything I didn't already own.
+- It's a new feeling.
+- I'd like to buy the feeling.
 - Dana is like a daughter to me.
 - A daughter who has read my will.
 - Tiny is family.
@@ -4499,9 +4616,9 @@ Total: 5037 clips, 156869 characters.
 - I don't hum.
 - Humming is unbilled.
 - I'd love to help, but my time is billed in units you can't afford.
-- Just grabbing something from my bag.
+- Just collecting something of mine.
 - Relax, marshal.
-- It's a carry-on, not a coup.
+- It's an acquisition, not a coup.
 - You've cuffed me to a seat in economy.
 - My lawyers are going to name a wing of their office after you.
 - Fine.
@@ -4513,7 +4630,7 @@ Total: 5037 clips, 156869 characters.
 
 ## Dana Voss, chief of staff
 
-51 fixed sentences, 0 sentences with a slot (a name, row or direction).
+59 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4546,8 +4663,16 @@ Total: 5037 clips, 156869 characters.
 - He's finding himself.
 - I'm finding the exits.
 - Professionally speaking.
-- His bag is above twenty.
-- Mine is under my seat, like an adult's.
+- His briefcase is under his seat.
+- My tote is under mine.
+- Neither of us uses the bins.
+- The bins are for the public.
+- An idol?
+- If it isn't on the asset register, it doesn't exist.
+- I keep the register.
+- I saw it.
+- Green, glowing, teeth.
+- I've already drafted a statement saying we've never seen it.
 - Tiny is the only person on this plane with a real job.
 - Felix is very talented.
 - I've told him so, in a calendar invite.
@@ -4571,7 +4696,7 @@ Total: 5037 clips, 156869 characters.
 
 ## Tiny, bodyguard
 
-64 fixed sentences, 0 sentences with a slot (a name, row or direction).
+71 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4609,11 +4734,18 @@ Total: 5037 clips, 156869 characters.
 - Going where he goes.
 - That's the whole job.
 - It's very freeing.
-- Boss's bag is up over twenty.
-- I lifted it in.
+- Boss has the briefcase.
+- I've got a gym bag.
+- The pink roller over twenty belongs to the phone lady.
+- I lifted it up for her.
 - It's heavier than it should be.
 - I didn't ask.
-- I get paid not to ask.
+- Don't know about any idol, marshal.
+- I guard one man and one paperback.
+- I saw it.
+- Little green fella with teeth.
+- Chapter four says name the scary thing.
+- I'd rather not.
 - Miss Voss scares me.
 - I once bench-pressed a motorcycle.
 - Felix's a good kid.
@@ -4627,8 +4759,8 @@ Total: 5037 clips, 156869 characters.
 - Doesn't mean they know the words.
 - I'm gonna pass on that one, marshal.
 - Respectfully.
-- Boss wanted it.
-- I'm just bringing the boss his bag.
+- It wants to go somewhere.
+- I'm just the one carrying it.
 - These are small.
 - I'm not complaining.
 - I'm just letting you know I could complain.
@@ -4642,7 +4774,7 @@ Total: 5037 clips, 156869 characters.
 
 ## Felix, analyst
 
-66 fixed sentences, 0 sentences with a slot (a name, row or direction).
+72 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4683,10 +4815,16 @@ Total: 5037 clips, 156869 characters.
 - I'm here to make slides about synergy in a region I can't name.
 - I have unlimited vacation, which I'm told is a kind of poetry.
 - Mine's the backpack with the dead lanyard.
-- His is overhead, row twenty.
-- It hums at night.
+- The pink roller over row twenty isn't ours.
+- It was humming at the gate.
 - I filed a ticket about it.
 - Nobody picked up the ticket.
+- An idol?
+- Is that a product?
+- Nobody tells me about products.
+- I find out from the slides.
+- It's green and it glows and it looked at me.
+- I'm going to put it in the risks section.
 - Dana replies to my emails with a single letter.
 - Usually K.
 - Once it was just a period.
@@ -4715,7 +4853,7 @@ Total: 5037 clips, 156869 characters.
 
 ## Sofia, flight attendant
 
-85 fixed sentences, 30 sentences with a slot (a name, row or direction).
+90 fixed sentences, 30 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4743,6 +4881,11 @@ Total: 5037 clips, 156869 characters.
 - I thought she meant the engines.
 - The cheese box is fourteen dollars.
 - The feeling you get afterward is complimentary.
+- An idol?
+- Honey, the only thing worshipped on this plane is the wifi.
+- I saw it.
+- My grandmother had a word for those.
+- She never said it indoors.
 - Twenty C asked me if the ice was artisanal.
 - I told him it was frozen by hand.
 - You hear it too?
@@ -4790,8 +4933,8 @@ Total: 5037 clips, 156869 characters.
 - Something to drink, sir?
 - We have one. It's the bad one.
 - The wifi is eight dollars.
-- That's your third.
 - No.
+- That's your third.
 - Sir, I need your feet off that seat.
 - That's what I'm afraid of.
 - Please don't clap.
@@ -5105,7 +5248,7 @@ Total: 5037 clips, 156869 characters.
 
 ## Kenzie, filming herself (row 25)
 
-27 fixed sentences, 0 sentences with a slot (a name, row or direction).
+65 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5125,9 +5268,38 @@ Total: 5037 clips, 156869 characters.
 - No.
 - Is it trending?
 - Should I be humming?
-- I'm going wherever this lands.
-- The content is the journey.
-- Also, I don't know where this lands.
+- We just did four days on the cutest little island.
+- No signal.
+- I was so brave about it.
+- Oh my gosh, my souvenir?
+- He's a little green monster guy.
+- I found him in, like, a cave shrine situation.
+- Nobody was using him.
+- The pink roller over row twenty is mine.
+- There was no room over my seat.
+- I'm being so brave about that too.
+- This?
+- I found it on the island.
+- It was just hanging on a statue of an old lady.
+- Nobody was claiming it.
+- It chimes sometimes.
+- I think it's broken.
+- It was so spiritual.
+- There was this old woman yelling at me the whole time.
+- I think it was a blessing.
+- My monster guy!
+- They took him right out of my bag.
+- He was going to be a giveaway.
+- Somebody opened my bag on a plane.
+- In front of me.
+- I have it on video.
+- I look amazing in it, but still.
+- Um, hi?
+- That's my bag.
+- The pink one.
+- Chat, a strange man is touching my bag.
+- Excuse me? That is my bag. Chat. Chat. Somebody is literally unzipping my bag right now.
+- That's my monster guy! I found him! Okay, they're taking him. You guys, they're just taking him.
 - Hey guys. So. Day in my life. We're still on the plane.
 - Okay, take ten. Hey guys. No. Hey, guys. No.
 - A lot of you have been asking about my morning routine. This is it. This is the routine. I sit here.
@@ -5135,6 +5307,15 @@ Total: 5037 clips, 156869 characters.
 - This flight is not sponsored. But it could be. Airlines, my inbox is open.
 - Guys, I'm so grateful. For what, specifically, I'll put in the caption.
 - Okay, looking out the window. Thoughtful. Thoughtful. And, cut.
+- Update. I have been robbed at thirty thousand feet. Like and subscribe.
+- I want to be clear that I am the victim here. Put that in the comments.
+- He was going to be a giveaway, you guys. Now I have to give away something I paid for.
+- Does anybody know if the airline covers stolen monsters? Asking for me.
+- Chat is saying call the police. Chat, we are in the sky.
+- My bag is still open up there. Nobody has zipped it. Nobody has apologized.
+- Okay, so the door is open. The actual door. I'm still filming. Is this monetizable?
+- You guys, something is under the clouds. It's huge. This is going to do numbers.
+- If I don't make it, tell my followers I was verified.
 - Can you ask me again, but walk in from the left?
 
 ## First class passenger
