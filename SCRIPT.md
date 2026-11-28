@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 4410 clips, 136002 characters.
+Total: 4926 clips, 153562 characters.
 
 ## The Marshal (narrator, player character)
 
-455 fixed sentences, 3386 sentences with a slot (a name, row or direction).
+459 fixed sentences, 3898 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -247,9 +247,13 @@ Total: 4410 clips, 136002 characters.
 - Cockpit at the front.
 - One lavatory up front, two at the back.
 - Emergency exits over the wing at rows 15 and 16, and a door at each end.
-- People of interest, front to back.
-- First class in rows 1 to 4, a bachelorette party at 6 and 7, four consultants at 10 and 11, Walt and June at 14.
-- Further back, a barefoot man at 27, a man at 29, a young woman by the window at 30, and Gus, the other flight attendant, in the rear galley.
+- Rows 1 to 4, first class, asleep or drinking.
+- Rows 6 and 7, a bachelorette party of six.
+- Rows 10 and 11, four consultants in matching quarter-zips.
+- Row 27, a man with no shoes and no shame.
+- Row 29, the man who clapped at takeoff.
+- Row 30, a young woman holding a pendant.
+- Rear galley, Gus, the other flight attendant.
 - Thirty rows.
 - Cockpit forward, exits at 15 and 16 and at both ends.
 - About fifty on board, and half of them are asleep.
@@ -2487,6 +2491,10 @@ Total: 4410 clips, 136002 characters.
 - The front galley, by the cockpit door, Chase.
 - The front galley, by the cockpit door, Alice.
 - The front galley, by the cockpit door, Kenzie.
+- The front galley, by the cockpit door, Tess.
+- The front galley, by the cockpit door, Megan.
+- The front galley, by the cockpit door, Walt.
+- The front galley, by the cockpit door, June.
 - The front galley, by the cockpit door, Rook, the man who put a subscription on your flashlight.
 - The front galley, by the cockpit door, Tobias Rook, chief executive of everything he can see.
 - The front galley, by the cockpit door, Rook, a haircut with a stock price.
@@ -2517,6 +2525,18 @@ Total: 4410 clips, 136002 characters.
 - The front galley, by the cockpit door, Alice, studying the exit card for a reason.
 - The front galley, by the cockpit door, poor Alice.
 - The front galley, by the cockpit door, Alice, the most patient woman in economy.
+- The front galley, by the cockpit door, Tess, maid of honor and chief of operations.
+- The front galley, by the cockpit door, Tess, who has a binder.
+- The front galley, by the cockpit door, Tess, running a wedding like an airlift.
+- The front galley, by the cockpit door, Megan, the bride, per the sash.
+- The front galley, by the cockpit door, Megan, three proseccos into forever.
+- The front galley, by the cockpit door, bride-to-be Megan.
+- The front galley, by the cockpit door, Walt, retired and unbothered.
+- The front galley, by the cockpit door, Walt, losing to a crossword.
+- The front galley, by the cockpit door, Walt, forty-one years in municipal water.
+- The front galley, by the cockpit door, June, keeper of the almonds.
+- The front galley, by the cockpit door, June, who finishes Walt's clues.
+- The front galley, by the cockpit door, June, the brains of row 14.
 - The front galley, by the cockpit door, influencer extraordinaire Kenzie.
 - The front galley, by the cockpit door, Kenzie, on take eleven.
 - The front galley, by the cockpit door, Kenzie, filming a day in her life, which is this.
@@ -2529,6 +2549,10 @@ Total: 4410 clips, 136002 characters.
 - Row 1, Chase.
 - Row 1, Alice.
 - Row 1, Kenzie.
+- Row 1, Tess.
+- Row 1, Megan.
+- Row 1, Walt.
+- Row 1, June.
 - Row 1, Rook, the man who put a subscription on your flashlight.
 - Row 1, Tobias Rook, chief executive of everything he can see.
 - Row 1, Rook, a haircut with a stock price.
@@ -2559,6 +2583,18 @@ Total: 4410 clips, 136002 characters.
 - Row 1, Alice, studying the exit card for a reason.
 - Row 1, poor Alice.
 - Row 1, Alice, the most patient woman in economy.
+- Row 1, Tess, maid of honor and chief of operations.
+- Row 1, Tess, who has a binder.
+- Row 1, Tess, running a wedding like an airlift.
+- Row 1, Megan, the bride, per the sash.
+- Row 1, Megan, three proseccos into forever.
+- Row 1, bride-to-be Megan.
+- Row 1, Walt, retired and unbothered.
+- Row 1, Walt, losing to a crossword.
+- Row 1, Walt, forty-one years in municipal water.
+- Row 1, June, keeper of the almonds.
+- Row 1, June, who finishes Walt's clues.
+- Row 1, June, the brains of row 14.
 - Row 1, influencer extraordinaire Kenzie.
 - Row 1, Kenzie, on take eleven.
 - Row 1, Kenzie, filming a day in her life, which is this.
@@ -2571,6 +2607,10 @@ Total: 4410 clips, 136002 characters.
 - Row 2, Chase.
 - Row 2, Alice.
 - Row 2, Kenzie.
+- Row 2, Tess.
+- Row 2, Megan.
+- Row 2, Walt.
+- Row 2, June.
 - Row 2, Rook, the man who put a subscription on your flashlight.
 - Row 2, Tobias Rook, chief executive of everything he can see.
 - Row 2, Rook, a haircut with a stock price.
@@ -2601,6 +2641,18 @@ Total: 4410 clips, 136002 characters.
 - Row 2, Alice, studying the exit card for a reason.
 - Row 2, poor Alice.
 - Row 2, Alice, the most patient woman in economy.
+- Row 2, Tess, maid of honor and chief of operations.
+- Row 2, Tess, who has a binder.
+- Row 2, Tess, running a wedding like an airlift.
+- Row 2, Megan, the bride, per the sash.
+- Row 2, Megan, three proseccos into forever.
+- Row 2, bride-to-be Megan.
+- Row 2, Walt, retired and unbothered.
+- Row 2, Walt, losing to a crossword.
+- Row 2, Walt, forty-one years in municipal water.
+- Row 2, June, keeper of the almonds.
+- Row 2, June, who finishes Walt's clues.
+- Row 2, June, the brains of row 14.
 - Row 2, influencer extraordinaire Kenzie.
 - Row 2, Kenzie, on take eleven.
 - Row 2, Kenzie, filming a day in her life, which is this.
@@ -2613,6 +2665,10 @@ Total: 4410 clips, 136002 characters.
 - Row 3, Chase.
 - Row 3, Alice.
 - Row 3, Kenzie.
+- Row 3, Tess.
+- Row 3, Megan.
+- Row 3, Walt.
+- Row 3, June.
 - Row 3, Rook, the man who put a subscription on your flashlight.
 - Row 3, Tobias Rook, chief executive of everything he can see.
 - Row 3, Rook, a haircut with a stock price.
@@ -2643,6 +2699,18 @@ Total: 4410 clips, 136002 characters.
 - Row 3, Alice, studying the exit card for a reason.
 - Row 3, poor Alice.
 - Row 3, Alice, the most patient woman in economy.
+- Row 3, Tess, maid of honor and chief of operations.
+- Row 3, Tess, who has a binder.
+- Row 3, Tess, running a wedding like an airlift.
+- Row 3, Megan, the bride, per the sash.
+- Row 3, Megan, three proseccos into forever.
+- Row 3, bride-to-be Megan.
+- Row 3, Walt, retired and unbothered.
+- Row 3, Walt, losing to a crossword.
+- Row 3, Walt, forty-one years in municipal water.
+- Row 3, June, keeper of the almonds.
+- Row 3, June, who finishes Walt's clues.
+- Row 3, June, the brains of row 14.
 - Row 3, influencer extraordinaire Kenzie.
 - Row 3, Kenzie, on take eleven.
 - Row 3, Kenzie, filming a day in her life, which is this.
@@ -2655,6 +2723,10 @@ Total: 4410 clips, 136002 characters.
 - Row 4, Chase.
 - Row 4, Alice.
 - Row 4, Kenzie.
+- Row 4, Tess.
+- Row 4, Megan.
+- Row 4, Walt.
+- Row 4, June.
 - Row 4, Rook, the man who put a subscription on your flashlight.
 - Row 4, Tobias Rook, chief executive of everything he can see.
 - Row 4, Rook, a haircut with a stock price.
@@ -2685,6 +2757,18 @@ Total: 4410 clips, 136002 characters.
 - Row 4, Alice, studying the exit card for a reason.
 - Row 4, poor Alice.
 - Row 4, Alice, the most patient woman in economy.
+- Row 4, Tess, maid of honor and chief of operations.
+- Row 4, Tess, who has a binder.
+- Row 4, Tess, running a wedding like an airlift.
+- Row 4, Megan, the bride, per the sash.
+- Row 4, Megan, three proseccos into forever.
+- Row 4, bride-to-be Megan.
+- Row 4, Walt, retired and unbothered.
+- Row 4, Walt, losing to a crossword.
+- Row 4, Walt, forty-one years in municipal water.
+- Row 4, June, keeper of the almonds.
+- Row 4, June, who finishes Walt's clues.
+- Row 4, June, the brains of row 14.
 - Row 4, influencer extraordinaire Kenzie.
 - Row 4, Kenzie, on take eleven.
 - Row 4, Kenzie, filming a day in her life, which is this.
@@ -2697,6 +2781,10 @@ Total: 4410 clips, 136002 characters.
 - Row 5, Chase.
 - Row 5, Alice.
 - Row 5, Kenzie.
+- Row 5, Tess.
+- Row 5, Megan.
+- Row 5, Walt.
+- Row 5, June.
 - Row 5, Rook, the man who put a subscription on your flashlight.
 - Row 5, Tobias Rook, chief executive of everything he can see.
 - Row 5, Rook, a haircut with a stock price.
@@ -2727,6 +2815,18 @@ Total: 4410 clips, 136002 characters.
 - Row 5, Alice, studying the exit card for a reason.
 - Row 5, poor Alice.
 - Row 5, Alice, the most patient woman in economy.
+- Row 5, Tess, maid of honor and chief of operations.
+- Row 5, Tess, who has a binder.
+- Row 5, Tess, running a wedding like an airlift.
+- Row 5, Megan, the bride, per the sash.
+- Row 5, Megan, three proseccos into forever.
+- Row 5, bride-to-be Megan.
+- Row 5, Walt, retired and unbothered.
+- Row 5, Walt, losing to a crossword.
+- Row 5, Walt, forty-one years in municipal water.
+- Row 5, June, keeper of the almonds.
+- Row 5, June, who finishes Walt's clues.
+- Row 5, June, the brains of row 14.
 - Row 5, influencer extraordinaire Kenzie.
 - Row 5, Kenzie, on take eleven.
 - Row 5, Kenzie, filming a day in her life, which is this.
@@ -2739,6 +2839,10 @@ Total: 4410 clips, 136002 characters.
 - Row 6, Chase.
 - Row 6, Alice.
 - Row 6, Kenzie.
+- Row 6, Tess.
+- Row 6, Megan.
+- Row 6, Walt.
+- Row 6, June.
 - Row 6, Rook, the man who put a subscription on your flashlight.
 - Row 6, Tobias Rook, chief executive of everything he can see.
 - Row 6, Rook, a haircut with a stock price.
@@ -2769,6 +2873,18 @@ Total: 4410 clips, 136002 characters.
 - Row 6, Alice, studying the exit card for a reason.
 - Row 6, poor Alice.
 - Row 6, Alice, the most patient woman in economy.
+- Row 6, Tess, maid of honor and chief of operations.
+- Row 6, Tess, who has a binder.
+- Row 6, Tess, running a wedding like an airlift.
+- Row 6, Megan, the bride, per the sash.
+- Row 6, Megan, three proseccos into forever.
+- Row 6, bride-to-be Megan.
+- Row 6, Walt, retired and unbothered.
+- Row 6, Walt, losing to a crossword.
+- Row 6, Walt, forty-one years in municipal water.
+- Row 6, June, keeper of the almonds.
+- Row 6, June, who finishes Walt's clues.
+- Row 6, June, the brains of row 14.
 - Row 6, influencer extraordinaire Kenzie.
 - Row 6, Kenzie, on take eleven.
 - Row 6, Kenzie, filming a day in her life, which is this.
@@ -2781,6 +2897,10 @@ Total: 4410 clips, 136002 characters.
 - Row 7, Chase.
 - Row 7, Alice.
 - Row 7, Kenzie.
+- Row 7, Tess.
+- Row 7, Megan.
+- Row 7, Walt.
+- Row 7, June.
 - Row 7, Rook, the man who put a subscription on your flashlight.
 - Row 7, Tobias Rook, chief executive of everything he can see.
 - Row 7, Rook, a haircut with a stock price.
@@ -2811,6 +2931,18 @@ Total: 4410 clips, 136002 characters.
 - Row 7, Alice, studying the exit card for a reason.
 - Row 7, poor Alice.
 - Row 7, Alice, the most patient woman in economy.
+- Row 7, Tess, maid of honor and chief of operations.
+- Row 7, Tess, who has a binder.
+- Row 7, Tess, running a wedding like an airlift.
+- Row 7, Megan, the bride, per the sash.
+- Row 7, Megan, three proseccos into forever.
+- Row 7, bride-to-be Megan.
+- Row 7, Walt, retired and unbothered.
+- Row 7, Walt, losing to a crossword.
+- Row 7, Walt, forty-one years in municipal water.
+- Row 7, June, keeper of the almonds.
+- Row 7, June, who finishes Walt's clues.
+- Row 7, June, the brains of row 14.
 - Row 7, influencer extraordinaire Kenzie.
 - Row 7, Kenzie, on take eleven.
 - Row 7, Kenzie, filming a day in her life, which is this.
@@ -2823,6 +2955,10 @@ Total: 4410 clips, 136002 characters.
 - Row 8, Chase.
 - Row 8, Alice.
 - Row 8, Kenzie.
+- Row 8, Tess.
+- Row 8, Megan.
+- Row 8, Walt.
+- Row 8, June.
 - Row 8, Rook, the man who put a subscription on your flashlight.
 - Row 8, Tobias Rook, chief executive of everything he can see.
 - Row 8, Rook, a haircut with a stock price.
@@ -2853,6 +2989,18 @@ Total: 4410 clips, 136002 characters.
 - Row 8, Alice, studying the exit card for a reason.
 - Row 8, poor Alice.
 - Row 8, Alice, the most patient woman in economy.
+- Row 8, Tess, maid of honor and chief of operations.
+- Row 8, Tess, who has a binder.
+- Row 8, Tess, running a wedding like an airlift.
+- Row 8, Megan, the bride, per the sash.
+- Row 8, Megan, three proseccos into forever.
+- Row 8, bride-to-be Megan.
+- Row 8, Walt, retired and unbothered.
+- Row 8, Walt, losing to a crossword.
+- Row 8, Walt, forty-one years in municipal water.
+- Row 8, June, keeper of the almonds.
+- Row 8, June, who finishes Walt's clues.
+- Row 8, June, the brains of row 14.
 - Row 8, influencer extraordinaire Kenzie.
 - Row 8, Kenzie, on take eleven.
 - Row 8, Kenzie, filming a day in her life, which is this.
@@ -2865,6 +3013,10 @@ Total: 4410 clips, 136002 characters.
 - Row 9, Chase.
 - Row 9, Alice.
 - Row 9, Kenzie.
+- Row 9, Tess.
+- Row 9, Megan.
+- Row 9, Walt.
+- Row 9, June.
 - Row 9, Rook, the man who put a subscription on your flashlight.
 - Row 9, Tobias Rook, chief executive of everything he can see.
 - Row 9, Rook, a haircut with a stock price.
@@ -2895,6 +3047,18 @@ Total: 4410 clips, 136002 characters.
 - Row 9, Alice, studying the exit card for a reason.
 - Row 9, poor Alice.
 - Row 9, Alice, the most patient woman in economy.
+- Row 9, Tess, maid of honor and chief of operations.
+- Row 9, Tess, who has a binder.
+- Row 9, Tess, running a wedding like an airlift.
+- Row 9, Megan, the bride, per the sash.
+- Row 9, Megan, three proseccos into forever.
+- Row 9, bride-to-be Megan.
+- Row 9, Walt, retired and unbothered.
+- Row 9, Walt, losing to a crossword.
+- Row 9, Walt, forty-one years in municipal water.
+- Row 9, June, keeper of the almonds.
+- Row 9, June, who finishes Walt's clues.
+- Row 9, June, the brains of row 14.
 - Row 9, influencer extraordinaire Kenzie.
 - Row 9, Kenzie, on take eleven.
 - Row 9, Kenzie, filming a day in her life, which is this.
@@ -2907,6 +3071,10 @@ Total: 4410 clips, 136002 characters.
 - Row 10, Chase.
 - Row 10, Alice.
 - Row 10, Kenzie.
+- Row 10, Tess.
+- Row 10, Megan.
+- Row 10, Walt.
+- Row 10, June.
 - Row 10, Rook, the man who put a subscription on your flashlight.
 - Row 10, Tobias Rook, chief executive of everything he can see.
 - Row 10, Rook, a haircut with a stock price.
@@ -2937,6 +3105,18 @@ Total: 4410 clips, 136002 characters.
 - Row 10, Alice, studying the exit card for a reason.
 - Row 10, poor Alice.
 - Row 10, Alice, the most patient woman in economy.
+- Row 10, Tess, maid of honor and chief of operations.
+- Row 10, Tess, who has a binder.
+- Row 10, Tess, running a wedding like an airlift.
+- Row 10, Megan, the bride, per the sash.
+- Row 10, Megan, three proseccos into forever.
+- Row 10, bride-to-be Megan.
+- Row 10, Walt, retired and unbothered.
+- Row 10, Walt, losing to a crossword.
+- Row 10, Walt, forty-one years in municipal water.
+- Row 10, June, keeper of the almonds.
+- Row 10, June, who finishes Walt's clues.
+- Row 10, June, the brains of row 14.
 - Row 10, influencer extraordinaire Kenzie.
 - Row 10, Kenzie, on take eleven.
 - Row 10, Kenzie, filming a day in her life, which is this.
@@ -2949,6 +3129,10 @@ Total: 4410 clips, 136002 characters.
 - Row 11, Chase.
 - Row 11, Alice.
 - Row 11, Kenzie.
+- Row 11, Tess.
+- Row 11, Megan.
+- Row 11, Walt.
+- Row 11, June.
 - Row 11, Rook, the man who put a subscription on your flashlight.
 - Row 11, Tobias Rook, chief executive of everything he can see.
 - Row 11, Rook, a haircut with a stock price.
@@ -2979,6 +3163,18 @@ Total: 4410 clips, 136002 characters.
 - Row 11, Alice, studying the exit card for a reason.
 - Row 11, poor Alice.
 - Row 11, Alice, the most patient woman in economy.
+- Row 11, Tess, maid of honor and chief of operations.
+- Row 11, Tess, who has a binder.
+- Row 11, Tess, running a wedding like an airlift.
+- Row 11, Megan, the bride, per the sash.
+- Row 11, Megan, three proseccos into forever.
+- Row 11, bride-to-be Megan.
+- Row 11, Walt, retired and unbothered.
+- Row 11, Walt, losing to a crossword.
+- Row 11, Walt, forty-one years in municipal water.
+- Row 11, June, keeper of the almonds.
+- Row 11, June, who finishes Walt's clues.
+- Row 11, June, the brains of row 14.
 - Row 11, influencer extraordinaire Kenzie.
 - Row 11, Kenzie, on take eleven.
 - Row 11, Kenzie, filming a day in her life, which is this.
@@ -2991,6 +3187,10 @@ Total: 4410 clips, 136002 characters.
 - Row 12, Chase.
 - Row 12, Alice.
 - Row 12, Kenzie.
+- Row 12, Tess.
+- Row 12, Megan.
+- Row 12, Walt.
+- Row 12, June.
 - Row 12, Rook, the man who put a subscription on your flashlight.
 - Row 12, Tobias Rook, chief executive of everything he can see.
 - Row 12, Rook, a haircut with a stock price.
@@ -3021,6 +3221,18 @@ Total: 4410 clips, 136002 characters.
 - Row 12, Alice, studying the exit card for a reason.
 - Row 12, poor Alice.
 - Row 12, Alice, the most patient woman in economy.
+- Row 12, Tess, maid of honor and chief of operations.
+- Row 12, Tess, who has a binder.
+- Row 12, Tess, running a wedding like an airlift.
+- Row 12, Megan, the bride, per the sash.
+- Row 12, Megan, three proseccos into forever.
+- Row 12, bride-to-be Megan.
+- Row 12, Walt, retired and unbothered.
+- Row 12, Walt, losing to a crossword.
+- Row 12, Walt, forty-one years in municipal water.
+- Row 12, June, keeper of the almonds.
+- Row 12, June, who finishes Walt's clues.
+- Row 12, June, the brains of row 14.
 - Row 12, influencer extraordinaire Kenzie.
 - Row 12, Kenzie, on take eleven.
 - Row 12, Kenzie, filming a day in her life, which is this.
@@ -3033,6 +3245,10 @@ Total: 4410 clips, 136002 characters.
 - Row 13, Chase.
 - Row 13, Alice.
 - Row 13, Kenzie.
+- Row 13, Tess.
+- Row 13, Megan.
+- Row 13, Walt.
+- Row 13, June.
 - Row 13, Rook, the man who put a subscription on your flashlight.
 - Row 13, Tobias Rook, chief executive of everything he can see.
 - Row 13, Rook, a haircut with a stock price.
@@ -3063,6 +3279,18 @@ Total: 4410 clips, 136002 characters.
 - Row 13, Alice, studying the exit card for a reason.
 - Row 13, poor Alice.
 - Row 13, Alice, the most patient woman in economy.
+- Row 13, Tess, maid of honor and chief of operations.
+- Row 13, Tess, who has a binder.
+- Row 13, Tess, running a wedding like an airlift.
+- Row 13, Megan, the bride, per the sash.
+- Row 13, Megan, three proseccos into forever.
+- Row 13, bride-to-be Megan.
+- Row 13, Walt, retired and unbothered.
+- Row 13, Walt, losing to a crossword.
+- Row 13, Walt, forty-one years in municipal water.
+- Row 13, June, keeper of the almonds.
+- Row 13, June, who finishes Walt's clues.
+- Row 13, June, the brains of row 14.
 - Row 13, influencer extraordinaire Kenzie.
 - Row 13, Kenzie, on take eleven.
 - Row 13, Kenzie, filming a day in her life, which is this.
@@ -3075,6 +3303,10 @@ Total: 4410 clips, 136002 characters.
 - Row 14, Chase.
 - Row 14, Alice.
 - Row 14, Kenzie.
+- Row 14, Tess.
+- Row 14, Megan.
+- Row 14, Walt.
+- Row 14, June.
 - Row 14, Rook, the man who put a subscription on your flashlight.
 - Row 14, Tobias Rook, chief executive of everything he can see.
 - Row 14, Rook, a haircut with a stock price.
@@ -3105,6 +3337,18 @@ Total: 4410 clips, 136002 characters.
 - Row 14, Alice, studying the exit card for a reason.
 - Row 14, poor Alice.
 - Row 14, Alice, the most patient woman in economy.
+- Row 14, Tess, maid of honor and chief of operations.
+- Row 14, Tess, who has a binder.
+- Row 14, Tess, running a wedding like an airlift.
+- Row 14, Megan, the bride, per the sash.
+- Row 14, Megan, three proseccos into forever.
+- Row 14, bride-to-be Megan.
+- Row 14, Walt, retired and unbothered.
+- Row 14, Walt, losing to a crossword.
+- Row 14, Walt, forty-one years in municipal water.
+- Row 14, June, keeper of the almonds.
+- Row 14, June, who finishes Walt's clues.
+- Row 14, June, the brains of row 14.
 - Row 14, influencer extraordinaire Kenzie.
 - Row 14, Kenzie, on take eleven.
 - Row 14, Kenzie, filming a day in her life, which is this.
@@ -3117,6 +3361,10 @@ Total: 4410 clips, 136002 characters.
 - Row 15, Chase.
 - Row 15, Alice.
 - Row 15, Kenzie.
+- Row 15, Tess.
+- Row 15, Megan.
+- Row 15, Walt.
+- Row 15, June.
 - Row 15, Rook, the man who put a subscription on your flashlight.
 - Row 15, Tobias Rook, chief executive of everything he can see.
 - Row 15, Rook, a haircut with a stock price.
@@ -3147,6 +3395,18 @@ Total: 4410 clips, 136002 characters.
 - Row 15, Alice, studying the exit card for a reason.
 - Row 15, poor Alice.
 - Row 15, Alice, the most patient woman in economy.
+- Row 15, Tess, maid of honor and chief of operations.
+- Row 15, Tess, who has a binder.
+- Row 15, Tess, running a wedding like an airlift.
+- Row 15, Megan, the bride, per the sash.
+- Row 15, Megan, three proseccos into forever.
+- Row 15, bride-to-be Megan.
+- Row 15, Walt, retired and unbothered.
+- Row 15, Walt, losing to a crossword.
+- Row 15, Walt, forty-one years in municipal water.
+- Row 15, June, keeper of the almonds.
+- Row 15, June, who finishes Walt's clues.
+- Row 15, June, the brains of row 14.
 - Row 15, influencer extraordinaire Kenzie.
 - Row 15, Kenzie, on take eleven.
 - Row 15, Kenzie, filming a day in her life, which is this.
@@ -3159,6 +3419,10 @@ Total: 4410 clips, 136002 characters.
 - Row 16, Chase.
 - Row 16, Alice.
 - Row 16, Kenzie.
+- Row 16, Tess.
+- Row 16, Megan.
+- Row 16, Walt.
+- Row 16, June.
 - Row 16, Rook, the man who put a subscription on your flashlight.
 - Row 16, Tobias Rook, chief executive of everything he can see.
 - Row 16, Rook, a haircut with a stock price.
@@ -3189,6 +3453,18 @@ Total: 4410 clips, 136002 characters.
 - Row 16, Alice, studying the exit card for a reason.
 - Row 16, poor Alice.
 - Row 16, Alice, the most patient woman in economy.
+- Row 16, Tess, maid of honor and chief of operations.
+- Row 16, Tess, who has a binder.
+- Row 16, Tess, running a wedding like an airlift.
+- Row 16, Megan, the bride, per the sash.
+- Row 16, Megan, three proseccos into forever.
+- Row 16, bride-to-be Megan.
+- Row 16, Walt, retired and unbothered.
+- Row 16, Walt, losing to a crossword.
+- Row 16, Walt, forty-one years in municipal water.
+- Row 16, June, keeper of the almonds.
+- Row 16, June, who finishes Walt's clues.
+- Row 16, June, the brains of row 14.
 - Row 16, influencer extraordinaire Kenzie.
 - Row 16, Kenzie, on take eleven.
 - Row 16, Kenzie, filming a day in her life, which is this.
@@ -3201,6 +3477,10 @@ Total: 4410 clips, 136002 characters.
 - Row 17, Chase.
 - Row 17, Alice.
 - Row 17, Kenzie.
+- Row 17, Tess.
+- Row 17, Megan.
+- Row 17, Walt.
+- Row 17, June.
 - Row 17, Rook, the man who put a subscription on your flashlight.
 - Row 17, Tobias Rook, chief executive of everything he can see.
 - Row 17, Rook, a haircut with a stock price.
@@ -3231,6 +3511,18 @@ Total: 4410 clips, 136002 characters.
 - Row 17, Alice, studying the exit card for a reason.
 - Row 17, poor Alice.
 - Row 17, Alice, the most patient woman in economy.
+- Row 17, Tess, maid of honor and chief of operations.
+- Row 17, Tess, who has a binder.
+- Row 17, Tess, running a wedding like an airlift.
+- Row 17, Megan, the bride, per the sash.
+- Row 17, Megan, three proseccos into forever.
+- Row 17, bride-to-be Megan.
+- Row 17, Walt, retired and unbothered.
+- Row 17, Walt, losing to a crossword.
+- Row 17, Walt, forty-one years in municipal water.
+- Row 17, June, keeper of the almonds.
+- Row 17, June, who finishes Walt's clues.
+- Row 17, June, the brains of row 14.
 - Row 17, influencer extraordinaire Kenzie.
 - Row 17, Kenzie, on take eleven.
 - Row 17, Kenzie, filming a day in her life, which is this.
@@ -3243,6 +3535,10 @@ Total: 4410 clips, 136002 characters.
 - Row 18, Chase.
 - Row 18, Alice.
 - Row 18, Kenzie.
+- Row 18, Tess.
+- Row 18, Megan.
+- Row 18, Walt.
+- Row 18, June.
 - Row 18, Rook, the man who put a subscription on your flashlight.
 - Row 18, Tobias Rook, chief executive of everything he can see.
 - Row 18, Rook, a haircut with a stock price.
@@ -3273,6 +3569,18 @@ Total: 4410 clips, 136002 characters.
 - Row 18, Alice, studying the exit card for a reason.
 - Row 18, poor Alice.
 - Row 18, Alice, the most patient woman in economy.
+- Row 18, Tess, maid of honor and chief of operations.
+- Row 18, Tess, who has a binder.
+- Row 18, Tess, running a wedding like an airlift.
+- Row 18, Megan, the bride, per the sash.
+- Row 18, Megan, three proseccos into forever.
+- Row 18, bride-to-be Megan.
+- Row 18, Walt, retired and unbothered.
+- Row 18, Walt, losing to a crossword.
+- Row 18, Walt, forty-one years in municipal water.
+- Row 18, June, keeper of the almonds.
+- Row 18, June, who finishes Walt's clues.
+- Row 18, June, the brains of row 14.
 - Row 18, influencer extraordinaire Kenzie.
 - Row 18, Kenzie, on take eleven.
 - Row 18, Kenzie, filming a day in her life, which is this.
@@ -3285,6 +3593,10 @@ Total: 4410 clips, 136002 characters.
 - Row 19, Chase.
 - Row 19, Alice.
 - Row 19, Kenzie.
+- Row 19, Tess.
+- Row 19, Megan.
+- Row 19, Walt.
+- Row 19, June.
 - Row 19, Rook, the man who put a subscription on your flashlight.
 - Row 19, Tobias Rook, chief executive of everything he can see.
 - Row 19, Rook, a haircut with a stock price.
@@ -3315,6 +3627,18 @@ Total: 4410 clips, 136002 characters.
 - Row 19, Alice, studying the exit card for a reason.
 - Row 19, poor Alice.
 - Row 19, Alice, the most patient woman in economy.
+- Row 19, Tess, maid of honor and chief of operations.
+- Row 19, Tess, who has a binder.
+- Row 19, Tess, running a wedding like an airlift.
+- Row 19, Megan, the bride, per the sash.
+- Row 19, Megan, three proseccos into forever.
+- Row 19, bride-to-be Megan.
+- Row 19, Walt, retired and unbothered.
+- Row 19, Walt, losing to a crossword.
+- Row 19, Walt, forty-one years in municipal water.
+- Row 19, June, keeper of the almonds.
+- Row 19, June, who finishes Walt's clues.
+- Row 19, June, the brains of row 14.
 - Row 19, influencer extraordinaire Kenzie.
 - Row 19, Kenzie, on take eleven.
 - Row 19, Kenzie, filming a day in her life, which is this.
@@ -3327,6 +3651,10 @@ Total: 4410 clips, 136002 characters.
 - Row 20, Chase.
 - Row 20, Alice.
 - Row 20, Kenzie.
+- Row 20, Tess.
+- Row 20, Megan.
+- Row 20, Walt.
+- Row 20, June.
 - Row 20, Rook, the man who put a subscription on your flashlight.
 - Row 20, Tobias Rook, chief executive of everything he can see.
 - Row 20, Rook, a haircut with a stock price.
@@ -3357,6 +3685,18 @@ Total: 4410 clips, 136002 characters.
 - Row 20, Alice, studying the exit card for a reason.
 - Row 20, poor Alice.
 - Row 20, Alice, the most patient woman in economy.
+- Row 20, Tess, maid of honor and chief of operations.
+- Row 20, Tess, who has a binder.
+- Row 20, Tess, running a wedding like an airlift.
+- Row 20, Megan, the bride, per the sash.
+- Row 20, Megan, three proseccos into forever.
+- Row 20, bride-to-be Megan.
+- Row 20, Walt, retired and unbothered.
+- Row 20, Walt, losing to a crossword.
+- Row 20, Walt, forty-one years in municipal water.
+- Row 20, June, keeper of the almonds.
+- Row 20, June, who finishes Walt's clues.
+- Row 20, June, the brains of row 14.
 - Row 20, influencer extraordinaire Kenzie.
 - Row 20, Kenzie, on take eleven.
 - Row 20, Kenzie, filming a day in her life, which is this.
@@ -3369,6 +3709,10 @@ Total: 4410 clips, 136002 characters.
 - Row 21, Chase.
 - Row 21, Alice.
 - Row 21, Kenzie.
+- Row 21, Tess.
+- Row 21, Megan.
+- Row 21, Walt.
+- Row 21, June.
 - Row 21, Rook, the man who put a subscription on your flashlight.
 - Row 21, Tobias Rook, chief executive of everything he can see.
 - Row 21, Rook, a haircut with a stock price.
@@ -3399,6 +3743,18 @@ Total: 4410 clips, 136002 characters.
 - Row 21, Alice, studying the exit card for a reason.
 - Row 21, poor Alice.
 - Row 21, Alice, the most patient woman in economy.
+- Row 21, Tess, maid of honor and chief of operations.
+- Row 21, Tess, who has a binder.
+- Row 21, Tess, running a wedding like an airlift.
+- Row 21, Megan, the bride, per the sash.
+- Row 21, Megan, three proseccos into forever.
+- Row 21, bride-to-be Megan.
+- Row 21, Walt, retired and unbothered.
+- Row 21, Walt, losing to a crossword.
+- Row 21, Walt, forty-one years in municipal water.
+- Row 21, June, keeper of the almonds.
+- Row 21, June, who finishes Walt's clues.
+- Row 21, June, the brains of row 14.
 - Row 21, influencer extraordinaire Kenzie.
 - Row 21, Kenzie, on take eleven.
 - Row 21, Kenzie, filming a day in her life, which is this.
@@ -3411,6 +3767,10 @@ Total: 4410 clips, 136002 characters.
 - Row 22, Chase.
 - Row 22, Alice.
 - Row 22, Kenzie.
+- Row 22, Tess.
+- Row 22, Megan.
+- Row 22, Walt.
+- Row 22, June.
 - Row 22, Rook, the man who put a subscription on your flashlight.
 - Row 22, Tobias Rook, chief executive of everything he can see.
 - Row 22, Rook, a haircut with a stock price.
@@ -3441,6 +3801,18 @@ Total: 4410 clips, 136002 characters.
 - Row 22, Alice, studying the exit card for a reason.
 - Row 22, poor Alice.
 - Row 22, Alice, the most patient woman in economy.
+- Row 22, Tess, maid of honor and chief of operations.
+- Row 22, Tess, who has a binder.
+- Row 22, Tess, running a wedding like an airlift.
+- Row 22, Megan, the bride, per the sash.
+- Row 22, Megan, three proseccos into forever.
+- Row 22, bride-to-be Megan.
+- Row 22, Walt, retired and unbothered.
+- Row 22, Walt, losing to a crossword.
+- Row 22, Walt, forty-one years in municipal water.
+- Row 22, June, keeper of the almonds.
+- Row 22, June, who finishes Walt's clues.
+- Row 22, June, the brains of row 14.
 - Row 22, influencer extraordinaire Kenzie.
 - Row 22, Kenzie, on take eleven.
 - Row 22, Kenzie, filming a day in her life, which is this.
@@ -3453,6 +3825,10 @@ Total: 4410 clips, 136002 characters.
 - Row 23, Chase.
 - Row 23, Alice.
 - Row 23, Kenzie.
+- Row 23, Tess.
+- Row 23, Megan.
+- Row 23, Walt.
+- Row 23, June.
 - Row 23, Rook, the man who put a subscription on your flashlight.
 - Row 23, Tobias Rook, chief executive of everything he can see.
 - Row 23, Rook, a haircut with a stock price.
@@ -3483,6 +3859,18 @@ Total: 4410 clips, 136002 characters.
 - Row 23, Alice, studying the exit card for a reason.
 - Row 23, poor Alice.
 - Row 23, Alice, the most patient woman in economy.
+- Row 23, Tess, maid of honor and chief of operations.
+- Row 23, Tess, who has a binder.
+- Row 23, Tess, running a wedding like an airlift.
+- Row 23, Megan, the bride, per the sash.
+- Row 23, Megan, three proseccos into forever.
+- Row 23, bride-to-be Megan.
+- Row 23, Walt, retired and unbothered.
+- Row 23, Walt, losing to a crossword.
+- Row 23, Walt, forty-one years in municipal water.
+- Row 23, June, keeper of the almonds.
+- Row 23, June, who finishes Walt's clues.
+- Row 23, June, the brains of row 14.
 - Row 23, influencer extraordinaire Kenzie.
 - Row 23, Kenzie, on take eleven.
 - Row 23, Kenzie, filming a day in her life, which is this.
@@ -3495,6 +3883,10 @@ Total: 4410 clips, 136002 characters.
 - Row 24, Chase.
 - Row 24, Alice.
 - Row 24, Kenzie.
+- Row 24, Tess.
+- Row 24, Megan.
+- Row 24, Walt.
+- Row 24, June.
 - Row 24, Rook, the man who put a subscription on your flashlight.
 - Row 24, Tobias Rook, chief executive of everything he can see.
 - Row 24, Rook, a haircut with a stock price.
@@ -3525,6 +3917,18 @@ Total: 4410 clips, 136002 characters.
 - Row 24, Alice, studying the exit card for a reason.
 - Row 24, poor Alice.
 - Row 24, Alice, the most patient woman in economy.
+- Row 24, Tess, maid of honor and chief of operations.
+- Row 24, Tess, who has a binder.
+- Row 24, Tess, running a wedding like an airlift.
+- Row 24, Megan, the bride, per the sash.
+- Row 24, Megan, three proseccos into forever.
+- Row 24, bride-to-be Megan.
+- Row 24, Walt, retired and unbothered.
+- Row 24, Walt, losing to a crossword.
+- Row 24, Walt, forty-one years in municipal water.
+- Row 24, June, keeper of the almonds.
+- Row 24, June, who finishes Walt's clues.
+- Row 24, June, the brains of row 14.
 - Row 24, influencer extraordinaire Kenzie.
 - Row 24, Kenzie, on take eleven.
 - Row 24, Kenzie, filming a day in her life, which is this.
@@ -3537,6 +3941,10 @@ Total: 4410 clips, 136002 characters.
 - Row 25, Chase.
 - Row 25, Alice.
 - Row 25, Kenzie.
+- Row 25, Tess.
+- Row 25, Megan.
+- Row 25, Walt.
+- Row 25, June.
 - Row 25, Rook, the man who put a subscription on your flashlight.
 - Row 25, Tobias Rook, chief executive of everything he can see.
 - Row 25, Rook, a haircut with a stock price.
@@ -3567,6 +3975,18 @@ Total: 4410 clips, 136002 characters.
 - Row 25, Alice, studying the exit card for a reason.
 - Row 25, poor Alice.
 - Row 25, Alice, the most patient woman in economy.
+- Row 25, Tess, maid of honor and chief of operations.
+- Row 25, Tess, who has a binder.
+- Row 25, Tess, running a wedding like an airlift.
+- Row 25, Megan, the bride, per the sash.
+- Row 25, Megan, three proseccos into forever.
+- Row 25, bride-to-be Megan.
+- Row 25, Walt, retired and unbothered.
+- Row 25, Walt, losing to a crossword.
+- Row 25, Walt, forty-one years in municipal water.
+- Row 25, June, keeper of the almonds.
+- Row 25, June, who finishes Walt's clues.
+- Row 25, June, the brains of row 14.
 - Row 25, influencer extraordinaire Kenzie.
 - Row 25, Kenzie, on take eleven.
 - Row 25, Kenzie, filming a day in her life, which is this.
@@ -3579,6 +3999,10 @@ Total: 4410 clips, 136002 characters.
 - Row 26, Chase.
 - Row 26, Alice.
 - Row 26, Kenzie.
+- Row 26, Tess.
+- Row 26, Megan.
+- Row 26, Walt.
+- Row 26, June.
 - Row 26, Rook, the man who put a subscription on your flashlight.
 - Row 26, Tobias Rook, chief executive of everything he can see.
 - Row 26, Rook, a haircut with a stock price.
@@ -3609,6 +4033,18 @@ Total: 4410 clips, 136002 characters.
 - Row 26, Alice, studying the exit card for a reason.
 - Row 26, poor Alice.
 - Row 26, Alice, the most patient woman in economy.
+- Row 26, Tess, maid of honor and chief of operations.
+- Row 26, Tess, who has a binder.
+- Row 26, Tess, running a wedding like an airlift.
+- Row 26, Megan, the bride, per the sash.
+- Row 26, Megan, three proseccos into forever.
+- Row 26, bride-to-be Megan.
+- Row 26, Walt, retired and unbothered.
+- Row 26, Walt, losing to a crossword.
+- Row 26, Walt, forty-one years in municipal water.
+- Row 26, June, keeper of the almonds.
+- Row 26, June, who finishes Walt's clues.
+- Row 26, June, the brains of row 14.
 - Row 26, influencer extraordinaire Kenzie.
 - Row 26, Kenzie, on take eleven.
 - Row 26, Kenzie, filming a day in her life, which is this.
@@ -3621,6 +4057,10 @@ Total: 4410 clips, 136002 characters.
 - Row 27, Chase.
 - Row 27, Alice.
 - Row 27, Kenzie.
+- Row 27, Tess.
+- Row 27, Megan.
+- Row 27, Walt.
+- Row 27, June.
 - Row 27, Rook, the man who put a subscription on your flashlight.
 - Row 27, Tobias Rook, chief executive of everything he can see.
 - Row 27, Rook, a haircut with a stock price.
@@ -3651,6 +4091,18 @@ Total: 4410 clips, 136002 characters.
 - Row 27, Alice, studying the exit card for a reason.
 - Row 27, poor Alice.
 - Row 27, Alice, the most patient woman in economy.
+- Row 27, Tess, maid of honor and chief of operations.
+- Row 27, Tess, who has a binder.
+- Row 27, Tess, running a wedding like an airlift.
+- Row 27, Megan, the bride, per the sash.
+- Row 27, Megan, three proseccos into forever.
+- Row 27, bride-to-be Megan.
+- Row 27, Walt, retired and unbothered.
+- Row 27, Walt, losing to a crossword.
+- Row 27, Walt, forty-one years in municipal water.
+- Row 27, June, keeper of the almonds.
+- Row 27, June, who finishes Walt's clues.
+- Row 27, June, the brains of row 14.
 - Row 27, influencer extraordinaire Kenzie.
 - Row 27, Kenzie, on take eleven.
 - Row 27, Kenzie, filming a day in her life, which is this.
@@ -3663,6 +4115,10 @@ Total: 4410 clips, 136002 characters.
 - Row 28, Chase.
 - Row 28, Alice.
 - Row 28, Kenzie.
+- Row 28, Tess.
+- Row 28, Megan.
+- Row 28, Walt.
+- Row 28, June.
 - Row 28, Rook, the man who put a subscription on your flashlight.
 - Row 28, Tobias Rook, chief executive of everything he can see.
 - Row 28, Rook, a haircut with a stock price.
@@ -3693,6 +4149,18 @@ Total: 4410 clips, 136002 characters.
 - Row 28, Alice, studying the exit card for a reason.
 - Row 28, poor Alice.
 - Row 28, Alice, the most patient woman in economy.
+- Row 28, Tess, maid of honor and chief of operations.
+- Row 28, Tess, who has a binder.
+- Row 28, Tess, running a wedding like an airlift.
+- Row 28, Megan, the bride, per the sash.
+- Row 28, Megan, three proseccos into forever.
+- Row 28, bride-to-be Megan.
+- Row 28, Walt, retired and unbothered.
+- Row 28, Walt, losing to a crossword.
+- Row 28, Walt, forty-one years in municipal water.
+- Row 28, June, keeper of the almonds.
+- Row 28, June, who finishes Walt's clues.
+- Row 28, June, the brains of row 14.
 - Row 28, influencer extraordinaire Kenzie.
 - Row 28, Kenzie, on take eleven.
 - Row 28, Kenzie, filming a day in her life, which is this.
@@ -3705,6 +4173,10 @@ Total: 4410 clips, 136002 characters.
 - Row 29, Chase.
 - Row 29, Alice.
 - Row 29, Kenzie.
+- Row 29, Tess.
+- Row 29, Megan.
+- Row 29, Walt.
+- Row 29, June.
 - Row 29, Rook, the man who put a subscription on your flashlight.
 - Row 29, Tobias Rook, chief executive of everything he can see.
 - Row 29, Rook, a haircut with a stock price.
@@ -3735,6 +4207,18 @@ Total: 4410 clips, 136002 characters.
 - Row 29, Alice, studying the exit card for a reason.
 - Row 29, poor Alice.
 - Row 29, Alice, the most patient woman in economy.
+- Row 29, Tess, maid of honor and chief of operations.
+- Row 29, Tess, who has a binder.
+- Row 29, Tess, running a wedding like an airlift.
+- Row 29, Megan, the bride, per the sash.
+- Row 29, Megan, three proseccos into forever.
+- Row 29, bride-to-be Megan.
+- Row 29, Walt, retired and unbothered.
+- Row 29, Walt, losing to a crossword.
+- Row 29, Walt, forty-one years in municipal water.
+- Row 29, June, keeper of the almonds.
+- Row 29, June, who finishes Walt's clues.
+- Row 29, June, the brains of row 14.
 - Row 29, influencer extraordinaire Kenzie.
 - Row 29, Kenzie, on take eleven.
 - Row 29, Kenzie, filming a day in her life, which is this.
@@ -3747,6 +4231,10 @@ Total: 4410 clips, 136002 characters.
 - Row 30, Chase.
 - Row 30, Alice.
 - Row 30, Kenzie.
+- Row 30, Tess.
+- Row 30, Megan.
+- Row 30, Walt.
+- Row 30, June.
 - Row 30, Rook, the man who put a subscription on your flashlight.
 - Row 30, Tobias Rook, chief executive of everything he can see.
 - Row 30, Rook, a haircut with a stock price.
@@ -3777,6 +4265,18 @@ Total: 4410 clips, 136002 characters.
 - Row 30, Alice, studying the exit card for a reason.
 - Row 30, poor Alice.
 - Row 30, Alice, the most patient woman in economy.
+- Row 30, Tess, maid of honor and chief of operations.
+- Row 30, Tess, who has a binder.
+- Row 30, Tess, running a wedding like an airlift.
+- Row 30, Megan, the bride, per the sash.
+- Row 30, Megan, three proseccos into forever.
+- Row 30, bride-to-be Megan.
+- Row 30, Walt, retired and unbothered.
+- Row 30, Walt, losing to a crossword.
+- Row 30, Walt, forty-one years in municipal water.
+- Row 30, June, keeper of the almonds.
+- Row 30, June, who finishes Walt's clues.
+- Row 30, June, the brains of row 14.
 - Row 30, influencer extraordinaire Kenzie.
 - Row 30, Kenzie, on take eleven.
 - Row 30, Kenzie, filming a day in her life, which is this.
@@ -3789,6 +4289,10 @@ Total: 4410 clips, 136002 characters.
 - The rear galley, by the exit, Chase.
 - The rear galley, by the exit, Alice.
 - The rear galley, by the exit, Kenzie.
+- The rear galley, by the exit, Tess.
+- The rear galley, by the exit, Megan.
+- The rear galley, by the exit, Walt.
+- The rear galley, by the exit, June.
 - The rear galley, by the exit, Rook, the man who put a subscription on your flashlight.
 - The rear galley, by the exit, Tobias Rook, chief executive of everything he can see.
 - The rear galley, by the exit, Rook, a haircut with a stock price.
@@ -3819,6 +4323,18 @@ Total: 4410 clips, 136002 characters.
 - The rear galley, by the exit, Alice, studying the exit card for a reason.
 - The rear galley, by the exit, poor Alice.
 - The rear galley, by the exit, Alice, the most patient woman in economy.
+- The rear galley, by the exit, Tess, maid of honor and chief of operations.
+- The rear galley, by the exit, Tess, who has a binder.
+- The rear galley, by the exit, Tess, running a wedding like an airlift.
+- The rear galley, by the exit, Megan, the bride, per the sash.
+- The rear galley, by the exit, Megan, three proseccos into forever.
+- The rear galley, by the exit, bride-to-be Megan.
+- The rear galley, by the exit, Walt, retired and unbothered.
+- The rear galley, by the exit, Walt, losing to a crossword.
+- The rear galley, by the exit, Walt, forty-one years in municipal water.
+- The rear galley, by the exit, June, keeper of the almonds.
+- The rear galley, by the exit, June, who finishes Walt's clues.
+- The rear galley, by the exit, June, the brains of row 14.
 - The rear galley, by the exit, influencer extraordinaire Kenzie.
 - The rear galley, by the exit, Kenzie, on take eleven.
 - The rear galley, by the exit, Kenzie, filming a day in her life, which is this.

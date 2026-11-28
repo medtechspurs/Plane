@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.16.1</span>
+  <h1>Flight 808</h1><span class="ver">v0.16.2</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -422,12 +422,16 @@ var EP={
  perrin:["Felix, an analyst held together by coffee","Felix, typing like the laptop owes him money","young Felix, who hasn't slept since the merger","Felix, the only one here doing any work","Felix, a nervous system with a lanyard"],
  chase:["crypto prophet Chase","Chase, twenty-two and already insufferable","Chase, founder of nothing","Chase, still talking","the reclining visionary, Chase"],
  alice:["Alice, who did not ask","Alice, trapped at the window","Alice, studying the exit card for a reason","poor Alice","Alice, the most patient woman in economy"],
+ tess:["Tess, maid of honor and chief of operations","Tess, who has a binder","Tess, running a wedding like an airlift"],
+ brooke:["Megan, the bride, per the sash","Megan, three proseccos into forever","bride-to-be Megan"],
+ walt:["Walt, retired and unbothered","Walt, losing to a crossword","Walt, forty-one years in municipal water"],
+ june:["June, keeper of the almonds","June, who finishes Walt's clues","June, the brains of row 14"],
  kenzie:["influencer extraordinaire Kenzie","Kenzie, on take eleven","Kenzie, filming a day in her life, which is this","Kenzie, live to an audience of nine","content creator Kenzie"]
-}, EPK={chase:"crypto",alice:"crypto",kenzie:"film"}, epI={};
+}, EPK={chase:"crypto",alice:"crypto",kenzie:"film",tess:"bach",brooke:"bach",walt:"couple",june:"couple"}, epI={};
 var EPALL=(function(){ var a=[],k; for(k in EP) a=a.concat(EP[k]); return a })();
 function met(id){ return !!known[EPK[id]||id] }
 function ep(id){ if(!EP[id]||met(id)) return null; var i=epI[id]||0; if(!PREVIEW) epI[id]=i+1; return EP[id][i%EP[id].length] }
-function pName(id){ return id==="perrin"?"Felix":id.charAt(0).toUpperCase()+id.slice(1) }
+function pName(id){ return id==="perrin"?"Felix":id==="brooke"?"Megan":id.charAt(0).toUpperCase()+id.slice(1) }
 /* ---------- conversations ----------
    "Talk to Rook" opens a conversation; so does asking or telling someone something. While it is open, whatever is said is taken as said to that person.
    It ends on "end conversation", when the two drift apart, or when the marshal does anything that is not part of it. */
@@ -499,10 +503,10 @@ function sayTo(who,t){
  if(PREVIEW){ PVdef=2; return }
  me([M.cv1,M.cv2,M.cv3,M.cv4,M.cv5][cvI++%5],true);
 }
-["Rook","Dana","Tiny","Felix","Chase","Alice","Kenzie"].concat(EPALL).forEach(function(x){ POIL.push(x) });
-var known={}; try{ known=JSON.parse(localStorage.getItem("f808_known")||"{}")||{} }catch(e){}
+["Rook","Dana","Tiny","Felix","Chase","Alice","Kenzie","Tess","Megan","Walt","June"].concat(EPALL).forEach(function(x){ POIL.push(x) });
+var known={}; try{ known=JSON.parse(localStorage.getItem("f808_met")||"{}")||{} }catch(e){}
 var KNOWRX={dana:/\b(dana|dayna|voss)\b/i,tiny:/\btiny\b/i,perrin:/\b(felix|feliks|feliz|phoenix|helix)\b/i,kenzie:/\b(kenzie|kensie|mackenzie)\b/i,walt:/\bwalt\b/i,june:/\bjune\b/i,tess:/\btess\b/i,brooke:/\b(megan|meghan)\b/i,gus:/\bgus\b/i,crypto:/\b(chase|alice)\b/i};
-function know(k){ if(PREVIEW||known[k]) return; known[k]=1; try{ localStorage.setItem("f808_known",JSON.stringify(known)) }catch(e){} }
+function know(k){ if(PREVIEW||known[k]) return; known[k]=1; try{ localStorage.setItem("f808_met",JSON.stringify(known)) }catch(e){} }
 function hearNames(t){}
 function nm(id){ return CAST[id].name }
 function low(n){ return n.replace(/^The /,"the ") }
@@ -650,8 +654,8 @@ var M={
  self2:"That's how I know it isn't me.",
  timeout:"Ten minutes. The hum gets tired of asking nicely. Every head in the cabin turns to look at me at the same moment, and every one of them is humming.",
  pl1:"Thirty rows, one aisle. Cockpit at the front. One lavatory up front, two at the back. Emergency exits over the wing at rows 15 and 16, and a door at each end.",
- pl2:"People of interest, front to back. First class in rows 1 to 4, a bachelorette party at 6 and 7, four consultants at 10 and 11, Walt and June at 14.",
- pl4:"Further back, a barefoot man at 27, a man at 29, a young woman by the window at 30, and Gus, the other flight attendant, in the rear galley.",
+ og1:"Rows 1 to 4, first class, asleep or drinking.", og6:"Rows 6 and 7, a bachelorette party of six.", og10:"Rows 10 and 11, four consultants in matching quarter-zips.",
+ og27:"Row 27, a man with no shoes and no shame.", og29:"Row 29, the man who clapped at takeoff.", og30:"Row 30, a young woman holding a pendant.", og31:"Rear galley, Gus, the other flight attendant.",
  plb:"Thirty rows. Cockpit forward, exits at 15 and 16 and at both ends.",
  pa1:"About fifty on board, and half of them are asleep. Seven in first class, rows one to four. A bachelorette party of six at rows six and seven. Four consultants in matching quarter-zips at ten and eleven. A retired couple doing a crossword at fourteen.",
  pa2k:"At seventeen, Chase, still talking, and Alice, still trapped.",
@@ -1333,7 +1337,10 @@ function poiZ(id){ return S.ch[id]?S.ch[id].z:PBY[id].row*3 }
 function overview(forceFull){
  pv(forceFull?M.cPlaneFull:M.cPlane);
  var L, cart=D.poiCart(rowOf(S.cart.z));
- if(forceFull||!seenOverview) L=[M.pl1,M.pl2,["chase","alice","tiny","rook","dana","perrin","kenzie"].sort(function(a,b){ return poiZ(a)-poiZ(b) }).map(poiLine).join(" "),M.pl4,cart+" "+meLine()+humLine()];
+ if(forceFull||!seenOverview) L=[M.pl1].concat((function(){
+   var items=[{z:6,t:M.og1},{z:18.1,t:M.og6},{z:30,t:M.og10},{z:81,t:M.og27},{z:87,t:M.og29},{z:90,t:M.og30},{z:93,t:M.og31}];
+   ["tess","brooke","walt","june","chase","alice","tiny","rook","dana","perrin","kenzie"].forEach(function(id){ items.push({z:poiZ(id)+(PBY[id]&&!S.ch[id]?0.2:0),t:poiLine(id)}) });
+   items.sort(function(a,b){ return a.z-b.z }); var out=[], i; for(i=0;i<items.length;i+=4) out.push(items.slice(i,i+4).map(function(x){ return x.t }).join(" ")); return out })(),[cart+" "+meLine()+humLine()]);
  else L=[M.plb+" "+cart+" "+meLine()+humLine()];
  seenOverview=true;
  say(L.map(function(x){return {who:"me",text:x}}),true);
