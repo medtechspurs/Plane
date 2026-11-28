@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.10.1</span>
+  <h1>Flight 808</h1><span class="ver">v0.10.2</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -152,7 +152,7 @@ var CAST={
  tiny:{name:"Tiny",full:"Tiny",row:18,voice:"rounded",rate:0.78,pitch:0.3,motif:"creak",she:false,
   al:["tiny","bodyguard","body guard","guard","lionel","big guy","security"],heard:"Leather creaking"},
  perrin:{name:"Perrin",full:"Perrin",row:23,voice:"airy",rate:1.22,pitch:1.3,motif:"typing",she:false,
-  al:["perrin","perin","parent","paren","analyst","nerd","laptop guy","laptop"],heard:"Frantic typing"},
+  al:["perrin","parent","parents","karen","perry","perrine","peron","parran","paran","perin","darren","baron","heron","erin","aaron","perrin s","pair in","perin","parent","paren","analyst","nerd","laptop guy","laptop"],heard:"Frantic typing"},
  marisol:{name:"Marisol",full:"Marisol",voice:"airy",rate:0.95,pitch:1.15,motif:"cart",she:true,
   al:["marisol","flight attendant","attendant","stewardess","steward","hostess"],heard:"Bottles clinking on the cart"}
 };
@@ -381,7 +381,7 @@ var PL=["the front galley, by the cockpit door"], DIRS=["right beside me"], ROWS
  NAMES=["Rook","Dana","Tiny","Perrin",DESC.dana,DESC.tiny,DESC.perrin], POIL=["Rook","Dana","Tiny","Perrin",POI.dana,POI.tiny,POI.perrin], DD=[];
 /* A name is introduced the moment anyone says it, the player included. Until then the marshal describes the person instead. This carries across loops and visits. */
 var known={}; try{ known=JSON.parse(localStorage.getItem("f808_known")||"{}")||{} }catch(e){}
-var KNOWRX={dana:/\b(dana|dayna|voss)\b/i,tiny:/\btiny\b/i,perrin:/\bperrin\b/i,crypto:/\b(chase|alice)\b/i};
+var KNOWRX={dana:/\b(dana|dayna|voss)\b/i,tiny:/\btiny\b/i,perrin:/\b(perrin|parent|karen|perry|darren)\b/i,crypto:/\b(chase|alice)\b/i};
 function know(k){ if(known[k]) return; known[k]=1; try{ localStorage.setItem("f808_known",JSON.stringify(known)) }catch(e){} }
 function hearNames(t){ Object.keys(KNOWRX).forEach(function(k){ if(!known[k]&&KNOWRX[k].test(t)) know(k) }) }
 function nm(id){ var c=CAST[id]; return !DESC[id]||known[id]?c.name:DESC[id] }
