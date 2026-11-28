@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.19.1</span>
+  <h1>Flight 808</h1><span class="ver">v0.20.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -155,11 +155,11 @@ var CAST={
  me:{name:"Marshal",voice:"buttery",rate:0.97,pitch:0.8},
  rook:{name:"Rook",full:"Tobias Rook",row:20,voice:"rounded",rate:1.1,pitch:1.0,motif:"ice",she:false,
   al:["rook","rooke","brook","brooke","brooks","rock","ruck","tobias","ceo","c e o","boss","kessler"],heard:"Ice rattling in a glass"},
- dana:{name:"Dana",full:"Dana Voss",row:21,voice:"glassy",rate:1.15,pitch:1.5,motif:"buzz",she:true,
+ dana:{name:"Dana",full:"Dana Voss",row:19,voice:"glassy",rate:1.15,pitch:1.5,motif:"buzz",she:true,
   al:["dana","dayna","donna","voss","chief of staff","chief","ambitious"],heard:"A phone buzzing"},
  tiny:{name:"Tiny",full:"Tiny",row:18,voice:"rounded",rate:0.78,pitch:0.3,motif:"creak",she:false,
   al:["tiny","bodyguard","body guard","guard","lionel","big guy","security"],heard:"Leather creaking"},
- perrin:{name:"Felix",full:"Felix",row:23,voice:"airy",rate:1.22,pitch:1.3,motif:"typing",she:false,
+ perrin:{name:"Felix",full:"Felix",row:25,voice:"airy",rate:1.22,pitch:1.3,motif:"typing",she:false,
   al:["felix","feelix","feliks","felicks","feliz","phoenix","helix","felix s","perrin","analyst","nerd","laptop guy","laptop"],heard:"Frantic typing"},
  marisol:{name:"Sofia",full:"Sofia",voice:"airy",rate:0.95,pitch:1.15,motif:"cart",she:true,
   al:["sofia","sophia","sophie","sofie","sofia s","sophia s","marisol","flight attendant","attendant","stewardess","steward","hostess"],heard:"Bottles clinking on the cart"}
@@ -572,7 +572,7 @@ var D={
  rowLabel:def("me",function(r){return "Row "+r+"."},[ROWS]),
  minute:def("me",function(m){return "Minute "+m+"."},[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]]),
  cartParked:def("me",function(r){return "The drinks cart is parked across the aisle at row "+r+"."},[ROWS]),
- here:def("me",function(n){return n+" is right here."},[NAMES]),
+ here:def("me",function(n){return n+" is right here."},[NAMES.concat(["Kenzie","Chase","Alice"])]),
  hereCuffed:def("me",function(n){return n+" is right here, cuffed."},[NAMES]),
  noSlow:def("me",function(n){return n+" doesn't even slow down."},[NAMES]),
  orderWhat:def("me",function(n){return "Order "+low(n)+" to do what?"},[NAMES]),
@@ -1180,8 +1180,8 @@ var SVCROW={
  17:[A("marisol",SV.pc),A("chase","Do you take crypto?"),A("marisol","They're free."),A("chase","See, that's how they get you."),A("marisol","And for you, hon?"),A("alice","Gin and tonic. Hold the tonic. And I'll take his.")],
  18:[A("marisol",SV.pc),A("tiny","Both."),A("marisol",SV.and),A("tiny","Water. I'm working.")],
  20:[A("marisol","Something to drink, sir?"),A("rook","Scotch. The good one."),A("marisol","We have one. It's the bad one."),A("rook","Then a double.")],
- 21:[A("marisol",SV.pc),A("dana","Neither. Sparkling water, no ice, and the wifi password."),A("marisol","The wifi is eight dollars."),A("dana","Bill him.")],
- 23:[A("marisol",SV.dr),A("perrin","Coffee. Please. As much as is legal."),A("marisol","That's your third."),A("perrin","The deck isn't done.")],
+ 19:[A("marisol",SV.pc),A("dana","Neither. Sparkling water, no ice, and the wifi password."),A("marisol","The wifi is eight dollars."),A("dana","Bill him.")],
+ 25:[A("marisol",SV.dr),A("perrin","Coffee. Please. As much as is legal."),A("marisol","That's your third."),A("perrin","The deck isn't done.")],
  22:[A("marisol",SV.pc),A("film","Can you ask me again, but walk in from the left?"),A("marisol","No.")],
  27:[A("marisol","Sir, I need your feet off that seat."),A("paxm","They're airing out."),A("marisol","That's what I'm afraid of.")],
  29:[A("marisol",SV.pc),A("clap","Pretzels! Thank you! Thank you so much!"),A("marisol","Please don't clap.")]
@@ -1562,7 +1562,7 @@ function rowsReport(lo,hi,label){
  var cr=rowOf(S.cart.z); if(cr>=lo&&cr<=hi) items.push(status("marisol"));
  var mr=rowOf(S.p.z); if(mr>=lo&&mr<=hi&&S.p.z>=2.5&&S.p.z<=91) items.push(M.andMe);
  if(S.humOn){ var ir=rowOf(S.idol.z); if(ir>=lo&&ir<=hi) items.push(M.humThere) }
- if(!items.length) return me(label+" "+EMPTY[emptyI++%EMPTY.length],true);
+ if(!items.length||items.length===1&&items[0]===M.andMe) return me(label+" "+EMPTY[emptyI++%EMPTY.length],true);
  me(label+" "+items.join(" "),true);
 }
 function survey(t,pf){
@@ -1572,6 +1572,7 @@ function survey(t,pf){
  if(!who&&(look||/\b(who|whom|which|how many|list|find|count|any|is there|are there)\b/.test(t))&&/\b(all|every|everyone|everybody|anyone|anybody|passengers|people|persons|women|men|ladies|guys|gentlemen|females|males|girls|boys|who|whos|which|how many|crew)\b/.test(t)
    &&(!findBG(t)||/\b(all|every|women|men|ladies|guys|females|males|passengers|people|everyone|anyone|which|how many)\b/.test(t))&&query(t)) return true;
  var ps=findPeople(t), wh=/\bwhere\b/.test(t);
+ if(!who&&!ps.length&&!findBG(t)&&(/\b(what s|what is|whats) (going on|happening|here|around me|in this row|on this row)\b/.test(t)||/\b(who s|who is|whos|who are|anyone|anybody) (here|near me|around me|next to me|beside me|in this row|on this row|sitting here|at this row)\b/.test(t)||look&&/\b(this row|here|my row|next to me|beside me)\b/.test(t))){ pv(D.cRow(myRow)); rowsReport(myRow,myRow,D.rowLabel(myRow)); return true }
  if(ps.length>=2&&(look||wh)) return multi(ps,wh);
  if(ps.length===1&&wh&&!who) return multi(ps,true);
  if(/\bhow many\b/.test(t)){ pv(M.cCount); me(M.count,true); return true }
@@ -1707,7 +1708,8 @@ function handle4(raw){
 }
 function look(replace){
  var p=S.p, t=meLine();
- FOUR.forEach(function(id){ if(near(id,3.5)) t+=" "+(S.ch[id].cuffed?D.hereCuffed(nm(id)):D.here(nm(id))) });
+ FOUR.forEach(function(id){ if(near(id,1.4)) t+=" "+(S.ch[id].cuffed?D.hereCuffed(nm(id)):D.here(nm(id))) });
+ if(p.z>=2.5&&p.z<=91) ["chase","alice","kenzie"].forEach(function(id){ if(PBY[id].row===rowOf(p.z)) t+=" "+D.here(pName(id)) });
  if(Math.abs(S.cart.z-p.z)<5) t+=" "+M.cartInWay;
  if(S.humOn&&S.idol.where==="bin"&&Math.abs(p.z-60)<4) { t+=" "+M.humOverhead; learn("bin20") }
  me(t,replace);

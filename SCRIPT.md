@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 5446 clips, 168547 characters.
+Total: 5449 clips, 168608 characters.
 
 ## The Marshal (narrator, player character)
 
-494 fixed sentences, 4177 sentences with a slot (a name, row or direction).
+494 fixed sentences, 4180 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1268,6 +1268,9 @@ Total: 5446 clips, 168547 characters.
 - Dana is right here.
 - Tiny is right here.
 - Felix is right here.
+- Kenzie is right here.
+- Chase is right here.
+- Alice is right here.
 - Rook is right here, cuffed.
 - Dana is right here, cuffed.
 - Tiny is right here, cuffed.
@@ -5067,9 +5070,9 @@ Total: 5446 clips, 168547 characters.
 - It's free.
 - They're free.
 - And for you, hon?
+- The wifi is eight dollars.
 - Something to drink, sir?
 - We have one. It's the bad one.
-- The wifi is eight dollars.
 - No.
 - That's your third.
 - Sir, I need your feet off that seat.
