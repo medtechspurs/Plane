@@ -2,7 +2,7 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 5446 clips, 168483 characters.
+Total: 5446 clips, 168547 characters.
 
 ## The Marshal (narrator, player character)
 
@@ -319,7 +319,7 @@ Total: 5446 clips, 168483 characters.
 - Open calls.
 - Ask Halo.
 - Open Halo.
-- Open Gleam.
+- Open Mega Scroller.
 - Check my contacts.
 - Hang up.
 - Phone away.
@@ -340,7 +340,7 @@ Total: 5446 clips, 168483 characters.
 - Straight to voicemail.
 - I don't leave one.
 - Kenzie doesn't take calls.
-- I could message her on Gleam.
+- I could message her on Mega Scroller.
 - Nobody takes orders over the phone.
 - I'd have to be standing there.
 - Nobody on this plane fits that.
@@ -5141,7 +5141,7 @@ Total: 5446 clips, 168483 characters.
 - I'm not speaking, technically.
 - But I'll be talking.
 - I'll do you one better.
-- Here's my number, my Gleam, and my wallet address.
+- Here's my number, my Mega Scroller, and my wallet address.
 - Don't lose the wallet address.
 - I did.
 - Down sixty percent.
@@ -5435,7 +5435,7 @@ Total: 5446 clips, 168483 characters.
 - There was this old woman yelling at me the whole time.
 - I think it was a blessing.
 - I don't do numbers.
-- Follow me on Gleam.
+- Follow me on Mega Scroller.
 - Kenzie underscore unfiltered.
 - I'll follow back, you seem like content.
 - Day in my life.

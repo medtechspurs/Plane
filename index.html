@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.19.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.19.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -103,7 +103,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <li><code>ask</code> the analyst about the bag</li>
         <li><code>tell</code> Dana about the humming</li>
         <li><code>open the bin</code> · <code>take the bag</code></li>
-        <li><code>take out my phone</code> · <code>ask Dana for her number</code> · <code>text Dana about the idol</code> · <code>call Felix</code> · <code>hang up</code> · <code>hey Halo</code> · <code>check Gleam</code></li>
+        <li><code>take out my phone</code> · <code>ask Dana for her number</code> · <code>text Dana about the idol</code> · <code>call Felix</code> · <code>hang up</code> · <code>hey Halo</code> · <code>check Mega Scroller</code></li>
         <li><code>look at all the women</code> · <code>who is standing</code> · <code>men under 30 behind me</code> · <code>who have I talked to</code> · <code>where are Chase and Kenzie</code></li>
         <li><code>inspect</code> for the layout · <code>inspect passengers</code> for who is where · <code>stop</code> to cut me off</li>
         <li><code>talk to Rook</code>, then just speak · <code>end conversation</code></li>
@@ -725,10 +725,10 @@ var M={
  al3:"That's three. The seatbelt sign chimes on. The captain is on the intercom asking everyone to stay seated, and I hear the cockpit door lock. He means me.",
  al4:"That's four. The captain has had enough of me. The engines change pitch and we start down toward the nearest runway, where some very polite men are waiting to take my badge.",
  minorFar:"I'd have to be standing there to tell you more.",
- cNum0:"Ask for a number.", cText0:"Send a text.", cCall0:"Make a call.", cPhone:"Take out my phone.", cPhoneOff:"Put the phone away.", cMsgs:"Open messages.", cDial:"Open calls.", cHalo:"Ask Halo.", cHaloOpen:"Open Halo.", cGleam:"Open Gleam.", cContacts:"Check my contacts.", cHang:"Hang up.",
+ cNum0:"Ask for a number.", cText0:"Send a text.", cCall0:"Make a call.", cPhone:"Take out my phone.", cPhoneOff:"Put the phone away.", cMsgs:"Open messages.", cDial:"Open calls.", cHalo:"Ask Halo.", cHaloOpen:"Open Halo.", cGleam:"Open Mega Scroller.", cContacts:"Check my contacts.", cHang:"Hang up.",
  phoneOff:"Phone away.", hung:"I hang up.", noCall:"I'm not on a call.", callWho:"Call who?", textWho:"Text who?", numWho:"Whose number?", numNo:"I don't need their number. Not yet.",
  noNumber:"I don't have a number for them. I'd have to ask in person.", textNoReply:"Sent. No reply. That's not like anybody with a phone.", callHost:"It rings. I can hear it buzzing in a pocket, and nobody's reaching for it.",
- callGone:"Straight to voicemail. I don't leave one.", callKenzie:"Kenzie doesn't take calls. I could message her on Gleam.", phoneNoOrder:"Nobody takes orders over the phone. I'd have to be standing there.", qNone:"Nobody on this plane fits that.", qOne:"One person fits that.",
+ callGone:"Straight to voicemail. I don't leave one.", callKenzie:"Kenzie doesn't take calls. I could message her on Mega Scroller.", phoneNoOrder:"Nobody takes orders over the phone. I'd have to be standing there.", qNone:"Nobody on this plane fits that.", qOne:"One person fits that.",
  bgCuff:"I've got two pairs of cuffs and fifty candidates. I'm saving them for someone who earns it.",
  bgOrder:"Not my problem. I save the orders for people who matter to the case."
 };
@@ -1337,24 +1337,24 @@ function parseFilters(t){
 function pLine(p){ if(S.ch[p.id]||p.id==="marisol") return status(p.id); var e=ep(p.id); return e?D.poi("row "+p.row,e):p.lineK||p.line }
 /* answers "look at all the women passengers", "who is standing", "men under 30 behind me". Returns false when the words name no trait, so other commands still work. */
 /* ---------- the Halcyon One ----------
-   "Take out my phone" lists the apps: Messages, Calls, Halo (the assistant) and Gleam (the photo feed). Numbers and follows are collected by asking people in person
+   "Take out my phone" lists the apps: Messages, Calls, Halo (the assistant) and Mega Scroller (the photo feed). Numbers and follows are collected by asking people in person
    and are remembered across loops. Texts and calls reach people anywhere in the cabin while the wifi is up; it goes down at alarm three and when a door opens. The clock keeps running. */
 var contacts={}; try{ contacts=JSON.parse(localStorage.getItem("f808_contacts")||"{}")||{} }catch(e){}
 function addContact(k){ if(PREVIEW||contacts[k]) return; contacts[k]=1; try{ localStorage.setItem("f808_contacts",JSON.stringify(contacts)) }catch(e){} }
 function wifi(){ return S.alarm<3&&!S.gone }
 var HL={
- home:"Halcyon One. Four apps. Messages, Calls, Halo, and Gleam.",
- homeOff:"Halcyon One. No connection. Messages, Calls and Gleam are asleep. Halo is still here. Halo is always here.",
+ home:"Halcyon One. Four apps. Messages, Calls, Halo, and Mega Scroller.",
+ homeOff:"Halcyon One. No connection. Messages, Calls and Mega Scroller are asleep. Halo is still here. Halo is always here.",
  msg:"Messages. Say text, then a name.", msgNone:"Messages. You have no contacts. Ask a person for their number. With your mouth.",
  dial:"Calls. Say call, then a name.", dialNone:"Calls. You have no contacts. I'd suggest making a friend, but I've seen your screen time.",
  halo:"Halo here. Ask me anything. I'll answer something.",
  noWifi:"No connection. SkyFi is paused while the captain is upset.", noWifiDoor:"No connection. Something has happened to a door.",
  dropped:"Call dropped. SkyFi is no longer available.",
- feed:"Gleam. Here's what you missed in the last four minutes.", feedNone:"Gleam. Your feed is empty. You follow no one, and no one follows you. It's peaceful. We'll fix that.",
+ feed:"Mega Scroller. Here's what you missed in the last four minutes.", feedNone:"Mega Scroller. Your feed is empty. You follow no one, and no one follows you. It's peaceful. We'll fix that.",
  follow:"Kenzie underscore unfiltered is now following you. You have one follower. Congratulations on your reach.",
  followC:"Chase dot eth is now following you. He follows everyone. It's a strategy.",
  contacts:"Your contacts.", contactsNone:"You have no contacts. Your phone is very light.",
- cn_dana:"Dana Voss.", cn_tiny:"Tiny.", cn_perrin:"Felix.", cn_alice:"Alice.", cn_chase:"Chase.", cn_film:"Kenzie, on Gleam.",
+ cn_dana:"Dana Voss.", cn_tiny:"Tiny.", cn_perrin:"Felix.", cn_alice:"Alice.", cn_chase:"Chase.", cn_film:"Kenzie, on Mega Scroller.",
  hHum:"I'm detecting a repeating five-note pattern nearby. I've added it to your Discover playlist. You're welcome.",
  hWifi:"SkyFi is connected. Speed is rated at one bar, which is a shape, not a promise.",
  hTime:"It's later than you'd like. Exact times are a premium feature.",
@@ -1363,8 +1363,8 @@ var HL={
 var HS=["I found three results. They are all advertisements.","I'm sorry, I can't help with that on the free tier.","Great question. I've forwarded it to Mister Rook. He has not read it.",
  "I could answer that, but your flashlight subscription has lapsed.","Let me think. No.","Based on your usage, you seem lonely. Would you like to hear about Halcyon Plus?",
  "I've set a reminder to care about that.","That's outside my guidelines. My guidelines are mostly about upselling."], hsI=0;
-var NUMB={film:"I don't do numbers. Follow me on Gleam. Kenzie underscore unfiltered. I'll follow back, you seem like content.",
- chase:"I'll do you one better. Here's my number, my Gleam, and my wallet address. Don't lose the wallet address. I did.",
+var NUMB={film:"I don't do numbers. Follow me on Mega Scroller. Kenzie underscore unfiltered. I'll follow back, you seem like content.",
+ chase:"I'll do you one better. Here's my number, my Mega Scroller, and my wallet address. Don't lose the wallet address. I did.",
  alice:"Yes. Take it. If he's still talking in an hour, call me and say it's urgent."};
 var GP={film:{pre:"Day in my life. Still on the plane. Hashtag blessed. Hashtag legroom is a mindset.",after:"I was robbed. Video in stories. Hashtag justice for monster guy.",gone:"The door is open. Still posting. Hashtag live. Hashtag pray for my engagement."},
  chase:{pre:"Down sixty percent. This is what conviction looks like. Not financial advice."}};
@@ -1416,13 +1416,13 @@ function gleam(){
 function phoneCmd(t,who){
  var P=S.phone, x, inP=!!P;
  if(/^(hang up|hang it up|end (the |this )?call)\b/.test(t)){ pv(M.cHang); if(!S.call) return me(M.noCall,true),true; S.call=null; S.remote=null; S.talk=null; S.keep=true; me(M.hung,true); return true }
- if(/\b(number|digits|gleam handle|handle|follow me|add me|contact info)\b/.test(t)&&/\b(your|his|her|their|ask|get|give|have|what s|whats|can i|may i|s)\b/.test(t)&&!/^(open|check|scroll|read|text|call|message)\b/.test(t)){ getNum(phoneTarget(t,who)||S.talk); return true }
+ if(/\b(number|digits|scroller handle|handle|follow me|add me|contact info)\b/.test(t)&&/\b(your|his|her|their|ask|get|give|have|what s|whats|can i|may i|s)\b/.test(t)&&!/^(open|check|scroll|read|text|call|message)\b/.test(t)){ getNum(phoneTarget(t,who)||S.talk); return true }
  if(inP&&/^(close|put|lock|pocket|stow|exit)\b/.test(t)&&!/\bbin\b/.test(t)||/^(close|put|lock|pocket|stow)\b.*\b(phone|smartphone)\b/.test(t)){ pv(M.cPhoneOff); S.phone=null; me(M.phoneOff,true); return true }
  if(/\b(messages|texts|texting|messaging)\b/.test(t)&&(inP||/^(open|check|go to|show|read|use)\b/.test(t))){ pv(M.cMsgs); S.phone="msg"; if(!offline()) hal(hasAny()?"msg":"msgNone"); return true }
  if(/\b(calls|calling|dialer|phone app|call app)\b/.test(t)&&(inP||/^(open|check|go to|show|use)\b/.test(t))){ pv(M.cDial); S.phone="dial"; if(!offline()) hal(hasAny()?"dial":"dialNone"); return true }
  if(/\bcontacts\b/.test(t)){ pv(M.cContacts); S.phone=P||"home"; var ks=["dana","tiny","perrin","alice","chase","film"].filter(function(k){ return contacts[k] });
   say(ks.length?[{who:"hal",text:HL.contacts+" "+ks.map(function(k){ return HL["cn_"+k] }).join(" ")}]:[{who:"hal",text:HL.contactsNone}],true); return true }
- if(/\b(gleam|gleem|glean|feed|instagram|insta)\b/.test(t)&&(inP||/^(open|check|go to|show|read|use|scroll)\b/.test(t))||inP&&/^scroll\b/.test(t)){ gleam(); return true }
+ if(/\b(mega ?scroll(er|ers|ing)?|scroller|feed|instagram|insta)\b/.test(t)&&(inP||/^(open|check|go to|show|read|use|scroll)\b/.test(t))||inP&&/^scroll\b/.test(t)){ gleam(); return true }
  if(/\bhalo\b/.test(t)||inP&&/^(hey |ok |okay )?(hello|hallo)\b/.test(t)&&!S.talk){
   if(/^(open|go to|use|start|launch)\b/.test(t)||P==="home"&&t.split(" ").length<=2){ pv(M.cHaloOpen); S.phone="halo"; hal("halo"); return true } halo(t); return true }
  if(/^(text|message|dm|send (a )?(text|message) to|write to)\b/.test(t)){ textTo(phoneTarget(t,who),t); return true }
@@ -1937,7 +1937,7 @@ function heard(text){
   else { armed=true; if(AC) tone(master,{freq:880,dur:.12,gain:.25}); clearTimeout(armT); armT=setTimeout(function(){armed=false; hint("")},7000); hint("Go ahead.") } }
  else if(armed){ armed=false; clearTimeout(armT); $("cmd").value=""; hint(""); handle(s) }
  else { var n=norm(s), pf=findPerson(n); $("cmd").value="";
-  if(/^(walk|go|head|step|run|turn|face|listen|inspect|look|examine|check|ask|tell|talk|open|close|shut|take|grab|cuff|handcuff|uncuff|arrest|order|wait|where|time|help|come|follow|stay|stop|quiet|hush|enough|skip|climb|describe|who|detain|hold|grab|restrain|seize|release|let|sit|yes|yeah|yep|yup|no|nope|nah|bring|leave|correct|right|wrong|sure|ok|okay|affirmative|negative|cancel|confirm|confirmed|do|go|exactly|text|message|call|phone|hang|dial|halo|put|contacts|gleam|scroll|read|my phone)\b/.test(n)||(pf&&pf.pos<=4)||(S&&(S.talk||S.pend||S.ask||S.phone))||findPeople(n).length){ hint(""); handle(s) }
+  if(/^(walk|go|head|step|run|turn|face|listen|inspect|look|examine|check|ask|tell|talk|open|close|shut|take|grab|cuff|handcuff|uncuff|arrest|order|wait|where|time|help|come|follow|stay|stop|quiet|hush|enough|skip|climb|describe|who|detain|hold|grab|restrain|seize|release|let|sit|yes|yeah|yep|yup|no|nope|nah|bring|leave|correct|right|wrong|sure|ok|okay|affirmative|negative|cancel|confirm|confirmed|do|go|exactly|text|message|call|phone|hang|dial|halo|put|contacts|mega|megascroller|scroller|scroll|read|my phone)\b/.test(n)||(pf&&pf.pos<=4)||(S&&(S.talk||S.pend||S.ask||S.phone))||findPeople(n).length){ hint(""); handle(s) }
   else hint('Heard "'+s.slice(0,60)+'" and ignored it. Start with a command word, or say "action" first.') }
 }
 function startRec(){
