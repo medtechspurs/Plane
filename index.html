@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.12.4</span>
+  <h1>Flight 808</h1><span class="ver">v0.12.5</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -309,12 +309,19 @@ function initAudio(){
  var n2=noiseSrc(true), bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1100; bp.Q.value=0.6;
  var g2=AC.createGain(); g2.gain.value=0.035; n2.connect(bp); bp.connect(g2); g2.connect(master); n2.start();
 }
-var SAMPLES={ice:["sfx/ice1.mp3","sfx/ice2.mp3","sfx/ice3.mp3","sfx/ice4.mp3","sfx/ice5.mp3","sfx/ice6.mp3"],typing:["sfx/typing1.mp3","sfx/typing2.mp3","sfx/typing3.mp3","sfx/typing4.mp3","sfx/typing5.mp3","sfx/typing6.mp3"],door:["sfx/exitdoor.mp3"],rush:["sfx/airrush.mp3"],portal:["sfx/portal.mp3"],kaiju:["sfx/kaiju.mp3"],impact:["sfx/impact.mp3"]}, BUF={}, lastPick={};
+var SAMPLES={ice:["sfx/ice1.mp3","sfx/ice2.mp3","sfx/ice3.mp3","sfx/ice4.mp3","sfx/ice5.mp3","sfx/ice6.mp3"],typing:["sfx/typing1.mp3","sfx/typing2.mp3","sfx/typing3.mp3","sfx/typing4.mp3","sfx/typing5.mp3","sfx/typing6.mp3"],door:["sfx/exitdoor.mp3"],rush:["sfx/airrush.mp3"],portal:["sfx/portal.mp3"],kaiju:["sfx/kaiju.mp3"],impact:["sfx/impact.mp3"],klaxon:["sfx/klaxon.wav"]}, BUF={}, lastPick={};
 function loadSamples(){
  Object.keys(SAMPLES).forEach(function(k){ BUF[k]=[]; SAMPLES[k].forEach(function(u){
   fetch(u).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(b){ BUF[k].push(b); $("srec").textContent=Object.keys(BUF).map(function(q){return q+" "+BUF[q].length+"/"+SAMPLES[q].length}).join(", ") },function(){}) }).catch(function(){}) }) });
 }
 /* the rear exit: the recorded handle and door, then the cabin air tearing out through it. The door is quiet for about three seconds before it gives. */
+/* cabin alarms: a looping recording that runs from the moment things go wrong until the loop resets */
+var klax=null;
+function klaxonOn(delay){
+ if(!AC||!BUF.klaxon||!BUF.klaxon.length) return; klaxonOff();
+ var s=AC.createBufferSource(), g=AC.createGain(), t0=AC.currentTime+delay; s.buffer=BUF.klaxon[0]; s.loop=true; g.gain.value=1.7; s.connect(g); g.connect(master); s.start(t0); klax={s:s,g:g};
+}
+function klaxonOff(){ if(!klax) return; var k=klax; klax=null; try{ k.g.gain.setTargetAtTime(0,AC.currentTime,0.12); k.s.stop(AC.currentTime+0.6) }catch(e){} }
 function exitDoor(d){
  playSample("door",d,3.2);
  var t0=AC.currentTime+3.4, s=AC.createBufferSource(), g=AC.createGain(), near=AC.createGain(), all=AC.createGain();
@@ -708,7 +715,8 @@ function endLoop(kind,who){
  resetMin=7000;
  if(kind!=="divert"){ var kd=kind==="rear"?8500:5200, kl=BUF.kaiju&&BUF.kaiju.length?BUF.kaiju[0].duration*1000:4700; var my=S, hit=BUF.impact&&BUF.impact.length?BUF.impact[0]:null, hd=kd+Math.min(kl,4600);
   resetMin=hit?hd+Math.min(hit.duration*1000,5000)+300:kd+kl+600; setTimeout(function(){sfx("kaiju")},kd);
-  if(hit) setTimeout(function(){ if(S===my&&AC) playSample("impact",master,1.15) },hd) } /* the roar, then the thing itself arriving */
+  if(hit) setTimeout(function(){ if(S===my&&AC) playSample("impact",master,1.15) },hd);
+  klaxonOn(kind==="rear"?3.4:hd/1000) } /* the roar, then the thing itself arriving */
  say(L.map(function(t){return {who:"me",text:t}}),true);
  log("sys","loop","Loop "+loopN+" ended at "+fmt(S.t)+". The next one starts in a moment.");
  resetSoon();
@@ -719,7 +727,7 @@ function resetSoon(){
  var my=S, t0=Date.now();
  (function wait(){ if(S!==my) return; var el=Date.now()-t0;
   if(el<resetMin||((qRun||Q.length)&&el<45000)) return setTimeout(wait,300);
-  stopSpeech();
+  stopSpeech(); klaxonOff();
   if(AC&&BUF.portal&&BUF.portal.length){ playSample("portal",master,1.1); setTimeout(function(){ if(S===my) startLoop() },1300) } else startLoop() })();
 }
 function fmt(t){ var m=Math.floor(t/60), s=Math.floor(t%60); return m+":"+(s<10?"0":"")+s }
@@ -1411,7 +1419,7 @@ function upd(){
  if(!$("map").hidden){ var a=["You r"+rowOf(S.p.z)+(S.p.face<0?" ^front":" vback")]; FOUR.forEach(function(id){a.push(nm(id)+" r"+rowOf(S.ch[id].z)+(S.ch[id].cuffed?" cuffed":"")+(id===S.host?" *":""))}); a.push("Cart r"+rowOf(S.cart.z)); a.push("Alarm "+S.alarm+"/4"); a.push("Bag r"+rowOf(S.idol.z)+" "+S.idol.where); $("map").textContent=a.join(" · ") }
 }
 function startLoop(){
- loopN++; stopHum(); S=newState(); setMurmur(); $("clock").classList.remove("hot"); updListener(); upd();
+ loopN++; stopHum(); klaxonOff(); S=newState(); setMurmur(); $("clock").classList.remove("hot"); updListener(); upd();
  log("sys","loop","Loop "+loopN+" begins. Seat 24C, facing the front.");
  me(loopN===1?M.intro1:M.intro2,loopN===1);
 }
