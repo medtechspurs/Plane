@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.12.7</span>
+  <h1>Flight 808</h1><span class="ver">v0.13.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -105,6 +105,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <li><code>open the bin</code> · <code>take the bag</code></li>
         <li><code>look at all the women</code> · <code>who is standing</code> · <code>men under 30 behind me</code> · <code>who have I talked to</code> · <code>where are Chase and Kenzie</code></li>
         <li><code>inspect</code> for the layout · <code>inspect passengers</code> for who is where · <code>stop</code> to cut me off</li>
+        <li><code>grab</code> / <code>detain</code> Dana · <code>let go</code> · <code>sit her down</code></li>
         <li><code>cuff</code> the CEO · <code>uncuff</code> · <code>climb over the cart</code></li>
         <li><code>order</code>: "Tiny, move to row 9" · "come with me" · "stay"</li>
         <li>"Sofia, move the cart to row 26" · "stop the cart" · "Sofia, carry on"</li>
@@ -169,6 +170,7 @@ var LINES={
   marisol:"Sofia, flight attendant. Twenty years of smiling at people who snap their fingers. She pushes that cart like it's a plow and we're the field."
  },
  rook:{
+  grab:"Unhand me. This jacket has a waiting list.",
   again:"You asked me that already. I charge double for reruns.", freed:"Oh, now you want to chat. My wrist has retained counsel.", alarm:"You're making a scene, marshal. I respect it, but I would have hired someone to do it.", odd:"Acting strange? Everyone acts strange around me. It's the money.", nohum:"Humming? No. You may be thinking of my aura.",
   self:"I founded Halcyon in a garage. My father's garage. It had nine cars in it, but it was still a garage.",
   trip:"Family visit, a few deals. I'm reconnecting with my roots. My assistant found them for me.",
@@ -184,6 +186,7 @@ var LINES={
   ok:"Fine. But I'm expensing the walk.", seated:"The captain said stay seated. For once I'm delighted to comply."
  },
  dana:{
+  grab:"Take your hand off me, marshal. I bill by the bruise.",
   again:"Asked and answered, marshal. I can forward you the minutes.", freed:"I have already drafted the complaint. It is very well formatted.", alarm:"Everyone is staring at you. I would fix that before your next question.", odd:"That's not like them. Nobody at Halcyon takes initiative. I screen for it.", rookCuffed:"You handcuffed the CEO. I'm not saying thank you. I'm saying I've updated the succession slide.", nohum:"I don't hear anything. And I hear everything. It's in my reviews.",
   self:"Chief of staff. It means I do his job, and he does the podcast.",
   rook:"I admire him enormously. Statistically, he has nine good years left.",
@@ -199,6 +202,7 @@ var LINES={
   ok:"Moving. Note that I'm doing it faster than he would.", seated:"The seatbelt sign is on. I don't break rules I can't monetize."
  },
  tiny:{
+  grab:"Alright. You got me. Good grip. I'd tuck the thumb.",
   again:"Same answer as before, marshal. I only got the one.", freed:"No hard feelings, marshal. You're doing your job. I'd have used bigger cuffs.", alarm:"You alright, marshal? You're acting like the people I usually stand in front of.", odd:"That ain't right. I know how everybody on this team walks, and that's not it.", rookCuffed:"You cuffed the boss. Technically I'm supposed to stop that. Technically I was reading.", nohum:"Don't hear a thing, marshal. Just the engines.",
   self:"Lionel. But Tiny's fine. I do security. Mostly I stand near him and look like a consequence.",
   rook:"Mister Rook's alright. Pays on time. Cries at car commercials.",
@@ -215,6 +219,7 @@ var LINES={
   ok:"Yes, marshal.", okFar:"Yes, marshal. Boss, holler if you need me.", sit:"Sitting.", seated:"Captain says sit, marshal. I'm sitting."
  },
  perrin:{
+  grab:"Oh. Okay. I'm being held. This is the most attention I've had all year.",
   again:"I said this already. It's fine. Nobody retains anything I say. It's sort of my brand.", freed:"Thanks for uncuffing me. That's the nicest thing a supervisor has done all quarter.", alarm:"People are looking at us. I don't do well with visibility.", odd:"They walked past me humming. Nobody at this company hums. Humming implies an inner life.", rookCuffed:"You cuffed Mister Rook? Does that mean the offsite is cancelled? Don't answer. Let me have this.", nohum:"Not yet. I mean, no. Why did I say not yet?",
   self:"I'm an analyst. I'm between burnouts right now, so it's a great time to talk.",
   rook:"He called me a rock star once. Then he called me Phil.",
@@ -275,10 +280,10 @@ var seenOverview=false, emptyI=0;
 var S=null, facts={}, loopN=0, started=false, sliceDone=false, micOn=false, deflectI=0;
 function newState(){
  var ch={};
- FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,stepT:0}});
+ FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,held:false,stepT:0}});
  return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0,row:24},ch:ch,
   idol:{z:60,where:"bin",holder:null},binOpen:false,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
-  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
+  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
 }
 
 /* ---------- audio ---------- */
@@ -444,6 +449,16 @@ var D={
  wants:def("me",function(a,b){return a+" is cuffed to a seat, and now "+low(b)+" wants the same bag."},[NAMES,NAMES]),
  pass:def("me",function(r){return NUMW[r]+"."},[ROWS]),
  qn:def("me",function(n){return n+" people fit that."},[(function(){ var a=[],i; for(i=2;i<=60;i++) a.push(i); return a })()],1.15),
+ grab:def("me",function(n){return "I take "+low(n)+" by the arm. Nobody's going anywhere."},[NAMES]),
+ heldHere:def("me",function(n){return n+" is right beside me, with my hand on their arm."},[NAMES]),
+ holdAlready:def("me",function(n){return "I've already got hold of "+low(n)+"."},[NAMES]),
+ handsFull:def("me",function(n){return "I've already got "+low(n)+" by the arm. One at a time."},[NAMES]),
+ notHolding:def("me",function(n){return "I'm not holding "+low(n)+"."},[NAMES]),
+ takeQ:def("me",function(n){return "Should I take "+low(n)+" with me?"},[NAMES]),
+ takeYes:def("me",function(n){return n+" comes with me."},[NAMES]),
+ letGo:def("me",function(n){return "I let go of "+low(n)+"."},[NAMES]),
+ sitDown:def("me",function(n){return "I sit "+low(n)+" down, right here."},[NAMES]),
+ heldCant:def("me",function(n){return n+" isn't going anywhere while I've got hold."},[NAMES]),
  poi:def("me",function(p,d){return cap(p)+", "+d+"."},[PL,POIL],1.15),
  poiCart:def("me",function(r){return "Sofia and the drinks cart, row "+r+"."},[ROWS],1.15),
  cartTo:def("marisol",function(r){return "Cart to row "+r+"."},[ROWS])
@@ -477,6 +492,7 @@ var M={
  furnitureOp:"The furniture has opinions about that.",
  untilNow:"Everyone on this plane has done what I said. Until now.",
  orderOpts:"Move to a row, come with me, or stay put. Those are the options.",
+ holdWho:"Detain who? I need someone within arm's reach.", holdCrew:"I'm not grabbing the flight attendant. She has the coffee.", holdNoNeed:"The cuffs are already doing that job.", holdNone:"I'm not holding anybody.",
  notSofia:"I'm not cuffing the one person on this plane who works harder than I do.",
  cuffWho:"Cuff who?",
  armsReach:"I need to be within arm's reach, and my arms are standard issue.",
@@ -702,7 +718,7 @@ function moveToward(o,target,speed,dt){
  o.z=nz; return nz===target?"there":"moving";
 }
 function pickHost(){
- var best=null,bd=1e9; FOUR.forEach(function(id){var c=S.ch[id]; if(c.cuffed) return; var d=Math.abs(c.z-S.idol.z); if(d<bd-0.01){bd=d;best=id}});
+ var best=null,bd=1e9; FOUR.forEach(function(id){var c=S.ch[id]; if(c.cuffed||c.held) return; var d=Math.abs(c.z-S.idol.z); if(d<bd-0.01){bd=d;best=id}});
  if(!best){ S.jumpAt=S.t+10; return }
  note("rose",{who:best}); S.host=best; S.phase="rise"; S.riseAt=S.t+8; S.flipped=false; S.seen.push(best);
  var c=S.ch[best]; c.follow=false; c.target=null;
@@ -758,7 +774,7 @@ function tick(dt){
   if(r!=="moving"){ p.target=null; var cb=p.after; p.after=null; if(r==="blocked"){ learn("cartblock"); me(D.cartParked(rowOf(k.z))+" "+M.cartBlock2,true) } else if(cb) cb() }
  }
  FOUR.forEach(function(id){
-  c=S.ch[id]; if(c.cuffed) return; var tgt=c.target, sp=2.4;
+  c=S.ch[id]; if(c.cuffed) return; if(c.held){ c.z=S.p.z; return } var tgt=c.target, sp=2.4;
   if(id===S.host){ tgt=null; sp=1.5;
    if(S.phase==="rise"){ if(S.t>=S.riseAt){ sfxLog("belt","a seatbelt unclips",c.z); S.phase="toIdol" } }
    if(S.phase==="toIdol"){ tgt=S.idol.z; if(Math.abs(c.z-S.idol.z)<0.6){ S.phase="grab"; S.grabAt=S.t+3; tgt=null;
@@ -990,7 +1006,7 @@ function ambTick(){
 function serve(){
  var st=S.amb.svc, r=rowOf(S.cart.z); if(st.hold||st.busy||S.alarm>=2||S.over) return;
  var L=SVCROW[r];
- if(L&&L.some(function(l){ if(FOUR.indexOf(l.who)<0) return false; var c=S.ch[l.who]; return c.cuffed||l.who===S.host||Math.abs(c.z-CAST[l.who].row*3)>1.5 })) L=null;
+ if(L&&L.some(function(l){ if(FOUR.indexOf(l.who)<0) return false; var c=S.ch[l.who]; return c.cuffed||c.held||l.who===S.host||Math.abs(c.z-CAST[l.who].row*3)>1.5 })) L=null;
  if(!L) L=SVCGEN[st.n++%SVCGEN.length];
  ["paxm","paxf","posh","clap"].forEach(function(k){ AMBC[k].row=r });
  ambRun("svc",L,20,S.cart.z,function(){});
@@ -1031,12 +1047,12 @@ var PEOPLE=[
 ];
 function pState(p){
  var o={id:p.id,g:p.g,age:p.age,n:p.n||1,crew:!!p.crew,pilot:!!p.pilot,group:p.group||"",z:(p.row||0)*3,posture:"seated",cuffed:false,following:false,holding:(p.hold||[]).slice(),doing:p.doing||"",
-  talked:(S.conv[p.conv||p.id]||{n:0}).n,known:p.kn?!!known[p.kn]:true,hadBag:false,wasCuffed:false,moved:false,ordered:0};
+  talked:(S.conv[p.conv||p.id]||{n:0}).n,known:p.kn?!!known[p.kn]:true,held:false,hadBag:false,wasCuffed:false,moved:false,ordered:0};
  if(p.id==="marisol"){ o.z=S.cart.z; o.posture=S.cart.moving?"walking":"standing" }
  if(p.id==="gus") o.z=93;
  var c=S.ch[p.id];
- if(c){ var cv=S.conv[p.id]||{}; o.z=c.z; o.cuffed=c.cuffed; o.following=c.follow; o.known=!DESC[p.id]||!!known[p.id];
-  o.posture=c.cuffed?"seated":(p.id===S.host&&S.phase!=="rise")?(S.phase==="grab"?"standing":"walking"):(c.follow||c.target!=null)?"walking":"seated";
+ if(c){ var cv=S.conv[p.id]||{}; o.z=c.z; o.cuffed=c.cuffed; o.held=!!c.held; o.following=c.follow; o.known=!DESC[p.id]||!!known[p.id];
+  o.posture=c.cuffed?"seated":c.held?"standing":(p.id===S.host&&S.phase!=="rise")?(S.phase==="grab"?"standing":"walking"):(c.follow||c.target!=null)?"walking":"seated";
   if(S.idol.holder===p.id&&S.idol.where==="held") o.holding.push("bag","luggage","carry");
   o.hadBag=S.seen.indexOf(p.id)>=0; o.wasCuffed=(cv.cuffed||0)>0; o.ordered=cv.ordered||0; o.moved=Math.abs(c.z-CAST[p.id].row*3)>1.5 }
  o.row=rowOf(o.z); return o;
@@ -1060,6 +1076,7 @@ function parseFilters(t){
  if(/\b(been cuffed|was cuffed|were cuffed|i cuffed|i have cuffed|i ve cuffed)\b/.test(t)) add(function(o){ return o.wasCuffed });
  else if(/\b(cuffed|handcuffed|cuffs|handcuffs|restrained|arrested)\b/.test(t)) add(function(o){ return neg?!o.cuffed:o.cuffed },1);
  if(/\bfollowing\b/.test(t)) add(function(o){ return o.following });
+ if(/\b(detained|detaining|i m holding|i am holding|am i holding|in my grip|by the arm|got hold of)\b/.test(t)) add(function(o){ return o.held });
  if(/\b(touched|had|grabbed|held|taken|took|gone for|went for|reached for) the bag\b/.test(t)) add(function(o){ return o.hadBag });
  else if(/\b(holding|carrying|with|has|have|using|got)\b/.test(t)&&(m=t.match(/\b(bag|luggage|carry|phones?|laptops?|computers?|drinks?|glass|ice|wine|books?|paperback|camera|crossword|pen|pendant|necklace|cart|card|almonds?|sash|sashes)\b/))){ var it=m[1].replace(/(es|s)$/,function(x){ return /^(glass|ice)$/.test(m[1])?x:"" }); add(function(o){ return o.holding.indexOf(it)>=0 }) }
  if((m=t.match(/\b(typing|reading|filming|drinking|talking|chatting|speaking|working|serving|texting|sleeping|asleep)\b/))){ var dv={chatting:"talking",speaking:"talking",asleep:"sleeping"}[m[1]]||m[1]; add(function(o){ return (" "+o.doing+" ").indexOf(" "+dv+" ")>=0 }) }
@@ -1100,7 +1117,7 @@ function query(t){
 }
 function stateDump(){
  var L=["LOOP "+loopN+"  t="+fmt(S.t)+"  alarm "+S.alarm+"/4  host "+(S.host||"none")+(S.phase?" ("+S.phase+")":"")+"  bag "+S.idol.where+(S.idol.holder?" ("+S.idol.holder+")":"")+" r"+rowOf(S.idol.z)+"  cuffs left "+S.cuffs,"","PEOPLE"];
- PEOPLE.forEach(function(p){ var o=pState(p); L.push("  "+(p.id+"        ").slice(0,9)+o.g+" "+o.age+(o.n>1?" x"+o.n:"")+"  r"+o.row+"  "+o.posture+(o.cuffed?" CUFFED":"")+(o.following?" following":"")+(o.holding.length?"  holds "+o.holding[0]+(o.holding.indexOf("bag")>=0?"+bag":""):"")+(o.talked?"  talked x"+o.talked:"")+(o.hadBag?"  went for bag":"")+(o.wasCuffed?"  was cuffed":"")+(o.ordered?"  ordered x"+o.ordered:"")+(o.known?"":"  (name unknown)")) });
+ PEOPLE.forEach(function(p){ var o=pState(p); L.push("  "+(p.id+"        ").slice(0,9)+o.g+" "+o.age+(o.n>1?" x"+o.n:"")+"  r"+o.row+"  "+o.posture+(o.cuffed?" CUFFED":"")+(o.held?" HELD":"")+(o.following?" following":"")+(o.holding.length?"  holds "+o.holding[0]+(o.holding.indexOf("bag")>=0?"+bag":""):"")+(o.talked?"  talked x"+o.talked:"")+(o.hadBag?"  went for bag":"")+(o.wasCuffed?"  was cuffed":"")+(o.ordered?"  ordered x"+o.ordered:"")+(o.known?"":"  (name unknown)")) });
  L.push("","CONVERSATIONS"); Object.keys(S.conv).forEach(function(k){ var c=S.conv[k]; L.push("  "+k+": spoke "+c.n+", topics "+JSON.stringify(c.topics)+(c.told?", told about the hum":"")+(c.ordered?", ordered "+c.ordered:"")+(c.cuffed?", cuffed "+c.cuffed:"")+(c.freed?", freed "+c.freed:"")) });
  L.push("","EARLIER LOOPS"); PAST.slice(-6).forEach(function(x){ L.push("  loop "+x.loop+": ended "+x.kind+" at "+fmt(x.t)+", alarm "+x.alarm+", went for the bag: "+(x.hosts.join(", ")||"nobody")) });
  L.push("","RECORD (latest 40 of "+S.ev.length+")"); S.ev.slice(-40).forEach(function(e){ L.push("  "+fmt(e.t)+" "+e.type+" "+(e.who||"")+(e.topic?" about "+e.topic:"")+(e.level!=null?" level "+e.level:"")+(e.kind?" "+e.kind:"")+(e.text?" “"+String(e.text).slice(0,70)+"”":"")) });
@@ -1168,6 +1185,7 @@ function findBG(t){ var best=null,pos=1e9; BG.forEach(function(b){ b.al.forEach(
 function status(id){
  if(id==="marisol") return D.cart(rowOf(S.cart.z))+(S.cart.moving?" "+M.rolling:"");
  var c=S.ch[id], n=nm(id);
+ if(c.held) return D.heldHere(n);
  if(c.cuffed) return D.cuffedAt(n,place(c.z));
  if(id===S.host&&S.phase!=="rise") return D.onFeet(n,place(c.z))+(S.idol.holder===id?" "+(CAST[id].she?M.carryHer:M.carryHim):"");
  if(c.follow) return D.following(n);
@@ -1222,7 +1240,7 @@ function survey(t,pf){
  if(!who&&/\b(where|find|locate)\b/.test(t)&&/\b(cart|trolley|drinks)\b/.test(t)){ me(status("marisol"),true); return true }
  if(t==="look"||/\b(where am i|what do i see|my location|where are we|lay of the land|layout|where is everyone|where is everybody|where s everyone|where are they|who is on (this|the) plane|who s on (this|the) plane)\b/.test(t)||
    (look&&!who&&/\b(plane|plan|cabin|around|everyone|everybody|everything|passengers|aircraft|whole)\b/.test(t)&&!/\battendants\b/.test(t))){ overview(/\b(full|again|in detail|complete|everything)\b/.test(t)); return true }
- if(/\bwhere\b/.test(t)&&who){ me(status(who)+(who==="marisol"?"":" "+D.thats(dirTo(zOf(who)))),true); return true }
+ if(/\bwhere\b/.test(t)&&who){ me(status(who)+(who==="marisol"||S.ch[who].held?"":" "+D.thats(dirTo(zOf(who)))),true); return true }
  var bg=findBG(t);
  if(bg&&(!pf||bg.pos<pf.pos)){ var b=bg.b, bz=b.id==="gus"?93:b.id==="pilots"?0:(b.rows[0]+b.rows[1])*1.5;
   if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) me(M.bgCuff,true);
@@ -1256,6 +1274,7 @@ function handle2(raw){
  if(S.over){ return }
  hearNames(raw); note("command",{text:raw.trim()});
  var t=norm(raw), pf=findPerson(t), who=pf?pf.id:null, m;
+ if(S.ask&&answerTake(t)) return;
  var MOVE=/\b(move|go|come|follow|sit|stay|stop|walk|switch|get|return|stand|wait here|back to)\b/;
  var starts=pf&&pf.pos<=4;
  if(/\b(help|what can i (do|say)|commands)\b/.test(t)) return me(M.help,true);
@@ -1265,8 +1284,14 @@ function handle2(raw){
   if(Math.abs(S.cart.z-S.p.z)>24) return tooFar("marisol"); S.last="marisol"; if(S.alarm>=2) return say([{who:"marisol",text:LINES.marisol.noMove}],true); S.cart.auto=true; S.cart.target=null; S.cart.nextAt=S.t+2; return say([{who:"marisol",text:LINES.marisol.resume}],true) }
  if(/\bcart\b/.test(t)&&/\b(move|push|bring|take|roll|stop|park|pull|get)\b/.test(t)) return orderCart(t);
  if(/^(climb|vault|jump|hop|squeeze|crawl|step over)\b/.test(t)) return climb();
+ if(S.holding&&(/\b(release|free|let go|unhand|let (him|her|them) go)\b/.test(t)||/\blet .* go\b/.test(t))&&!/\b(uncuff|unlock)\b/.test(t)&&(!who||S.ch[who]&&S.ch[who].held)) return release(who);
+ if(S.holding&&(/\b(sit|seat)\b.*\bdown\b|\bmake (him|her|them) sit\b|^sit (him|her|them)\b/.test(t))&&(!who||who===S.holding)) return seatHere(who);
+ if(!S.holding&&!who&&/^(let go|release|unhand|let (him|her|them) go)\b/.test(t)) return me(M.holdNone,true);
  if(/\b(uncuff|unlock|release|free|let .* go)\b/.test(t)) return cuff(who,false);
- if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) return cuff(who,true);
+ if(/\b(cuff|handcuff|arrest)\b/.test(t)) return cuff(who,true);
+ if(/^(detain|hold|grab|restrain|seize|stop|catch|apprehend|take hold of|get hold of)\b/.test(t)&&!/\b(bag|idol|luggage|carry on|cart|on|it)\b/.test(t)&&(who&&who!=="marisol"||/\b(him|her|them|someone|somebody)\b/.test(t)||/^(detain|restrain|seize|apprehend)$/.test(t))) return detain(who);
+ if(S.holding&&!S.escort&&/^(walk|go|head|step|run|back up|move)\b/.test(t)&&!(who&&/\b(tell|order|have|make)\b/.test(t))&&!(who&&starts)){
+  if(/\b(with|bring|bringing|take|taking)\b/.test(t)) S.escort=true; else { S.ask={t:t,who:who}; return me(D.takeQ(nm(S.holding)),true) } }
  if(/^(walk|go|head|step|run|turn|face|back up|move)\b/.test(t)&&!(who&&/\b(tell|order|have|make)\b/.test(t))&&!(who&&starts)) return walk(t,who);
  var addr=who||S.last||nearest(15);
  if(MOVE.test(t)&&(starts||/^(order|tell|have|make|get|ask)\b/.test(t)&&(/\bto (move|go|come|follow|sit|stay|stop|walk|return|stand)\b/.test(t)||/^(order|have|make|get)\b/.test(t))||(!who&&/^(come with me|follow me|stay|sit down|sit|stay here|stay there)\b/.test(t)))) return order(addr,t);
@@ -1373,6 +1398,7 @@ function order(who,t){
  if(who==="marisol") return /\bcart\b/.test(t)?orderCart(t):say([{who:"marisol",text:LINES.marisol.where}],true);
  if(!near(who,18)) return tooFar(who); S.last=who; conv(who).ordered++; note("ordered",{who:who,text:t}); var c=S.ch[who], n=nm(who), m;
  if(c.cuffed) return me(D.cuffedSeat(n)+" "+M.furnitureOp,true);
+ if(c.held){ if(/\b(sit|stay|seat|down)\b/.test(t)) return seatHere(who); return me(D.heldCant(n),true) }
  if(who===S.host&&S.phase!=="rise"){ learn("refuse"); return say([{who:who,text:LINES[who].host},{who:"me",text:D.noSlow(n)+" "+M.untilNow}],true) }
  if(S.alarm>=3) return say([{who:who,text:LINES[who].seated}],true);
  var ok=LINES[who].ok;
@@ -1392,6 +1418,39 @@ function orderCart(t){
  if((S.p.z-k.z)*(S.p.z-tz)<=0&&Math.abs(S.p.z-k.z)>0.1) return say([{who:"marisol",text:LINES.marisol.runOver}],true);
  k.auto=false; k.target=tz; say([{who:"marisol",text:D.cartTo(row)+" "+LINES.marisol.ok}],true);
 }
+/* ---------- holding someone ----------
+   The marshal can take one person by the arm. They stay beside him until he lets go, sits them down or cuffs them. A held person cannot be picked by the idol, and holding its
+   current host breaks its grip the way cuffs do (it jumps to the next nearest after 30 seconds). The first time he walks while holding someone, he asks himself whether to bring them. */
+function detain(who){
+ if(!who) who=S.holding||(S.last&&S.last!=="marisol"?S.last:nearest(6)); if(!who||who==="marisol") return me(who?M.holdCrew:M.holdWho,true);
+ var c=S.ch[who], n=nm(who);
+ if(c.held) return me(D.holdAlready(n),true);
+ if(!near(who,6)) return me(status(who)+" "+M.armsReach,true);
+ if(c.cuffed) return me(D.cuffedSeat(n)+" "+M.holdNoNeed,true);
+ if(S.holding) return me(D.handsFull(nm(S.holding)),true);
+ var wasHost=who===S.host, hostUp=wasHost&&S.phase!=="rise", hasBag=S.idol.holder===who&&S.idol.where==="held";
+ c.held=true; S.holding=who; S.escort=false; S.last=who; c.follow=false; c.target=null; conv(who).held=(conv(who).held||0)+1; note("detained",{who:who}); sfxLog("thump","a hand closes on a sleeve",c.z); upd();
+ var L=[{who:"me",text:D.grab(n)},{who:who,text:hostUp?LINES[who].host:LINES[who].grab}];
+ if(wasHost){ if(hasBag){ S.idol.where="floor"; S.idol.holder=null; L.push({who:"me",text:M.bagDrops}) } S.host=null; S.phase=null; S.jumpAt=S.t+30 }
+ L=L.concat(raise(hasBag?0:1)); if(S.alarm>=4) return endLoop("divert");
+ say(L,true);
+}
+function unhold(){ var id=S.holding; if(!id) return null; S.ch[id].held=false; S.holding=null; S.escort=false; S.ask=null; return id }
+function release(who){
+ var id=S.holding; if(!id||(who&&who!==id)) return me(who?D.notHolding(nm(who)):M.holdNone,true);
+ unhold(); S.ch[id].target=CAST[id].row*3; note("released",{who:id}); upd(); me(D.letGo(nm(id)),true);
+}
+function seatHere(who){
+ var id=S.holding; if(!id||(who&&who!==id)) return false;
+ unhold(); S.ch[id].target=null; note("seated",{who:id}); upd(); me(D.sitDown(nm(id)),true); return true;
+}
+/* the answer to "Should I take them with me?" */
+function answerTake(t){
+ var a=S.ask, id=S.holding; S.ask=null; if(!id) return false;
+ if(/^(yes|yeah|yep|yup|yea|sure|ok|okay|do it|affirmative|correct|right|take|bring|with me)\b/.test(t)||/\b(take|bring|keep) (him|her|them|hold)\b/.test(t)){ S.escort=true; walk(a.t,a.who); say([{who:"me",text:D.takeYes(nm(id))}],false); return true }
+ if(/^(no|nope|nah|negative|leave|let|release|alone|stay)\b/.test(t)||/\b(leave|let|release) (him|her|them)\b/.test(t)){ unhold(); S.ch[id].target=CAST[id].row*3; note("released",{who:id}); walk(a.t,a.who); say([{who:"me",text:D.letGo(nm(id))}],false); return true }
+ return false;
+}
 function cuff(who,on){
  if(!who) who=S.last||nearest(6); if(!who||who==="marisol") return me(who?M.notSofia:M.cuffWho,true);
  var c=S.ch[who], n=nm(who);
@@ -1399,7 +1458,8 @@ function cuff(who,on){
  if(!on){ if(!c.cuffed) return me(D.notCuffed(n)+" "+M.yet,true); c.cuffed=false; S.cuffs++; conv(who).freed++; conv(who).freedNew=true; note("uncuffed",{who:who}); sfxLog("cuff","cuffs come off",c.z); upd(); return me(D.unlock(n)+" "+(CAST[who].she?M.rubHer:M.rubHim),true) }
  if(c.cuffed) return me(D.already(n)+" "+M.thorough,true);
  if(S.cuffs<1) return me(M.outOfCuffs,true);
- var al=(S.idol.holder===who&&S.idol.where==="held")?1:2;
+ var al=(c.held||S.idol.holder===who&&S.idol.where==="held")?1:2;
+ if(c.held) unhold();
  S.cuffs--; c.cuffed=true; conv(who).cuffed++; note("cuffed",{who:who}); c.follow=false; c.target=null; sfxLog("cuff","handcuffs ratchet shut",c.z); upd();
  var L=[{who:"me",text:M.cuffsOn+" "+D.furniture(n)},{who:who,text:LINES[who].cuffed}];
  if(who===S.host){ if(S.idol.holder===who&&S.idol.where==="held"){ S.idol.where="floor"; S.idol.holder=null; L.push({who:"me",text:M.bagDrops}) }
@@ -1459,7 +1519,7 @@ function heard(text){
   else { armed=true; if(AC) tone(master,{freq:880,dur:.12,gain:.25}); clearTimeout(armT); armT=setTimeout(function(){armed=false; hint("")},7000); hint("Go ahead.") } }
  else if(armed){ armed=false; clearTimeout(armT); $("cmd").value=""; hint(""); handle(s) }
  else { var n=norm(s), pf=findPerson(n); $("cmd").value="";
-  if(/^(walk|go|head|step|run|turn|face|listen|inspect|look|examine|check|ask|tell|talk|open|close|shut|take|grab|cuff|handcuff|uncuff|arrest|order|wait|where|time|help|come|follow|stay|stop|quiet|hush|enough|skip|climb|describe|who)\b/.test(n)||(pf&&pf.pos<=4)){ hint(""); handle(s) }
+  if(/^(walk|go|head|step|run|turn|face|listen|inspect|look|examine|check|ask|tell|talk|open|close|shut|take|grab|cuff|handcuff|uncuff|arrest|order|wait|where|time|help|come|follow|stay|stop|quiet|hush|enough|skip|climb|describe|who|detain|hold|grab|restrain|seize|release|let|sit|yes|yeah|yep|no|nope|bring|leave)\b/.test(n)||(pf&&pf.pos<=4)){ hint(""); handle(s) }
   else hint('Heard "'+s.slice(0,60)+'" and ignored it. Start with a command word, or say "action" first.') }
 }
 function startRec(){

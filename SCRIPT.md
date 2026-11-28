@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 2348 clips, 82133 characters.
+Total: 2438 clips, 85148 characters.
 
 ## The Marshal (narrator, player character)
 
-370 fixed sentences, 1542 sentences with a slot (a name, row or direction).
+376 fixed sentences, 1614 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -71,6 +71,12 @@ Total: 2348 clips, 82133 characters.
 - Until now.
 - Move to a row, come with me, or stay put.
 - Those are the options.
+- Detain who?
+- I need someone within arm's reach.
+- I'm not grabbing the flight attendant.
+- She has the coffee.
+- The cuffs are already doing that job.
+- I'm not holding anybody.
 - I'm not cuffing the one person on this plane who works harder than I do.
 - Cuff who?
 - I need to be within arm's reach, and my arms are standard issue.
@@ -1671,6 +1677,78 @@ Total: 2348 clips, 82133 characters.
 - 58 people fit that.
 - 59 people fit that.
 - 60 people fit that.
+- I take Rook by the arm.
+- Nobody's going anywhere.
+- I take Dana by the arm.
+- I take Tiny by the arm.
+- I take Felix by the arm.
+- I take the woman in her thirties by the arm.
+- I take the big man by the arm.
+- I take the young man with the laptop by the arm.
+- Rook is right beside me, with my hand on their arm.
+- Dana is right beside me, with my hand on their arm.
+- Tiny is right beside me, with my hand on their arm.
+- Felix is right beside me, with my hand on their arm.
+- The woman in her thirties is right beside me, with my hand on their arm.
+- The big man is right beside me, with my hand on their arm.
+- The young man with the laptop is right beside me, with my hand on their arm.
+- I've already got hold of Rook.
+- I've already got hold of Dana.
+- I've already got hold of Tiny.
+- I've already got hold of Felix.
+- I've already got hold of the woman in her thirties.
+- I've already got hold of the big man.
+- I've already got hold of the young man with the laptop.
+- I've already got Rook by the arm.
+- One at a time.
+- I've already got Dana by the arm.
+- I've already got Tiny by the arm.
+- I've already got Felix by the arm.
+- I've already got the woman in her thirties by the arm.
+- I've already got the big man by the arm.
+- I've already got the young man with the laptop by the arm.
+- I'm not holding Rook.
+- I'm not holding Dana.
+- I'm not holding Tiny.
+- I'm not holding Felix.
+- I'm not holding the woman in her thirties.
+- I'm not holding the big man.
+- I'm not holding the young man with the laptop.
+- Should I take Rook with me?
+- Should I take Dana with me?
+- Should I take Tiny with me?
+- Should I take Felix with me?
+- Should I take the woman in her thirties with me?
+- Should I take the big man with me?
+- Should I take the young man with the laptop with me?
+- Rook comes with me.
+- Dana comes with me.
+- Tiny comes with me.
+- Felix comes with me.
+- The woman in her thirties comes with me.
+- The big man comes with me.
+- The young man with the laptop comes with me.
+- I let go of Rook.
+- I let go of Dana.
+- I let go of Tiny.
+- I let go of Felix.
+- I let go of the woman in her thirties.
+- I let go of the big man.
+- I let go of the young man with the laptop.
+- I sit Rook down, right here.
+- I sit Dana down, right here.
+- I sit Tiny down, right here.
+- I sit Felix down, right here.
+- I sit the woman in her thirties down, right here.
+- I sit the big man down, right here.
+- I sit the young man with the laptop down, right here.
+- Rook isn't going anywhere while I've got hold.
+- Dana isn't going anywhere while I've got hold.
+- Tiny isn't going anywhere while I've got hold.
+- Felix isn't going anywhere while I've got hold.
+- The woman in her thirties isn't going anywhere while I've got hold.
+- The big man isn't going anywhere while I've got hold.
+- The young man with the laptop isn't going anywhere while I've got hold.
 - The front galley, by the cockpit door, Rook.
 - The front galley, by the cockpit door, Dana.
 - The front galley, by the cockpit door, Tiny.
@@ -1928,10 +2006,12 @@ Total: 2348 clips, 82133 characters.
 
 ## Tobias Rook, CEO
 
-46 fixed sentences, 0 sentences with a slot (a name, row or direction).
+48 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Unhand me.
+- This jacket has a waiting list.
 - You asked me that already.
 - I charge double for reruns.
 - Oh, now you want to chat.
@@ -1981,10 +2061,12 @@ Total: 2348 clips, 82133 characters.
 
 ## Dana Voss, chief of staff
 
-44 fixed sentences, 0 sentences with a slot (a name, row or direction).
+46 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Take your hand off me, marshal.
+- I bill by the bruise.
 - Asked and answered, marshal.
 - I can forward you the minutes.
 - I have already drafted the complaint.
@@ -2032,10 +2114,14 @@ Total: 2348 clips, 82133 characters.
 
 ## Tiny, bodyguard
 
-55 fixed sentences, 0 sentences with a slot (a name, row or direction).
+59 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Alright.
+- You got me.
+- Good grip.
+- I'd tuck the thumb.
 - Same answer as before, marshal.
 - I only got the one.
 - No hard feelings, marshal.
@@ -2094,10 +2180,14 @@ Total: 2348 clips, 82133 characters.
 
 ## Felix, analyst
 
-54 fixed sentences, 0 sentences with a slot (a name, row or direction).
+58 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Oh.
+- Okay.
+- I'm being held.
+- This is the most attention I've had all year.
 - I said this already.
 - It's fine.
 - Nobody retains anything I say.
