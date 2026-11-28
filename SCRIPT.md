@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 5218 clips, 163264 characters.
+Total: 5220 clips, 163373 characters.
 
 ## The Marshal (narrator, player character)
 
-461 fixed sentences, 4087 sentences with a slot (a name, row or direction).
+463 fixed sentences, 4087 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -259,11 +259,10 @@ Total: 5218 clips, 163264 characters.
 - The hum gets tired of asking nicely.
 - Every head in the cabin turns to look at me at the same moment, and every one of them is humming.
 - Thirty rows, one aisle.
-- Cockpit at the front.
-- One lavatory up front, two at the back.
-- Emergency exits over the wing at rows 15 and 16, and a door at each end.
+- Cockpit at the front, exits over the wing at rows 15 and 16, and a door at each end.
+- Here's who matters.
 - Rows 1 to 4, first class, asleep or drinking.
-- Rows 6 and 7, a bachelorette party of six.
+- Rows 6 and 7, a bachelorette party of six, led by Megan, the bride, and Tess, her maid of honor.
 - Rows 10 and 11, four consultants in matching quarter-zips.
 - Row 27, a man with no shoes and no shame.
 - Row 29, the man who clapped at takeoff.
@@ -389,6 +388,9 @@ Total: 5218 clips, 163264 characters.
 - The bride's says bride.
 - The others say things I'd have to file a report about.
 - They're on their third round and their first argument.
+- Megan is the bride.
+- Tess runs it.
+- The other four are Priya, Carmen, Lauren and Harper.
 - I ask how the trip's going.
 - The maid of honor says it's the best weekend of their lives, in the voice of a hostage reading a statement.
 - A bachelorette party of six at rows 6 and 7.

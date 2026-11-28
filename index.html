@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.18.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.18.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -697,8 +697,8 @@ var M={
  self1:"The hum stops being a sound and starts being a suggestion. A very good suggestion. I unzip the pink bag and pick the thing up. I've never been so sure of anything in my life.",
  self2:"That's how I know it isn't me.",
  timeout:"Fourteen minutes. The hum gets tired of asking nicely. Every head in the cabin turns to look at me at the same moment, and every one of them is humming.",
- pl1:"Thirty rows, one aisle. Cockpit at the front. One lavatory up front, two at the back. Emergency exits over the wing at rows 15 and 16, and a door at each end.",
- og1:"Rows 1 to 4, first class, asleep or drinking.", og6:"Rows 6 and 7, a bachelorette party of six.", og10:"Rows 10 and 11, four consultants in matching quarter-zips.",
+ pl1:"Thirty rows, one aisle. Cockpit at the front, exits over the wing at rows 15 and 16, and a door at each end. Here's who matters.",
+ og1:"Rows 1 to 4, first class, asleep or drinking.", og6:"Rows 6 and 7, a bachelorette party of six, led by Megan, the bride, and Tess, her maid of honor.", og10:"Rows 10 and 11, four consultants in matching quarter-zips.",
  og27:"Row 27, a man with no shoes and no shame.", og29:"Row 29, the man who clapped at takeoff.", og31:"Rear galley, Gus, the other flight attendant.",
  plb:"Thirty rows. Cockpit forward, exits at 15 and 16 and at both ends.",
  pa1:"About fifty on board, and half of them are asleep. Seven in first class, rows one to four. A bachelorette party of six at rows six and seven. Four consultants in matching quarter-zips at ten and eleven. A retired couple doing a crossword at fourteen.",
@@ -1344,7 +1344,7 @@ var BG=[
   look:"First class, rows one to four. Seven people, real glassware, and a curtain. Two A is asleep in an eye mask that says hustle. Three C has been swirling the same wine for an hour like it's going to confess. They boarded first and they'll get off first, and that's the whole product.",
   talk:"I lean past the curtain. A man asks if I'm his refill. I tell him I'm federal. He asks if federal comes in a red."},
  {id:"bach",rows:[6,7],n:6,al:["bachelorette","bachelorettes","bridal","bride","sashes","party","tess","megan","meghan","maid of honor"],short:"a bachelorette party of six",at:"rows 6 and 7",
-  look:"Rows six and seven. A bachelorette party, six of them, matching sashes. The bride's says bride. The others say things I'd have to file a report about. They're on their third round and their first argument.",
+  look:"Rows six and seven. A bachelorette party, six of them, matching sashes. The bride's says bride. The others say things I'd have to file a report about. They're on their third round and their first argument. Megan is the bride. Tess runs it. The other four are Priya, Carmen, Lauren and Harper.",
   talk:"I ask how the trip's going. The maid of honor says it's the best weekend of their lives, in the voice of a hostage reading a statement."},
  {id:"cons",rows:[10,11],n:4,al:["consultants","consultant","quarter zips","quarter zip","slide"],short:"four consultants in matching quarter-zips",at:"rows 10 and 11",
   look:"Rows ten and eleven. Four consultants in the same quarter-zip. Four laptops, one slide. They've been aligning on it since takeoff. The slide says alignment.",
@@ -1417,8 +1417,8 @@ function overview(forceFull){
  pv(forceFull?M.cPlaneFull:M.cPlane);
  var L, cart=D.poiCart(rowOf(S.cart.z));
  if(forceFull||!seenOverview) L=[M.pl1].concat((function(){
-   var items=[{z:6,t:M.og1},{z:18.1,t:M.og6},{z:30,t:M.og10},{z:81,t:M.og27},{z:87,t:M.og29},{z:93,t:M.og31}];
-   ["tess","brooke","walt","june","chase","alice","tiny","rook","dana","perrin","kenzie"].forEach(function(id){ items.push({z:poiZ(id)+(PBY[id]&&!S.ch[id]?0.2:0),t:poiLine(id)}) });
+   var items=[{z:18.1,t:M.og6}];
+   ["chase","alice","tiny","rook","dana","perrin","kenzie"].forEach(function(id){ items.push({z:poiZ(id)+(PBY[id]&&!S.ch[id]?0.2:0),t:poiLine(id)}) });
    items.sort(function(a,b){ return a.z-b.z }); var out=[], i; for(i=0;i<items.length;i+=4) out.push(items.slice(i,i+4).map(function(x){ return x.t }).join(" ")); return out })(),[cart+" "+meLine()+humLine()]);
  else L=[M.plb+" "+cart+" "+meLine()+humLine()];
  seenOverview=true;
