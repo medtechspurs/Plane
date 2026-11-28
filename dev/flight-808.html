@@ -60,7 +60,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 </style>
 
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.33.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.33.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -715,7 +715,7 @@ var D={
  cCartRow:def("me",function(r){return "Have Sofia move the cart to row "+r+"."},[ROWS]), cRow:def("me",function(r){return "Look at row "+r+"."},[ROWS]),
  cFromRow:def("me",function(r){return "From row "+r+"."},[R40]), cToRow:def("me",function(r){return "To row "+r+"."},[R40]), fInRow:def("me",function(r){return "In row "+r+"."},[R40]),
  cSmall:def("me",function(n){return "Ask "+n+" how they're doing."},[LABS]), cSmallP:def("me",function(n){return "Ask "+n+" how they're doing."},[PLABS]),
- cTalkP:def("me",function(n){return "Talk to "+n+"."},[PLABS]), cNum:def("me",function(n){return "Ask "+n+" for a number."},[PLABS]), cText:def("me",function(n){return "Text "+n+"."},[PLABS]), cCall:def("me",function(n){return "Call "+n+"."},[PLABS]), cAskP:def("me",function(n,tp){return "Ask "+n+" about "+tp+"."},[PLABS,["themselves","the humming","the trip","the idol","her bag","the pendant","the island"]]),
+ cTalkP:def("me",function(n){return "Talk to "+n+"."},[PLABS]), cNum:def("me",function(n){return "Ask "+n+" for a number."},[PLABS]), cHandle:def("me",function(n){return "Ask "+n+" for a handle."},[PLABS]), cText:def("me",function(n){return "Text "+n+"."},[PLABS]), cCall:def("me",function(n){return "Call "+n+"."},[PLABS]), cAskP:def("me",function(n,tp){return "Ask "+n+" about "+tp+"."},[PLABS,["themselves","the humming","the trip","the idol","her bag","the pendant","the island"]]),
  cLookG:def("me",function(g){return "Look at "+g+"."},[GLABS]), cTalkG:def("me",function(g){return "Talk to "+g+"."},[GLABS]),
  fUnder:def("me",function(n){return "Under "+n+"."},[N99]), fOver:def("me",function(n){return "Over "+n+"."},[N99]), fAtLeast:def("me",function(n){return "At least "+n+"."},[N99]),
  fDecade:def("me",function(d){return "In their "+DECW[d]+"."},[[10,20,30,40,50,60,70,80,90]]),
@@ -867,6 +867,7 @@ function allLines(){
  Object.keys(OPEN).forEach(function(k){ OPEN[k].forEach(function(x){ add(k,x) }) });
  Object.keys(SMALLT).forEach(function(k){ var T=SMALLT[k]; ["pre","hum","seen","gone"].forEach(function(q){ add(k,T[q]) }); T.again.concat(T.again2).forEach(function(x){ add(k,x) }) });
  Object.keys(AGAIN).forEach(function(k){ AGAIN[k].forEach(function(x){ add(k,x) }) });
+ Object.keys(NUMH).forEach(function(k){ add(k,NUMH[k]) });
  Object.keys(QA).forEach(function(k){ var q=QA[k]; add(q.who,q.yes); add(q.who,q.no); if(q.other) add(q.who,q.other) });
  ["yes","no","thanks"].forEach(function(a){ Object.keys(ANS[a]).forEach(function(k){ add(k,ANS[a][k]) }) });
  Object.keys(OPENB).forEach(function(k){ OPENB[k].forEach(function(x){ add(k,x) }); Object.keys(BGT[k]).forEach(function(q){ add(k,BGT[k][q]) }) });
@@ -1537,11 +1538,16 @@ function offline(){ if(wifi()) return false; hal(S.gone?"noWifiDoor":"noWifi"); 
 function hasAny(){ return Object.keys(contacts).length>0 }
 function phoneTarget(t,who){ if(who) return who; var ps=findPeople(t), i; for(i=0;i<ps.length;i++) if(SPK[ps[i].id]) return SPK[ps[i].id]; return null }
 function plabel(x){ return AMBC[x]?SPL[x]:lab(x) }
-function getNum(x){
+function getNum(x,handle){
  if(!x) return pv(M.cNum0),me(M.numWho,true);
- pv(D.cNum(plabel(x)));
+ if(handle||x==="film") return getNum2(x,D.cHandle(plabel(x)),handle); /* Kenzie only has a handle, so that is what I say I'm asking for */
+ return getNum2(x,D.cNum(plabel(x)));
+}
+var NUMH={film:"It's Kenzie underscore unfiltered, on Mega Scroller. Follow me. I'll follow back, you seem like content."};
+function getNum2(x,echo,handle){
+ pv(echo);
  if(AMBC[x]){ if(bgTooFar(x)) return tooFarB(x); if(!NUMB[x]) return me(M.numNo,true);
-  hold(BGG[x]); know(BGG[x]); S.talk=x; S.keep=true; say([{who:x,text:repeatLine(x,"num",NUMB[x])||NUMB[x]}],true); note("number",{who:x});
+  hold(BGG[x]); know(BGG[x]); S.talk=x; S.keep=true; var nl=handle&&NUMH[x]||NUMB[x]; say([{who:x,text:repeatLine(x,"num",contacts[x]?NUMB[x]:nl)||nl}],true); note("number",{who:x});
   if(x==="film"&&!contacts.film){ addContact("film"); sfx("msg"); hal("follow",false) } if(x==="alice") addContact("alice"); if(x==="chase"){ if(!contacts.chase){ sfx("msg"); hal("followC",false) } addContact("chase") } return }
  if(!near(x,TALKFT)) return tooFar(x);
  var hostUp=x===S.host&&S.phase!=="rise"; talkStart(x); conv(x).n++; note("number",{who:x});
@@ -1580,7 +1586,7 @@ function gleam(){
 function phoneCmd(t,who){
  var P=S.phone, x, inP=!!P;
  if(/^(hang up|hang it up|end (the |this )?call)\b/.test(t)){ pv(M.cHang); if(!S.call) return me(M.noCall,true),true; S.call=null; S.remote=null; S.talk=null; S.keep=true; me(M.hung,true); return true }
- if(/\b(number|digits|scroller handle|handle|follow me|add me|contact info)\b/.test(t)&&/\b(your|his|her|their|ask|get|give|have|what s|whats|can i|may i|s)\b/.test(t)&&!/^(open|check|scroll|read|text|call|message)\b/.test(t)){ getNum(phoneTarget(t,who)||S.talk); return true }
+ if(/\b(number|digits|scroller handle|handle|follow me|add me|contact info)\b/.test(t)&&/\b(your|his|her|their|ask|get|give|have|what s|whats|can i|may i|s)\b/.test(t)&&!/^(open|check|scroll|read|text|call|message)\b/.test(t)){ getNum(phoneTarget(t,who)||S.talk,/\b(handle|scroller|follow|add me)\b/.test(t)&&!/\bnumber\b/.test(t)); return true }
  if(inP&&/^(close|put|lock|pocket|stow|exit)\b/.test(t)&&!/\bbin\b/.test(t)||/^(close|put|lock|pocket|stow)\b.*\b(phone|smartphone)\b/.test(t)){ pv(M.cPhoneOff); S.phone=null; me(M.phoneOff,true); return true }
  if(/\b(messages|texts|texting|messaging)\b/.test(t)&&(inP||/^(open|check|go to|show|read|use)\b/.test(t))){ pv(M.cMsgs); S.phone="msg"; if(!offline()) hal(hasAny()?"msg":"msgNone"); return true }
  if(/\b(calls|calling|dialer|phone app|call app)\b/.test(t)&&(inP||/^(open|check|go to|show|use)\b/.test(t))){ pv(M.cDial); S.phone="dial"; if(!offline()) hal(hasAny()?"dial":"dialNone"); return true }
@@ -1793,13 +1799,13 @@ var EXACT=(function(){
  var L=["look around","look","inspect","inspect (the )?plane","inspect (the )?passengers","listen","inventory","check my inventory","time","what time is it","help","where am i","what row am i (on|in|at)","turn around",
   "face (the )?(front|back)( of the plane)?","face (forward|forwards|backward|backwards)",
   "(walk|go) to "+ROW,"walk (forward|back|backward|backwards) [0-9]+ feet","(walk|go) to "+PT,"(walk|go) to the (front|back|cart|bin)",
-  "talk to "+PT,"(("+PT+" )?how are you( doing)?)","(("+PT+" )?what s up)","ask "+PT+" about "+TOP,"tell "+PT+" about the humming","ask "+PT+" for (his|her|their) number",
+  "talk to "+PT,"(("+PT+" )?how are you( doing)?)","(("+PT+" )?what s up)","ask "+PT+" about "+TOP,"tell "+PT+" about the humming","ask "+PT+" for (his|her|their) (number|handle)",
   "(inspect|look at) "+PT,"where is "+PT,"(inspect|look at) "+ROW,"inspect the (bin|cart)","where is the cart",
   "(cuff|uncuff|grab|detain) "+PT,"let go","let (him|her) go","sit (him|her) down",
   "(the )?"+C+" (come with me|stay|stay here|sit down|move to "+ROW+")","sofia move the cart to "+ROW,"stop the cart","sofia carry on",
   "open the bin","close the bin","take the bag","climb over the cart","wait [0-9]+ seconds",
   "take out my phone","put away my phone","hang up","check mega scroller","hey halo","call "+PT,"end conversation","goodbye"];
- return {cmd:new RegExp("^("+L.join("|")+")$"), talk:new RegExp("^((tell me )?about "+TOP+"|what about "+TOP+")$")};
+ return {cmd:new RegExp("^("+L.join("|")+")$"), talk:new RegExp("^((tell me )?about "+TOP+"|what about "+TOP+"|what s your (handle|number)|what is your (handle|number)|can i (have|get) your (handle|number))$")};
 })();
 function exactCmd(raw){
  var b=raw.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim().replace(/^action /,""), fixed=b; ROWFIX.forEach(function(f){ fixed=fixed.replace(f[0],f[1]) });
