@@ -1,12 +1,20 @@
 {
-  "model_id": "eleven_multilingual_v2",
+  "model_id": "eleven_v4",
   "output_format": "mp3_44100_128",
   "voices": {
-    "me": "PASTE_VOICE_ID_FOR_THE_MARSHAL",
-    "rook": "PASTE_VOICE_ID_FOR_ROOK",
-    "dana": "PASTE_VOICE_ID_FOR_DANA",
-    "tiny": "PASTE_VOICE_ID_FOR_TINY",
-    "perrin": "PASTE_VOICE_ID_FOR_PERRIN",
-    "marisol": "PASTE_VOICE_ID_FOR_MARISOL"
+    "me": "N2lVS1w4EtoT3dr4eOWO",
+    "rook": "pNInz6obpgDQGcFmaJgB",
+    "dana": "EXAVITQu4vr4xnSDxMaL",
+    "tiny": "nPczCjzI2devNBz1zQrb",
+    "perrin": "TX3LPaxmHKxFdv7VOQHJ",
+    "marisol": "XrExE9yKIg1WjnnlVkGX"
+  },
+  "cast_notes": {
+    "me": "Callum - Husky Trickster",
+    "rook": "Adam - Dominant, Firm",
+    "dana": "Sarah - Mature, Reassuring, Confident",
+    "tiny": "Brian - Deep, Resonant and Comforting",
+    "perrin": "Liam - Energetic, Social Media Creator",
+    "marisol": "Matilda - Knowledgable, Professional"
   }
 }
