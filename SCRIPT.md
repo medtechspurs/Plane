@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 4956 clips, 154425 characters.
+Total: 4974 clips, 154962 characters.
 
 ## The Marshal (narrator, player character)
 
-459 fixed sentences, 3928 sentences with a slot (a name, row or direction).
+467 fixed sentences, 3938 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -17,7 +17,7 @@ Total: 4956 clips, 154425 characters.
 - The feeling's the only one of those that's any good.
 - Same coffee, same lukewarm.
 - I've done this flight before, and nobody else seems to have noticed.
-- Minute three is when it starts.
+- Minute five is when it starts.
 - I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, and wait.
 - That's the whole toolkit.
 - The agency calls it lean.
@@ -229,6 +229,14 @@ Total: 4956 clips, 154425 characters.
 - This is catching.
 - The rear door alarm shrieks.
 - Then the wind comes in like it owns the place.
+- The door is open and the bag is gone.
+- Whatever it was calling, I don't think it takes long to answer.
+- Something is moving under the clouds.
+- It's big enough that the clouds are getting out of its way.
+- No hum now.
+- Just the wind through the open door, and something a long way down that wasn't there before.
+- The door is open and the hum is gone.
+- I liked it better before.
 - Far below, something the size of a weather system opens one eye.
 - Then it reaches up and takes this plane out of the sky like fruit.
 - The engines change their mind about where we're going.
@@ -240,7 +248,7 @@ Total: 4956 clips, 154425 characters.
 - I pick up the bag.
 - I've never been so sure of anything in my life.
 - That's how I know it isn't me.
-- Ten minutes.
+- Fourteen minutes.
 - The hum gets tired of asking nicely.
 - Every head in the cabin turns to look at me at the same moment, and every one of them is humming.
 - Thirty rows, one aisle.
@@ -1193,6 +1201,12 @@ Total: 4956 clips, 154425 characters.
 - Minute 8.
 - Minute 9.
 - Minute 10.
+- Minute 11.
+- Minute 12.
+- Minute 13.
+- Minute 14.
+- Minute 15.
+- Minute 16.
 - The drinks cart is parked across the aisle at row 1.
 - The drinks cart is parked across the aisle at row 2.
 - The drinks cart is parked across the aisle at row 3.
@@ -2514,6 +2528,10 @@ Total: 4956 clips, 154425 characters.
 - Dana isn't going anywhere while I've got hold.
 - Tiny isn't going anywhere while I've got hold.
 - Felix isn't going anywhere while I've got hold.
+- Rook went out the rear door.
+- Dana went out the rear door.
+- Tiny went out the rear door.
+- Felix went out the rear door.
 - The front galley, by the cockpit door, Rook.
 - The front galley, by the cockpit door, Dana.
 - The front galley, by the cockpit door, Tiny.
@@ -4679,7 +4697,7 @@ Total: 4956 clips, 154425 characters.
 - Ask me again once we're past the islands.
 - Twenty years up here.
 - I once watched a man try to pay for gin with a business card.
-- We pass over the little islands around minute three.
+- We pass over the little islands around minute five.
 - My grandmother said, don't hum back at them.
 - I thought she meant the engines.
 - The cheese box is fourteen dollars.
