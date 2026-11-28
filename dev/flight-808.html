@@ -1,0 +1,2014 @@
+<title>Flight 808</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one night-cabin screen. Header strip (name, build, loop, clock), then the transcript as the main column with the command bar under it, and a narrow side column for the verb card and what the marshal knows. */
+:root{
+  color-scheme:dark;
+  --bg:#0e1621; --panel:#162130; --panel-2:#1d2b3d; --line:#2a3a50;
+  --fg:#e8e3d7; --muted:#8e9bab; --amber:#f0b24a; --amber-ink:#1c1405;
+  --teal:#74d2c2; --red:#e8766a;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px;
+  box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
+*{box-sizing:border-box}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
+h1{font-family:var(--display);font-size:1.7rem;font-weight:700;letter-spacing:-.01em;margin:0}
+.ver{font-family:var(--mono);font-size:.8rem;color:var(--amber-ink);background:var(--amber);padding:2px 8px;border-radius:3px;font-weight:600}
+.tag{color:var(--muted);font-size:.9rem;flex:1 1 200px;min-width:0}
+.stat{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.95rem;color:var(--muted)}
+.stat b{color:var(--fg);font-weight:600}
+#clock.hot b{color:var(--teal)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+#log{flex:1;min-height:220px;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:9px}
+.ln{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px}
+.ln .who{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.ln.me .who{color:var(--amber)} .ln.you .who,.ln.you .tx{color:var(--muted)}
+.ln.amb{opacity:.7}
+.ln.sfx .tx{color:var(--teal);font-style:italic;font-size:.88rem}
+.ln.sys .tx{color:var(--muted);font-size:.88rem}
+.ln .tx{max-width:68ch}
+#brief{max-width:66ch}
+#brief h2{font-family:var(--display);font-size:1.15rem;margin:0 0 6px}
+#brief p{margin:0 0 10px;color:var(--fg)}
+#brief .muted{color:var(--muted);font-size:.9rem}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel-2);border-radius:5px;padding:9px 14px}
+button:hover{border-color:var(--muted)}
+button.go{background:var(--amber);color:var(--amber-ink);border-color:var(--amber);font-weight:600}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#bar{display:flex;gap:8px;flex-wrap:wrap}
+#cmd{flex:1 1 180px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:9px 12px}
+#mic.on{background:var(--red);border-color:var(--red);color:#1b0806;font-weight:600}
+#hint{color:var(--muted);font-size:.82rem;min-height:1.2em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.card h3{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:.86rem}
+.card code{font-family:var(--mono);font-size:.8rem;color:var(--amber)}
+#facts li{color:var(--fg)} #facts .none{color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
+select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:5px 8px}
+#map{font-family:var(--mono);font-size:.76rem;color:var(--teal);overflow-x:auto;white-space:nowrap}
+#done{border-color:var(--amber);color:var(--amber)}
+@media (max-width:760px){main{grid-template-columns:minmax(0,1fr)} .ln{grid-template-columns:66px minmax(0,1fr)} html,body{height:auto} #log{max-height:55vh}}
+</style>
+
+<header>
+  <h1>Flight 808</h1><span class="ver">v0.19.1</span>
+  <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
+  <span class="stat">Loop <b id="loopn">1</b></span>
+  <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
+  <span class="stat">Cuffs <b id="cuffn">2</b></span>
+</header>
+
+<main>
+  <div class="col">
+    <div id="log" aria-live="polite">
+      <div id="brief">
+        <h2>You are the air marshal in seat 24C.</h2>
+        <p>The cabin is a single aisle, rows 1 to 30. Everything in it makes a sound, placed around your head, and gets louder as you walk toward it. Around minute 5 something on this plane starts to go wrong. When the loop ends you wake up back in 24C and keep what you learned.</p>
+        <p>Speak or type short commands. People you can deal with: <b>the CEO</b> (Rook), <b>the chief of staff</b> (Dana), <b>the bodyguard</b> (Tiny), <b>the analyst</b> (Felix) and <b>the flight attendant</b> (Sofia, with the drinks cart).</p>
+        <p class="muted">Hands-free: after you press Start, the microphone stays open. Say <b>"action"</b>, then your command, for example "action, walk to row 20". The word "action" is optional when you start with a command word like walk, listen, inspect or ask; other speech is ignored. On an iPhone, turn off silent mode or the sound effects will be muted. This build covers act one only, and the voices are placeholders.</p>
+        <button class="go" id="start">Start the flight</button>
+      </div>
+    </div>
+    <div id="bar" hidden>
+      <button id="mic" hidden>Speak (space)</button>
+      <input id="cmd" autocomplete="off" placeholder="walk to row 20 · listen · ask the analyst about the bag" aria-label="Command">
+      <button id="send">Do it</button>
+      <button id="stopv">Hush</button>
+    </div>
+    <div id="hint"></div>
+  </div>
+
+  <div class="col">
+    <div class="card" id="done" hidden>End of the v0.1 slice: you found the rule. The loop keeps running if you want to play with it.</div>
+    <div class="card">
+      <h3>What you can do</h3>
+      <ul>
+        <li><code>look around</code> · "who's in row 14" · "inspect the consultants"</li>
+        <li>"where is Dana" · "how many passengers" · "look behind me"</li>
+        <li><code>walk</code> forward 10 feet · to row 20 · to the bodyguard</li>
+        <li><code>turn around</code> · <code>face backwards</code> · <code>face the front of the plane</code></li>
+        <li><code>listen</code></li>
+        <li><code>inspect</code> the CEO · the bin</li>
+        <li><code>ask</code> the analyst about the bag</li>
+        <li><code>tell</code> Dana about the humming</li>
+        <li><code>open the bin</code> · <code>take the bag</code></li>
+        <li><code>take out my phone</code> · <code>ask Dana for her number</code> · <code>text Dana about the idol</code> · <code>call Felix</code> · <code>hang up</code> · <code>hey Halo</code> · <code>check Mega Scroller</code></li>
+        <li><code>look at all the women</code> · <code>who is standing</code> · <code>men under 30 behind me</code> · <code>who have I talked to</code> · <code>where are Chase and Kenzie</code></li>
+        <li><code>inspect</code> for the layout · <code>inspect passengers</code> for who is where · <code>stop</code> to cut me off</li>
+        <li><code>talk to Rook</code>, then just speak · <code>end conversation</code></li>
+        <li>After each command I repeat it back: answer <code>yes</code> or <code>no</code> · <code>confirmations off</code></li>
+        <li><code>grab</code> / <code>detain</code> Dana · <code>let go</code> · <code>sit her down</code></li>
+        <li><code>cuff</code> the CEO · <code>uncuff</code> · <code>climb over the cart</code></li>
+        <li><code>order</code>: "Tiny, move to row 9" · "come with me" · "stay"</li>
+        <li>"Sofia, move the cart to row 26" · "stop the cart" · "Sofia, carry on"</li>
+        <li><code>wait</code> 30 seconds · <code>time</code> · <code>where am I</code></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What you know</h3>
+      <ul id="facts"><li class="none">Nothing yet. It carries over between loops.</li></ul>
+    </div>
+    <div class="card">
+      <div class="row"><label for="voice">Voices</label>
+        <select id="voice"><option value="tts">Claude voices</option><option value="browser">Browser voices</option><option value="none">Text only</option></select></div>
+      <div class="row"><label><input type="checkbox" id="spk"> Playing through speakers or a car (stronger left and right)</label></div>
+      <div class="row"><label><input type="checkbox" id="confirm" checked> Repeat each command back and wait for yes or no</label></div>
+      <div class="row" style="margin-top:8px"><label><input type="checkbox" id="hf" checked> Hands-free: say "action", then the command</label></div>
+      <div class="row" style="margin-top:8px">Voice input: <b id="vin">checking…</b></div>
+      <div class="row" style="margin-top:8px"><label for="engvol">Engine volume</label> <input id="engvol" type="range" min="0" max="100" value="50" style="flex:1 1 100px;min-width:0"></div>
+      <div class="row" id="asrow" style="margin-top:8px" hidden><label for="asess">Audio session (test)</label>
+        <select id="asess"><option value="auto">auto</option><option value="playback">playback</option><option value="play-and-record">play-and-record</option><option value="ambient">ambient</option><option value="transient">transient</option></select></div>
+      <div class="row" style="margin-top:8px"><label for="elkey">ElevenLabs key</label>
+        <input id="elkey" type="password" autocomplete="off" placeholder="paste API key" style="flex:1 1 110px;min-width:0;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:5px 8px">
+        <button id="elsave" style="padding:5px 10px">Save</button></div>
+      <div class="row" style="margin-top:4px">Live voices: <b id="elstat">off, no key saved</b></div>
+      <div class="row" style="margin-top:4px">Cast: <b id="cast">loading…</b></div>
+      <div class="row" style="margin-top:4px">Recorded voices: <b id="vrec">checking…</b></div>
+      <div class="row" style="margin-top:4px">Recorded sounds: <b id="srec">none loaded</b></div>
+      <div class="row" style="margin-top:4px">Voice output: <b id="vout">checking…</b></div>
+      <div class="row" style="margin-top:8px"><label><input type="checkbox" id="mapon"> Show positions (spoils the listening)</label></div>
+      <div id="map" hidden style="margin-top:8px"></div>
+      <pre id="statebox" hidden style="margin-top:8px;font-size:.72rem;line-height:1.35;white-space:pre-wrap;max-height:360px;overflow:auto;opacity:.85"></pre>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var FT=0.3, SEAT=72;
+
+/* ---------- cast ---------- */
+var CAST={
+ me:{name:"Marshal",voice:"buttery",rate:0.97,pitch:0.8},
+ rook:{name:"Rook",full:"Tobias Rook",row:20,voice:"rounded",rate:1.1,pitch:1.0,motif:"ice",she:false,
+  al:["rook","rooke","brook","brooke","brooks","rock","ruck","tobias","ceo","c e o","boss","kessler"],heard:"Ice rattling in a glass"},
+ dana:{name:"Dana",full:"Dana Voss",row:21,voice:"glassy",rate:1.15,pitch:1.5,motif:"buzz",she:true,
+  al:["dana","dayna","donna","voss","chief of staff","chief","ambitious"],heard:"A phone buzzing"},
+ tiny:{name:"Tiny",full:"Tiny",row:18,voice:"rounded",rate:0.78,pitch:0.3,motif:"creak",she:false,
+  al:["tiny","bodyguard","body guard","guard","lionel","big guy","security"],heard:"Leather creaking"},
+ perrin:{name:"Felix",full:"Felix",row:23,voice:"airy",rate:1.22,pitch:1.3,motif:"typing",she:false,
+  al:["felix","feelix","feliks","felicks","feliz","phoenix","helix","felix s","perrin","analyst","nerd","laptop guy","laptop"],heard:"Frantic typing"},
+ marisol:{name:"Sofia",full:"Sofia",voice:"airy",rate:0.95,pitch:1.15,motif:"cart",she:true,
+  al:["sofia","sophia","sophie","sofie","sofia s","sophia s","marisol","flight attendant","attendant","stewardess","steward","hostess"],heard:"Bottles clinking on the cart"}
+};
+var FOUR=["rook","dana","tiny","perrin"];
+
+var LINES={
+ inspect:{
+  rook:"Tobias Rook. Runs Halcyon, the phone company that put a subscription on your flashlight. Cashmere hoodie, a watch that costs more than my car, and a glass of ice he keeps rattling like he's summoning a waiter from another dimension.",
+  dana:"Dana Voss, chief of staff. Thirty-three, two phones, zero blinks. She's been smiling at Rook for an hour the way an heir smiles at a cough.",
+  tiny:"They call him Tiny, because irony is free. Six foot six, neck like a fire hydrant, reading a paperback on gentle parenting. I decide not to ask.",
+  perrin:"Felix. Analyst. Typing like the laptop owes him money. His lanyard is from a conference three years ago. Nobody's told him it ended.",
+  marisol:"Sofia, flight attendant. Twenty years of smiling at people who snap their fingers. She pushes that cart like it's a plow and we're the field."
+ },
+ rook:{
+  grab:"Unhand me. This jacket has a waiting list.",
+  again:"You asked me that already. I charge double for reruns.", freed:"Oh, now you want to chat. My wrist has retained counsel.", alarm:"You're making a scene, marshal. I respect it, but I would have hired someone to do it.", odd:"Acting strange? Everyone acts strange around me. It's the money.", nohum:"Humming? No. You may be thinking of my aura.",
+  self:"I founded Halcyon in a garage. My father's garage. It had nine cars in it, but it was still a garage.",
+  trip:"Family visit, a few deals. I'm reconnecting with my roots. My assistant found them for me.",
+  bag:"My briefcase is under the seat. Two latches, no wheels. Wheels are for people who expect to carry their own things.",
+  num:"I don't have a number. I have Dana.",
+  idol:"An idol? Marshal, I prefer the term founder.", idol2:"The green thing? I've never wanted anything I didn't already own. It's a new feeling. I'd like to buy the feeling.",
+  dana:"Dana is like a daughter to me. A daughter who has read my will.",
+  tiny:"Tiny is family. Salaried family.",
+  perrin:"Felix? Is that the laptop one? Great kid. Probably.",
+  hum:"I don't hear anything. I pay people to hear things.",
+  tellhum:"Humming? I don't hum. Humming is unbilled.",
+  def:"I'd love to help, but my time is billed in units you can't afford.",
+  host:"Just collecting something of mine. Relax, marshal. It's an acquisition, not a coup.",
+  cuffed:"You've cuffed me to a seat in economy. My lawyers are going to name a wing of their office after you.",
+  ok:"Fine. But I'm expensing the walk.", seated:"The captain said stay seated. For once I'm delighted to comply."
+ },
+ dana:{
+  grab:"Take your hand off me, marshal. I bill by the bruise.",
+  again:"Asked and answered, marshal. I can forward you the minutes.", freed:"I have already drafted the complaint. It is very well formatted.", alarm:"Everyone is staring at you. I would fix that before your next question.", odd:"That's not like them. Nobody at Halcyon takes initiative. I screen for it.", rookCuffed:"You handcuffed the CEO. I'm not saying thank you. I'm saying I've updated the succession slide.", nohum:"I don't hear anything. And I hear everything. It's in my reviews.",
+  self:"Chief of staff. It means I do his job, and he does the podcast.",
+  rook:"I admire him enormously. Statistically, he has nine good years left.",
+  trip:"He's finding himself. I'm finding the exits. Professionally speaking.",
+  bag:"His briefcase is under his seat. My tote is under mine. Neither of us uses the bins. The bins are for the public.",
+  num:"It's on my card. Text, don't call. I don't pick up for area codes I can't monetize.",
+  idol:"An idol? If it isn't on the asset register, it doesn't exist. I keep the register.", idol2:"I saw it. Green, glowing, teeth. I've already drafted a statement saying we've never seen it.",
+  tiny:"Tiny is the only person on this plane with a real job.",
+  perrin:"Felix is very talented. I've told him so, in a calendar invite.",
+  hum:"If that's a ringtone, it isn't one of ours. Ours cost four ninety-nine.",
+  tellhum:"People hum, marshal. It's what we do instead of screaming.",
+  def:"I don't have bandwidth for that. I barely have bandwidth for him.",
+  host:"I'm securing a company asset. It's called initiative. It's on my vision board.",
+  cuffed:"Love your energy. Let's circle back when I'm not attached to an armrest.",
+  ok:"Moving. Note that I'm doing it faster than he would.", seated:"The seatbelt sign is on. I don't break rules I can't monetize."
+ },
+ tiny:{
+  grab:"Alright. You got me. Good grip. I'd tuck the thumb.",
+  again:"Same answer as before, marshal. I only got the one.", freed:"No hard feelings, marshal. You're doing your job. I'd have used bigger cuffs.", alarm:"You alright, marshal? You're acting like the people I usually stand in front of.", odd:"That ain't right. I know how everybody on this team walks, and that's not it.", rookCuffed:"You cuffed the boss. Technically I'm supposed to stop that. Technically I was reading.", nohum:"Don't hear a thing, marshal. Just the engines.",
+  self:"Lionel. But Tiny's fine. I do security. Mostly I stand near him and look like a consequence.",
+  rook:"Mister Rook's alright. Pays on time. Cries at car commercials.",
+  trip:"Going where he goes. That's the whole job. It's very freeing.",
+  bag:"Boss has the briefcase. I've got a gym bag. The pink roller over twenty belongs to the phone lady. I lifted it up for her. It's heavier than it should be. I didn't ask.",
+  num:"Sure, marshal. I only pick up if it's an emergency or a sandwich.",
+  idol:"Don't know about any idol, marshal. I guard one man and one paperback.", idol2:"I saw it. Little green fella with teeth. Chapter four says name the scary thing. I'd rather not.",
+  dana:"Miss Voss scares me. I once bench-pressed a motorcycle.",
+  perrin:"Felix's a good kid. He needs a sandwich and a hug. I offered both.",
+  hum:"Thought that was my tinnitus. Nice to have company.",
+  book:"Chapter six. Turns out you're not supposed to say because I said so. Wish somebody told my old man.",
+  tellhum:"Everybody's humming something, marshal. Doesn't mean they know the words.",
+  def:"I'm gonna pass on that one, marshal. Respectfully.",
+  host:"It wants to go somewhere. I'm just the one carrying it.",
+  cuffed:"These are small. I'm not complaining. I'm just letting you know I could complain.",
+  ok:"Yes, marshal.", okFar:"Yes, marshal. Boss, holler if you need me.", sit:"Sitting.", seated:"Captain says sit, marshal. I'm sitting."
+ },
+ perrin:{
+  grab:"Oh. Okay. I'm being held. This is the most attention I've had all year.",
+  again:"I said this already. It's fine. Nobody retains anything I say. It's sort of my brand.", freed:"Thanks for uncuffing me. That's the nicest thing a supervisor has done all quarter.", alarm:"People are looking at us. I don't do well with visibility.", odd:"They walked past me humming. Nobody at this company hums. Humming implies an inner life.", rookCuffed:"You cuffed Mister Rook? Does that mean the offsite is cancelled? Don't answer. Let me have this.", nohum:"Not yet. I mean, no. Why did I say not yet?",
+  self:"I'm an analyst. I'm between burnouts right now, so it's a great time to talk.",
+  rook:"He called me a rock star once. Then he called me Phil.",
+  trip:"I'm here to make slides about synergy in a region I can't name. I have unlimited vacation, which I'm told is a kind of poetry.",
+  bag:"Mine's the backpack with the dead lanyard. The pink roller over row twenty isn't ours. It was humming at the gate. I filed a ticket about it. Nobody picked up the ticket.",
+  num:"You want my number? Nobody's asked since onboarding. Yes. Please. Text any time.",
+  idol:"An idol? Is that a product? Nobody tells me about products. I find out from the slides.", idol2:"It's green and it glows and it looked at me. I'm going to put it in the risks section.",
+  dana:"Dana replies to my emails with a single letter. Usually K. Once it was just a period.",
+  tiny:"Tiny shares his snacks. He's the closest thing this company has to healthcare.",
+  hum:"Oh good, you hear it too. I assumed it was the sound of my twenties leaving.",
+  tellhum:"The same five notes? That's a pattern. I'd make a chart, but nobody reads my charts.",
+  def:"That's outside my scope. Most things are. It's the only thing protecting me.",
+  host:"It says it's a deliverable. I don't question deliverables. I just carry them toward the deadline.",
+  cuffed:"Honestly, this is the most boundaries anyone's ever set with me.",
+  ok:"Sure. I do whatever the last person told me. It's my whole career.", seated:"I can't. The sign is on. I love a sign."
+ },
+ marisol:{
+  again:"Honey, I told you that already. I only do repeats for first class.", alarm:"You're scaring my passengers, marshal. That's my job.", climbed:"You climbed over my cart. Twenty years up here, and you're the second. The first was also a marshal.", odd:"I saw. Eyes like a seat-back screen with nothing on it. Don't let them near a door, honey.", nohum:"Nothing yet, honey. Ask me again once we're past the islands.",
+  self:"Twenty years up here. I once watched a man try to pay for gin with a business card.",
+  trip:"We pass over the little islands around minute five. My grandmother said, don't hum back at them. I thought she meant the engines.",
+  cart:"The cheese box is fourteen dollars. The feeling you get afterward is complimentary.",
+  num:"Honey, there's a button over your seat. That's my number.",
+  idol:"An idol? Honey, the only thing worshipped on this plane is the wifi.", idol2:"I saw it. My grandmother had a word for those. She never said it indoors.",
+  rook:"Twenty C asked me if the ice was artisanal. I told him it was frozen by hand.",
+  hum:"You hear it too? Then keep your hands off it, honey. Whatever's singing in that bin doesn't want a marshal. It wants a ride.",
+  tellhum:"Five notes. Mm. Don't learn them.",
+  def:"I can get you a water or a complaint form. Those are the two things I've got.",
+  ok:"You're the first person today who's told me where to go politely.",
+  where:"I go where the cart goes, honey. Tell me where you want the cart.",
+  park:"Parking it right here. Somebody's going to complain, and it's going to be twenty C.",
+  whereRow:"Move it where? Give me a row number.",
+  runOver:"That means running you over, marshal. Stand somewhere else and ask me again.",
+  noMove:"Not while you're acting like that, marshal. The cart stays put.",
+  park2:"Marshal. I'm parking this cart right here until you calm down.",
+  resume:"Back to work. These tiny pretzels won't distribute themselves.",
+  excuse:"Coming through, marshal. The cart has right of way. It's in the manual."
+ },
+ deflect:["That doesn't make sense to me.","I'm confused by that.","I don't follow. Try it another way.","That's not something I know how to do.","Say that again, plainer."]
+};
+var FACT={
+ hum3:"Around minute 5, something starts humming.",
+ bin20:"The hum comes from the overhead bin at row 20.",
+ notes:"Whoever takes the bag hums the same five notes.",
+ jump:"Cuff the one with the bag, and half a minute later someone else wants it.",
+ refuse:"The one with the bag is the only person who ignores my orders.",
+ touch:"Touching that bag myself is a very bad idea.",
+ heavy:"Tiny says the pink roller bag over row 20 is heavier than it should be.",
+ nighthum:"Felix says the pink roller bag was humming at the gate.",
+ green:"The humming thing is a small green idol with teeth. It came out of Kenzie's bag.",
+ shrine:"Kenzie took the idol from a shrine on an island.",
+ islands:"Sofia: we cross the little islands around minute 5.",
+ cartblock:"The drinks cart blocks the whole aisle. For everybody.",
+ alarm:"Climbing, rummaging in bins and cuffing people alarm the cabin. At four, the captain lands the plane.",
+ pendant:"Kenzie wears a pendant that seems to chime. She took it from a statue on the same island."
+};
+
+/* ---------- state ---------- */
+var seenOverview=false, emptyI=0;
+var S=null, facts={}, loopN=0, started=false, sliceDone=false, micOn=false, deflectI=0;
+function newState(){
+ var ch={};
+ FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,held:false,gone:false,stepT:0}});
+ return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0,row:24},ch:ch,
+  idol:{z:60,where:"bin",holder:null},binOpen:false,revealed:false,grabStep:0,phone:null,call:null,remote:null,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
+  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,gone:null,kaijuAt:null,klaxOff:0,kaijuWarned:false,talk:null,keep:false,pend:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
+}
+
+/* ---------- audio ---------- */
+var cartRoll=null, murG=null;
+function setMurmur(){ if(PREVIEW) return; if(murG) murG.gain.setTargetAtTime([0,0.05,0.1,0.17,0.22][S?S.alarm:0],AC.currentTime,0.8) }
+var AC=null, master=null, noiseBuf=null, humNodes=null, engBus=null, bedGain=null, ENGINE_ROW=12;
+function setEngine(){ var v=+$("engvol").value/100; try{ localStorage.setItem("f808_eng",$("engvol").value) }catch(e){} if(engBus) engBus.gain.value=v*v*1.6 }
+function initAudio(){
+ AC=new (window.AudioContext||window.webkitAudioContext)();
+ master=AC.createGain(); master.gain.value=0.9; master.connect(AC.destination);
+ noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);
+ var d=noiseBuf.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+ engBus=AC.createGain(); engBus.connect(master); setEngine();
+ var n=noiseSrc(true), lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=170;
+ var g=AC.createGain(); g.gain.value=0.125; bedGain=g; n.connect(lp); lp.connect(g); g.connect(engBus); n.start();
+ fetch("sfx/engine.wav").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(buf){
+   bedGain.gain.value=0.0175; /* the synthetic drone drops to a faint bed once the real engines are running */
+   [-5,5].forEach(function(x){ var src=AC.createBufferSource(), pn=AC.createPanner(), eg=AC.createGain(); src.buffer=buf; src.loop=true;
+    pn.panningModel=panModel(); pn.distanceModel="inverse"; pn.refDistance=4; pn.rolloffFactor=1; pn.maxDistance=10000; setPos(pn,x,-1.5,ENGINE_ROW*3*FT);
+    eg.gain.value=0.225; src.connect(eg); eg.connect(pn); pn.connect(engBus); src.start(0,x<0?0:7) });
+   $("srec").textContent=($("srec").textContent==="none loaded"?"":$("srec").textContent+", ")+"engines" },function(){}) }).catch(function(){});
+ (function(){ var mn=noiseSrc(true), mb=AC.createBiquadFilter(), ml=AC.createOscillator(), mlg=AC.createGain(); mb.type="bandpass"; mb.frequency.value=480; mb.Q.value=0.9;
+  murG=AC.createGain(); murG.gain.value=0; ml.frequency.value=0.35; mlg.gain.value=140; ml.connect(mlg); mlg.connect(mb.frequency); ml.start(); mn.connect(mb); mb.connect(murG); murG.connect(master); mn.start() })();
+ fetch("sfx/cartroll.wav").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(buf){
+   var src=AC.createBufferSource(), g=AC.createGain(), pn=panner(S?S.cart.z:3,0,-0.3); src.buffer=buf; src.loop=true; g.gain.value=0; src.connect(g); g.connect(pn); src.start();
+   cartRoll={g:g,p:pn}; $("srec").textContent=($("srec").textContent==="none loaded"?"":$("srec").textContent+", ")+"cart" },function(){}) }).catch(function(){});
+ loadSamples();
+ var n2=noiseSrc(true), bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1100; bp.Q.value=0.6;
+ var g2=AC.createGain(); g2.gain.value=0.035; n2.connect(bp); bp.connect(g2); g2.connect(master); n2.start();
+}
+var SAMPLES={ice:["sfx/ice1.mp3","sfx/ice2.mp3","sfx/ice3.mp3","sfx/ice4.mp3","sfx/ice5.mp3","sfx/ice6.mp3"],typing:["sfx/typing1.mp3","sfx/typing2.mp3","sfx/typing3.mp3","sfx/typing4.mp3","sfx/typing5.mp3","sfx/typing6.mp3"],door:["sfx/exitdoor.mp3"],rush:["sfx/airrush.mp3"],portal:["sfx/portal.mp3"],kaiju:["sfx/kaiju.mp3"],impact:["sfx/impact.mp3"],klaxon:["sfx/klaxon.wav"]}, BUF={}, lastPick={};
+function loadSamples(){
+ Object.keys(SAMPLES).forEach(function(k){ BUF[k]=[]; SAMPLES[k].forEach(function(u){
+  fetch(u).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(b){ BUF[k].push(b); $("srec").textContent=Object.keys(BUF).map(function(q){return q+" "+BUF[q].length+"/"+SAMPLES[q].length}).join(", ") },function(){}) }).catch(function(){}) }) });
+}
+/* the rear exit: the recorded handle and door, then the cabin air tearing out through it. The door is quiet for about three seconds before it gives. */
+/* cabin alarms: a looping recording that runs from the moment things go wrong until the loop resets */
+var klax=null;
+function klaxonOn(delay){
+ if(!AC||!BUF.klaxon||!BUF.klaxon.length) return; klaxonOff();
+ var s=AC.createBufferSource(), g=AC.createGain(), t0=AC.currentTime+delay; s.buffer=BUF.klaxon[0]; s.loop=true; g.gain.value=1.7; s.connect(g); g.connect(master); s.start(t0); klax={s:s,g:g};
+}
+function klaxonOff(){ if(!klax) return; var k=klax; klax=null; try{ k.g.gain.setTargetAtTime(0,AC.currentTime,0.12); k.s.stop(AC.currentTime+0.6) }catch(e){} }
+function exitDoor(d){
+ playSample("door",d,3.2);
+ var t0=AC.currentTime+3.4, s=AC.createBufferSource(), g=AC.createGain(), near=AC.createGain(), all=AC.createGain();
+ s.buffer=BUF.rush[0]; s.loop=true; g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(1,t0+0.25); g.gain.setValueAtTime(1,t0+8); g.gain.linearRampToValueAtTime(0.0001,t0+12);
+ near.gain.value=1.4; all.gain.value=0.22; s.connect(g); g.connect(near); near.connect(d); g.connect(all); all.connect(master); s.start(t0); s.stop(t0+12.2);
+}
+function playSample(kind,dest,gain){
+ var a=BUF[kind]; if(!a||!a.length) return false;
+ var i=Math.floor(Math.random()*a.length); if(a.length>1&&i===lastPick[kind]) i=(i+1)%a.length; lastPick[kind]=i;
+ var s=AC.createBufferSource(), g=AC.createGain(); s.buffer=a[i]; g.gain.value=gain||1; s.connect(g); g.connect(dest); s.start(); return true;
+}
+function noiseSrc(loop){var s=AC.createBufferSource(); s.buffer=noiseBuf; s.loop=!!loop; return s}
+function panner(z,x,y){
+ var p=AC.createPanner(); p.panningModel=panModel(); p.distanceModel="inverse"; p.refDistance=1; p.rolloffFactor=1.25; p.maxDistance=10000; /* people and objects fade 25% faster with distance than the plain inverse law */
+ setPos(p,wide(x||0),y||0,z*FT); p.connect(master); return p;
+}
+function emitter(z,x,y){
+ var p=panner(z,x,y), f=AC.createBiquadFilter(), dm=Math.abs(z-S.p.z)*FT; f.type="lowpass"; f.frequency.value=Math.max(900,18000/(1+dm/4)); f.Q.value=0.3; f.connect(p); return f;
+}
+/* Headphones get true 3D placement. Over speakers (a car, a room) that placement collapses toward the middle, so speaker mode uses plain left-right panning and pushes each side of the aisle further out. */
+var SPK_MODE=false; try{ SPK_MODE=localStorage.getItem("f808_spk")==="1" }catch(e){}
+function panModel(){ return SPK_MODE?"equalpower":"HRTF" }
+function wide(x){ return SPK_MODE?x*4:x }
+function setSpeakers(v){ SPK_MODE=!!v; try{ localStorage.setItem("f808_spk",v?"1":"0") }catch(e){} }
+function setPos(p,x,y,z){ if(p.positionX){p.positionX.value=x;p.positionY.value=y;p.positionZ.value=z}else p.setPosition(x,y,z) }
+function updListener(){
+ if(!AC) return; var L=AC.listener, z=S.p.z*FT, f=S.p.face;
+ if(L.positionX){L.positionX.value=0;L.positionY.value=0;L.positionZ.value=z;L.forwardX.value=0;L.forwardY.value=0;L.forwardZ.value=f;L.upX.value=0;L.upY.value=1;L.upZ.value=0}
+ else{L.setPosition(0,0,z);L.setOrientation(0,0,f,0,1,0)}
+}
+function burst(dest,o){ // filtered noise
+ var t=AC.currentTime+(o.at||0), s=noiseSrc(false), f=AC.createBiquadFilter(), g=AC.createGain();
+ f.type=o.type||"bandpass"; f.frequency.value=o.freq; f.Q.value=o.q||1;
+ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(o.gain,t+(o.att||0.005)); g.gain.exponentialRampToValueAtTime(0.0001,t+o.dur);
+ s.connect(f); f.connect(g); g.connect(dest); s.start(t,Math.random()); s.stop(t+o.dur+0.05);
+}
+function tone(dest,o){
+ var t=AC.currentTime+(o.at||0), s=AC.createOscillator(), g=AC.createGain(); s.type=o.wave||"sine";
+ s.frequency.setValueAtTime(o.freq,t); if(o.to) s.frequency.linearRampToValueAtTime(o.to,t+o.dur);
+ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(o.gain,t+(o.att||0.01)); g.gain.exponentialRampToValueAtTime(0.0001,t+o.dur);
+ s.connect(g); g.connect(dest); s.start(t); s.stop(t+o.dur+0.05);
+}
+var NOTES=[293.7,349.2,329.6,220,392];
+function sfx(kind,z,x,y){ if(PREVIEW) return;
+ if(!AC) return; var d=(z==null)?master:emitter(z,x==null?-0.6:x,y||0), i;
+ switch(kind){
+  case "ice": if(playSample("ice",d,1.6)) break; tone(d,{freq:2600,dur:.25,gain:.5}); tone(d,{freq:3400,dur:.2,gain:.4,at:.07}); tone(d,{freq:2900,dur:.2,gain:.3,at:.16}); break;
+  case "buzz": for(i=0;i<2;i++) tone(d,{freq:155,wave:"square",dur:.2,gain:.35,at:i*.32}); break;
+  case "creak": tone(d,{freq:70,to:115,wave:"sawtooth",dur:.55,gain:.5,att:.15}); burst(d,{freq:420,q:6,dur:.5,gain:.5,att:.2}); break;
+  case "typing": if(playSample("typing",d,1.6)) break; for(i=0;i<9;i++) burst(d,{type:"highpass",freq:2600,dur:.02,gain:.7,at:i*.09+Math.random()*.04}); break;
+  case "cart": burst(d,{freq:1200,dur:.18,gain:.6}); tone(d,{freq:4200,dur:.3,gain:.35,at:.05}); tone(d,{freq:3600,dur:.25,gain:.25,at:.18}); break;
+  case "latch": burst(d,{freq:1800,q:3,dur:.04,gain:1.4}); tone(d,{freq:900,dur:.07,gain:.9,at:.08}); burst(d,{freq:500,dur:.25,gain:.5,at:.12}); break;
+  case "zip": for(i=0;i<16;i++) burst(d,{freq:1400+i*230,q:4,dur:.04,gain:.9,at:i*.04}); break;
+  case "clasp": for(i=0;i<2;i++){ burst(d,{freq:3200,q:6,dur:.02,gain:1.5,at:i*.3}); tone(d,{freq:2100,dur:.05,gain:.7,at:i*.3+.01}) } break;
+  case "msg": tone(master,{freq:1320,dur:.09,gain:.3}); tone(master,{freq:1760,dur:.14,gain:.3,at:.1}); break;
+  case "ring": for(i=0;i<2;i++){ tone(master,{freq:440,dur:.5,gain:.22,at:i*.9}); tone(master,{freq:480,dur:.5,gain:.22,at:i*.9}) } break;
+  case "belt": tone(d,{freq:1500,dur:.04,gain:.9}); burst(d,{freq:2400,dur:.03,gain:.8,at:.03}); break;
+  case "cuff": for(i=0;i<6;i++) burst(d,{type:"highpass",freq:3000,dur:.012,gain:1.2,at:i*.045}); break;
+  case "step": burst(d,{type:"lowpass",freq:160,dur:.09,gain:1.3}); break;
+  case "heel": burst(d,{freq:2100,q:2,dur:.025,gain:1.1}); burst(d,{type:"lowpass",freq:200,dur:.06,gain:.6}); break;
+  case "mystep": burst(d,{type:"lowpass",freq:130,dur:.08,gain:.5}); break;
+  case "chime": tone(d,{freq:1976,dur:1.4,gain:.22,att:.005}); tone(d,{freq:2960,dur:1.1,gain:.1,att:.005}); break;
+  case "ding": tone(d,{freq:880,dur:.9,gain:.5,att:.01}); tone(d,{freq:660,dur:1.1,gain:.5,att:.01,at:.45}); break;
+  case "tones": for(i=0;i<5;i++) tone(d,{freq:NOTES[i],dur:.42,gain:.5,att:.06,at:i*.45}); break;
+  case "swell": tone(d,{freq:110,to:220,dur:1.6,gain:.9,att:.8}); tone(d,{freq:165,to:330,dur:1.6,gain:.6,att:.8}); break;
+  case "alarm": if(BUF.door&&BUF.door.length&&BUF.rush&&BUF.rush.length){ exitDoor(d); break }
+   for(i=0;i<8;i++) tone(d,{freq:i%2?660:880,wave:"square",dur:.24,gain:.3,at:i*.25}); burst(master,{type:"lowpass",freq:900,dur:5,gain:1.6,att:2,at:1.2}); break;
+  case "bank": tone(master,{freq:95,to:60,wave:"sawtooth",dur:4,gain:.35,att:1.5}); break;
+  case "kaiju": if(playSample("kaiju",master,1.0)) break; tone(master,{freq:62,to:30,wave:"sawtooth",dur:4.5,gain:.9,att:1,at:.2}); burst(master,{type:"lowpass",freq:300,dur:4.5,gain:1.8,att:1.5,at:.2}); break;
+  case "drown": for(i=0;i<5;i++) tone(master,{freq:NOTES[i],dur:1.2,gain:.5,att:.3,at:i*.5}); tone(master,{freq:110,dur:4,gain:.7,att:2}); break;
+ }
+}
+function startHum(){
+ if(!AC||humNodes) return;
+ var p=panner(S.idol.z,0.5,0.6), lp=AC.createBiquadFilter(), g=AC.createGain(), lfo=AC.createOscillator(), lg=AC.createGain(), os=[];
+ lp.type="lowpass"; lp.frequency.value=420; g.gain.value=0.0001; g.gain.exponentialRampToValueAtTime(0.385,AC.currentTime+4);
+ [110,165.4,220.6].forEach(function(f,i){var o=AC.createOscillator(); o.type=i?"sine":"triangle"; o.frequency.value=f; o.connect(lp); o.start(); os.push(o)});
+ lfo.frequency.value=0.7; lg.gain.value=0.12; lfo.connect(lg); lg.connect(g.gain); lfo.start(); os.push(lfo);
+ lp.connect(g); g.connect(p); humNodes={p:p,lp:lp,g:g,os:os};
+}
+function stopHum(){ if(!humNodes) return; try{humNodes.os.forEach(function(o){o.stop()}); humNodes.g.disconnect()}catch(e){} humNodes=null }
+
+/* ---------- every spoken line ----------
+   Speech is built only from whole sentences that come from M (fixed marshal lines), LINES (fixed character lines),
+   BG (background passengers) or D (sentences with a slot, each with a finite list of values).
+   allLines() enumerates every possible sentence, which is what gets pre-rendered as audio. */
+var PL=["the front galley, by the cockpit door"], DIRS=["right beside me"], ROWS=[], DESC={}, POI={}, NAMES=["Rook","Dana","Tiny","Felix"], POIL=[], DD=[];
+/* A name is introduced the moment anyone says it, the player included. Until then the marshal describes the person instead. This carries across loops and visits. */
+var PCL={chase:["Chase","the young man in row 17"],alice:["Alice","the young woman in row 17"],kenzie:["Kenzie","the woman filming herself"],walt:["Walt","the older man in row 14"],june:["June","the older woman in row 14"],
+ tess:["Tess","the maid of honor"],brooke:["Megan","the bride"],gus:["Gus","the other flight attendant"],bare:[null,"the barefoot man"],clap:[null,"the man who clapped"],pilots:[null,"the pilots"],
+ fcm:[null,"the men in first class"],fcf:[null,"the women in first class"],bach:[null,"the bachelorette party"],conm:[null,"the consultants"],conf:[null,"the consultants"],sleepers:[null,"the sleepers"]};
+var BGCL={first:"first class",bach:"the bachelorette party",cons:"the consultants",couple:"Walt and June",crypto:"Chase and Alice",film:"Kenzie",bare:"the barefoot man",clap:"the man who clapped",gus:"the other flight attendant",pilots:"the pilots"};
+var TOPL={idol:"the idol",bag:"the bag",hum:"the humming",book:"the book",cart:"the cart",self:"themselves",trip:"the trip"};
+var LABS=["Rook","Dana","Tiny","Felix","Sofia"],
+    PLABS=LABS.concat((function(){ var a=["that passenger"],k; for(k in PCL){ if(PCL[k][0]) a.push(PCL[k][0]); if(a.indexOf(PCL[k][1])<0) a.push(PCL[k][1]) } return a })()),
+    GLABS=(function(){ var a=["those passengers"],k; for(k in BGCL) a.push(BGCL[k]); return a })(), TLABS=(function(){ var a=[],k; for(k in TOPL) a.push(TOPL[k]); return a.concat(LABS) })(),
+    N99=(function(){ var a=[],i; for(i=1;i<=99;i++) a.push(i); return a })(), R40=(function(){ var a=[],i; for(i=0;i<=40;i++) a.push(i); return a })();
+/* ---------- names and epithets ----------
+   The marshal knows everyone's name from the manifest. Until he has actually spoken with someone he tags them with one of several epithets, a different one each time. */
+var EP={
+ rook:["Rook, the man who put a subscription on your flashlight","Tobias Rook, chief executive of everything he can see","Rook, a haircut with a stock price","Rook, who has never carried his own bag","the CEO, Rook, drinking something older than Felix"],
+ dana:["Dana, chief of staff and of everything else","Dana, two phones and no patience","Dana, who answers email in her sleep","Dana, the woman waiting for Rook's job","Dana, a calendar invite in human form"],
+ tiny:["the massive human I call Tiny","Tiny, who is not","Tiny, a refrigerator in a blazer","Rook's bodyguard, Tiny, reading about gentle parenting","Tiny, the largest calm man I've ever seen"],
+ perrin:["Felix, an analyst held together by coffee","Felix, typing like the laptop owes him money","young Felix, who hasn't slept since the merger","Felix, the only one here doing any work","Felix, a nervous system with a lanyard"],
+ chase:["crypto prophet Chase","Chase, twenty-two and already insufferable","Chase, founder of nothing","Chase, still talking","the reclining visionary, Chase"],
+ alice:["Alice, who did not ask","Alice, trapped at the window","Alice, studying the exit card for a reason","poor Alice","Alice, the most patient woman in economy"],
+ tess:["Tess, maid of honor and chief of operations","Tess, who has a binder","Tess, running a wedding like an airlift"],
+ brooke:["Megan, the bride, per the sash","Megan, three proseccos into forever","bride-to-be Megan"],
+ walt:["Walt, retired and unbothered","Walt, losing to a crossword","Walt, forty-one years in municipal water"],
+ june:["June, keeper of the almonds","June, who finishes Walt's clues","June, the brains of row 14"],
+ kenzie:["influencer extraordinaire Kenzie","Kenzie, on take eleven","Kenzie, filming a day in her life, which is this","Kenzie, live to an audience of nine","content creator Kenzie"]
+}, EPK={chase:"crypto",alice:"crypto",kenzie:"film",tess:"bach",brooke:"bach",walt:"couple",june:"couple"}, epI={};
+var EPALL=(function(){ var a=[],k; for(k in EP) a=a.concat(EP[k]); return a })();
+function met(id){ return !!known[EPK[id]||id] }
+function ep(id){ if(!EP[id]||met(id)) return null; var i=epI[id]||0; if(!PREVIEW) epI[id]=i+1; return EP[id][i%EP[id].length] }
+function pName(id){ return id==="perrin"?"Felix":id==="brooke"?"Megan":id.charAt(0).toUpperCase()+id.slice(1) }
+/* ---------- conversations ----------
+   "Talk to Rook" opens a conversation; so does asking or telling someone something. While it is open, whatever is said is taken as said to that person.
+   It ends on "end conversation", when the two drift apart, or when the marshal does anything that is not part of it. */
+var OPEN={rook:["Yes?","Make it quick, marshal. I'm billing someone for this.","What is it now?"],dana:["Yes, marshal?","You have ninety seconds. I've started the clock.","Go ahead."],
+ tiny:["Marshal.","What can I do for you, marshal?","I'm listening."],perrin:["Oh. Hi. Am I in trouble?","Yes? Sorry. Yes?","Is this about the laptop?"],
+ marisol:["What do you need, honey?","Talk to me, marshal.","Yes, hon?"]}, openI=0, cvI=0;
+/* ---------- conversations with background passengers ----------
+   The ones with voices open a conversation the same way Rook's people do. They can talk about themselves, the trip and the humming; anything else the marshal declines to raise. */
+var SPK={kenzie:"film",chase:"chase",alice:"alice",walt:"hus",june:"wife",tess:"maid",brooke:"bride"}, SPG={film:"film",crypto:"chase",couple:"hus",bach:"maid",cons:"con1"},
+    BGG={film:"film",chase:"crypto",alice:"crypto",maid:"bach",bride:"bach",hus:"couple",wife:"couple",con1:"cons"},
+    SPL={film:"Kenzie",chase:"Chase",alice:"Alice",maid:"Tess",bride:"Megan",hus:"Walt",wife:"June",con1:"the consultants"}, TOPB={self:"themselves",hum:"the humming",trip:"the trip",idol:"the idol",bag:"her bag",charm:"the pendant",island:"the island"};
+var OPENB={
+ film:["Oh my gosh, hi. Are you a fan?","Hi! Wait, don't look at the camera. Okay, look at the camera."],
+ chase:["Hey, man. You look like somebody who's still in cash.","Perfect timing. Sit down, you'll want to hear this."],
+ alice:["Oh, thank God. A different person.","Please. Say anything. Any topic at all, as long as it isn't coins."],
+ maid:["Hi. Are you with the airline? I have notes.","Yes? We're on a schedule."],
+ bride:["Hi! I'm getting married!","Oh my gosh, hi. Do you want a sash? We have an extra sash."],
+ hus:["Afternoon.","Yes, son?"],
+ wife:["Hello, dear.","Oh, hello. He doesn't talk much. I'll do it."],
+ con1:["Hey. Quick question before yours. Do you have five minutes for a survey?","Hi. We're heads down, but go ahead."]
+};
+var BGT={
+ film:{self:"I'm Kenzie. I do lifestyle, travel, and a little bit of crying. Mostly brand-safe crying.",hum:"Humming? No. Is it trending? Should I be humming?",trip:"We just did four days on the cutest little island. No signal. I was so brave about it.",
+  idol:"Oh my gosh, my souvenir? He's a little green monster guy. I found him in, like, a cave shrine situation. Nobody was using him.",
+  bag:"The pink roller over row twenty is mine. There was no room over my seat. I'm being so brave about that too.",
+  charm:"This? I found it on the island. It was just hanging on a statue of an old lady. Nobody was claiming it. It chimes sometimes. I think it's broken.",
+  island:"It was so spiritual. There was this old woman yelling at me the whole time. I think it was a blessing."},
+ chase:{self:"Chase. Founder, investor, thought leader. I'm between companies, in the sense that there haven't been any.",hum:"That's probably my phone. I get a lot of alerts. I'm very liquid.",trip:"Crypto conference. I'm not speaking, technically. But I'll be talking."},
+ alice:{self:"Alice. I work for the Securities and Exchange Commission. I've been taking notes for forty minutes.",hum:"I can't hear anything over him. If something is humming, I envy it.",trip:"Work. I was going to read on the plane. I brought a book and everything."},
+ maid:{self:"Tess. Maid of honor. I have a binder, a group chat, and no feeling left in my face.",hum:"If something is humming, it's not on the itinerary, and I don't acknowledge it.",trip:"Bachelorette. Four days, eleven reservations, one bride. I haven't slept since the save the dates."},
+ bride:{self:"I'm Megan! I'm the bride. It's on the sash. Everybody's been so nice since the sash.",hum:"Ooh, is somebody humming? Is it our song? We don't have a song yet.",trip:"My bachelorette! Tess planned everything. I just show up and get emotional."},
+ hus:{self:"Walt. Retired. Forty-one years in municipal water. Nobody thanks you until it stops.",hum:"My hearing aid hums. Could be that. Could be the plane. I've stopped investigating.",trip:"Visiting the grandkids. June visits. I sit near the visiting."},
+ wife:{self:"I'm June, and that's Walt. He's friendlier than he sounds. Not by much.",hum:"I thought that was Walt. He hums when he's stuck on a clue.",trip:"The grandchildren. We bring almonds and opinions."},
+ con1:{self:"Strategy consultant. I help companies discover what they already know, and then I invoice them for the discovery.",hum:"Could be the laptop fan. This deck has a lot of gradients.",trip:"Client site. We're presenting a deck about why they need another deck."}
+};
+var BGT2={film:{idol:"My monster guy! They took him right out of my bag. He was going to be a giveaway.",bag:"Somebody opened my bag on a plane. In front of me. I have it on video. I look amazing in it, but still."}};
+var KZBIN="Um, hi? That's my bag. The pink one. Chat, a strange man is touching my bag.";
+function bgSpeaker(b,t){ var ps=findPeople(t), i; for(i=0;i<ps.length;i++) if(SPK[ps[i].id]&&BGG[SPK[ps[i].id]]===b.id) return SPK[ps[i].id]; return SPG[b.id]||null }
+function bgTooFar(sp){ return S.remote!==sp&&Math.abs(AMBC[sp].row*3-S.p.z)>18 }
+function converseB(sp){
+ pv(D.cTalkP(SPL[sp]));
+ if(bgTooFar(sp)) return me(bgFar(BGBY[BGG[sp]])+" "+M.tooFar,true);
+ hold(BGG[sp]); know(BGG[sp]); S.talk=sp; S.keep=true; conv(BGG[sp]).n++; note("talk",{who:sp});
+ say([{who:sp,text:OPENB[sp][openI++%OPENB[sp].length]}],true);
+}
+function topicB(t,sp){
+ if(sp==="film"&&!SMALL.test(t)){ if(/\b(idol|statue|figurine|souvenir|monster|kaiju|green thing)\b/.test(t)) return "idol"; if(/\b(pendant|necklace|charm|chime|chimes|jewelry)\b/.test(t)) return "charm";
+  if(/\b(bag|bags|luggage|suitcase|roller|carry on|bin|stole|stolen|took|taken|thief|robbed)\b/.test(t)) return "bag"; if(/\b(island|islands)\b/.test(t)) return "island" }
+ return SMALL.test(t)?"small":/\b(hum|humming|noise|sound|notes|singing|song|hear)\b/.test(t)?"hum":/\b(trip|travel|traveling|flight|going|headed|heading|destination|vacation|business|visit|where are you)\b/.test(t)?"trip":
+  /\b(yourself|about you|your name|who are you|what do you do|what are you doing|how are you|your job|your story|introduce|your work|what are you)\b/.test(t)?"self":null }
+function sayToB(sp,t){
+ S.keep=true; hold(BGG[sp]);
+ if(/^(hello|hi|hey|excuse me|pardon me|good (morning|evening|afternoon))\b/.test(t)&&!topicB(t,sp)) return converseB(sp);
+ var tp=topicB(t,sp);
+ if(tp){ pv(tp==="small"?D.cSmallP(SPL[sp]):D.cAskP(SPL[sp],TOPB[tp])); if(bgTooFar(sp)) return me(bgFar(BGBY[BGG[sp]])+" "+M.tooFar,true); know(BGG[sp]); S.talk=sp; conv(BGG[sp]).n++; note("asked",{who:sp,topic:tp}); if(sp==="film"){ if(tp==="idol"||tp==="bag"||tp==="island") learn("shrine"); if(tp==="charm") learn("pendant") } return say([{who:sp,text:tp==="small"?SMALLT[sp]:(S.revealed&&BGT2[sp]&&BGT2[sp][tp]||BGT[sp][tp])}],true) }
+ if(PREVIEW){ PVdef=2; return }
+ me([M.cv1,M.cv2,M.cv3,M.cv4,M.cv5][cvI++%5],true);
+}
+var SMALL=/\b(how are you|how re you|how you doing|how are you doing|how s it going|how is it going|how are things|what s up|whats up|what are you up to|what re you up to|what are you doing|what you doing|what are you working on|what are you reading|what are you drinking|you okay|you all right|you alright|everything okay|everything all right|how s your (day|flight|trip|night)|how is your (day|flight|trip|night)|how do you do|how have you been|how (he|she|they) (s|is|are) (doing|going)|how s (he|she) doing|how are they doing|what (he|she|they) (s|is|are) (doing|up to|working on|reading)|what s (he|she) (doing|up to))\b/;
+var SMALLT={rook:"Enduring economy, marshal. It builds character, I'm told, by people who fly private.",dana:"Three emails, one resignation letter I keep in drafts, and now you.",
+ tiny:"Reading, marshal. Chapter six. Validate the feeling, not the behavior.",perrin:"Working. Always working. If I stop typing, I start thinking about my life.",marisol:"Serving pretzels to the ungrateful, honey. Living the dream.",
+ film:"Amazing. Exhausted. Grateful. I say those in that order on camera.",chase:"Crushing it. I mean, down sixty percent. But crushing it.",alice:"I've been better. I've been in a middle seat next to a quieter man, for example.",
+ maid:"On schedule. That's how I'm doing. Ask me again at baggage claim.",bride:"So good! So happy! A little dizzy! So happy!",hus:"Can't complain. June says that's new.",wife:"Oh, we're fine, dear. Walt's stuck on eleven across and it's ruining him.",con1:"Slammed. But good slammed. It's a growth slammed."};
+function smallTalk(who){
+ pv(D.cSmall(lab(who)));
+ if(!reach(who,16)) return tooFar(who);
+ var hostUp=who===S.host&&S.phase!=="rise"; talkStart(who); conv(who).n++; note("asked",{who:who,topic:"small"});
+ say([{who:who,text:hostUp?LINES[who].host:SMALLT[who]}],true);
+}
+function talkStart(who){ S.talk=who; S.keep=true; S.last=who; know(who) }
+function converse(who){
+ if(AMBC[who]) return converseB(who);
+ pv(D.cTalk(lab(who)));
+ if(!reach(who,16)) return tooFar(who);
+ var hostUp=who===S.host&&S.phase!=="rise"; talkStart(who); conv(who).n++; note("talk",{who:who});
+ say([{who:who,text:hostUp?LINES[who].host:OPEN[who][openI++%OPEN[who].length]}],true);
+}
+function endTalk(){ pv(M.cEndTalk); var w=S.talk; S.talk=null; S.keep=true; if(w) note("talkEnd",{who:w}); me(w?M.cvEnd:M.cvNone,true) }
+/* something said during a conversation: a topic the person can answer, an order, or something the marshal won't raise */
+function sayTo(who,t){
+ if(AMBC[who]) return sayToB(who,t);
+ S.keep=true;
+ if(/^(hello|hi|hey|excuse me|pardon me|good (morning|evening|afternoon))\b/.test(t)) return converse(who);
+ if(who!=="marisol"&&/\b(come with me|follow me|stay here|stay there|stay put|sit down|go back to your seat|go sit|wait here|go to row \d+|move to row \d+)\b/.test(t)) return order(who,t);
+ if(who==="marisol"&&/\bcart\b/.test(t)&&/\b(move|push|bring|take|roll|stop|park|pull|get)\b/.test(t)) return orderCart(t);
+ if(/\btell\b/.test(t)&&/\b(hum|humming|noise|notes)\b/.test(t)) return tell(who);
+ if(SMALL.test(t)) return smallTalk(who);
+ var rest=stripPerson(t,who), o=findPerson(rest,who), named=/\b(bag|luggage|carry|bin|suitcase|briefcase|idol|statue|figurine|souvenir|monster|backpack|hum|humming|noise|sound|notes|singing|song|company|halcyon|employer|trip|travel|flight|island|islands|business|destination|book|parenting|paperback|cart|cheese|drink|food|price|snack|yourself|about you|your job|your name|who are you|what do you do|what s your story|introduce yourself)\b/.test(rest);
+ if(o||named) return ask(who,t);
+ if(PREVIEW){ PVdef=2; return }
+ me([M.cv1,M.cv2,M.cv3,M.cv4,M.cv5][cvI++%5],true);
+}
+["Rook","Dana","Tiny","Felix","Chase","Alice","Kenzie","Tess","Megan","Walt","June"].concat(EPALL).forEach(function(x){ POIL.push(x) });
+var known={}; try{ known=JSON.parse(localStorage.getItem("f808_met")||"{}")||{} }catch(e){}
+var KNOWRX={dana:/\b(dana|dayna|voss)\b/i,tiny:/\btiny\b/i,perrin:/\b(felix|feliks|feliz|phoenix|helix)\b/i,kenzie:/\b(kenzie|kensie|mackenzie)\b/i,walt:/\bwalt\b/i,june:/\bjune\b/i,tess:/\btess\b/i,brooke:/\b(megan|meghan)\b/i,gus:/\bgus\b/i,crypto:/\b(chase|alice)\b/i};
+function know(k){ if(PREVIEW||known[k]) return; known[k]=1; try{ localStorage.setItem("f808_met",JSON.stringify(known)) }catch(e){} }
+function hearNames(t){}
+function nm(id){ return CAST[id].name }
+function low(n){ return n.replace(/^The /,"the ") }
+(function(){ var i; for(i=1;i<=30;i++){ PL.push("row "+i); ROWS.push(i) } PL.push("the rear galley, by the exit");
+ for(i=1;i<=32;i++){ DIRS.push(i+(i===1?" row":" rows")+" ahead of me"); DIRS.push(i+(i===1?" row":" rows")+" behind me") } })();
+var NUMW=["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty","Twenty-one","Twenty-two","Twenty-three","Twenty-four","Twenty-five","Twenty-six","Twenty-seven","Twenty-eight","Twenty-nine","Thirty"];
+function def(who,f,doms,speed){ DD.push({who:who,f:f,doms:doms,speed:speed||0}); return f }
+var D={
+ seated:def("me",function(n,p){return n+" is seated at "+p+"."},[NAMES,PL]),
+ cuffedAt:def("me",function(n,p){return n+" is cuffed to a seat at "+p+"."},[NAMES,PL]),
+ onFeet:def("me",function(n,p){return n+" is on "+(n==="Dana"||n===DESC.dana?"her":"his")+" feet at "+p+"."},[NAMES,PL]),
+ following:def("me",function(n){return n+" is following me."},[NAMES]),
+ walking:def("me",function(n){return n+" is walking up the aisle."},[NAMES]),
+ cart:def("me",function(r){return "Sofia has the drinks cart at row "+r+"."},[ROWS]),
+ at:def("me",function(p,f){return cap(p)+", facing the "+f+" of the plane."},[PL,["front","back"]]),
+ imAt:def("me",function(p,f){return "I'm at "+p+", facing the "+f+" of the plane."},[PL,["front","back"]]),
+ humIs:def("me",function(d){return "The hum is "+d+"."},[DIRS]),
+ thats:def("me",function(d){return "That's "+d+"."},[DIRS]),
+ rowLabel:def("me",function(r){return "Row "+r+"."},[ROWS]),
+ minute:def("me",function(m){return "Minute "+m+"."},[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]]),
+ cartParked:def("me",function(r){return "The drinks cart is parked across the aisle at row "+r+"."},[ROWS]),
+ here:def("me",function(n){return n+" is right here."},[NAMES]),
+ hereCuffed:def("me",function(n){return n+" is right here, cuffed."},[NAMES]),
+ noSlow:def("me",function(n){return n+" doesn't even slow down."},[NAMES]),
+ orderWhat:def("me",function(n){return "Order "+low(n)+" to do what?"},[NAMES]),
+ cuffedSeat:def("me",function(n){return n+" is cuffed to a seat."},[NAMES]),
+ notCuffed:def("me",function(n){return n+" isn't cuffed."},[NAMES]),
+ unlock:def("me",function(n){return "I unlock "+low(n)+"."},[NAMES]),
+ already:def("me",function(n){return n+" is already cuffed."},[NAMES]),
+ furniture:def("me",function(n){return n+" is now part of the furniture."},[NAMES]),
+ inHands:def("me",function(n){return "It's in "+low(n)+"'s hands."},[NAMES]),
+ pulling:def("me",function(n){return n+" is pulling a pink roller bag down like it's any other Tuesday."},[NAMES]),
+ reveal:def("me",function(n){return n+" unzips it and lifts out something green, about the size of a fist. It glows. It has teeth. The whole cabin sees it."},[NAMES]),
+ reaches:def("me",function(n){return n+" reaches the cart, stops, and turns around without a word."},[NAMES]),
+ stepsOut:def("me",function(n){return n+" steps out of an airplane holding a bag, and for once nobody charges a fee."},[NAMES]),
+ cockpit:def("me",function(n){return n+" walks into the cockpit like there's a meeting in there."},[NAMES]),
+ breath:def("me",function(n){return "And under "+low(n)+"'s breath, five notes, over and over, like a jingle for something you can't buy."},[NAMES]),
+ wants:def("me",function(a,b){return a+" is cuffed to a seat, and now "+low(b)+" wants the same bag."},[NAMES,NAMES]),
+ pass:def("me",function(r){return NUMW[r]+"."},[ROWS]),
+ cWalkRow:def("me",function(r){return "Walk to row "+r+"."},[ROWS]), cWalkRows:def("me",function(n,d){return "Walk "+n+(n===1?" row ":" rows ")+d+"."},[ROWS,["forward","back"]]), cWalkTo:def("me",function(n){return "Walk over to "+n+"."},[LABS]), cWalkToP:def("me",function(n){return "Walk over to "+n+"."},[PLABS.concat(GLABS)]),
+ cCuff:def("me",function(n){return "Cuff "+n+"."},[LABS]), cUncuff:def("me",function(n){return "Take the cuffs off "+n+"."},[LABS]), cGrab:def("me",function(n){return "Grab "+n+"."},[LABS]),
+ cRelease:def("me",function(n){return "Let go of "+n+"."},[LABS]), cSit:def("me",function(n){return "Sit "+n+" down."},[LABS]), cLook:def("me",function(n){return "Look at "+n+"."},[LABS]),
+ cFind:def("me",function(n){return "Find "+n+"."},[PLABS]), cP:def("me",function(n){return cap(n)+"."},[PLABS]),
+ cAsk:def("me",function(n,tp){return "Ask "+n+" about "+tp+"."},[LABS,TLABS]), cTalk:def("me",function(n){return "Talk to "+n+"."},[LABS]), cTell:def("me",function(n){return "Tell "+n+" about the humming."},[LABS]),
+ cFollow:def("me",function(n){return "Order "+n+" to follow me."},[LABS]), cStay:def("me",function(n){return "Order "+n+" to stay put."},[LABS]), cOrder:def("me",function(n){return "Give "+n+" an order."},[LABS]),
+ cSend:def("me",function(n,r){return "Order "+n+" to row "+r+"."},[LABS,ROWS]), cSendEnd:def("me",function(n,e){return "Order "+n+" to the "+e+" of the plane."},[LABS,["front","back"]]),
+ cCartRow:def("me",function(r){return "Have Sofia move the cart to row "+r+"."},[ROWS]), cRow:def("me",function(r){return "Look at row "+r+"."},[ROWS]),
+ cFromRow:def("me",function(r){return "From row "+r+"."},[R40]), cToRow:def("me",function(r){return "To row "+r+"."},[R40]), fInRow:def("me",function(r){return "In row "+r+"."},[R40]),
+ cSmall:def("me",function(n){return "Ask "+n+" how they're doing."},[LABS]), cSmallP:def("me",function(n){return "Ask "+n+" how they're doing."},[PLABS]),
+ cTalkP:def("me",function(n){return "Talk to "+n+"."},[PLABS]), cNum:def("me",function(n){return "Ask "+n+" for a number."},[PLABS]), cText:def("me",function(n){return "Text "+n+"."},[PLABS]), cCall:def("me",function(n){return "Call "+n+"."},[PLABS]), cAskP:def("me",function(n,tp){return "Ask "+n+" about "+tp+"."},[PLABS,["themselves","the humming","the trip","the idol","her bag","the pendant","the island"]]),
+ cLookG:def("me",function(g){return "Look at "+g+"."},[GLABS]), cTalkG:def("me",function(g){return "Talk to "+g+"."},[GLABS]),
+ fUnder:def("me",function(n){return "Under "+n+"."},[N99]), fOver:def("me",function(n){return "Over "+n+"."},[N99]), fAtLeast:def("me",function(n){return "At least "+n+"."},[N99]),
+ fDecade:def("me",function(d){return "In their "+DECW[d]+"."},[[10,20,30,40,50,60,70,80,90]]),
+ fHold:def("me",function(i){return "Holding "+i+"."},[["a bag","a phone","a laptop","a drink","a book","a camera","a crossword","a pen","a pendant","the cart","the safety card","almonds","a sash"]]),
+ fDoing:def("me",function(v){return cap(v)+"."},[["typing","reading","filming","drinking","talking","working","serving","texting","sleeping"]]),
+ qn:def("me",function(n){return n+" people fit that."},[(function(){ var a=[],i; for(i=2;i<=60;i++) a.push(i); return a })()],1.15),
+ grab:def("me",function(n){return "I take "+low(n)+" by the arm. Nobody's going anywhere."},[NAMES]),
+ heldHere:def("me",function(n){return n+" is right beside me, with my hand on their arm."},[NAMES]),
+ holdAlready:def("me",function(n){return "I've already got hold of "+low(n)+"."},[NAMES]),
+ handsFull:def("me",function(n){return "I've already got "+low(n)+" by the arm. One at a time."},[NAMES]),
+ notHolding:def("me",function(n){return "I'm not holding "+low(n)+"."},[NAMES]),
+ takeQ:def("me",function(n){return "Should I take "+low(n)+" with me?"},[NAMES]),
+ takeYes:def("me",function(n){return n+" comes with me."},[NAMES]),
+ letGo:def("me",function(n){return "I let go of "+low(n)+"."},[NAMES]),
+ sitDown:def("me",function(n){return "I sit "+low(n)+" down, right here."},[NAMES]),
+ heldCant:def("me",function(n){return n+" isn't going anywhere while I've got hold."},[NAMES]),
+ goneOut:def("me",function(n){return n+" went out the rear door."},[NAMES]),
+ poi:def("me",function(p,d){return cap(p)+", "+d+"."},[PL,POIL],1.15),
+ poiCart:def("me",function(r){return "Sofia and the drinks cart, row "+r+"."},[ROWS],1.15),
+ cartTo:def("marisol",function(r){return "Cart to row "+r+"."},[ROWS])
+};
+var M={
+ intro1:"Flight 808, somewhere over a lot of water. Seat 24C. I'm the air marshal, which means I'm paid to sit still and suspect people. I've got two pairs of cuffs, a lukewarm coffee, and a feeling. The feeling's the only one of those that's any good.",
+ intro2:"Seat 24C. Same coffee, same lukewarm. I've done this flight before, and nobody else seems to have noticed. Minute five is when it starts.",
+ help:"I can look around, walk, turn around, listen, inspect a person or a row, ask, tell, open a bin, take, cuff, give orders, and wait. That's the whole toolkit. The agency calls it lean.",
+ nothingWrong:"Nothing's wrong yet. I hate that.",
+ humGoing:"The hum's still going.",
+ askWho:"Ask who? I know the CEO, his chief of staff, the bodyguard, the analyst, and the flight attendant. Everyone else is just legroom.",
+ wait:"I wait. It's most of the job.",
+ faceFA:"I'm already facing the front of the plane.", faceBA:"I'm already facing the back of the plane.",
+ turnF:"I turn around. Now I'm facing the front of the plane.",
+ turnB:"I turn around. Now I'm facing the back of the plane.",
+ sideways:"It's an aisle. There's forward and there's back. The airline charges extra for sideways.",
+ faceF:"Facing the front.", faceB:"Facing the back.",
+ cartInWay:"The drinks cart is in my way.",
+ humOverhead:"The hum is coming through the bin door over my head.",
+ binsJust:"These bins are just bins. Roller bags, duty-free, one guitar nobody will play.",
+ humNotHere:"The hum isn't coming from here.",
+ binVibrating:"The bin over row 20. The door's vibrating. Whatever's humming is in there with a dozen roller bags, and I don't like how much I want to open it.",
+ binClosed:"The bin over row 20. Closed. A dozen bags behind that door and no reason to pick one. Yet.",
+ cartDesc:"The drinks cart. Tiny bottles, tiny cans, big prices. It fills the aisle wall to wall.",
+ cuffedNote:"Currently cuffed, and taking it personally.",
+ humAbove:"The hum is right above me, coming through the bin door at row 20.",
+ moving:"And it's moving.", still:"It's sitting still. Waiting.",
+ quiet:"Engines. Air vents. Somebody's podcast leaking out of cheap earbuds. Nothing that shouldn't be here. Yet.",
+ nothingToTell:"I don't know anything worth telling yet. Give it a loop.",
+ orderNobody:"Order who? Nobody's in earshot.",
+ furnitureOp:"The furniture has opinions about that.",
+ untilNow:"Everyone on this plane has done what I said. Until now.",
+ orderOpts:"Move to a row, come with me, or stay put. Those are the options.",
+ cq1:"Should I?", cq2:"Is that right?", cq3:"Yes?", cq4:"Say the word.",
+ cHelp:"Go over what I can do.", cTime:"Check the time.", cWhereMe:"Work out where I am.", cCartWhere:"Find the drinks cart.", cCount:"Count the passengers.", cPass:"Look over the passengers.", cPlane:"Look over the plane.", cPlaneFull:"Describe the whole plane again.",
+ cCarryOn:"Tell Sofia to carry on with the cart.", cCart:"Give Sofia an order about the cart.", cCartStop:"Tell Sofia to park the cart.", cClimb:"Climb over the cart.", cListen:"Listen.", cBinOpen:"Open the overhead bin.", cBinClose:"Close the overhead bin.", cTake:"Take the bag.",
+ cTurn:"Turn around.", cFaceF:"Face the front of the plane.", cFaceB:"Face the back of the plane.", cLetGo:"Let go.", cWait:"Wait a while.", cLookHere:"Look around me.", cLookBins:"Look at the overhead bins.",
+ cWalkCart:"Walk to the drinks cart.", cWalkHum:"Walk toward the noise.", cWalkSeat:"Walk back to my seat.", cWalkFront:"Walk to the front of the plane.", cWalkRear:"Walk to the back of the plane.", cWalkBack:"Back up a little.", cWalkAhead:"Walk on a little way.",
+ cHalcyon:"Look over Rook's people.", cCrew:"Look over the crew.", cRows:"Look at those rows.", cAhead:"Look at what's ahead of me.", cBehind:"Look at what's behind me.", cFront:"Look toward the front.", cMid:"Look at the middle of the cabin.", cBack:"Look toward the back.",
+ cQuery:"Look for people like this.", cFindThese:"Find these people.", cLookThese:"Look at these people.", cCuffSome:"Cuff whoever is nearest.", cUncuffSome:"Take the cuffs off.", cGrabSome:"Grab whoever is nearest.",
+ fWomen:"Women.", fMen:"Men.", fMiddle:"Middle aged.", fOld:"Sixty and over.", fYoung:"Under thirty.", fSeated:"Seated.", fStanding:"On their feet.", fWalking:"Walking.", fWasCuffed:"Cuffed at some point.", fCuffed:"In cuffs.", fNotCuffed:"Not in cuffs.",
+ fFollowing:"Following me.", fHeld:"In my grip.", fHadBag:"Went for the bag.", fCrew:"Crew.", fHalcyon:"Rook's people.", fBach:"The bachelorette party.", fCons:"The consultants.", fFirst:"In first class.", fEconomy:"In economy.",
+ fAhead:"Ahead of me.", fBehind:"Behind me.", fNear:"Near me.", fBack:"Toward the back.", fFront:"Toward the front.", fMid:"In the middle.", fTalked:"People I've talked to.", fNotTalked:"People I haven't talked to.", fKnown:"People I know by name.", fNotKnown:"People I don't know by name.",
+ fOrdered:"People I've ordered around.", fMoved:"Out of their seats.",
+ cv1:"I don't think we need to discuss that.", cv2:"I don't think they want to discuss that.", cv3:"That's not a subject for this conversation.", cv4:"I'd rather not get into that with them.", cv5:"Let's keep this to things that matter.",
+ cvEnd:"I leave it there.", cvNone:"I'm not in a conversation.", cEndTalk:"End the conversation.",
+ cNo1:"Then what should I do?", cNo2:"Alright. What, then?", cNo3:"My mistake. Say it again.", cNo4:"Fine. What do you want?", cWhat:"Yes or no to what? I haven't asked anything.",
+ cOff:"Fine. I'll stop asking and just do it.", cOn:"Alright. I'll check with you before I do anything.",
+ holdWho:"Detain who? I need someone within arm's reach.", holdCrew:"I'm not grabbing the flight attendant. She has the coffee.", holdNoNeed:"The cuffs are already doing that job.", holdNone:"I'm not holding anybody.",
+ notSofia:"I'm not cuffing the one person on this plane who works harder than I do.",
+ cuffWho:"Cuff who?",
+ armsReach:"I need to be within arm's reach, and my arms are standard issue.",
+ yet:"Yet.",
+ rubHer:"She rubs her wrist like I owe her money.", rubHim:"He rubs his wrist like I owe him money.",
+ thorough:"I'm thorough, not redundant.",
+ outOfCuffs:"I'm out of cuffs. The agency gives us two pairs and a pamphlet on de-escalation.",
+ cuffsOn:"Cuffs go on.",
+ bagDrops:"The bag drops in the aisle. It's still humming. I'm not touching it.",
+ binShut:"I shut the bin. It doesn't help. Nothing with a door ever does.",
+ binOther:"I pop the nearest bin. Roller bags, a duty-free bag of gin, a neck pillow shaped like regret. Nothing humming. I close it.",
+ binShort:"The bin over row 20 is open, and the pink roller in it is unzipped and lighter than it was.",
+ stash_rook:"Two brass latches. It goes into his briefcase, and the glow goes with it. The hum doesn't.", stash_dana:"It goes into her tote, under a laptop and a contingency plan. The glow goes out. The hum doesn't.",
+ stash_tiny:"It goes into his gym bag, next to the paperback. The glow goes out. The hum doesn't.", stash_perrin:"It goes into his backpack, between two chargers. The glow goes out. The hum doesn't.",
+ binOpenPre:"I open the bin over row 20. A dozen bags. The pink roller covered in stickers is warm. I don't love that. But I can't go through strangers' luggage on a hunch. That's the T S A's job.",
+ stopHer:"I'd have to stop her first.", stopHim:"I'd have to stop him first.",
+ takeWhat:"Take what? I can't go through a dozen strangers' bags on a hunch.",
+ carryHer:"She's carrying a bag.", carryHim:"He's carrying a bag.",
+ rolling:"It's rolling.",
+ gus:"The other flight attendant is on the jump seat in the rear galley.",
+ tooFar:"Too far. I'd have to shout, and shouting is how you end up as a video.",
+ cartBlock2:"Fourteen-dollar cheese, zero clearance. I'd have to ask Sofia to move it.",
+ sameBag:"Same bag, new direction.",
+ humStart:"There. Under the engine noise. Something's humming, and it isn't the plumbing.",
+ latch20:"Bin latch, row 20.",
+ latchAhead:"A bin latch clicks open somewhere ahead of me.", latchBehind:"A bin latch clicks open somewhere behind me.",
+ conspiracy:"Either this is a conspiracy, or it's the worst-run one I've ever seen.",
+ three:"Three of them now. Same bag, same five notes under their breath. That's not a conspiracy. Conspiracies have meetings. This is catching.",
+ rear1:"The rear door alarm shrieks. Then the wind comes in like it owns the place.",
+ rearNow:"The door is open and the bag is gone. Whatever it was calling, I don't think it takes long to answer.",
+ rearMid:"Something is moving under the clouds. It's big enough that the clouds are getting out of its way.",
+ afterExit:"No hum now. Just the wind through the open door, and something a long way down that wasn't there before.", afterExitT:"The door is open and the hum is gone. I liked it better before.",
+ rear2:"Far below, something the size of a weather system opens one eye. Then it reaches up and takes this plane out of the sky like fruit.",
+ cock1:"The engines change their mind about where we're going. The captain comes on the intercom, very calm, humming five notes.",
+ cock2:"We put down in the water beside a small island. Something under it has been waiting a long time, and it is not charging a fee either.",
+ self1:"The hum stops being a sound and starts being a suggestion. A very good suggestion. I unzip the pink bag and pick the thing up. I've never been so sure of anything in my life.",
+ self2:"That's how I know it isn't me.",
+ timeout:"Fourteen minutes. The hum gets tired of asking nicely. Every head in the cabin turns to look at me at the same moment, and every one of them is humming.",
+ pl1:"Thirty rows, one aisle. Cockpit at the front, exits over the wing at rows 15 and 16, and a door at each end. Here's who matters.",
+ og1:"Rows 1 to 4, first class, asleep or drinking.", og6:"Rows 6 and 7, a bachelorette party of six, led by Megan, the bride, and Tess, her maid of honor.", og10:"Rows 10 and 11, four consultants in matching quarter-zips.",
+ og27:"Row 27, a man with no shoes and no shame.", og29:"Row 29, the man who clapped at takeoff.", og31:"Rear galley, Gus, the other flight attendant.",
+ plb:"Thirty rows. Cockpit forward, exits at 15 and 16 and at both ends.",
+ pa1:"About fifty on board, and half of them are asleep. Most of them I'd have to walk past to tell you anything about. A bachelorette party of six at rows six and seven.",
+ pa2k:"At seventeen, Chase, still talking, and Alice, still trapped. At twenty-two, Kenzie, filming herself.",
+ ov3:"Then the Halcyon people, the ones worth watching.",
+ ov4:"Now the crew.",
+ count:"About fifty passengers, counting the ones asleep under blankets. Seven in first class, the rest in economy. Two flight attendants, two pilots, and one air marshal nobody's supposed to count.",
+ halcyon:"The Halcyon people. Four of them, travelling together. Rook, the CEO. Dana, his chief of staff. Tiny, his bodyguard. And Felix, an analyst.",
+ crew1:"Two flight attendants.", crew2:"And two pilots behind a locked cockpit door.",
+ andMe:"And me.", humThere:"The hum is in there too.",
+ zAhead:"Ahead of me.", zBehind:"Behind me.", zFront:"The front of the plane.", zMid:"The middle of the cabin.", zBack:"The back of the plane.", zRange:"Here's who's there.",
+ climb:"I climb over the drinks cart like a man who has given up on dignity. It rattles. So does everyone watching.",
+ climbNo:"Nothing here to climb over but strangers, and I'm not that kind of marshal.",
+ al1:"That's one. A few heads turn. Nobody says anything. Yet.",
+ al2:"That's two. The crew is watching me now.",
+ al3:"That's three. The seatbelt sign chimes on. The captain is on the intercom asking everyone to stay seated, and I hear the cockpit door lock. He means me.",
+ al4:"That's four. The captain has had enough of me. The engines change pitch and we start down toward the nearest runway, where some very polite men are waiting to take my badge.",
+ minorFar:"I'd have to be standing there to tell you more.",
+ cNum0:"Ask for a number.", cText0:"Send a text.", cCall0:"Make a call.", cPhone:"Take out my phone.", cPhoneOff:"Put the phone away.", cMsgs:"Open messages.", cDial:"Open calls.", cHalo:"Ask Halo.", cHaloOpen:"Open Halo.", cGleam:"Open Mega Scroller.", cContacts:"Check my contacts.", cHang:"Hang up.",
+ phoneOff:"Phone away.", hung:"I hang up.", noCall:"I'm not on a call.", callWho:"Call who?", textWho:"Text who?", numWho:"Whose number?", numNo:"I don't need their number. Not yet.",
+ noNumber:"I don't have a number for them. I'd have to ask in person.", textNoReply:"Sent. No reply. That's not like anybody with a phone.", callHost:"It rings. I can hear it buzzing in a pocket, and nobody's reaching for it.",
+ callGone:"Straight to voicemail. I don't leave one.", callKenzie:"Kenzie doesn't take calls. I could message her on Mega Scroller.", phoneNoOrder:"Nobody takes orders over the phone. I'd have to be standing there.", qNone:"Nobody on this plane fits that.", qOne:"One person fits that.",
+ bgCuff:"I've got two pairs of cuffs and fifty candidates. I'm saving them for someone who earns it.",
+ bgOrder:"Not my problem. I save the orders for people who matter to the case."
+};
+var HEARDU={dana:"A phone buzzing. That's the woman in her thirties.",tiny:"Leather creaking. That's the big man.",perrin:"Frantic typing. That's the young man with the laptop."};
+function heardOf(id){ return HEARD[id] }
+var HEARD={rook:"Ice rattling in a glass. That's Rook.",dana:"A phone buzzing. That's Dana.",tiny:"Leather creaking. That's Tiny.",perrin:"Frantic typing. That's Felix.",marisol:"Bottles clinking. That's Sofia's cart."};
+function bgAt(b,u){ var sh=b.short; return sh.charAt(0).toUpperCase()+sh.slice(1)+" at "+b.at+"." }
+function bgFar(b){ return "That's over at "+b.at+"." }
+function allLines(){
+ var out=[], seen={};
+ var kind="fixed"; function add(who,text,sp){ sentences(text).forEach(function(s){ var k=who+"|"+s; if(!seen[k]){ seen[k]=1; var o={id:hash(k),who:who,text:s,kind:kind}; if(sp) o.speed=sp; out.push(o) } }) }
+ Object.keys(M).forEach(function(k){ add("me",M[k],FASTM[k]?1.15:0) });
+ Object.keys(LINES.inspect).forEach(function(k){ add("me",LINES.inspect[k]) });
+ LINES.deflect.forEach(function(x){ add("me",x) });
+ Object.keys(HEARD).forEach(function(k){ add("me",HEARD[k]) });
+ EMPTY.forEach(function(x){ add("me",x) });
+ PEOPLE.forEach(function(p){ if(p.line) add("me",p.line,1.15); if(p.lineK) add("me",p.lineK,1.15) });
+ Object.keys(OPEN).forEach(function(k){ OPEN[k].forEach(function(x){ add(k,x) }) });
+ Object.keys(SMALLT).forEach(function(k){ add(k,SMALLT[k]) });
+ Object.keys(OPENB).forEach(function(k){ OPENB[k].forEach(function(x){ add(k,x) }); Object.keys(BGT[k]).forEach(function(q){ add(k,BGT[k][q]) }) });
+ Object.keys(HL).forEach(function(k){ add("hal",HL[k]) }); HS.forEach(function(x){ add("hal",x) }); Object.keys(NUMB).forEach(function(k){ add(k,NUMB[k]) }); Object.keys(GP).forEach(function(k){ Object.keys(GP[k]).forEach(function(q){ add(k,GP[k][q]) }) });
+ Object.keys(BGT2).forEach(function(k){ Object.keys(BGT2[k]).forEach(function(q){ add(k,BGT2[k][q]) }) }); add("film",KZBIN);
+ BG.forEach(function(b){ add("me",b.look); add("me",b.talk); (b.talkL||[]).forEach(function(l){ add(l.who,l.text) }); add("me",bgAt(b,false)); add("me",bgFar(b)) });
+ ["rook","dana","tiny","perrin","marisol"].forEach(function(id){ Object.keys(LINES[id]).forEach(function(k){ add(id,LINES[id][k]) }) });
+ kind="ambient"; ambAll(function(l){ var k=l.who+"|"+l.text; if(!seen[k]){ seen[k]=1; out.push({id:hash(k),who:l.who,text:l.text,kind:kind}) } });
+ kind="slot"; DD.forEach(function(d){ (function rec(i,args){ if(i===d.doms.length){ add(d.who,d.f.apply(null,args),d.speed); return } d.doms[i].forEach(function(v){ rec(i+1,args.concat([v])) }) })(0,[]) });
+ return out;
+}
+
+/* ---------- voice out ----------
+   Every line is cut into sentences. A sentence with a recorded clip (voice/<who>/<id>.mp3, listed in voice/manifest.json)
+   plays through the game's own sound engine, from the speaker's seat. Anything without a clip falls back to a synthetic voice. */
+var tts=null, vmode="browser", HAVE={}, haveN=0, VBUF={}, Q=[], qRun=false, qTok=0, curSrc=null;
+function sentences(t){ return String(t).replace(/([.!?])\s+/g,"$1\n").split("\n").map(function(x){return x.trim()}).filter(Boolean) }
+function hash(s){ var h=2166136261, i; for(i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619) } return ("0000000"+(h>>>0).toString(16)).slice(-8) }
+function clipIds(who,text){ return sentences(text).map(function(s){ return hash(who+"|"+s) }) }
+var readyP=null;
+function loadManifest(){
+ if(readyP) return readyP;
+ var a=fetch("voice/manifest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){
+  (j.ids||[]).forEach(function(id){ HAVE[id]=1 }); haveN=(j.ids||[]).length; $("vrec").textContent=haveN?haveN+" clips":"none yet" }).catch(function(){ $("vrec").textContent="none yet" });
+ var b=fetch("voice/voices.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ EL.cfg=j; EL.model=j.model_id||"eleven_multilingual_v2"; elRefresh();
+  var n=j.cast_notes||{}; $("cast").textContent=["me","rook","dana","tiny","perrin","marisol","chase","alice"].map(function(k){ return nameOf(k)+": "+String(n[k]||"?").replace(/ \(.*$/,"") }).join(" \u00b7 ") }).catch(function(){ if(EL.key) elStatus("this copy of the game has no voice list, so live voices are off here") });
+ readyP=Promise.all([a,b]).then(function(){},function(){}); return readyP;
+}
+function getBuf(who,id){
+ if(VBUF[id]) return Promise.resolve(VBUF[id]);
+ return fetch("voice/"+who+"/"+id+".mp3").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() })
+  .then(function(ab){ return new Promise(function(res,rej){ AC.decodeAudioData(ab,res,rej) }) }).then(function(b){ VBUF[id]=b; return b });
+}
+/* live voices: with the player's own ElevenLabs key, a sentence with no recorded clip is generated on first use and kept on this device */
+var EL={key:"",cfg:null,model:"",dead:false,made:0}, IDB=null;
+try{ EL.key=localStorage.getItem("f808_elkey")||"" }catch(e){}
+function elStatus(t){ $("elstat").textContent=t }
+function liveOn(){ return !!(EL.key&&EL.cfg&&!EL.dead) }
+function elRefresh(){ $("elkey").placeholder=EL.key?"key saved, ends in "+EL.key.slice(-4):"paste API key"; $("elsave").textContent=EL.key?"Replace":"Save"; elStatus(EL.dead?"key rejected, check it and save again":!EL.key?"off, no key saved":!EL.cfg?"key saved, waiting for the voice list":"on"+(EL.made?", "+EL.made+" new lines this session":"")) }
+function idb(){
+ if(IDB) return IDB;
+ IDB=new Promise(function(res){ try{ var r=indexedDB.open("f808",1); r.onupgradeneeded=function(){ r.result.createObjectStore("clips") }; r.onsuccess=function(){ res(r.result) }; r.onerror=function(){ res(null) } }catch(e){ res(null) } });
+ return IDB;
+}
+function idbGet(id){ return idb().then(function(db){ if(!db) return null; return new Promise(function(res){ try{ var q=db.transaction("clips").objectStore("clips").get(id); q.onsuccess=function(){ res(q.result||null) }; q.onerror=function(){ res(null) } }catch(e){ res(null) } }) }) }
+function idbPut(id,ab){ idb().then(function(db){ if(!db) return; try{ db.transaction("clips","readwrite").objectStore("clips").put(ab,id) }catch(e){} }) }
+var SPEED=null; function speedOf(id){ if(!SPEED){ SPEED={}; allLines().forEach(function(l){ if(l.speed) SPEED[l.id]=l.speed }) } return SPEED[id]||0 }
+/* ElevenLabs allows a handful of requests at once. Four go out at a time; background chatter may use two of them and always waits behind the marshal and anyone talking to him. */
+var elHi=[], elLo=[], elRun=0, elRunLo=0;
+function elPump(){
+ while(elRun<4){ var j=elHi.shift(), lo=false; if(!j){ if(elRunLo>=2||!elLo.length) return; j=elLo.shift(); lo=true }
+  elRun++; if(lo) elRunLo++;
+  (function(j,lo){ var done=function(){ elRun--; if(lo) elRunLo--; elPump() }; j.run().then(function(x){ done(); j.res(x) },function(e){ done(); j.rej(e) }) })(j,lo) }
+}
+function elQueue(low,run){ return new Promise(function(res,rej){ (low?elLo:elHi).push({run:run,res:res,rej:rej}); elPump() }) }
+function elFetch(who,text,id,tries){
+ tries=tries||0; var sp=EL.noSpeed?0:speedOf(id), body={text:text,model_id:EL.model}; if(sp) body.voice_settings={speed:sp};
+ return fetch("https://api.elevenlabs.io/v1/text-to-speech/"+EL.cfg.voices[who]+"?output_format="+(EL.cfg.output_format||"mp3_44100_128"),
+  {method:"POST",headers:{"xi-api-key":EL.key,"Content-Type":"application/json","Accept":"audio/mpeg"},body:JSON.stringify(body)})
+ .then(function(r){
+  if(r.ok){ EL.made++; elRefresh(); return r.arrayBuffer() }
+  return r.text().then(function(tx){
+   if(r.status===429&&tries<4) return new Promise(function(w){ setTimeout(w,1200*(tries+1)) }).then(function(){ return elFetch(who,text,id,tries+1) });
+   if((r.status===400||r.status===422)&&sp){ EL.noSpeed=true; return elFetch(who,text,id,tries) }
+   if((r.status===400||r.status===422)&&EL.model!=="eleven_multilingual_v2"){ EL.model="eleven_multilingual_v2"; EL.noSpeed=false; return elFetch(who,text,id,tries) }
+   if(r.status===401||r.status===403) EL.dead=true;
+   elStatus("ElevenLabs said "+r.status+": "+tx.slice(0,140)); throw new Error("el") }) },
+  function(e){ elStatus("could not reach ElevenLabs from this page ("+(e&&e.message||"network")+")"); throw e });
+}
+function getLive(who,id,text,low){
+ var ck=EL.cfg.voices[who]+"/"+id; /* cached per voice, so recasting a character regenerates their lines */
+ return idbGet(ck).then(function(ab){ if(ab) return ab.slice(0); return elQueue(low,function(){ return elFetch(who,text,id) }).then(function(ab2){ idbPut(ck,ab2.slice(0)); return ab2 }) })
+  .then(function(ab){ return new Promise(function(res,rej){ AC.decodeAudioData(ab,res,rej) }) }).then(function(b){ VBUF[id]=b; return b });
+}
+var PEND={}; /* one request per line, even when it is asked for twice at once */
+function getClip(who,id,text,low){ if(VBUF[id]) return Promise.resolve(VBUF[id]); if(PEND[id]) return PEND[id]; var p=HAVE[id]?getBuf(who,id):getLive(who,id,text,low), d=function(){ delete PEND[id] }; PEND[id]=p; p.then(d,d); return p }
+function phoneOut(){ var hp=AC.createBiquadFilter(), lp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=420; lp.type="lowpass"; lp.frequency.value=3300; hp.connect(lp); lp.connect(master); return hp }
+function playBuf(b,who,flat){
+ return new Promise(function(res){
+  var s=AC.createBufferSource(), g=AC.createGain(); s.buffer=b; g.gain.value=who==="me"?1.1:flat?1.25:2.4; s.connect(g);
+  g.connect(who==="me"?master:flat?phoneOut():emitter(zOf(who),who==="marisol"?0:AMBC[who]?AMBC[who].x:-0.6,0));
+  s.onended=function(){ if(curSrc===s) curSrc=null; res() }; curSrc=s; s.start() });
+}
+function motif(who){ if(!S||who==="me"||AMBC[who]) return; var c=CAST[who]; if(!c||!c.motif) return; sfx(c.motif, who==="marisol"?S.cart.z:S.ch[who].z) }
+function stopSpeech(){
+ qTok++; qRun=false; Q.length=0;
+ if(curSrc){ try{ curSrc.onended=null; curSrc.stop() }catch(e){} curSrc=null }
+ if(tts){ try{ tts.stop().catch(function(){}) }catch(e){} }
+ if(window.speechSynthesis) window.speechSynthesis.cancel();
+}
+function hush(){ if(PREVIEW) return; stopSpeech() }
+function say(lines,replace){ if(PREVIEW) return;
+ if(!lines.length) return;
+ if(S&&S.remote) lines.forEach(function(l){ if(l.who===S.remote) l.flat=true });
+ lines.forEach(function(l){ hearNames(l.text); note("said",{who:l.who,text:l.text}); if(l.who==="marisol") hold("svc"); log(l.who==="me"?"me":"npc",nameOf(l.who),l.text); if(window.__t&&window.__t.onSay) window.__t.onSay(l) });
+ if(replace) stopSpeech();
+ lines.forEach(function(l){ Q.push(l) });
+ if(!qRun) runQ();
+}
+function runQ(){
+ qRun=true; var tok=qTok;
+ (function next(){ if(tok!==qTok) return; var it=Q.shift(); if(!it){ qRun=false; return } speakItem(it,tok).then(next,next) })();
+}
+function speakItem(it,tok){ return loadManifest().then(function(){ if(tok!==qTok) return; return speakNow(it,tok) }) }
+function speakNow(it,tok){
+ if(vmode==="none") return Promise.resolve();
+ var ids=clipIds(it.who,it.text), sents=sentences(it.text), live=liveOn();
+ if(AC&&ids.length&&ids.every(function(id){ return HAVE[id]||VBUF[id]||live })){
+  ids.slice(1).forEach(function(id,i){ getClip(it.who,id,sents[i+1]).catch(function(){}) });
+  var played=0;
+  return ids.reduce(function(p,id,i){ return p.then(function(stop){ if(stop||tok!==qTok) return true;
+    return getClip(it.who,id,sents[i]).then(function(b){ if(tok!==qTok) return true; if(!played) motif(it.who); played++; return playBuf(b,it.who,it.flat||it.who==="hal") },
+     function(){ if(played||tok!==qTok) return true; return (window.speechSynthesis?browserOne(it):Promise.resolve()).then(function(){ return true }) }) }) },Promise.resolve(false));
+ }
+ if(vmode==="tts"&&tts) return ttsOne(it,0);
+ if(window.speechSynthesis) return browserOne(it);
+ return Promise.resolve();
+}
+function ttsOne(it,tries){
+ var c=CAST[it.who]||AMBC[it.who]; motif(it.who);
+ return tts.speak([{text:it.text,voice:c.voice,rate:c.rate,language:"en"}]).catch(function(e){
+  var code=e&&e.code;
+  if(code==="busy"&&tries<4) return new Promise(function(r){ setTimeout(r,700) }).then(function(){ return ttsOne(it,tries+1) });
+  if(code==="not_granted"||code==="unavailable"){ vmode="none"; $("voice").value="none"; hint("Reading aloud is off for this page, so lines show as text.") }
+  else if(code==="rate_limited") hint("The voice service asked for a breather. Lines keep showing as text.");
+  else if(code==="no_gesture") hint("Click the page once and voices will resume.");
+ });
+}
+function browserOne(it){
+ return new Promise(function(res){
+  var c=CAST[it.who]||AMBC[it.who], u=new SpeechSynthesisUtterance(it.text), done=false, fin=function(){ if(!done){ done=true; res() } };
+  u.lang="en-US"; u.rate=c.rate; u.pitch=c.pitch; u.onstart=function(){ motif(it.who) }; u.onend=fin; u.onerror=fin;
+  setTimeout(fin,4000+it.text.length*90); window.speechSynthesis.speak(u) });
+}
+function me(text,replace){ say([{who:"me",text:text}],replace) }
+
+/* ---------- ui helpers ---------- */
+function log(cls,who,text){ if(PREVIEW) return;
+ var b=$("brief"); if(b) b.remove();
+ var r=document.createElement("div"), w=document.createElement("div"), x=document.createElement("div");
+ r.className="ln "+cls; w.className="who"; x.className="tx"; w.textContent=who; x.textContent=text; r.appendChild(w); r.appendChild(x);
+ var L=$("log"); L.appendChild(r); while(L.children.length>160) L.removeChild(L.firstChild); L.scrollTop=L.scrollHeight;
+}
+function hint(t){ $("hint").textContent=t||"" }
+function learn(k){ if(PREVIEW||facts[k]) return; facts[k]=1; var u=$("facts"), n=u.querySelector(".none"); if(n) n.remove(); var li=document.createElement("li"); li.textContent=FACT[k]; u.appendChild(li) }
+function rowOf(z){ return Math.max(1,Math.min(30,Math.round(z/3))) }
+function place(z){ return z<2.5?"the front galley, by the cockpit door":z>91?"the rear galley, by the exit":"row "+rowOf(z) }
+function dirTo(z){ var r=Math.round((z-S.p.z)/3), n=Math.abs(r); if(!n) return "right beside me"; return Math.min(32,n)+(n===1?" row ":" rows ")+(Math.sign(r)===S.p.face?"ahead of me":"behind me") }
+function sfxLog(kind,label,z){ sfx(kind,z); log("sfx","sound",label+(z==null?"":", "+dirTo(z).replace(/ me/g," you"))) }
+function zOf(id){ return id==="marisol"?S.cart.z:AMBC[id]?AMBC[id].row*3:S.ch[id].z }
+var HUM_AT=300, END_AT=840, KAIJU_WAIT=120;
+function near(id,ft){ return Math.abs(zOf(id)-S.p.z)<=ft }
+function reach(id,ft){ return S.remote===id||near(id,ft) }
+
+/* ---------- simulation ---------- */
+function moveToward(o,target,speed,dt){
+ var dir=Math.sign(target-o.z); if(!dir) return "there";
+ var nz=o.z+dir*speed*dt; if((target-nz)*dir<=0) nz=target;
+ var cz=S.cart.z;
+ if(o!==S.cart && (cz-o.z)*dir>0 && (cz-nz)*dir<2){ var stop=cz-dir*2; if((stop-o.z)*dir>0) o.z=stop; return "blocked" }
+ o.z=nz; return nz===target?"there":"moving";
+}
+function pickHost(){
+ var best=null,bd=1e9; FOUR.forEach(function(id){var c=S.ch[id]; if(c.cuffed||c.held||c.gone) return; var d=Math.abs(c.z-S.idol.z); if(d<bd-0.01){bd=d;best=id}});
+ if(!best){ S.jumpAt=S.t+10; return }
+ note("rose",{who:best}); S.host=best; S.phase="rise"; S.riseAt=S.t+8; S.flipped=false; S.seen.push(best);
+ var c=S.ch[best]; c.follow=false; c.target=null;
+}
+/* someone carries the bag out the rear door. The loop does not end there: the door is open, the bag is gone, and there are two minutes before what it was calling arrives. */
+function exitPlane(id){
+ var c=S.ch[id], n=nm(id); note("exited",{who:id}); S.gone=id; c.gone=true; c.z=400; c.target=null; c.follow=false; S.host=null; S.phase=null; S.jumpAt=null;
+ S.idol.where="gone"; S.idol.holder=null; stopHum(); S.kaijuAt=S.t+KAIJU_WAIT; S.klaxOff=S.t+22; if(S.talk===id) S.talk=null;
+ sfx("alarm",94); klaxonOn(3.4);
+ say([{who:"me",text:M.rear1+" "+D.stepsOut(n)},{who:"me",text:M.rearNow}],true); upd();
+}
+function endLoop(kind,who){ if(PREVIEW) return;
+ if(S.over) return; S.over=true; stopHum(); ambStop(); note("ended",{kind:kind}); PAST.push({loop:loopN,kind:kind,t:S.t,alarm:S.alarm,hosts:S.seen.slice()}); var n=who?nm(who):"", L=[];
+ if(kind==="rear"){ L=[M.rear2] }
+ else if(kind==="cockpit"){ sfx("bank"); L=[D.cockpit(n)+" "+M.cock1,M.cock2] }
+ else if(kind==="self"){ sfx("drown"); learn("touch"); L=[M.self1,M.self2] }
+ else if(kind==="divert"){ sfx("ding"); sfx("bank"); L=[M.al4] }
+ else { sfx("drown"); L=[M.timeout] }
+ resetMin=7000;
+ if(kind!=="divert"){ var kd=kind==="rear"?900:5200, kl=BUF.kaiju&&BUF.kaiju.length?BUF.kaiju[0].duration*1000:4700; var my=S, hit=BUF.impact&&BUF.impact.length?BUF.impact[0]:null, hd=kd+Math.min(kl,4600);
+  resetMin=hit?hd+Math.min(hit.duration*1000,5000)+300:kd+kl+600; setTimeout(function(){sfx("kaiju")},kd);
+  if(hit) setTimeout(function(){ if(S===my&&AC) playSample("impact",master,1.15) },hd);
+  klaxonOn(hd/1000) } /* the roar, then the thing itself arriving */
+ say(L.map(function(t){return {who:"me",text:t}}),true);
+ log("sys","loop","Loop "+loopN+" ended at "+fmt(S.t)+". The next one starts in a moment.");
+ resetSoon();
+}
+/* the loop resets once the marshal has finished describing how it ended (at least 7 seconds, at most 45), with the pull of the time portal just before. It also waits for the roar to finish. */
+var resetMin=7000;
+function resetSoon(){
+ var my=S, t0=Date.now();
+ (function wait(){ if(S!==my) return; var el=Date.now()-t0;
+  if(el<resetMin||((qRun||Q.length)&&el<45000)) return setTimeout(wait,300);
+  stopSpeech(); klaxonOff();
+  if(AC&&BUF.portal&&BUF.portal.length){ playSample("portal",master,1.1); setTimeout(function(){ if(S===my) startLoop() },1300) } else startLoop() })();
+}
+function fmt(t){ var m=Math.floor(t/60), s=Math.floor(t%60); return m+":"+(s<10?"0":"")+s }
+
+function tick(dt){
+ var p=S.p, c, r;
+ S.t+=dt;
+ var k=S.cart;
+ /* Sofia's plan: prep in the front galley for 30 seconds, then work the aisle front to back, one row at a time:
+    roll a row (3 s), serve it (16 s), repeat. She reaches about row 10 at minute 3, row 16 when the hum starts at minute 5, row 20 around minute 6 and the last row around minute 9.
+    An order from the marshal overrides this until he tells her to carry on. The cart never rolls over the player. */
+ if(k.auto&&k.target==null&&S.t>=k.nextAt&&rowOf(k.z)<29) k.target=(Math.round(k.z/3)+1)*3;
+ k.moving=false;
+ if(k.target!=null){ var kd=Math.sign(k.target-k.z), stepc=Math.min(Math.abs(k.target-k.z),(k.auto?1:1.4)*dt), nzc=k.z+kd*stepc;
+  if(!kd){ k.target=null; k.nextAt=S.t+16; if(k.auto) serve() }
+  else if((p.z-k.z)*kd>0&&(p.z-nzc)*kd<2.5){ if(!k.warned){ k.warned=true; if(!qRun) say([{who:"marisol",text:LINES.marisol.excuse}],false) } }
+  else { k.z=nzc; k.moving=true; k.warned=false; if(Math.abs(k.target-k.z)<0.01){ k.z=k.target; k.target=null; k.nextAt=S.t+16; if(k.auto) serve() } } }
+ if(cartRoll){ setPos(cartRoll.p,0,-0.3,k.z*FT); cartRoll.g.gain.setTargetAtTime(k.moving&&!S.over?1.8:0,AC.currentTime,0.25) }
+ ambTick(); if(S.talk&&(S.talk==="marisol"?Math.abs(S.cart.z-S.p.z)>24:AMBC[S.talk]?Math.abs(AMBC[S.talk].row*3-S.p.z)>20:!near(S.talk,20))&&S.call!==S.talk) S.talk=null;
+ if(S.call&&!wifi()){ S.call=null; S.remote=null; S.talk=null; say([{who:"hal",text:HL.dropped}],false) }
+ S.chimeT-=dt; if(S.chimeT<=0){ S.chimeT=11+Math.random()*9; sfx("chime",66,1.1) }
+ k.clinkT-=dt; if(k.clinkT<=0){ k.clinkT=5+Math.random()*5; if(!k.moving) sfx("cart",k.z,0) }
+ if(p.target!=null){
+  var tgtRow=rowOf(p.target);
+  r=moveToward(p,p.target,WALK,dt); p.stepT-=dt; if(p.stepT<=0){p.stepT=0.62; sfx("mystep")}
+  var nr=rowOf(p.z); if(nr!==p.row){ p.row=nr; if(r==="moving"&&nr!==tgtRow&&p.z>=2.5&&p.z<=91) mutter(nr) }
+  if(r!=="moving"){ p.target=null; var cb=p.after; p.after=null; if(r==="blocked"){ learn("cartblock"); me(D.cartParked(rowOf(k.z))+" "+M.cartBlock2,true) } else if(cb) cb() }
+ }
+ FOUR.forEach(function(id){
+  c=S.ch[id]; if(c.cuffed||c.gone) return; if(c.held){ c.z=S.p.z; return } var tgt=c.target, sp=2.4;
+  if(id===S.host){ tgt=null; sp=1.5;
+   if(S.phase==="rise"){ if(S.t>=S.riseAt){ sfxLog("belt","a seatbelt unclips",c.z); S.phase="toIdol" } }
+   if(S.phase==="toIdol"){ tgt=S.idol.z; if(Math.abs(c.z-S.idol.z)<0.6){ S.phase="grab"; S.grabAt=S.t+(S.idol.where==="bin"?9:3); S.grabStep=0; tgt=null;
+     if(S.idol.where==="bin"){ S.binOpen=true; if(humNodes) humNodes.lp.frequency.value=700; sfxLog("latch","an overhead bin latch clicks open",60) }
+     grabRemark(id) } }
+   else if(S.phase==="grab"){ if(S.idol.where==="bin") unpack(id);
+    if(S.t>=S.grabAt){ note("tookBag",{who:id}); S.idol.where="held"; S.idol.holder=id; if(humNodes) humNodes.lp.frequency.value=900;
+     S.exitZ=(S.idol.z>=48||S.alarm>=3)?96:0; if((k.z-c.z)*(S.exitZ-c.z)>0) { S.exitZ=96-S.exitZ; S.flipped=true } S.phase="exit" } }
+   else if(S.phase==="exit"){ if(S.exitZ===0&&S.alarm>=3) S.exitZ=96; tgt=S.exitZ }
+  } else if(c.follow){ tgt=p.z-p.face*3; if(Math.abs(tgt-c.z)<0.5) tgt=null; sp=3.6 }
+  if(tgt!=null){
+   r=moveToward(c,tgt,sp,dt); c.stepT-=dt; if(c.stepT<=0){ c.stepT=id===S.host?0.62:0.5; sfx(id==="dana"?"heel":"step",c.z,0) }
+   if(id===S.host&&S.phase==="exit"){
+    if(r==="blocked"){ if(!S.flipped){ S.flipped=true; S.exitZ=96-S.exitZ; if(near(id,25)) me(D.reaches(nm(id))+" "+M.sameBag,false) } }
+    else if(r==="there"){ if(S.exitZ>48) exitPlane(id); else endLoop("cockpit",id) }
+   } else if(r!=="moving"&&!c.follow) c.target=null;
+  }
+  if(id===S.idol.holder&&S.idol.where==="held") S.idol.z=c.z;
+  S.motifT[id]-=dt; if(S.motifT[id]<=0){ S.motifT[id]=id==="perrin"?2.5+Math.random()*3:5+Math.random()*6; if(id!==S.host||S.phase==="rise") sfx(CAST[id].motif,c.z) }
+ });
+ if(!S.humOn&&S.t>=HUM_AT){ S.humOn=true; startHum(); learn("hum3"); pickHost(); $("clock").classList.add("hot");
+  log("sfx","sound","a low hum begins, "+dirTo(60).replace(" me"," you"));
+  me(M.humStart,false) }
+ if(S.jumpAt!=null&&S.t>=S.jumpAt){ S.jumpAt=null; sfx("swell",S.idol.z,0,0); pickHost(); learn("jump") }
+ if(humNodes) setPos(humNodes.p,S.idol.where==="bin"?0.5:0,S.idol.where==="bin"?0.6:0,S.idol.z*FT);
+ if(S.kaijuAt!=null&&!S.over){
+  if(S.klaxOff&&S.t>=S.klaxOff){ S.klaxOff=0; klaxonOff() }
+  if(!S.kaijuWarned&&S.t>=S.kaijuAt-50){ S.kaijuWarned=true; say([{who:"me",text:M.rearMid}],false) }
+  if(S.t>=S.kaijuAt) endLoop("rear",S.gone) }
+ if(S.t>=END_AT&&!S.over&&S.kaijuAt==null) endLoop("timeout");
+}
+var WALK=2; /* feet per second: slow enough to say each row number on the way past */
+function mutter(row){
+ for(var i=Q.length-1;i>=0;i--) if(Q[i].pass) Q.splice(i,1);
+ var it={who:"me",text:D.pass(row),pass:true};
+ log("me",CAST.me.name,it.text); if(window.__t&&window.__t.onSay) window.__t.onSay(it);
+ Q.push(it); if(!qRun) runQ();
+}
+/* Alarm: 0 to 4, never shown, only heard. It rises on climbing (+1), rummaging in a bin (+1) and cuffing (+1 if they hold the bag, +2 if not).
+   2: Sofia parks the cart for good. 3: seatbelt sign, cockpit sealed, passengers refuse to move. 4: the captain lands the plane. */
+function raise(n){
+ var old=S.alarm; S.alarm=Math.min(4,old+n); if(S.alarm===old) return [];
+ learn("alarm"); setMurmur(); note("alarm",{level:S.alarm}); var L=[{who:"me",text:M["al"+S.alarm]}];
+ if(old<2&&S.alarm>=2){ S.cart.auto=false; S.cart.target=null; if(S.alarm<4) L.push({who:"marisol",text:LINES.marisol.park2}) }
+ if(old<3&&S.alarm>=3){ sfx("ding"); FOUR.forEach(function(id){ var c=S.ch[id]; c.follow=false; if(id!==S.host) c.target=null }) }
+ return L;
+}
+function alarmSay(text,n){ var x=raise(n); if(S.alarm>=4) return endLoop("divert"); say([{who:"me",text:text}].concat(x),true) }
+function climb(){
+ pv(M.cClimb);
+ var k=S.cart, p=S.p; if(Math.abs(k.z-p.z)>6) return me(M.climbNo,true);
+ var nz=Math.max(1,Math.min(95,k.z+(p.z>k.z?-3:3))); p.target=null; p.after=null; p.face=Math.sign(nz-p.z)||p.face; p.z=nz; p.row=rowOf(nz); updListener(); sfx("cart",k.z,0);
+ S.climbed=true; note("climbed",{}); alarmSay(M.climb,1);
+}
+function grabRemark(id){
+ var n=nm(id), k=S.seen.length;
+ if(k===1){ if(near(id,24)){ learn("bin20"); me(M.latch20+" "+D.pulling(n),false) } else me(dirTo(60).indexOf("ahead")>=0?M.latchAhead:M.latchBehind,false) }
+ else if(k===2) me(D.wants(nm(S.seen[0]),n)+" "+M.conspiracy,false);
+ else if(k>=3&&!sliceDone){ sliceDone=true; $("done").hidden=false; me(M.three,false) }
+}
+
+/* ---------- parser ---------- */
+var UNITS={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
+var TENS={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+/* The phone's speech recognition cannot be told what words to expect, so the usual mishearings of "row" and a number are repaired here. */
+var ROWFIX=[[/^(faced|phase|faith|fates|fake|facing|base|fays|faze) (?=(back|backward|backwards|forward|forwards|front|toward|towards|to|the|rear)\b)/,"face "],[/^facebook words$/,"face backwards"],[/\b(rowan|rowen|rohan|roan|rowing|rowland|roland|row won|row wan|row juan|row 1st|row first)\b/g,"row one"],[/\brow (on|in|and|an)$/,"row one"],
+ [/\brow (to|too|tu|second)\b(?! (the|my|a|row|\d))/g,"row two"],[/\brow (tree|free|third)\b/g,"row three"],[/\brow (for|fore|fourth)\b(?! (the|my|a|me|\d))/g,"row four"],
+ [/\brow (fife|fifth)\b/g,"row five"],[/\brow (sex|sicks|sixth)\b/g,"row six"],[/\brow (ate|eighth)\b/g,"row eight"],[/\brow (nein|ninth)\b/g,"row nine"],[/\brow (tin|tenth)\b/g,"row ten"],
+ [/\brow number\b/g,"row"],[/\brow(\d+)\b/g,"row $1"],[/\b(road|rode|roe|rose|role|roll|ro|raw|wrote|rogue|route|grow|bro) (?=(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty)\b)/g,"row "]];
+function norm(raw){
+ var s0=raw.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim(); ROWFIX.forEach(function(f){ s0=s0.replace(f[0],f[1]) });
+ var w=s0.split(" "), out=[], i;
+ for(i=0;i<w.length;i++){
+  if(TENS[w[i]]!=null){ var v=TENS[w[i]]; if(UNITS[w[i+1]]!=null&&UNITS[w[i+1]]<10&&UNITS[w[i+1]]>0){ v+=UNITS[w[i+1]]; i++ } out.push(String(v)) }
+  else if(UNITS[w[i]]!=null&&!(w[i]==="one"&&/^(of|who|with)$/.test(w[i+1]||""))) out.push(String(UNITS[w[i]]));
+  else out.push(w[i]);
+ }
+ return out.join(" ").replace(/^(action|okay|ok|please)\s+/,"").replace(/^the\s+/,"");
+}
+function findPerson(t,skip){
+ var best=null,pos=1e9; Object.keys(CAST).forEach(function(id){ if(id==="me"||id===skip) return; CAST[id].al.forEach(function(a){ var m=t.search(new RegExp("\\b"+a+"\\b")); if(m>=0&&m<pos){pos=m;best=id} }) });
+ return best?{id:best,pos:pos}:null;
+}
+function stripPerson(t,id){ var r=t; CAST[id].al.forEach(function(a){ r=r.replace(new RegExp("\\b"+a+"\\b","g")," ") }); return r }
+function nearest(ft){ var best=null,bd=ft; ["rook","dana","tiny","perrin","marisol"].forEach(function(id){ var d=Math.abs(zOf(id)-S.p.z); if(d<=bd){bd=d;best=id} }); return best }
+function deflect(){ if(PREVIEW){ PVdef=true; return } me(LINES.deflect[deflectI++%LINES.deflect.length],true) }
+function tooFar(id){ me(status(id)+" "+M.tooFar,true) }
+
+/* ---------- the cabin survey ---------- */
+/* ---------- ambient cabin talk ----------
+   Background passengers talk among themselves on their own sound channel, from their seats. You only hear a beat if you are close when it starts.
+   Each group runs the same script at the same pace every loop. Talking to a group (or to Sofia) silences it until you walk off or do something unrelated.
+   Every line here is one clip, spoken whole. A line marked cut is talked over by the next one. */
+function A(w,t,c){ return {who:w,text:t,cut:!!c,amb:true} }
+/* Kenzie owns the pink roller over row 20. She narrates the theft to her stream and keeps complaining afterwards. */
+var KZ={
+ zip:[A("film","Excuse me? That is my bag. Chat. Chat. Somebody is literally unzipping my bag right now.")],
+ out:[A("film","That's my monster guy! I found him! Okay, they're taking him. You guys, they're just taking him.")],
+ after:[
+  [A("film","Update. I have been robbed at thirty thousand feet. Like and subscribe.")],
+  [A("film","I want to be clear that I am the victim here. Put that in the comments.")],
+  [A("film","He was going to be a giveaway, you guys. Now I have to give away something I paid for.")],
+  [A("film","Does anybody know if the airline covers stolen monsters? Asking for me.")],
+  [A("film","Chat is saying call the police. Chat, we are in the sky.")],
+  [A("film","My bag is still open up there. Nobody has zipped it. Nobody has apologized.")]],
+ gone:[
+  [A("film","Okay, so the door is open. The actual door. I'm still filming. Is this monetizable?")],
+  [A("film","You guys, something is under the clouds. It's huge. This is going to do numbers.")],
+  [A("film","If I don't make it, tell my followers I was verified.")]]
+};
+function kzSay(lines){ if(PREVIEW||S.over) return; var st=S.amb.film; if(!st) return; ambStop("film"); st.hold=false; ambRun("film",lines,24,AMBC.film.row*3,function(d){ st.next=S.t+d+8 }) }
+function unpack(id){
+ var n=nm(id), left=S.grabAt-S.t, close=near(id,24);
+ if(S.grabStep===0&&left<=7){ S.grabStep=1; sfxLog("zip","a long zipper opens",60); kzSay(KZ.zip) }
+ else if(S.grabStep===1&&left<=4){ S.grabStep=2; S.revealed=true; note("revealed",{who:id}); if(humNodes) humNodes.lp.frequency.value=2600; if(close){ learn("green"); me(D.reveal(n),false) } kzSay(KZ.out) }
+ else if(S.grabStep===2&&left<=0.8){ S.grabStep=3; if(id==="rook") sfxLog("clasp","two briefcase latches snap shut",60); else sfxLog("zip","a zipper closes",60); if(close) me(M["stash_"+id],false) }
+}
+var AMBC={
+ chase:{name:"Chase",row:17,x:0.7,g:2.4,voice:"airy",rate:1.3,pitch:1.4}, alice:{name:"Alice",row:17,x:1.2,g:1.9,voice:"glassy",rate:1,pitch:1.2},
+ maid:{name:"Tess",row:6,x:-0.7,g:1.7,voice:"glassy",rate:1.1,pitch:1.3}, bride:{name:"Megan",row:7,x:-1.1,g:1.7,voice:"airy",rate:1.05,pitch:1.5},
+ con1:{name:"Consultant",row:10,x:0.7,g:1.6,voice:"rounded",rate:1.05,pitch:0.9}, con2:{name:"Consultant",row:11,x:-0.7,g:1.6,voice:"glassy",rate:1.05,pitch:1.2},
+ hus:{name:"Walt",row:14,x:-0.7,g:1.6,voice:"rounded",rate:0.9,pitch:0.7}, wife:{name:"June",row:14,x:-1.2,g:1.6,voice:"buttery",rate:0.9,pitch:1.1},
+ hal:{name:"Halo",row:0,x:0,g:1.6,voice:"glassy",rate:1.08,pitch:1.25},
+ film:{name:"Kenzie",row:22,x:1.1,g:1.7,voice:"airy",rate:1.1,pitch:1.5},
+ paxm:{name:"Passenger",row:5,x:0.8,g:1.6,voice:"rounded",rate:1,pitch:0.9}, paxf:{name:"Passenger",row:5,x:-0.8,g:1.6,voice:"glassy",rate:1,pitch:1.3},
+ posh:{name:"First class",row:1,x:0.8,g:1.6,voice:"rounded",rate:0.95,pitch:0.8}, clap:{name:"Passenger",row:29,x:-0.8,g:1.8,voice:"airy",rate:1.15,pitch:1.2}
+};
+function nameOf(w){ return (CAST[w]||AMBC[w]).name }
+var AMB=[
+ {id:"crypto",row:17,ear:18,gap:1.4,start:3,resume:[A("chase","Anyway. Where was I. Right. Me.")],beats:[
+  [A("chase","So the thing people don't get about money is that it's a story. Okay? It's a story we all agreed on. And I'm basically an author.")],
+  [A("chase","I dropped out sophomore year. Not because of grades. Because of vision. My grades were also bad, but that's unrelated.")],
+  [A("alice","That's interesting, I actually work in",1),A("chase","Hold that thought. So there's this coin, right. It's a dog, but the dog is wearing a smaller dog as a hat.")],
+  [A("chase","I'm not going to tell you how much I'm up. I'll just say it's a number, and the number has a comma. Had a comma. It's a long game.")],
+  [A("chase","You know what your problem is? And I say this with love, having known you for forty minutes. You think in dollars.")],
+  [A("alice","My problem is that your seat is in my",1),A("chase","Exactly. Scarcity mindset. That's what I'm saying.")],
+  [A("chase","My dad says, get a job. My dad has had the same job for thirty years. Thirty. Imagine being that afraid. He does pay my phone bill. But as an investor.")],
+  [A("chase","I have a podcast. Two episodes. The second one is me apologizing for the audio on the first one. It's very raw. People respond to raw.")],
+  [A("alice","Could you maybe put your seat",1),A("chase","Great question. So, decentralization. Picture a bank, but nobody's in charge and nobody can help you.")],
+  [A("chase","I don't read books. I read summaries of books, at double speed. I've read four hundred books this year. Ask me about any of them. Actually, don't.")],
+  [A("chase","This whole plane? Inefficient. If this plane was on the blockchain, we'd already be there. I can't explain how. That's what makes it early.")],
+  [A("alice","I work for the Securities and Exchange Commission."),A("chase","See, that's so funny, because I don't believe in that. No offense. Anyway.")],
+  [A("chase","I do cold plunges. Five a.m., every day. Well, I did one. But I think about it every day, which neurologically is the same thing.")],
+  [A("chase","You should really be writing this down. I'm not being arrogant. I would write it down if I were you, and I'm me.")],
+  [A("alice","I'm going to put my headphones",1),A("chase","Oh nice, are those noise cancelling? I'll talk louder.")],
+  [A("chase","People ask me, Chase, what's your exit strategy? And I say, exit from what? I live at my mom's. I'm already out.")],
+  [A("chase","I'm launching a token for people who missed the last token. It's called Regret. No vowels. Vowels are a tax.")],
+  [A("chase","Honestly, the dip was the best thing that ever happened to me. Spiritually. Financially it was the worst thing that ever happened to me.")],
+  [A("alice","Do you ever ask anyone a single",1),A("chase","Questions? All the time. Like, why is nobody talking about this? That's my main one.")],
+  [A("chase","I'm not saying I'm a genius. Other people are saying it. I just can't remember which people.")],
+  [A("chase","First class is a scam, by the way. I chose to sit back here. With the real ones. Also my card was declined.")],
+  [A("chase","Anyway, I've been talking a lot. What do you think about what I've been saying?"),A("alice","I think",1),A("chase","Right? That's what everyone says.")]
+ ]},
+ {id:"bach",row:6.5,ear:13,gap:22,start:9,resume:[A("maid","Okay. Where were we. Right. The schedule.")],beats:[
+  [A("maid","Okay, itinerary check. We land, we change, we are at the bar by nine."),A("bride","Tess, it's a vacation."),A("maid","It's a vacation with deliverables.")],
+  [A("bride","Does this sash make me look like I'm running for something?"),A("maid","You're running from something. It's different.")],
+  [A("maid","Who ordered another round? I didn't approve another round."),A("bride","I did. I'm the bride. I have executive power.")],
+  [A("bride","I just think it's weird that he liked her photo."),A("maid","We are not doing this at thirty thousand feet."),A("bride","We're doing it a little.")],
+  [A("maid","Everybody drink water. I made a spreadsheet, and hydration is a column.")],
+  [A("bride","If I get married and nothing changes, do I get a refund?"),A("maid","No. But you keep the blender.")],
+  [A("maid","Whoever took my portable charger, I'm not mad. I'm going to find out who, and then I'm going to be mad.")],
+  [A("bride","Tess, are you having fun?"),A("maid","I'll have fun in the photos.")]
+ ]},
+ {id:"cons",row:10.5,ear:13,gap:34,start:20,beats:[
+  [A("con1","What if we move the arrow to the left?"),A("con2","Then it points at the past."),A("con1","Bold. Park it.")],
+  [A("con2","Can we say synergy again, or is it still in time out?"),A("con1","It's back. It's ironic now.")],
+  [A("con1","The client wants to know what we actually recommend."),A("con2","A second phase.")],
+  [A("con2","I'm billing this flight."),A("con1","I'm billing this sentence.")],
+  [A("con1","Let's take a step back."),A("con2","We've taken so many steps back we're in the lavatory.")],
+  [A("con2","Is the slide done?"),A("con1","The slide is never done. The slide is a journey.")],
+  [A("con1","How much did you sleep?"),A("con2","Four hours."),A("con1","Show off.")]
+ ]},
+ {id:"couple",row:14,ear:13,gap:44,start:14,beats:[
+  [A("hus","Six letters. Regret."),A("wife","Timeshare."),A("hus","That's nine."),A("wife","It was a lot of regret.")],
+  [A("wife","Almond?"),A("hus","Almond.")],
+  [A("hus","Flightless bird, three letters."),A("wife","Emu."),A("hus","Forty years, and she still does that.")],
+  [A("wife","That boy three rows back hasn't breathed in an hour."),A("hus","Good lungs. Shame about the rest.")],
+  [A("hus","Four letters, ends in K. What the market did."),A("wife","Sank."),A("hus","I had tank."),A("wife","Both.")],
+  [A("hus","Seven letters. Overpriced airport sandwich."),A("wife","Robbery."),A("hus","It fits.")],
+  [A("wife","Are you cold?"),A("hus","No."),A("wife","You're cold."),A("hus","I'm cold.")]
+ ]},
+ {id:"film",row:22,ear:13,gap:38,gap2:15,start:26,beats2:KZ.after,beats3:KZ.gone,beats:[
+  [A("film","Hey guys. So. Day in my life. We're still on the plane.")],
+  [A("film","Okay, take ten. Hey guys. No. Hey, guys. No.")],
+  [A("film","A lot of you have been asking about my morning routine. This is it. This is the routine. I sit here.")],
+  [A("film","I just want to be real with you for a second. Hang on, the light's bad. I'll be real in a minute.")],
+  [A("film","This flight is not sponsored. But it could be. Airlines, my inbox is open.")],
+  [A("film","Guys, I'm so grateful. For what, specifically, I'll put in the caption.")],
+  [A("film","Okay, looking out the window. Thoughtful. Thoughtful. And, cut.")]
+ ]}
+];
+/* Sofia's service: what she asks at each row, and what she gets back. Rows not listed draw from SVCGEN in turn. */
+var SV={pc:"Pretzels or cookies?",dr:"Something to drink?",and:"And to drink?"};
+var SVCROW={
+ 1:[A("marisol","Champagne or sparkling water?"),A("posh","Whichever one costs you more.")],
+ 2:[A("marisol","Warm nuts?"),A("paxf","Are they locally sourced?"),A("marisol","They're from a bag, ma'am.")],
+ 3:[A("marisol","More wine, sir?"),A("posh","I haven't decided about this one yet. It's still opening up."),A("marisol","It's been open since takeoff.")],
+ 4:[A("marisol","Can I take that glass for you?"),A("paxf","No. I'm keeping the glass. I paid for the glass.")],
+ 6:[A("marisol","Ladies. Snacks?"),A("maid","Six pretzels, and whatever soaks up prosecco."),A("marisol","That's also the pretzels.")],
+ 7:[A("marisol",SV.and),A("bride","Six more of these."),A("maid","Three. And three waters."),A("bride","You're not the boss of me."),A("maid","I have the lanyard.")],
+ 10:[A("marisol",SV.pc),A("con1","What's the delta between them?"),A("marisol","One's a pretzel.")],
+ 11:[A("marisol",SV.dr),A("con2","Coffee. Black. Expensed."),A("marisol","It's free."),A("con2","Not when I'm done with it.")],
+ 14:[A("marisol",SV.pc),A("wife","Cookies. He'll have the pretzels, and then he'll want my cookies."),A("hus","Correct."),A("marisol",SV.and),A("hus","Tomato juice."),A("wife","Only on planes. Nobody knows why.")],
+ 17:[A("marisol",SV.pc),A("chase","Do you take crypto?"),A("marisol","They're free."),A("chase","See, that's how they get you."),A("marisol","And for you, hon?"),A("alice","Gin and tonic. Hold the tonic. And I'll take his.")],
+ 18:[A("marisol",SV.pc),A("tiny","Both."),A("marisol",SV.and),A("tiny","Water. I'm working.")],
+ 20:[A("marisol","Something to drink, sir?"),A("rook","Scotch. The good one."),A("marisol","We have one. It's the bad one."),A("rook","Then a double.")],
+ 21:[A("marisol",SV.pc),A("dana","Neither. Sparkling water, no ice, and the wifi password."),A("marisol","The wifi is eight dollars."),A("dana","Bill him.")],
+ 23:[A("marisol",SV.dr),A("perrin","Coffee. Please. As much as is legal."),A("marisol","That's your third."),A("perrin","The deck isn't done.")],
+ 22:[A("marisol",SV.pc),A("film","Can you ask me again, but walk in from the left?"),A("marisol","No.")],
+ 27:[A("marisol","Sir, I need your feet off that seat."),A("paxm","They're airing out."),A("marisol","That's what I'm afraid of.")],
+ 29:[A("marisol",SV.pc),A("clap","Pretzels! Thank you! Thank you so much!"),A("marisol","Please don't clap.")]
+};
+var SVCGEN=[
+ [A("marisol",SV.pc),A("paxf","Cookies, please."),A("marisol",SV.and),A("paxf","Ginger ale. I only drink it up here.")],
+ [A("marisol",SV.pc),A("paxm","What's the difference?"),A("marisol","About four pretzels.")],
+ [A("marisol",SV.dr),A("paxm","Coffee. Is it fresh?"),A("marisol","It's hot.")],
+ [A("marisol",SV.pc),A("paxf","Is there a third option?"),A("marisol","Nothing. Nothing is the third option.")],
+ [A("marisol",SV.dr),A("paxm","Just water."),A("marisol","Big spender.")],
+ [A("marisol",SV.pc),A("paxf","Oh, I shouldn't."),A("marisol","It's nine pretzels, ma'am. You'll be fine.")],
+ [A("marisol","Anything for you?"),A("paxm","Can I get the whole can?"),A("marisol","You can get the whole can."),A("paxm","You're the best one.")],
+ [A("marisol","Sir? Sir. Snack?"),A("marisol","I'll take that as a no.")]
+];
+var ambSrcs=[];
+function ambCan(w,id){ return AC&&vmode!=="none"&&(HAVE[id]||VBUF[id]||(liveOn()&&EL.cfg.voices[w])) }
+function ambStop(gid){
+ for(var i=ambSrcs.length-1;i>=0;i--){ var s=ambSrcs[i]; if(gid==null||s._g===gid){ try{ s.onended=null; s.stop() }catch(e){} ambSrcs.splice(i,1) } }
+ if(S&&S.amb) Object.keys(S.amb).forEach(function(k){ if(gid==null||k===gid){ S.amb[k].tok++; S.amb[k].busy=false } });
+}
+function ambPre(l){ if(!l) return; var id=hash(l.who+"|"+l.text); if(ambCan(l.who,id)) getClip(l.who,id,l.text,true).catch(function(){}) }
+function ambPlay(gid,l){
+ var id=hash(l.who+"|"+l.text); if(!ambCan(l.who,id)) return new Promise(function(r){ setTimeout(r,300) });
+ return getClip(l.who,id,l.text,true).then(function(b){ return new Promise(function(res){
+  var st=S.amb[gid]; if(!st||st.hold||S.over) return res();
+  var s=AC.createBufferSource(), g=AC.createGain(), c=AMBC[l.who], gain=c?c.g:1.9, done=false; s.buffer=b; g.gain.value=gain; s.connect(g); g.connect(emitter(zOf(l.who),c?c.x:(l.who==="marisol"?0:-0.6),0));
+  function fin(){ if(done) return; done=true; res() }
+  s.onended=function(){ var i=ambSrcs.indexOf(s); if(i>=0) ambSrcs.splice(i,1); fin() }; s._g=gid; ambSrcs.push(s); s.start();
+  if(l.cut){ var d=Math.max(0.3,b.duration-0.42), t0=AC.currentTime; g.gain.setValueAtTime(gain,t0+d); g.gain.linearRampToValueAtTime(0.0001,t0+d+0.16); setTimeout(fin,d*1000) } }) },function(){});
+}
+function ambRun(gid,lines,ear,z,after){
+ var st=S.amb[gid], dur=lines.reduce(function(a,l){ return a+l.text.length/15+0.3 },0);
+ if(Math.abs(S.p.z-z)>ear) return after(dur);
+ lines.forEach(function(l){ hearNames(l.text); note("overheard",{who:l.who,text:l.text}); log("amb",nameOf(l.who),l.text); if(window.__t&&window.__t.onSay) window.__t.onSay(l) });
+ if(!AC||vmode==="none"||!(liveOn()||haveN)) return after(dur);
+ st.busy=true; var tok=++st.tok, my=S;
+ lines.reduce(function(p,l,i){ return p.then(function(){ if(S!==my||st.tok!==tok) return; ambPre(lines[i+1]); return ambPlay(gid,l) }) },Promise.resolve())
+  .then(function(){ if(S===my&&st.tok===tok){ st.busy=false; after(0) } });
+}
+var PVhold=null;
+function hold(gid){ if(PREVIEW){ PVhold=gid; return } if(!S||!S.amb||!S.amb[gid]) return; var st=S.amb[gid]; S.touch=gid; if(!st.hold){ st.hold=true; st.broke=true; ambStop(gid) } }
+function ambTick(){
+ if(S.over) return;
+ var sv=S.amb.svc; if(sv.hold&&Math.abs(S.p.z-S.cart.z)>9) sv.hold=false;
+ AMB.forEach(function(g){ var st=S.amb[g.id], z=g.row*3;
+  if(st.hold&&Math.abs(S.p.z-z)>9){ st.hold=false; st.next=S.t+2 }
+  if(st.busy||st.hold||S.alarm>=3||S.t<st.next) return;
+  var bl=S.gone&&g.beats3?g.beats3:S.revealed&&g.beats2?g.beats2:g.beats, beat; if(st.broke&&g.resume){ beat=g.resume } else { beat=bl[st.i%bl.length]; st.i++ } st.broke=false;
+  ambRun(g.id,beat,g.ear,z,function(d){ st.next=S.t+d+(bl!==g.beats&&g.gap2||g.gap) });
+ });
+}
+function serve(){
+ var st=S.amb.svc, r=rowOf(S.cart.z); if(st.hold||st.busy||S.alarm>=2||S.over) return;
+ var L=SVCROW[r];
+ if(L&&L.some(function(l){ if(FOUR.indexOf(l.who)<0) return false; var c=S.ch[l.who]; return c.cuffed||c.held||c.gone||l.who===S.host||Math.abs(c.z-CAST[l.who].row*3)>1.5 })) L=null;
+ if(!L) L=SVCGEN[st.n++%SVCGEN.length];
+ ["paxm","paxf","posh","clap"].forEach(function(k){ AMBC[k].row=r });
+ ambRun("svc",L,20,S.cart.z,function(){});
+}
+function ambAll(f){ KZ.zip.forEach(f); KZ.out.forEach(f); AMB.forEach(function(g){ g.beats.concat(g.beats2||[],g.beats3||[]).forEach(function(b){ b.forEach(f) }); (g.resume||[]).forEach(f) }); Object.keys(SVCROW).forEach(function(k){ SVCROW[k].forEach(f) }); SVCGEN.forEach(function(b){ b.forEach(f) }) }
+/* ---------- the record, and the passenger database ----------
+   S.ev is the record of this loop: every command, every line said or overheard, every order, cuffing, alarm and move of the bag, each with its time.
+   S.conv is what has passed between the marshal and each person. Replies are chosen from both (see ask).
+   PAST keeps one line per finished loop. Only the marshal remembers those.
+   PEOPLE is everyone aboard: fixed traits here, current state worked out by pState. "Look at all the women", "who is standing" and the like are answered from it. */
+var PAST=[];
+function note(type,o){ if(PREVIEW||!S||!S.ev) return; o=o||{}; o.t=Math.round(S.t*10)/10; o.type=type; S.ev.push(o); if(S.ev.length>800) S.ev.shift() }
+function conv(k){ return S.conv[k]||(S.conv[k]={n:0,topics:{},told:0,ordered:0,cuffed:0,freed:0,freedNew:false,flags:{}}) }
+var PEOPLE=[
+ {id:"pilots",g:"x",age:48,n:2,crew:true,pilot:true,row:0,doing:"flying working",line:"Two pilots behind the cockpit door."},
+ {id:"fcm",g:"m",age:55,n:4,group:"first",row:2,hold:["drink","glass","wine"],doing:"drinking sleeping",line:"Four men in first class, fifties, rows 1 to 4."},
+ {id:"fcf",g:"f",age:50,n:3,group:"first",row:3,hold:["drink","glass","wine"],doing:"drinking sleeping",line:"Three women in first class, around fifty, rows 1 to 4."},
+ {id:"tess",g:"f",age:29,group:"bach",conv:"bach",kn:"tess",row:6,hold:["drink","sash"],doing:"talking drinking",lineK:"Tess, the maid of honor, row 6, running the schedule."},
+ {id:"brooke",g:"f",age:28,group:"bach",conv:"bach",kn:"brooke",row:7,hold:["drink","sash"],doing:"talking drinking",lineK:"Megan, the bride, row 7."},
+ {id:"bach",g:"f",age:28,n:4,group:"bach",conv:"bach",row:6.5,hold:["drink","sash"],doing:"talking drinking",line:"Four more women in the bachelorette party, late twenties, rows 6 and 7."},
+ {id:"conm",g:"m",age:34,n:2,group:"cons",conv:"cons",row:10,hold:["laptop","computer"],doing:"working typing talking",line:"Two consultants, men in their thirties, rows 10 and 11."},
+ {id:"conf",g:"f",age:33,n:2,group:"cons",conv:"cons",row:11,hold:["laptop","computer"],doing:"working typing talking",line:"Two consultants, women in their thirties, rows 10 and 11."},
+ {id:"walt",g:"m",age:71,group:"couple",conv:"couple",row:14,hold:["crossword","pen"],doing:"reading writing",kn:"walt",lineK:"Walt, around seventy, row 14, with a crossword."},
+ {id:"june",g:"f",age:69,group:"couple",conv:"couple",row:14,hold:["almond","snack"],doing:"reading",kn:"june",lineK:"June, around seventy, row 14, with the almonds."},
+ {id:"chase",g:"m",age:22,conv:"crypto",kn:"crypto",row:17,doing:"talking",lineK:"Chase, twenty-two, row 17, talking."},
+ {id:"alice",g:"f",age:23,conv:"crypto",kn:"crypto",row:17,hold:["card"],doing:"reading",lineK:"Alice, early twenties, row 17, holding the safety card."},
+ {id:"tiny",g:"m",age:44,group:"halcyon",hold:["book","paperback"],doing:"reading"},
+ {id:"rook",g:"m",age:51,group:"halcyon",hold:["glass","ice","drink"],doing:"drinking"},
+ {id:"dana",g:"f",age:33,group:"halcyon",hold:["phone"],doing:"working texting"},
+ {id:"perrin",g:"m",age:26,group:"halcyon",hold:["laptop","computer"],doing:"typing working"},
+ {id:"kenzie",g:"f",age:24,conv:"film",row:22,hold:["phone","camera","pendant","necklace"],doing:"filming talking",kn:"kenzie",lineK:"Kenzie, twenties, row 22, filming herself on her phone."},
+ {id:"bare",g:"m",age:36,conv:"bare",row:27,doing:"",line:"A barefoot man in his thirties, row 27."},
+ {id:"clap",g:"m",age:45,conv:"clap",row:29,doing:"",line:"A man in his forties, row 29, the one who clapped at takeoff."},
+ {id:"marisol",g:"f",age:52,crew:true,hold:["cart"],doing:"working serving"},
+ {id:"gus",g:"m",age:54,crew:true,conv:"gus",row:31,doing:"reading",kn:"gus",lineK:"Gus, the other flight attendant, on the jump seat in the rear galley."},
+ {id:"sleepers",g:"x",age:40,n:20,row:19,doing:"sleeping",line:"And about twenty more asleep under blankets, men and women, all through economy."}
+];
+function pState(p){
+ var o={id:p.id,g:p.g,age:p.age,n:p.n||1,crew:!!p.crew,pilot:!!p.pilot,group:p.group||"",z:(p.row||0)*3,posture:"seated",cuffed:false,following:false,holding:(p.hold||[]).slice(),doing:p.doing||"",
+  talked:(S.conv[p.conv||p.id]||{n:0}).n,known:p.kn?!!known[p.kn]:true,held:false,hadBag:false,wasCuffed:false,moved:false,ordered:0};
+ if(p.id==="marisol"){ o.z=S.cart.z; o.posture=S.cart.moving?"walking":"standing" }
+ if(p.id==="gus") o.z=93;
+ var c=S.ch[p.id];
+ if(c){ var cv=S.conv[p.id]||{}; o.z=c.z; o.cuffed=c.cuffed; o.held=!!c.held; o.following=c.follow; o.known=!DESC[p.id]||!!known[p.id];
+  o.posture=c.cuffed?"seated":c.held?"standing":(p.id===S.host&&S.phase!=="rise")?(S.phase==="grab"?"standing":"walking"):(c.follow||c.target!=null)?"walking":"seated";
+  if(S.idol.holder===p.id&&S.idol.where==="held") o.holding.push("bag","luggage","carry");
+  o.hadBag=S.seen.indexOf(p.id)>=0; o.wasCuffed=(cv.cuffed||0)>0; o.ordered=cv.ordered||0; o.moved=Math.abs(c.z-CAST[p.id].row*3)>1.5 }
+ o.row=rowOf(o.z); return o;
+}
+var DECADE={twenties:20,thirties:30,forties:40,fifties:50,sixties:60,seventies:70}, DECW={20:"twenties",30:"thirties",40:"forties",50:"fifties",60:"sixties",70:"seventies",10:"teens",80:"eighties",90:"nineties"};
+var ITEML={bag:"a bag",luggage:"a bag",carry:"a bag",phone:"a phone",laptop:"a laptop",computer:"a laptop",drink:"a drink",glass:"a drink",ice:"a drink",wine:"a drink",book:"a book",paperback:"a book",camera:"a camera",crossword:"a crossword",pen:"a pen",pendant:"a pendant",necklace:"a pendant",cart:"the cart",card:"the safety card",almond:"almonds",sash:"a sash"};
+function clampN(n,a,b){ return Math.max(a,Math.min(b,n)) }
+/* turns a spoken description into tests on a person's state, plus the short labels the marshal uses to say the description back */
+function parseFilters(t){
+ var F=[], LB=[], m, neg=/\b(not|aren t|isn t|haven t|have not|hasn t|never|without|un)\b/.test(t), strict=false, n0=0;
+ function add(f,l,s){ F.push(f); if(l) LB.push(l); if(s) strict=true; n0++ }
+ if(/\b(women|woman|female|females|ladies|lady|girls)\b/.test(t)) add(function(o){ return o.g==="f" },M.fWomen,1);
+ else if(/\b(men|man|male|males|guys|gentlemen|boys|dudes)\b/.test(t)) add(function(o){ return o.g==="m" },M.fMen,1);
+ if((m=t.match(/\bbetween (\d+) and (\d+)/))){ var a1=+m[1], a2=+m[2]; add(function(o){ return o.age>=a1&&o.age<=a2 },D.fAtLeast(clampN(a1,1,99))+" "+D.fUnder(clampN(a2+1,1,99)),1) }
+ else if((m=t.match(/\b(under|younger than|below|less than) (\d+)/))){ var a3=+m[2]; add(function(o){ return o.age<a3 },D.fUnder(clampN(a3,1,99)),1) }
+ else if((m=t.match(/\b(over|older than|above|at least|more than) (\d+)/))){ var a4=+m[2]-(m[1]==="at least"?1:0); add(function(o){ return o.age>a4 },D.fOver(clampN(a4,1,99)),1) }
+ else if((m=t.match(/\b(twenties|thirties|forties|fifties|sixties|seventies)\b/))||(m=t.match(/\b(\d0)s\b/))){ var d=DECADE[m[1]]||+m[1]; add(function(o){ return o.age>=d&&o.age<d+10 },D.fDecade(DECW[d]?d:20),1) }
+ else if(/\bmiddle aged\b/.test(t)) add(function(o){ return o.age>=40&&o.age<60 },M.fMiddle,1);
+ else if(/\b(old|older|elderly|senior|seniors|retired)\b/.test(t)) add(function(o){ return o.age>=60 },M.fOld,1);
+ else if(/\b(young|younger|youngest|kids)\b/.test(t)) add(function(o){ return o.age<30 },M.fYoung,1);
+ if(/\b(seated|sitting|sat|sit|in (their|his|her|a) seats?)\b/.test(t)&&!/\b(out of|not in|left)\b/.test(t)) add(function(o){ return o.posture==="seated" },M.fSeated);
+ else if(/\b(standing|stood|on (their|his|her) feet|up and about|out of (their|his|her) seats?|not in (their|his|her) seats?|in the aisle)\b/.test(t)) add(function(o){ return o.posture!=="seated" },M.fStanding);
+ else if(/\b(walking|moving|on the move)\b/.test(t)) add(function(o){ return o.posture==="walking" },M.fWalking);
+ if(/\b(been cuffed|was cuffed|were cuffed|i cuffed|i have cuffed|i ve cuffed)\b/.test(t)) add(function(o){ return o.wasCuffed },M.fWasCuffed);
+ else if(/\b(cuffed|handcuffed|cuffs|handcuffs|restrained|arrested)\b/.test(t)) add(function(o){ return neg?!o.cuffed:o.cuffed },neg?M.fNotCuffed:M.fCuffed,1);
+ if(/\bfollowing\b/.test(t)) add(function(o){ return o.following },M.fFollowing);
+ if(/\b(detained|detaining|i m holding|i am holding|am i holding|in my grip|by the arm|got hold of)\b/.test(t)) add(function(o){ return o.held },M.fHeld);
+ if(/\b(touched|had|grabbed|held|taken|took|gone for|went for|reached for) the bag\b/.test(t)) add(function(o){ return o.hadBag },M.fHadBag);
+ else if(/\b(holding|carrying|with|has|have|using|got)\b/.test(t)&&(m=t.match(/\b(bag|luggage|carry|phones?|laptops?|computers?|drinks?|glass|ice|wine|books?|paperback|camera|crossword|pen|pendant|necklace|cart|card|almonds?|sash|sashes)\b/))){
+  var it=m[1]; if(!ITEML[it]) it=it.replace(/(es|s)$/,""); if(!ITEML[it]) it="bag"; add(function(o){ return o.holding.indexOf(it)>=0 },D.fHold(ITEML[it])) }
+ if((m=t.match(/\b(typing|reading|filming|drinking|talking|chatting|speaking|working|serving|texting|sleeping|asleep)\b/))){ var dv={chatting:"talking",speaking:"talking",asleep:"sleeping"}[m[1]]||m[1]; add(function(o){ return (" "+o.doing+" ").indexOf(" "+dv+" ")>=0 },D.fDoing(dv)) }
+ if(/\b(crew|staff|attendants|pilots)\b/.test(t)) add(function(o){ return o.crew },M.fCrew);
+ else if(/\bpassengers?\b/.test(t)) F.push(function(o){ return !o.crew });
+ if(/\b(halcyon|rook s|rooks|entourage|his people|his team|ceo s)\b/.test(t)) add(function(o){ return o.group==="halcyon" },M.fHalcyon);
+ if(/\bbachelorettes?\b|\bbridal\b/.test(t)) add(function(o){ return o.group==="bach" },M.fBach);
+ if(/\bconsultants?\b/.test(t)) add(function(o){ return o.group==="cons" },M.fCons);
+ if(/\bfirst class\b/.test(t)) add(function(o){ return o.row>=1&&o.row<=4&&!o.crew },M.fFirst);
+ else if(/\b(economy|coach)\b/.test(t)) add(function(o){ return o.row>=5&&o.row<=30&&!o.crew },M.fEconomy);
+ if((m=t.match(/\brows? (\d+) (?:to|through|thru|and|until) (?:row )?(\d+)/))){ var lo=Math.min(+m[1],+m[2]), hi=Math.max(+m[1],+m[2]); add(function(o){ return o.row>=lo&&o.row<=hi },D.cFromRow(clampN(lo,0,40))+" "+D.cToRow(clampN(hi,0,40))) }
+ else if((m=t.match(/\brow (\d+)\b/))){ var r1=+m[1]; add(function(o){ return o.row===r1 },D.fInRow(clampN(r1,0,40))) }
+ else if(/\b(ahead of me|in front of me|forward of me)\b/.test(t)) add(function(o){ return (o.z-S.p.z)*S.p.face>1 },M.fAhead);
+ else if(/\bbehind me\b/.test(t)) add(function(o){ return (o.z-S.p.z)*S.p.face<-1 },M.fBehind);
+ else if(/\b(near me|nearby|close to me|close by|around me|next to me|beside me|near here)\b/.test(t)) add(function(o){ return Math.abs(o.z-S.p.z)<=9 },M.fNear);
+ else if(/\b(at|in|toward|towards|near) the (back|rear)\b/.test(t)) add(function(o){ return o.row>=21 },M.fBack);
+ else if(/\b(at|in|toward|towards|near) the front\b|\bup front\b/.test(t)) add(function(o){ return o.row<=10 },M.fFront);
+ else if(/\bin the middle\b/.test(t)) add(function(o){ return o.row>10&&o.row<21 },M.fMid);
+ if(/\b(talked|spoken|spoke|questioned|interviewed)\b/.test(t)) add(function(o){ return neg?!o.talked:o.talked>0 },neg?M.fNotTalked:M.fTalked,1);
+ if(/\b(i know|by name|introduced|names? i)\b/.test(t)) add(function(o){ return neg?!o.known:o.known },neg?M.fNotKnown:M.fKnown,1);
+ if(/\b(i ordered|i have ordered|i ve ordered|ordered around|i moved)\b/.test(t)) add(function(o){ return o.ordered>0 },M.fOrdered);
+ else if(/\b(moved|left (their|his|her) seats?)\b/.test(t)) add(function(o){ return o.moved },M.fMoved);
+ return {F:F,strict:strict,n:n0,labels:LB};
+}
+function pLine(p){ if(S.ch[p.id]||p.id==="marisol") return status(p.id); var e=ep(p.id); return e?D.poi("row "+p.row,e):p.lineK||p.line }
+/* answers "look at all the women passengers", "who is standing", "men under 30 behind me". Returns false when the words name no trait, so other commands still work. */
+/* ---------- the Halcyon One ----------
+   "Take out my phone" lists the apps: Messages, Calls, Halo (the assistant) and Mega Scroller (the photo feed). Numbers and follows are collected by asking people in person
+   and are remembered across loops. Texts and calls reach people anywhere in the cabin while the wifi is up; it goes down at alarm three and when a door opens. The clock keeps running. */
+var contacts={}; try{ contacts=JSON.parse(localStorage.getItem("f808_contacts")||"{}")||{} }catch(e){}
+function addContact(k){ if(PREVIEW||contacts[k]) return; contacts[k]=1; try{ localStorage.setItem("f808_contacts",JSON.stringify(contacts)) }catch(e){} }
+function wifi(){ return S.alarm<3&&!S.gone }
+var HL={
+ home:"Halcyon One. Four apps. Messages, Calls, Halo, and Mega Scroller.",
+ homeOff:"Halcyon One. No connection. Messages, Calls and Mega Scroller are asleep. Halo is still here. Halo is always here.",
+ msg:"Messages. Say text, then a name.", msgNone:"Messages. You have no contacts. Ask a person for their number. With your mouth.",
+ dial:"Calls. Say call, then a name.", dialNone:"Calls. You have no contacts. I'd suggest making a friend, but I've seen your screen time.",
+ halo:"Halo here. Ask me anything. I'll answer something.",
+ noWifi:"No connection. SkyFi is paused while the captain is upset.", noWifiDoor:"No connection. Something has happened to a door.",
+ dropped:"Call dropped. SkyFi is no longer available.",
+ feed:"Mega Scroller. Here's what you missed in the last four minutes.", feedNone:"Mega Scroller. Your feed is empty. You follow no one, and no one follows you. It's peaceful. We'll fix that.",
+ follow:"Kenzie underscore unfiltered is now following you. You have one follower. Congratulations on your reach.",
+ followC:"Chase dot eth is now following you. He follows everyone. It's a strategy.",
+ contacts:"Your contacts.", contactsNone:"You have no contacts. Your phone is very light.",
+ cn_dana:"Dana Voss.", cn_tiny:"Tiny.", cn_perrin:"Felix.", cn_alice:"Alice.", cn_chase:"Chase.", cn_film:"Kenzie, on Mega Scroller.",
+ hHum:"I'm detecting a repeating five-note pattern nearby. I've added it to your Discover playlist. You're welcome.",
+ hWifi:"SkyFi is connected. Speed is rated at one bar, which is a shape, not a promise.",
+ hTime:"It's later than you'd like. Exact times are a premium feature.",
+ hBelow:"There is a large object below the aircraft. I've classified it as weather. I classify most things as weather."
+};
+var HS=["I found three results. They are all advertisements.","I'm sorry, I can't help with that on the free tier.","Great question. I've forwarded it to Mister Rook. He has not read it.",
+ "I could answer that, but your flashlight subscription has lapsed.","Let me think. No.","Based on your usage, you seem lonely. Would you like to hear about Halcyon Plus?",
+ "I've set a reminder to care about that.","That's outside my guidelines. My guidelines are mostly about upselling."], hsI=0;
+var NUMB={film:"I don't do numbers. Follow me on Mega Scroller. Kenzie underscore unfiltered. I'll follow back, you seem like content.",
+ chase:"I'll do you one better. Here's my number, my Mega Scroller, and my wallet address. Don't lose the wallet address. I did.",
+ alice:"Yes. Take it. If he's still talking in an hour, call me and say it's urgent."};
+var GP={film:{pre:"Day in my life. Still on the plane. Hashtag blessed. Hashtag legroom is a mindset.",after:"I was robbed. Video in stories. Hashtag justice for monster guy.",gone:"The door is open. Still posting. Hashtag live. Hashtag pray for my engagement."},
+ chase:{pre:"Down sixty percent. This is what conviction looks like. Not financial advice."}};
+function hal(k,rep){ say([{who:"hal",text:HL[k]}],rep!==false) }
+function offline(){ if(wifi()) return false; hal(S.gone?"noWifiDoor":"noWifi"); return true }
+function hasAny(){ return Object.keys(contacts).length>0 }
+function phoneTarget(t,who){ if(who) return who; var ps=findPeople(t), i; for(i=0;i<ps.length;i++) if(SPK[ps[i].id]) return SPK[ps[i].id]; return null }
+function plabel(x){ return AMBC[x]?SPL[x]:lab(x) }
+function getNum(x){
+ if(!x) return pv(M.cNum0),me(M.numWho,true);
+ pv(D.cNum(plabel(x)));
+ if(AMBC[x]){ if(bgTooFar(x)) return me(bgFar(BGBY[BGG[x]])+" "+M.tooFar,true); if(!NUMB[x]) return me(M.numNo,true);
+  hold(BGG[x]); know(BGG[x]); S.talk=x; S.keep=true; say([{who:x,text:NUMB[x]}],true); note("number",{who:x});
+  if(x==="film"&&!contacts.film){ addContact("film"); sfx("msg"); hal("follow",false) } if(x==="alice") addContact("alice"); if(x==="chase"){ if(!contacts.chase){ sfx("msg"); hal("followC",false) } addContact("chase") } return }
+ if(!near(x,16)) return tooFar(x);
+ var hostUp=x===S.host&&S.phase!=="rise"; talkStart(x); conv(x).n++; note("number",{who:x});
+ say([{who:x,text:hostUp?LINES[x].host:LINES[x].num}],true); if(!hostUp&&(x==="dana"||x==="tiny"||x==="perrin")) addContact(x);
+}
+function remoteDown(x){ var c=S.ch[x]; return c&&(c.gone?M.callGone:(x===S.host&&S.phase!=="rise")?1:0) }
+function textTo(x,t){
+ if(!x) return pv(M.cText0),me(M.textWho,true);
+ pv(D.cText(plabel(x))); S.phone="msg";
+ if(offline()) return; if(!contacts[x]) return me(M.noNumber,true);
+ var d=remoteDown(x); if(d) return sfx("msg"),me(M.textNoReply,true);
+ sfx("msg"); var r0=S.remote; S.remote=x; note("texted",{who:x,text:t});
+ var rest=t.replace(/^(text|message|dm|send (a )?(text|message) to|write to)\b/,"");
+ if(AMBC[x]){ if(topicB(rest,x)) sayToB(x,rest); else converseB(x) } else if(/\babout\b/.test(rest)||SMALL.test(rest)) ask(x,rest); else converse(x);
+ S.remote=S.call||null; if(r0!==S.remote) S.remote=S.call||null; S.talk=S.call||null; S.keep=true;
+}
+function callTo(x){
+ if(!x) return pv(M.cCall0),me(M.callWho,true);
+ pv(D.cCall(plabel(x))); S.phone="dial";
+ if(offline()) return; if(x==="film"&&contacts.film) return me(M.callKenzie,true); if(!contacts[x]) return me(M.noNumber,true);
+ var d=remoteDown(x); sfx("ring"); if(d) return me(d===1?M.callHost:d,true);
+ S.call=x; S.remote=x; note("called",{who:x}); if(AMBC[x]) converseB(x); else converse(x);
+}
+function halo(t){
+ pv(M.cHalo); S.phone="halo";
+ var k=S.gone&&/\b(below|outside|monster|kaiju|thing|clouds|what is that)\b/.test(t)?"hBelow":/\b(wifi|wi fi|internet|connection|signal|skyfi)\b/.test(t)?(wifi()?"hWifi":S.gone?"noWifiDoor":"noWifi"):
+  S.humOn&&/\b(hum|humming|noise|sound|notes|singing|song|idol)\b/.test(t)?"hHum":/\b(time|clock|how long)\b/.test(t)?"hTime":null;
+ say([{who:"hal",text:k?HL[k]:HS[PREVIEW?0:hsI++%HS.length]}],true);
+}
+function gleam(){
+ pv(M.cGleam); S.phone="gleam"; if(offline()) return;
+ if(!contacts.film&&!contacts.chase) return hal("feedNone");
+ var L=[{who:"hal",text:HL.feed}]; if(contacts.film) L.push({who:"film",text:S.gone?GP.film.gone:S.revealed?GP.film.after:GP.film.pre,flat:true}); if(contacts.chase) L.push({who:"chase",text:GP.chase.pre,flat:true});
+ say(L,true);
+}
+function phoneCmd(t,who){
+ var P=S.phone, x, inP=!!P;
+ if(/^(hang up|hang it up|end (the |this )?call)\b/.test(t)){ pv(M.cHang); if(!S.call) return me(M.noCall,true),true; S.call=null; S.remote=null; S.talk=null; S.keep=true; me(M.hung,true); return true }
+ if(/\b(number|digits|scroller handle|handle|follow me|add me|contact info)\b/.test(t)&&/\b(your|his|her|their|ask|get|give|have|what s|whats|can i|may i|s)\b/.test(t)&&!/^(open|check|scroll|read|text|call|message)\b/.test(t)){ getNum(phoneTarget(t,who)||S.talk); return true }
+ if(inP&&/^(close|put|lock|pocket|stow|exit)\b/.test(t)&&!/\bbin\b/.test(t)||/^(close|put|lock|pocket|stow)\b.*\b(phone|smartphone)\b/.test(t)){ pv(M.cPhoneOff); S.phone=null; me(M.phoneOff,true); return true }
+ if(/\b(messages|texts|texting|messaging)\b/.test(t)&&(inP||/^(open|check|go to|show|read|use)\b/.test(t))){ pv(M.cMsgs); S.phone="msg"; if(!offline()) hal(hasAny()?"msg":"msgNone"); return true }
+ if(/\b(calls|calling|dialer|phone app|call app)\b/.test(t)&&(inP||/^(open|check|go to|show|use)\b/.test(t))){ pv(M.cDial); S.phone="dial"; if(!offline()) hal(hasAny()?"dial":"dialNone"); return true }
+ if(/\bcontacts\b/.test(t)){ pv(M.cContacts); S.phone=P||"home"; var ks=["dana","tiny","perrin","alice","chase","film"].filter(function(k){ return contacts[k] });
+  say(ks.length?[{who:"hal",text:HL.contacts+" "+ks.map(function(k){ return HL["cn_"+k] }).join(" ")}]:[{who:"hal",text:HL.contactsNone}],true); return true }
+ if(/\b(mega ?scroll(er|ers|ing)?|scroller|feed|instagram|insta)\b/.test(t)&&(inP||/^(open|check|go to|show|read|use|scroll)\b/.test(t))||inP&&/^scroll\b/.test(t)){ gleam(); return true }
+ if(/\bhalo\b/.test(t)||inP&&/^(hey |ok |okay )?(hello|hallo)\b/.test(t)&&!S.talk){
+  if(/^(open|go to|use|start|launch)\b/.test(t)||P==="home"&&t.split(" ").length<=2){ pv(M.cHaloOpen); S.phone="halo"; hal("halo"); return true } halo(t); return true }
+ if(/^(text|message|dm|send (a )?(text|message) to|write to)\b/.test(t)){ textTo(phoneTarget(t,who),t); return true }
+ if(/^(call|ring|dial|facetime|phone)\b/.test(t)&&!/^phone$/.test(t)&&(x=phoneTarget(t,who))){ callTo(x); return true }
+ if(/^(call|ring|dial)\b/.test(t)&&!/\b(button|attendant)\b/.test(t)){ callTo(null); return true }
+ if(/\b(phone|smartphone|cell|mobile)\b/.test(t)&&/^(open|take out|get out|check|pull out|use|look at|unlock|grab|get|take|my|phone|smartphone)\b/.test(t)){ pv(M.cPhone); S.phone="home"; hal(wifi()?"home":"homeOff"); return true }
+ if(P==="msg"&&(x=phoneTarget(t,who))&&contacts[x]){ textTo(x,t); return true }
+ if(P==="dial"&&(x=phoneTarget(t,who))&&contacts[x]){ callTo(x); return true }
+ if(P==="halo"&&!S.talk&&!/^(walk|go|head|step|run|turn|face|cuff|uncuff|grab|hold|detain|release|inspect|look|listen|climb|wait|talk|speak|ask|tell|order|where|yes|no|stop)\b/.test(t)){ halo(t); return true }
+ if(P) S.phone=null;
+ return false;
+}
+/* minor passengers are only described when the marshal is standing at their row */
+var MINOR={first:1,cons:1,couple:1,bare:1,clap:1};
+function minorHidden(bid){ var b=MINOR[bid]&&BGBY[bid]; return !!b&&(S.p.z<b.rows[0]*3-4.5||S.p.z>b.rows[1]*3+4.5) }
+function query(t){
+ var q=parseFilters(t); if(q.n<1) return false; pv([M.cQuery].concat(q.labels));
+ var hits=PEOPLE.map(function(p){ return {p:p,o:pState(p)} }).filter(function(x){
+  if(x.o.g==="x"&&q.strict) return false;
+  if(x.o.pilot&&!/\b(crew|staff|pilots)\b/.test(t)) return false;
+  if(minorHidden(x.p.conv||x.p.group)||x.p.id==="sleepers") return false;
+  return q.F.every(function(f){ return f(x.o) }) }).sort(function(a,b){ return a.o.z-b.o.z });
+ note("looked",{text:t,found:hits.map(function(x){ return x.p.id })});
+ if(!hits.length){ me(M.qNone,true); return true }
+ var n=hits.reduce(function(a,x){ return a+x.o.n },0);
+ say([{who:"me",text:n===1?M.qOne:D.qn(Math.min(60,n))}].concat(hits.map(function(x){ return {who:"me",text:pLine(x.p)} })),true);
+ return true;
+}
+function stateDump(){
+ var L=["LOOP "+loopN+"  t="+fmt(S.t)+"  alarm "+S.alarm+"/4  host "+(S.host||"none")+(S.phase?" ("+S.phase+")":"")+"  bag "+S.idol.where+(S.idol.holder?" ("+S.idol.holder+")":"")+" r"+rowOf(S.idol.z)+"  cuffs left "+S.cuffs+"  talking to "+(S.talk||"nobody"),"","PEOPLE"];
+ PEOPLE.forEach(function(p){ var o=pState(p); L.push("  "+(p.id+"        ").slice(0,9)+o.g+" "+o.age+(o.n>1?" x"+o.n:"")+"  r"+o.row+"  "+o.posture+(o.cuffed?" CUFFED":"")+(o.held?" HELD":"")+(o.following?" following":"")+(o.holding.length?"  holds "+o.holding[0]+(o.holding.indexOf("bag")>=0?"+bag":""):"")+(o.talked?"  talked x"+o.talked:"")+(o.hadBag?"  went for bag":"")+(o.wasCuffed?"  was cuffed":"")+(o.ordered?"  ordered x"+o.ordered:"")+(o.known?"":"  (name unknown)")) });
+ L.push("","CONVERSATIONS"); Object.keys(S.conv).forEach(function(k){ var c=S.conv[k]; L.push("  "+k+": spoke "+c.n+", topics "+JSON.stringify(c.topics)+(c.told?", told about the hum":"")+(c.ordered?", ordered "+c.ordered:"")+(c.cuffed?", cuffed "+c.cuffed:"")+(c.freed?", freed "+c.freed:"")) });
+ L.push("","EARLIER LOOPS"); PAST.slice(-6).forEach(function(x){ L.push("  loop "+x.loop+": ended "+x.kind+" at "+fmt(x.t)+", alarm "+x.alarm+", went for the bag: "+(x.hosts.join(", ")||"nobody")) });
+ L.push("","RECORD (latest 40 of "+S.ev.length+")"); S.ev.slice(-40).forEach(function(e){ L.push("  "+fmt(e.t)+" "+e.type+" "+(e.who||"")+(e.topic?" about "+e.topic:"")+(e.level!=null?" level "+e.level:"")+(e.kind?" "+e.kind:"")+(e.text?" “"+String(e.text).slice(0,70)+"”":"")) });
+ return L.join("\n");
+}
+var PBY={}; PEOPLE.forEach(function(p){ PBY[p.id]=p });
+var BG=[
+ {id:"first",rows:[1,4],n:7,al:["first class","business class","front cabin","curtain"],short:"seven people in first class",at:"rows 1 to 4",
+  look:"First class, rows one to four. Seven people, real glassware, and a curtain. Two A is asleep in an eye mask that says hustle. Three C has been swirling the same wine for an hour like it's going to confess. They boarded first and they'll get off first, and that's the whole product.",
+  talk:"I lean past the curtain. A man asks if I'm his refill. I tell him I'm federal. He asks if federal comes in a red."},
+ {id:"bach",rows:[6,7],n:6,al:["bachelorette","bachelorettes","bridal","bride","sashes","party","tess","megan","meghan","maid of honor"],short:"a bachelorette party of six",at:"rows 6 and 7",
+  look:"Rows six and seven. A bachelorette party, six of them, matching sashes. The bride's says bride. The others say things I'd have to file a report about. They're on their third round and their first argument. Megan is the bride. Tess runs it. The other four are Priya, Carmen, Lauren and Harper.",
+  talk:"I ask how the trip's going. The maid of honor says it's the best weekend of their lives, in the voice of a hostage reading a statement."},
+ {id:"cons",rows:[10,11],n:4,al:["consultants","consultant","quarter zips","quarter zip","slide"],short:"four consultants in matching quarter-zips",at:"rows 10 and 11",
+  look:"Rows ten and eleven. Four consultants in the same quarter-zip. Four laptops, one slide. They've been aligning on it since takeoff. The slide says alignment.",
+  talk:"I ask what they do. One says they help companies discover what they already know. Another one bills me for the question."},
+ {id:"couple",rows:[14,14],n:2,al:["retired couple","old couple","couple","crossword","elderly","walt","walter","june"],short:"a retired couple doing a crossword",at:"row 14",
+  look:"Row fourteen. A retired couple doing the crossword in pen. Forty years married, I'd guess. They communicate in single words and one shared bag of almonds. It's the only functional organization on this aircraft.",
+  talk:"I ask if they've noticed anything odd. She says, the price of the cheese. He says, seven letters, starts with R. Robbery."},
+ {id:"crypto",rows:[17,17],n:2,al:["crypto bro","crypto","chase","alice","recliner","reclined","reclining"],short:"Chase, twenty-two, explaining crypto to Alice, who did not ask",shortU:"a young man explaining crypto to a woman who did not ask",at:"row 17",
+  look:"Row seventeen. Chase. Twenty-two, reclined all the way into a stranger's lap, explaining crypto to her. His hoodie says founder. There is no company. Her name is Alice. I caught it the one time he let her finish a sentence. She's reading the emergency exit card like it's a brochure. Frankly, so am I.",
+  talk:"I ask Chase to put his seat up.",
+  talkL:[{who:"me",text:"I ask Chase to put his seat up."},{who:"chase",text:"The seat is decentralized, bro."},{who:"me",text:"Alice looks at me like I'm the last lifeboat."},{who:"alice",text:"Arrest him. I'm asking nicely."}]},
+ {id:"film",rows:[22,22],n:1,al:["pendant","necklace","charm","influencer","filming","filmer","vlogger","camera","video","kenzie","kensie","mackenzie"],short:"a woman filming herself",at:"row 22",
+  look:"Row twenty-two. Kenzie, filming a day in my life video in which nothing has happened for four hours. She wears a little pendant on a cord. Every so often it catches the light, and I'd swear it makes a sound. Like a glass tapped once, a long way off.",
+  talk:"She asks if I'll be in the video. I say I'm undercover. She says, honestly, same, and points the camera back at her own face."},
+ {id:"bare",rows:[27,27],n:1,al:["barefoot","bare feet","shoes","shoeless"],short:"a barefoot man",at:"row 27",
+  look:"Row twenty-seven. Barefoot. On a plane. Feet up on the seat in front. Some men just want to watch the world burn.",
+  talk:"I ask where his shoes are. He says shoes are a construct. I tell him so is the no-fly list."},
+ {id:"clap",rows:[29,29],n:1,al:["clapper","clapped","clapping","claps"],short:"the guy who clapped at takeoff",at:"row 29",
+  look:"Row twenty-nine. The guy who clapped at takeoff. He's saving it up for the landing too, I can tell. Hands resting on his knees like loaded weapons.",
+  talk:"I ask why he claps. He says somebody has to thank the pilot. I say that's what the salary's for."},
+ {id:"gus",rows:[31,31],n:1,al:["gus","other attendant","second attendant","other flight attendant","jump seat"],short:"Gus, the other flight attendant, on the jump seat",at:"the rear galley",
+  look:"Gus, the other flight attendant, on the jump seat in the rear galley. Doing a sudoku and guarding the coffee like it's a bond vault. He has the stillness of a man who's been yelled at by professionals.",
+  talk:"Gus holds up one finger without looking up from his sudoku. I respect a man on break."},
+ {id:"pilots",rows:[0,0],n:2,al:["pilots","pilot","captain","cockpit","flight deck"],short:"two pilots behind a locked door",at:"the cockpit",
+  look:"The cockpit door. Reinforced, locked from the inside, two pilots behind it I'll never meet. Their job is to keep that door shut no matter what happens back here. My job is whatever happens back here.",
+  talk:"I knock on the cockpit door. Nothing. That's the correct answer, and I'd have been worried by any other."}
+];
+var EMPTY=["Empty seats and one of those thin blue blankets nobody admits to using.","Nobody worth a second look. Somebody asleep with their mouth open, dreaming of legroom.","A few sleepers and a seat-back screen playing a movie to no one."];
+function cap(x){ return x.charAt(0).toUpperCase()+x.slice(1) }
+var BGBY={}; BG.forEach(function(b){ BGBY[b.id]=b });
+/* several people named in one breath: "look at Chase and Kenzie", "where are Dana and the couple" */
+var PAL={chase:["chase"],alice:["alice","alison"],kenzie:["kenzie","kensie","mackenzie","kinsey","influencer","vlogger"],walt:["walt","walter"],june:["june"],tess:["tess","tessa","maid of honor"],brooke:["megan","meghan","bride"],
+ gus:["gus"],bare:["barefoot man","barefoot guy"],clap:["clapper"],pilots:["pilots","captain"]};
+function findPeople(t){
+ var out=[]; PEOPLE.forEach(function(p){ var al=PAL[p.id]||(CAST[p.id]&&CAST[p.id].al)||[], pos=-1;
+  al.forEach(function(a){ var m=t.search(new RegExp("\\b"+a+"\\b")); if(m>=0&&(pos<0||m<pos)) pos=m }); if(pos>=0) out.push({p:p,pos:pos}) });
+ return out.sort(function(a,b){ return a.pos-b.pos }).map(function(x){ return x.p });
+}
+function multi(ps,where){
+ var L=[], seen={}; pv(ps.length===1?D.cFind(plab(ps[0])):[where?M.cFindThese:M.cLookThese].concat(ps.map(function(p){ return D.cP(plab(p)) })));
+ ps.forEach(function(p){
+  if(where||!(S.ch[p.id]||p.id==="marisol"||BGBY[p.conv])){ L.push(pLine(p)); return }
+  if(S.ch[p.id]||p.id==="marisol"){ if(DESC[p.id]) know(p.id); L.push(LINES.inspect[p.id]+" "+status(p.id)); return }
+  if(seen[p.conv]) return; seen[p.conv]=1; if(minorHidden(p.conv)){ L.push(bgFar(BGBY[p.conv])+" "+M.minorFar); return } hold(p.conv); L.push(BGBY[p.conv].look) });
+ note("looked",{text:ps.map(function(p){ return p.id }).join(" and ")});
+ say(L.map(function(x){ return {who:"me",text:x} }),true); return true;
+}
+function findBG(t){ var best=null,pos=1e9; BG.forEach(function(b){ b.al.forEach(function(a){ var m=t.search(new RegExp("\\b"+a+"\\b")); if(m>=0&&m<pos){pos=m;best=b} }) }); return best?{b:best,pos:pos}:null }
+
+function status(id){
+ if(id==="marisol") return D.cart(rowOf(S.cart.z))+(S.cart.moving?" "+M.rolling:"");
+ var c=S.ch[id], n=nm(id);
+ if(c.gone) return D.goneOut(n);
+ if(c.held) return D.heldHere(n);
+ if(c.cuffed) return D.cuffedAt(n,place(c.z));
+ if(id===S.host&&S.phase!=="rise") return D.onFeet(n,place(c.z))+(S.idol.holder===id?" "+(CAST[id].she?M.carryHer:M.carryHim):"");
+ if(c.follow) return D.following(n);
+ if(c.target!=null) return D.walking(n);
+ var e=ep(id); return e?D.poi(place(c.z),e):D.seated(n,place(c.z));
+}
+function castLine(){ return FOUR.map(status).join(" ") }
+function crewLine(){ return status("marisol")+" "+M.gus }
+function meLine(){ return D.imAt(place(S.p.z),S.p.face<0?"front":"back") }
+function humLine(){ if(S.gone) return ""; return S.humOn?" "+D.humIs(dirTo(S.idol.z)):"" }
+var FASTM={pl1:1,pl2:1,pl3:1,pl3k:1,pl4:1,plb:1};
+function poiLine(id){ var c=S.ch[id]; if(c&&c.gone) return D.goneOut(nm(id)); return D.poi(c?place(c.z):"row "+PBY[id].row,ep(id)||(c?CAST[id].name:pName(id))) }
+function poiZ(id){ return S.ch[id]?S.ch[id].z:PBY[id].row*3 }
+/* "inspect" or "inspect the plane": the layout and which rows matter, quickly, once. After that, a one-line reminder. */
+function overview(forceFull){
+ pv(forceFull?M.cPlaneFull:M.cPlane);
+ var L, cart=D.poiCart(rowOf(S.cart.z));
+ if(forceFull||!seenOverview) L=[M.pl1].concat((function(){
+   var items=[{z:18.1,t:M.og6}];
+   ["chase","alice","tiny","rook","dana","perrin","kenzie"].forEach(function(id){ items.push({z:poiZ(id)+(PBY[id]&&!S.ch[id]?0.2:0),t:poiLine(id)}) });
+   items.sort(function(a,b){ return a.z-b.z }); var out=[], i; for(i=0;i<items.length;i+=4) out.push(items.slice(i,i+4).map(function(x){ return x.t }).join(" ")); return out })(),[cart+" "+meLine()+humLine()]);
+ else L=[M.plb+" "+cart+" "+meLine()+humLine()];
+ seenOverview=true;
+ say(L.map(function(x){return {who:"me",text:x}}),true);
+}
+/* "inspect passengers": who is where, in more depth */
+function passengers(){
+ pv(M.cPass);
+ var L=[M.pa1,M.pa2k,M.ov3+" "+castLine(),M.ov4+" "+crewLine(),meLine()+humLine()];
+ say(L.map(function(x){return {who:"me",text:x}}),true);
+}
+function rowsReport(lo,hi,label){
+ lo=Math.max(0,Math.min(31,lo)); hi=Math.max(lo,Math.min(31,hi));
+ var bgs=BG.filter(function(b){ return b.rows[0]<=hi&&b.rows[1]>=lo&&!minorHidden(b.id) }), items=[], cast=[], cids=[];
+ FOUR.forEach(function(id){ var r=rowOf(S.ch[id].z); if(r>=lo&&r<=hi){ cast.push(status(id)); cids.push(id) } });
+ if(lo===hi&&!bgs.length&&cids.length===1) return inspect("",cids[0]);
+ if(lo===hi&&bgs.length===1&&!cast.length) return hold(bgs[0].id),me(bgs[0].look,true);
+ bgs.forEach(function(b){ items.push(bgAt(b)) });
+ items=items.concat(cast);
+ var cr=rowOf(S.cart.z); if(cr>=lo&&cr<=hi) items.push(status("marisol"));
+ var mr=rowOf(S.p.z); if(mr>=lo&&mr<=hi&&S.p.z>=2.5&&S.p.z<=91) items.push(M.andMe);
+ if(S.humOn){ var ir=rowOf(S.idol.z); if(ir>=lo&&ir<=hi) items.push(M.humThere) }
+ if(!items.length) return me(label+" "+EMPTY[emptyI++%EMPTY.length],true);
+ me(label+" "+items.join(" "),true);
+}
+function survey(t,pf){
+ if(/^(walk|go|head|step|run|move|turn|face|back up)\b/.test(t)) return false;
+ var who=pf?pf.id:null, m, p=S.p, myRow=rowOf(p.z);
+ var look=/^(inspect|look|examine|check|search|observe|study|scan|survey|describe|show|see)\b/.test(t)||/\b(who is|who s|whos|who are|what is|what s|whats|anyone|anybody|tell me about|what about)\b/.test(t);
+ if(!who&&(look||/\b(who|whom|which|how many|list|find|count|any|is there|are there)\b/.test(t))&&/\b(all|every|everyone|everybody|anyone|anybody|passengers|people|persons|women|men|ladies|guys|gentlemen|females|males|girls|boys|who|whos|which|how many|crew)\b/.test(t)
+   &&(!findBG(t)||/\b(all|every|women|men|ladies|guys|females|males|passengers|people|everyone|anyone|which|how many)\b/.test(t))&&query(t)) return true;
+ var ps=findPeople(t), wh=/\bwhere\b/.test(t);
+ if(ps.length>=2&&(look||wh)) return multi(ps,wh);
+ if(ps.length===1&&wh&&!who) return multi(ps,true);
+ if(/\bhow many\b/.test(t)){ pv(M.cCount); me(M.count,true); return true }
+ if(!who&&!/\b(attendants|halcyon|his people|ceo s people)\b/.test(t)&&(look&&/\b(passengers?|people|everyone|everybody)\b/.test(t)||/\b(where is everyone|where is everybody|where s everyone|where are they|who is on (this|the) plane|who s on (this|the) plane)\b/.test(t))){ passengers(); return true }
+ if(seenOverview&&!who&&/\b(where am i|where are we|what row am i|which row am i|my location|where i am)\b/.test(t)){ pv(M.cWhereMe); me(D.at(place(S.p.z),S.p.face<0?"front":"back")+humLine(),true); return true }
+ if(!who&&/\b(where|find|locate)\b/.test(t)&&/\b(cart|trolley|drinks)\b/.test(t)){ pv(M.cCartWhere); me(status("marisol"),true); return true }
+ if(t==="look"||/\b(where am i|what do i see|my location|where are we|lay of the land|layout|where is everyone|where is everybody|where s everyone|where are they|who is on (this|the) plane|who s on (this|the) plane)\b/.test(t)||
+   (look&&!who&&/\b(plane|plan|cabin|around|everyone|everybody|everything|passengers|aircraft|whole)\b/.test(t)&&!/\battendants\b/.test(t))){ if(/\b(where am i|where are we|my location)\b/.test(t)) pv(M.cWhereMe); overview(/\b(full|again|in detail|complete|everything)\b/.test(t)); return true }
+ if(/\bwhere\b/.test(t)&&who){ pv(D.cFind(lab(who))); me(status(who)+(who==="marisol"||S.ch[who].held||S.ch[who].gone?"":" "+D.thats(dirTo(zOf(who)))),true); return true }
+ var bg=findBG(t);
+ if(bg&&(!pf||bg.pos<pf.pos)){ var b=bg.b, bz=b.id==="gus"?93:b.id==="pilots"?0:(b.rows[0]+b.rows[1])*1.5;
+  if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) me(M.bgCuff,true);
+  else if(/^(order|have|make)\b/.test(t)) me(M.bgOrder,true);
+  else if(/^(ask|talk|speak|question|say|greet|tell)\b/.test(t)&&!/^tell me\b/.test(t)||t.split(" ").length<=2&&findPeople(t).length&&bgSpeaker(b,t)){
+   var spk=bgSpeaker(b,t), tb0=topicB(t,spk); if(spk){ if(S.talk===spk&&tb0||tb0&&tb0!=="small"&&tb0!=="self"){ if(S.talk!==spk&&!bgTooFar(spk)&&!PREVIEW) S.talk=spk; sayToB(spk,t) } else converseB(spk); return true }
+   pv(D.cTalkG(BGCL[b.id]||"those passengers")); if(Math.abs(bz-p.z)>18) me(bgFar(b)+" "+M.tooFar,true); else { hold(b.id); know(b.id); conv(b.id).n++; note("asked",{who:b.id}); if(b.talkL) say(b.talkL,true); else me(b.talk,true) } }
+  else { pv(D.cLookG(BGCL[b.id]||"those passengers")); if(minorHidden(b.id)) me(bgFar(b)+" "+M.minorFar,true); else { hold(b.id); me(b.look,true); if(b.id==="film") learn("pendant") } }
+  return true }
+ if(look&&/\b(halcyon|entourage|employees|his people|ceo s people|the four|his team|their team|the group|suits)\b/.test(t)){ pv(M.cHalcyon); me(M.halcyon+" "+castLine(),true); return true }
+ if(/\b(crew|flight attendants|attendants|stewardesses|stewards|staff)\b/.test(t)){ pv(M.cCrew); me(M.crew1+" "+crewLine()+" "+M.crew2,true); return true }
+ if(look&&(m=t.match(/rows? (\d+)(?: (?:to|through|thru|and|or) (?:row )?(\d+))?/))){ var a=+m[1], z=m[2]?+m[2]:a; if(z<a){var q=a;a=z;z=q} pv(a===z&&a>=1&&a<=30?D.cRow(a):a>=0&&z<=40?[M.cRows,D.cFromRow(a),D.cToRow(z)]:M.cRows); rowsReport(a,z,a===z&&a>=1&&a<=30?D.rowLabel(a):M.zRange); return true }
+ if(look&&!who){
+  if(/\b(in front of me|ahead)\b/.test(t)){ pv(M.cAhead); if(p.face<0) rowsReport(Math.max(1,myRow-8),myRow-1,M.zAhead); else rowsReport(myRow+1,Math.min(31,myRow+8),M.zAhead); return true }
+  if(/\bbehind\b/.test(t)){ pv(M.cBehind); if(p.face<0) rowsReport(myRow+1,Math.min(31,myRow+8),M.zBehind); else rowsReport(Math.max(1,myRow-8),myRow-1,M.zBehind); return true }
+  if(/\b(front|forward)\b/.test(t)){ pv(M.cFront); rowsReport(0,9,M.zFront); return true }
+  if(/\b(middle|mid)\b/.test(t)){ pv(M.cMid); rowsReport(10,19,M.zMid); return true }
+  if(/\b(back|rear|tail)\b/.test(t)){ pv(M.cBack); rowsReport(24,31,M.zBack); return true }
+ }
+ if(/^(tell me about|describe|who is|who s|whos|what about)\b/.test(t)&&who){ inspect(t,who); return true }
+ return false;
+}
+
+function handle(raw){
+ if(!started||!raw.trim()) return; if(S) S.touch=null;
+ handle2(raw);
+ if(S&&S.amb&&!S.over) Object.keys(S.amb).forEach(function(k){ var st=S.amb[k]; if(st.hold&&S.touch!==k&&!(S.talk&&BGG[S.talk]===k)&&!(S.pend&&S.pendHold===k)){ st.hold=false; st.next=S.t+2.5 } });
+}
+/* ---------- say it back before doing it ----------
+   Speech recognition gets commands wrong often enough that the marshal repeats what he understood and waits for yes or no. The echo is built from the command as understood
+   (after the mishearing repairs), so it is the one kind of line that is not pre-written: it is generated when first needed. "Stop" is never confirmed. */
+var confirmOn=true, cN=0, cNo=0; try{ confirmOn=localStorage.getItem("f808_confirm")!=="0" }catch(e){}
+var YES=/^(yes|yeah|yep|yup|yea|ya|correct|right|that s right|thats right|do it|go ahead|go|affirmative|sure|ok|okay|confirm|confirmed|exactly|please do)( please| yes| do it| that s right)?$/,
+    NO=/^(no|nope|nah|wrong|negative|cancel|incorrect|not that|that s wrong|thats wrong|no no|don t|do not)( no| thanks| thank you| that s wrong)?$/;
+function setConfirm(v){ if(PREVIEW) return; confirmOn=!!v; try{ localStorage.setItem("f808_confirm",v?"1":"0") }catch(e){} if($("confirm")) $("confirm").checked=confirmOn; if(S) S.pend=null }
+/* returns true when the command has been dealt with here (asked back, refused, or a setting changed) */
+function confirmGate(raw){
+ var t=norm(raw);
+ if(/\b(confirm|confirming|confirmations?|double check|checking)\b/.test(t)&&/\b(off|stop|no more|disable|quit)\b/.test(t)){ setConfirm(false); me(M.cOff,true); return true }
+ if(/\b(confirm|confirming|confirmations?|double check)\b/.test(t)&&/\b(on|start|enable|again)\b/.test(t)){ setConfirm(true); me(M.cOn,true); return true }
+ if(S.pend){ var pd=S.pend; S.pend=null;
+  if(YES.test(t)){ note("confirmed",{text:pd}); handle3(pd); return true }
+  if(NO.test(t)){ note("refused",{text:pd}); me([M.cNo1,M.cNo2,M.cNo3,M.cNo4][cNo++%4],true); return true } }
+ if(!confirmOn) return false;
+ if(S.ask&&(YES.test(t)||NO.test(t)||/^(take|bring|leave)\b/.test(t))) return false;
+ if(YES.test(t)||NO.test(t)){ me(M.cWhat,true); return true }
+ hearNames(raw); var r=rehearse(raw);
+ if(r.hold) hold(r.hold);
+ if(r.none===2){ me([M.cv1,M.cv2,M.cv3,M.cv4,M.cv5][cvI++%5],true); return true }
+ if(r.none){ deflect(); return true }
+ if(!r.echo) return false;
+ S.pend=raw; S.pendHold=r.hold||null; say([{who:"me",text:r.echo.join(" ")+" "+[M.cq1,M.cq2,M.cq3,M.cq4][cN++%4]}],true); return true;
+}
+/* ---------- understanding a command before acting on it ----------
+   Every command is first run as a rehearsal on a copy of the game. Nothing is said, nothing changes; the rehearsal only reports what the command was understood to mean (pv)
+   or that it meant nothing (deflect). The marshal says that back in pre-written words and acts only on a yes. */
+var PREVIEW=false, PV=null, PVdef=false;
+function pv(x){ if(PREVIEW&&!PV&&x) PV=[].concat(x); return true }
+function cloneDeep(o){ if(o===null||typeof o!=="object") return o; if(Array.isArray(o)) return o.map(cloneDeep); var r={}, k; for(k in o) r[k]=cloneDeep(o[k]); return r }
+function rehearse(raw){
+ var real=S, so=seenOverview, out; PREVIEW=true; PV=null; PVdef=false; PVhold=null; S=cloneDeep(real);
+ try{ handle3(raw) }catch(e){ PV=null }
+ S=real; seenOverview=so; PREVIEW=false; updListener(); if(AC) setMurmur();
+ out={echo:PV,none:PV?0:PVdef===2?2:PVdef?1:0,hold:PVhold}; PV=null; return out;
+}
+function lab(id){ return id==="marisol"?"Sofia":low(nm(id)) }
+function plab(p){ if(S.ch[p.id]||p.id==="marisol") return lab(p.id); var c=PCL[p.id]||[null,"that passenger"]; return c[0]||c[1] }
+/* where a background passenger or group sits, for "walk to Kenzie" or "walk to the couple" */
+function bgDest(t){
+ var ps=findPeople(t).filter(function(p){ return !S.ch[p.id]&&p.id!=="marisol" }), b;
+ if(ps.length){ var p=ps[0]; return {z:p.id==="gus"?93:p.id==="pilots"?1:p.row*3,label:plab(p)} }
+ b=findBG(t); if(b){ b=b.b; return {z:b.id==="gus"?93:b.id==="pilots"?1:(b.rows[0]+b.rows[1])*1.5,label:BGCL[b.id]||"those passengers"} }
+ return null;
+}
+function walkEcho(t,who,back){ var m=t.match(/row (\d+)/), bd=!m&&!who?bgDest(t):null; if(bd) return D.cWalkToP(bd.label);
+ return m?D.cWalkRow(clampN(+m[1],1,30)):who?D.cWalkTo(lab(who)):/\bcart\b/.test(t)?M.cWalkCart:/\b(bin|hum|noise|sound)\b/.test(t)?M.cWalkHum:/\bmy seat\b/.test(t)?M.cWalkSeat:
+  /\b(front|cockpit|first class)\b/.test(t)&&!/\d/.test(t)?M.cWalkFront:/\b(rear|exit|tail|back of|the back|aft)\b/.test(t)&&!/\d/.test(t)?M.cWalkRear:(m=t.match(/(\d+) rows?\b/))?D.cWalkRows(clampN(+m[1],1,30),back?"back":"forward"):back?M.cWalkBack:M.cWalkAhead }
+function handle2(raw){
+ log("you","you",raw.trim());
+ if(/^(please )?(stop|stop talking|stop it|ok stop|okay stop|quiet|be quiet|shut up|hush|enough|skip|silence|never mind|nevermind)$/.test(norm(raw))){ stopSpeech(); if(!S.over){ S.p.target=null; S.p.after=null; S.fast=0 } return }
+ if(S.over){ return }
+ if(confirmGate(raw)) return;
+ handle3(raw);
+}
+var ACT=/^(walk|go|head|step|run|turn|face|back up|move|cuff|handcuff|uncuff|unlock|arrest|grab|hold|detain|restrain|seize|release|let go|unhand|inspect|look|examine|check|search|observe|scan|listen|open|close|shut|take|pick|climb|wait|help|talk|speak|order|have|make|where am i|where is the cart|what time|time|how many|sit (him|her|them)|describe|find|count|list|resume|carry on)\b/;
+function handle3(raw){ var c0=S.talk; S.keep=false; handle4(raw); if(c0&&S.talk===c0&&!S.keep){ S.talk=null; note("talkEnd",{who:c0}) } if(S.call&&S.talk!==S.call){ S.call=null; S.remote=null } }
+function handle4(raw){
+ note("command",{text:raw.trim()});
+ var t=norm(raw), pf=findPerson(t), who=pf?pf.id:null, m;
+ if(S.ask&&answerTake(t)) return;
+ if(phoneCmd(t,who)) return;
+ if(/^(end|stop|finish|close|leave) (the |this |our |that )?(conversation|talk|talking|chat|discussion)\b|^(goodbye|bye|that s all|thats all|that is all|we re done|we are done|i m done|done talking|enough talk|end it)\b/.test(t)) return endTalk();
+ if(S.talk&&!ACT.test(t)&&!(/^(ask|tell)\b/.test(t)&&who&&who!==S.talk)) return sayTo(S.talk,t);
+ var MOVE=/\b(move|go|come|follow|sit|stay|stop|walk|switch|get|return|stand|wait here|back to)\b/;
+ var starts=pf&&pf.pos<=4;
+ if(/\b(help|what can i (do|say)|commands)\b/.test(t)) return pv(M.cHelp),me(M.help,true);
+ if(/\b(what time|time is it|the time|clock|how long)\b/.test(t)||t==="time") return pv(M.cTime),me(D.minute(Math.min(16,Math.floor(S.t/60)))+" "+(S.gone?M.afterExitT:S.t<HUM_AT?M.nothingWrong:M.humGoing),true);
+ if(survey(t,pf)) return;
+ if(/\b(resume|carry on|continue|keep going|back to work|as you were)\b/.test(t)&&(who==="marisol"||/\b(cart|service|serving)\b/.test(t)||(!who&&S.last==="marisol"))){
+  pv(M.cCarryOn); if(Math.abs(S.cart.z-S.p.z)>24) return tooFar("marisol"); S.last="marisol"; if(S.alarm>=2) return say([{who:"marisol",text:LINES.marisol.noMove}],true); S.cart.auto=true; S.cart.target=null; S.cart.nextAt=S.t+2; return say([{who:"marisol",text:LINES.marisol.resume}],true) }
+ if(/\bcart\b/.test(t)&&/\b(move|push|bring|take|roll|stop|park|pull|get)\b/.test(t)) return orderCart(t);
+ if(/^(climb|vault|jump|hop|squeeze|crawl|step over)\b/.test(t)) return climb();
+ if(S.holding&&(/\b(release|free|let go|unhand|let (him|her|them) go)\b/.test(t)||/\blet .* go\b/.test(t))&&!/\b(uncuff|unlock)\b/.test(t)&&(!who||S.ch[who]&&S.ch[who].held)) return release(who);
+ if(S.holding&&(/\b(sit|seat)\b.*\bdown\b|\bmake (him|her|them) sit\b|^sit (him|her|them)\b/.test(t))&&(!who||who===S.holding)) return seatHere(who);
+ if(!S.holding&&!who&&/^(let go|release|unhand|let (him|her|them) go)\b/.test(t)) return me(M.holdNone,true);
+ if(/\b(uncuff|unlock|release|free|let .* go)\b/.test(t)) return cuff(who,false);
+ if(/\b(cuff|handcuff|arrest)\b/.test(t)) return cuff(who,true);
+ if(/^(detain|hold|grab|restrain|seize|stop|catch|apprehend|take hold of|get hold of)\b/.test(t)&&!/\b(bag|idol|luggage|carry on|cart|on|it)\b/.test(t)&&(who&&who!=="marisol"||/\b(him|her|them|someone|somebody)\b/.test(t)||/^(detain|restrain|seize|apprehend)$/.test(t))) return detain(who);
+ if(S.holding&&!S.escort&&/^(walk|go|head|step|run|back up|move)\b/.test(t)&&!(who&&/\b(tell|order|have|make)\b/.test(t))&&!(who&&starts)){
+  pv(walkEcho(t,who,false)); if(/\b(with|bring|bringing|take|taking)\b/.test(t)) S.escort=true; else { S.ask={t:t,who:who}; return me(D.takeQ(nm(S.holding)),true) } }
+ if(/^(walk|go|head|step|run|turn|face|back up|move)\b/.test(t)&&!(who&&/\b(tell|order|have|make)\b/.test(t))&&!(who&&starts)) return walk(t,who);
+ var addr=who||S.last||nearest(15);
+ if(MOVE.test(t)&&(starts||/^(order|tell|have|make|get|ask)\b/.test(t)&&(/\bto (move|go|come|follow|sit|stay|stop|walk|return|stand)\b/.test(t)||/^(order|have|make|get)\b/.test(t))||(!who&&/^(come with me|follow me|stay|sit down|sit|stay here|stay there)\b/.test(t)))) return order(addr,t);
+ if(/^listen\b/.test(t)||/\bhear\b/.test(t)&&!who) return listen();
+ if(/^(inspect|look|examine|check|search|observe|study)\b/.test(t)) return inspect(t,who);
+ if(/^(open|close|shut)\b/.test(t)) return bin(t);
+ if(/^(take|grab|pick up|get the|steal)\b/.test(t)) return take();
+ if(/^(wait|hold|pause)\b/.test(t)){ m=t.match(/(\d+)\s*(second|minute)?/); var s=m?(+m[1])*(m[2]==="minute"?60:1):20; pv(M.cWait); S.fast=Math.min(s,120); return me(M.wait,true) }
+ if(/^tell\b/.test(t)&&who) return tell(who);
+ if(who&&!/\babout\b/.test(t)&&(/^(talk|speak|chat|converse|greet|approach)\b/.test(t)||starts&&t.split(" ").length<=2)) return converse(who);
+ if(!who){ var p1=findPeople(t); if(p1.length&&SPK[p1[0].id]&&t.split(" ").length<=3) return converseB(SPK[p1[0].id]) }
+ if(/^(ask|question|talk|speak|say|greet)\b/.test(t)||who) return who||addr?ask(who||addr,t):me(M.askWho,true);
+ deflect();
+}
+function look(replace){
+ var p=S.p, t=meLine();
+ FOUR.forEach(function(id){ if(near(id,3.5)) t+=" "+(S.ch[id].cuffed?D.hereCuffed(nm(id)):D.here(nm(id))) });
+ if(Math.abs(S.cart.z-p.z)<5) t+=" "+M.cartInWay;
+ if(S.humOn&&S.idol.where==="bin"&&Math.abs(p.z-60)<4) { t+=" "+M.humOverhead; learn("bin20") }
+ me(t,replace);
+}
+function walk(t,who){
+ var p=S.p, m, tgt=null, back=false;
+ if(/^(face|turn|look|spin|rotate)\b/.test(t)&&/\b(front|forward|forwards|cockpit|nose|back|backward|backwards|rear|aft|tail|behind)\b/.test(t)&&!/\bturn (around|back)$/.test(t)&&!/\brow \d/.test(t)&&!/^look\b.*\b(at|for|in)\b/.test(t)){
+  var want=/\b(front|forward|forwards|cockpit|nose)\b/.test(t)?-1:1; pv(want<0?M.cFaceF:M.cFaceB);
+  if(p.face===want) return me(want<0?M.faceFA:M.faceBA,true);
+  p.face=want; updListener(); return me(want<0?M.faceF:M.faceB,true) }
+ if(/\bturn (around|back)\b|^turn$|about face|other way|opposite (way|direction)|^(spin|rotate)\b/.test(t)){ pv(M.cTurn); p.face=-p.face; updListener(); return me(p.face<0?M.turnF:M.turnB,true) }
+ if(/\bturn (left|right)\b/.test(t)) return me(M.sideways,true);
+ if(/^face\b|^turn\b/.test(t)){ if(/front|forward|cockpit/.test(t)) p.face=-1; else if(/back|rear|aft/.test(t)) p.face=1; else return deflect(); updListener(); return me(p.face<0?M.faceF:M.faceB,true) }
+ if((m=t.match(/row (\d+)/))) tgt=Math.max(1,Math.min(30,+m[1]))*3;
+ else if(who) tgt=zOf(who)+(who==="marisol"?(S.p.z>S.cart.z?3:-3):0);
+ else if(/\bcart\b/.test(t)) tgt=S.cart.z+(p.z>S.cart.z?3:-3);
+ else if(bgDest(t)) tgt=bgDest(t).z;
+ else if(/\b(bin|hum|noise|sound)\b/.test(t)) tgt=S.idol.z;
+ else if(/\bmy seat\b/.test(t)) tgt=SEAT;
+ else if(/\b(front|cockpit|first class)\b/.test(t)&&!/\d/.test(t)) tgt=1;
+ else if(/\b(rear|exit|tail|back of|the back|aft)\b/.test(t)&&!/\d/.test(t)) tgt=95;
+ else { m=t.match(/(\d+)\s*(feet|foot|ft|rows?|steps?|paces?)?/); var n=m?+m[1]:6, u=m&&m[2]?m[2]:"feet"; if(/^row/.test(u)) n*=3; else if(/^(step|pace)/.test(u)) n*=2.5;
+  back=/\b(back|backward|backwards|backup)\b/.test(t)&&!/\bforward\b/.test(t); tgt=p.z+(back?-p.face:p.face)*n; }
+ pv(walkEcho(t,who,back)); tgt=Math.max(1,Math.min(95,tgt)); if(Math.abs(tgt-p.z)<0.5) return look(true);
+ if(!back) p.face=Math.sign(tgt-p.z); updListener(); p.target=tgt; hush(); p.row=rowOf(p.z);
+ (function(){ var a=rowOf(p.z), b=rowOf(tgt), d=Math.sign(b-a), k; if(!AC||!d) return; for(k=a+d;k!==b;k+=d){ var tx=D.pass(k), id=hash("me|"+tx); if(HAVE[id]||liveOn()) getClip("me",id,tx).catch(function(){}) } })();
+ p.after=function(){ look(true) };
+}
+function inspect(t,who){
+ if(who) pv(D.cLook(lab(who))); else if(/\b(bin|bins|overhead|bag|bags|luggage)\b/.test(t)) pv(M.cLookBins);
+ if(who){ hearNames(LINES.inspect[who]); if(DESC[who]) know(who) }
+ if(who) return me(LINES.inspect[who]+(who!=="marisol"&&S.ch[who].cuffed?" "+M.cuffedNote:"")+" "+status(who),true);
+ if(/\b(bin|bins|overhead|bag|bags|luggage)\b/.test(t)){
+  if(Math.abs(S.p.z-60)>5) return me(M.binsJust+(S.humOn?" "+M.humNotHere:""),true);
+  if(S.humOn&&S.idol.where==="bin"){ learn("bin20"); return me(M.binVibrating,true) }
+  if(S.idol.where!=="bin") return me(M.binShort,true);
+  return me(M.binClosed,true);
+ }
+ if(/\bcart\b/.test(t)) return me(M.cartDesc+" "+status("marisol"),true);
+ overview(false);
+}
+function listen(){
+ pv(M.cListen);
+ var L=[], p=S.p;
+ if(S.gone) L.push(M.afterExit);
+ else if(S.humOn){
+  if(S.idol.where==="bin"&&Math.abs(S.idol.z-p.z)<4){ L.push(M.humAbove); learn("bin20") }
+  else L.push(D.humIs(dirTo(S.idol.z))+(S.idol.where==="held"?" "+M.moving:S.idol.where==="floor"?" "+M.still:"")) }
+ else L.push(M.quiet);
+ ["rook","dana","tiny","perrin","marisol"].forEach(function(id){ if(near(id,13)&&!(id===S.host&&S.phase!=="rise")) L.push(heardOf(id)) });
+ if(S.host&&S.phase!=="rise"&&near(S.host,9)){ sfx("tones",S.ch[S.host].z,0); learn("notes"); L.push(D.breath(nm(S.host))) }
+ me(L.join(" "),true);
+}
+function topicOf(t,addr){
+ var rest=stripPerson(t,addr), o=findPerson(rest,addr);
+ if(addr==="tiny"&&/\b(book|parenting|reading|paperback)\b/.test(rest)) return "book";
+ if(addr==="marisol"&&/\b(cart|cheese|drink|food|price|snack)\b/.test(rest)) return "cart";
+ if(/\b(idol|statue|figurine|souvenir|monster|green thing|glowing thing)\b/.test(rest)) return "idol";
+ if(/\b(bag|luggage|carry|bin|suitcase|briefcase|doing|taking|backpack)\b/.test(rest)) return "bag";
+ if(/\b(hum|humming|noise|sound|notes|singing|hear|song)\b/.test(rest)) return "hum";
+ if(o&&o.id!=="marisol") return o.id;
+ if(/\b(company|halcyon|employer)\b/.test(rest)) return "rook";
+ if(/\b(trip|travel|flight|going|island|islands|business|visit|destination|here)\b/.test(rest)) return "trip";
+ return "self";
+}
+function ask(who,t){
+ if(SMALL.test(t)) return S.talk===who?smallTalk(who):converse(who);
+ if(S.talk!==who){ var tp0=topicOf(t,who); if(tp0==="self"||tp0===who||SMALL.test(t)||!LINES[who][tp0]&&!CAST[tp0]) return converse(who) }
+ (function(){ var tp=topicOf(t,who), tl=TOPL[tp]||(CAST[tp]&&tp!==who?lab(tp):tp===who?TOPL.self:null); pv(tl?D.cAsk(lab(who),tl):D.cTalk(lab(who))) })();
+ if(!reach(who,16)) return tooFar(who); talkStart(who);
+ var L=LINES[who], tp=topicOf(t,who), c=conv(who), x, pre=null, hostUp=!!S.host&&S.phase!=="rise", isHost=who===S.host&&hostUp;
+ if(tp===who) tp="self";
+ var before=c.topics[tp]||0;
+ /* what they say depends on what has happened so far */
+ if(isHost&&(tp==="bag"||tp==="idol"||tp==="hum"||tp==="self")) x=L.host;
+ else if(tp==="idol") x=(S.revealed?L.idol2:L.idol)||L.def;
+ else if(hostUp&&tp===S.host&&L.odd) x=L.odd;
+ else if(tp==="rook"&&who!=="rook"&&S.ch.rook.cuffed&&L.rookCuffed) x=L.rookCuffed;
+ else if(tp==="hum"&&!S.humOn&&L.nohum) x=L.nohum;
+ else x=L[tp]||L.def;
+ if(!isHost){
+  if(c.freedNew&&L.freed){ pre=L.freed; c.freedNew=false }
+  else if(who==="marisol"&&S.climbed&&!c.flags.climbed){ pre=L.climbed; c.flags.climbed=1 }
+  else if(S.alarm>=2&&!c.flags.alarm&&L.alarm){ pre=L.alarm; c.flags.alarm=1 }
+  else if(before&&L.again&&x!==L.def) pre=L.again;
+ }
+ c.n++; c.topics[tp]=before+1; note("asked",{who:who,topic:tp});
+ if(who==="tiny"&&tp==="bag") learn("heavy"); if(who==="perrin"&&tp==="bag") learn("nighthum"); if(who==="marisol"&&tp==="trip"&&x===L.trip) learn("islands");
+ say((pre?[{who:who,text:pre}]:[]).concat([{who:who,text:x}]),true);
+}
+function tell(who){
+ pv(D.cTell(lab(who)));
+ if(!reach(who,16)) return tooFar(who); talkStart(who);
+ if(!facts.notes&&!facts.hum3) return me(M.nothingToTell,true);
+ conv(who).told++; conv(who).n++; note("told",{who:who,topic:"hum"});
+ say([{who:who,text:who===S.host&&S.phase!=="rise"?LINES[who].host:LINES[who].tellhum}],true);
+}
+function order(who,t){
+ if(!who) return me(M.orderNobody,true);
+ if(who==="marisol") return /\bcart\b/.test(t)?orderCart(t):say([{who:"marisol",text:LINES.marisol.where}],true);
+ (function(){ var m=t.match(/row (\d+)/), n=lab(who); pv(/\b(come|follow)\b/.test(t)?D.cFollow(n):m?D.cSend(n,clampN(+m[1],1,30)):/\bfront\b/.test(t)?D.cSendEnd(n,"front"):/\b(back|rear)\b/.test(t)?D.cSendEnd(n,"back"):/\b(stay|sit|stop|wait|seat|down)\b/.test(t)?D.cStay(n):D.cOrder(n)) })();
+ if(who===S.talk) S.keep=true;
+ if(S.call===who) return me(M.phoneNoOrder,true);
+ if(!near(who,18)) return tooFar(who); S.last=who; conv(who).ordered++; note("ordered",{who:who,text:t}); var c=S.ch[who], n=nm(who), m;
+ if(c.cuffed) return me(D.cuffedSeat(n)+" "+M.furnitureOp,true);
+ if(c.held){ if(/\b(sit|stay|seat|down)\b/.test(t)) return seatHere(who); return me(D.heldCant(n),true) }
+ if(who===S.host&&S.phase!=="rise"){ learn("refuse"); return say([{who:who,text:LINES[who].host},{who:"me",text:D.noSlow(n)+" "+M.untilNow}],true) }
+ if(S.alarm>=3) return say([{who:who,text:LINES[who].seated}],true);
+ var ok=LINES[who].ok;
+ if(/\b(come|follow)\b/.test(t)){ c.follow=true; c.target=null; return say([{who:who,text:ok}],true) }
+ if((m=t.match(/row (\d+)/))||/\b(front|back|rear)\b/.test(t)){ c.follow=false; c.target=m?Math.max(1,Math.min(30,+m[1]))*3:(/front/.test(t)?3:90);
+  if(who==="tiny"&&Math.abs(c.target-S.ch.rook.z)>9) ok=LINES.tiny.okFar; return say([{who:who,text:ok}],true) }
+ if(/\b(stay|sit|stop|wait)\b/.test(t)){ c.follow=false; c.target=null; return say([{who:who,text:who==="tiny"?LINES.tiny.sit:ok}],true) }
+ me(D.orderWhat(n)+" "+M.orderOpts,true);
+}
+function orderCart(t){
+ (function(){ var m=t.match(/row (\d+)/); pv(m?D.cCartRow(clampN(+m[1],2,29)):/\bstop|park\b/.test(t)?M.cCartStop:/\bfront\b/.test(t)?D.cCartRow(2):/\b(back|rear)\b/.test(t)?D.cCartRow(29):M.cCart) })();
+ if(Math.abs(S.cart.z-S.p.z)>24) return tooFar("marisol"); var m=t.match(/row (\d+)/), k=S.cart; S.last="marisol";
+ if(S.alarm>=2) return say([{who:"marisol",text:LINES.marisol.noMove}],true);
+ if(/\bstop|park\b/.test(t)&&!m){ k.auto=false; k.target=null; return say([{who:"marisol",text:LINES.marisol.park}],true) }
+ if(!m&&/\bfront\b/.test(t)) m=[0,2]; if(!m&&/\b(back|rear)\b/.test(t)) m=[0,29];
+ if(!m) return say([{who:"marisol",text:LINES.marisol.whereRow}],true);
+ var row=Math.max(2,Math.min(29,+m[1])), tz=row*3;
+ if((S.p.z-k.z)*(S.p.z-tz)<=0&&Math.abs(S.p.z-k.z)>0.1) return say([{who:"marisol",text:LINES.marisol.runOver}],true);
+ k.auto=false; k.target=tz; say([{who:"marisol",text:D.cartTo(row)+" "+LINES.marisol.ok}],true);
+}
+/* ---------- holding someone ----------
+   The marshal can take one person by the arm. They stay beside him until he lets go, sits them down or cuffs them. A held person cannot be picked by the idol, and holding its
+   current host breaks its grip the way cuffs do (it jumps to the next nearest after 30 seconds). The first time he walks while holding someone, he asks himself whether to bring them. */
+function detain(who){
+ if(!who) who=S.holding||(S.last&&S.last!=="marisol"?S.last:nearest(6)); pv(who&&who!=="marisol"?D.cGrab(lab(who)):M.cGrabSome); if(!who||who==="marisol") return me(who?M.holdCrew:M.holdWho,true);
+ var c=S.ch[who], n=nm(who);
+ if(c.held) return me(D.holdAlready(n),true);
+ if(!near(who,6)) return me(status(who)+" "+M.armsReach,true);
+ if(c.cuffed) return me(D.cuffedSeat(n)+" "+M.holdNoNeed,true);
+ if(S.holding) return me(D.handsFull(nm(S.holding)),true);
+ var wasHost=who===S.host, hostUp=wasHost&&S.phase!=="rise", hasBag=S.idol.holder===who&&S.idol.where==="held";
+ c.held=true; S.holding=who; S.escort=false; S.last=who; c.follow=false; c.target=null; conv(who).held=(conv(who).held||0)+1; note("detained",{who:who}); sfxLog("thump","a hand closes on a sleeve",c.z); upd();
+ var L=[{who:"me",text:D.grab(n)},{who:who,text:hostUp?LINES[who].host:LINES[who].grab}];
+ if(wasHost){ if(hasBag){ S.idol.where="floor"; S.idol.holder=null; L.push({who:"me",text:M.bagDrops}) } S.host=null; S.phase=null; S.jumpAt=S.t+30 }
+ L=L.concat(raise(hasBag?0:1)); if(S.alarm>=4) return endLoop("divert");
+ say(L,true);
+}
+function unhold(){ var id=S.holding; if(!id) return null; S.ch[id].held=false; S.holding=null; S.escort=false; S.ask=null; return id }
+function release(who){
+ var id=S.holding; pv(id?D.cRelease(lab(id)):M.cLetGo); if(!id||(who&&who!==id)) return me(who?D.notHolding(nm(who)):M.holdNone,true);
+ unhold(); S.ch[id].target=CAST[id].row*3; note("released",{who:id}); upd(); me(D.letGo(nm(id)),true);
+}
+function seatHere(who){
+ var id=S.holding; if(!id||(who&&who!==id)) return false;
+ pv(D.cSit(lab(id))); unhold(); S.ch[id].target=null; note("seated",{who:id}); upd(); me(D.sitDown(nm(id)),true); return true;
+}
+/* the answer to "Should I take them with me?" */
+function answerTake(t){
+ var a=S.ask, id=S.holding; S.ask=null; if(!id) return false;
+ if(/^(yes|yeah|yep|yup|yea|sure|ok|okay|do it|affirmative|correct|right|take|bring|with me)\b/.test(t)||/\b(take|bring|keep) (him|her|them|hold)\b/.test(t)){ S.escort=true; walk(a.t,a.who); say([{who:"me",text:D.takeYes(nm(id))}],false); return true }
+ if(/^(no|nope|nah|negative|leave|let|release|alone|stay)\b/.test(t)||/\b(leave|let|release) (him|her|them)\b/.test(t)){ unhold(); S.ch[id].target=CAST[id].row*3; note("released",{who:id}); walk(a.t,a.who); say([{who:"me",text:D.letGo(nm(id))}],false); return true }
+ return false;
+}
+function cuff(who,on){
+ if(!who) who=S.last||nearest(6); pv(who&&who!=="marisol"?(on?D.cCuff:D.cUncuff)(lab(who)):on?M.cCuffSome:M.cUncuffSome); if(!who||who==="marisol") return me(who?M.notSofia:M.cuffWho,true);
+ var c=S.ch[who], n=nm(who);
+ if(!near(who,6)) return me(status(who)+" "+M.armsReach,true);
+ if(!on){ if(!c.cuffed) return me(D.notCuffed(n)+" "+M.yet,true); c.cuffed=false; S.cuffs++; conv(who).freed++; conv(who).freedNew=true; note("uncuffed",{who:who}); sfxLog("cuff","cuffs come off",c.z); upd(); return me(D.unlock(n)+" "+(CAST[who].she?M.rubHer:M.rubHim),true) }
+ if(c.cuffed) return me(D.already(n)+" "+M.thorough,true);
+ if(S.cuffs<1) return me(M.outOfCuffs,true);
+ var al=(c.held||S.idol.holder===who&&S.idol.where==="held")?1:2;
+ if(c.held) unhold();
+ S.cuffs--; c.cuffed=true; conv(who).cuffed++; note("cuffed",{who:who}); c.follow=false; c.target=null; sfxLog("cuff","handcuffs ratchet shut",c.z); upd();
+ var L=[{who:"me",text:M.cuffsOn+" "+D.furniture(n)},{who:who,text:LINES[who].cuffed}];
+ if(who===S.host){ if(S.idol.holder===who&&S.idol.where==="held"){ S.idol.where="floor"; S.idol.holder=null; L.push({who:"me",text:M.bagDrops}) }
+  S.host=null; S.phase=null; S.jumpAt=S.t+30 }
+ L=L.concat(raise(al)); if(S.alarm>=4) return endLoop("divert");
+ say(L,true);
+}
+function bin(t){
+ pv(/^(close|shut)/.test(t)?M.cBinClose:M.cBinOpen);
+ if(/^(close|shut)/.test(t)){ S.binOpen=false; return me(M.binShut,true) }
+ if(Math.abs(S.p.z-60)>5) return alarmSay(M.binOther,1);
+ if(S.humOn&&S.idol.where==="bin") return endLoop("self");
+ if(S.humOn) return me(M.binShort,true);
+ alarmSay(M.binOpenPre,1); if(!S.over) say([{who:"film",text:KZBIN}],false);
+}
+function take(){
+ pv(M.cTake);
+ if(S.humOn&&S.idol.where!=="held"&&Math.abs(S.p.z-S.idol.z)<6) return endLoop("self");
+ if(S.idol.where==="held") return me(D.inHands(nm(S.idol.holder))+" "+(CAST[S.idol.holder].she?M.stopHer:M.stopHim),true);
+ me(M.takeWhat,true);
+}
+
+/* ---------- loop control ---------- */
+function upd(){
+ $("clk").textContent=fmt(S.t); $("cuffn").textContent=S.cuffs; $("loopn").textContent=loopN;
+ $("statebox").hidden=$("map").hidden; if(!$("map").hidden) $("statebox").textContent=stateDump();
+ if(!$("map").hidden){ var a=["You r"+rowOf(S.p.z)+(S.p.face<0?" ^front":" vback")]; FOUR.forEach(function(id){a.push(nm(id)+" r"+rowOf(S.ch[id].z)+(S.ch[id].cuffed?" cuffed":"")+(id===S.host?" *":""))}); a.push("Cart r"+rowOf(S.cart.z)); a.push("Alarm "+S.alarm+"/4"); a.push("Bag r"+rowOf(S.idol.z)+" "+S.idol.where); $("map").textContent=a.join(" · ") }
+}
+function startLoop(){
+ loopN++; stopHum(); klaxonOff(); S=newState(); setMurmur(); $("clock").classList.remove("hot"); updListener(); upd();
+ log("sys","loop","Loop "+loopN+" begins. Seat 24C, facing the front.");
+ me(loopN===1?M.intro1:M.intro2,loopN===1);
+}
+var lastTs=0;
+function frame(ts){
+ requestAnimationFrame(frame); if(!started||!S) return;
+ var dt=Math.min(0.25,(ts-lastTs)/1000); lastTs=ts; if((micOn&&!hf)||document.hidden||S.over) return;
+ var mult=1; if(S.fast>0){ mult=5; S.fast-=dt*5 }
+ var steps=Math.ceil(mult), i; for(i=0;i<steps&&!S.over;i++) tick(dt*mult/steps);
+ updListener(); upd();
+}
+function begin(){
+ if(started) return; started=true; hf=$("hf").checked; if(hf&&dict) browserVoice();
+ try{ initAudio() }catch(e){ hint("This browser would not start the sound engine.") }
+ loadManifest();
+ $("bar").hidden=false; startLoop(); lastTs=performance.now(); requestAnimationFrame(frame); startListening(); if(!hf) $("cmd").focus();
+}
+
+/* ---------- input ---------- */
+var dict=null, buf="", sendT=null;
+var SRC=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, hf=true, armed=false, armT=null, pend="", pendT=null, skipFinal=false, recOn=false, restarts=0;
+function submitBuf(){ clearTimeout(sendT); var x=buf.trim(); buf=""; $("cmd").value=""; if(x) handle(x) }
+function browserVoice(){ if(vmode==="tts"){ vmode="browser"; $("voice").value=vmode; $("vout").textContent=vmode==="browser"?"browser voices (the mic is open)":"text only" } }
+function heard(text){
+ var s=(text||"").trim(); if(!s||!started) return;
+ var m=s.toLowerCase().match(/.*\b(actions?|auction)\b[\s,.:!-]*/);
+ if(m){ var cmd=s.slice(m[0].length).trim(); $("cmd").value="";
+  if(cmd){ armed=false; hint(""); handle(cmd) }
+  else { armed=true; if(AC) tone(master,{freq:880,dur:.12,gain:.25}); clearTimeout(armT); armT=setTimeout(function(){armed=false; hint("")},7000); hint("Go ahead.") } }
+ else if(armed){ armed=false; clearTimeout(armT); $("cmd").value=""; hint(""); handle(s) }
+ else { var n=norm(s), pf=findPerson(n); $("cmd").value="";
+  if(/^(walk|go|head|step|run|turn|face|listen|inspect|look|examine|check|ask|tell|talk|open|close|shut|take|grab|cuff|handcuff|uncuff|arrest|order|wait|where|time|help|come|follow|stay|stop|quiet|hush|enough|skip|climb|describe|who|detain|hold|grab|restrain|seize|release|let|sit|yes|yeah|yep|yup|no|nope|nah|bring|leave|correct|right|wrong|sure|ok|okay|affirmative|negative|cancel|confirm|confirmed|do|go|exactly|text|message|call|phone|hang|dial|halo|put|contacts|mega|megascroller|scroller|scroll|read|my phone)\b/.test(n)||(pf&&pf.pos<=4)||(S&&(S.talk||S.pend||S.ask||S.phone))||findPeople(n).length){ hint(""); handle(s) }
+  else hint('Heard "'+s.slice(0,60)+'" and ignored it. Start with a command word, or say "action" first.') }
+}
+function startRec(){
+ if(!SRC) return;
+ if(!rec){ rec=new SRC(); rec.continuous=true; rec.interimResults=true; rec.lang="en-US";
+  rec.onstart=function(){ recOn=true; $("vin").textContent='listening for "action"'; $("mic").hidden=true };
+  rec.onresult=function(e){ var r=e.results[e.results.length-1]; if(!r) return; var tx=r[0].transcript;
+   if(r.isFinal){ clearTimeout(pendT); pend=""; if(!skipFinal) heard(tx) }
+   else { pend=tx; $("cmd").value=tx.trim(); clearTimeout(pendT); pendT=setTimeout(function(){ var p2=pend; pend=""; if(p2.trim()){ skipFinal=true; heard(p2); try{rec.stop()}catch(x){} } },1300) } };
+  rec.onerror=function(e){ if(e.error==="not-allowed"||e.error==="service-not-allowed"){ hf=false; $("hf").checked=false; $("vin").textContent="microphone blocked ("+e.error+")" }
+   else if(e.error!=="no-speech"&&e.error!=="aborted") $("vin").textContent="recognition error ("+e.error+"), retrying" };
+  rec.onend=function(){ recOn=false; skipFinal=false; if(hf&&started&&!document.hidden){ restarts++; setTimeout(function(){ try{rec.start()}catch(x){ $("mic").hidden=false; $("vin").textContent="stopped, tap Resume listening" } },300) } else { $("mic").hidden=false; $("vin").textContent="stopped" } };
+ }
+ try{ rec.start() }catch(x){}
+}
+function dictStart(){
+ $("vin").textContent="asking for the microphone\u2026";
+ dict.start().then(function(){ $("vin").textContent=hf?'listening for "action"':"working" }).catch(function(e){ var c=e&&e.code; $("vin").textContent="start failed ("+(c||"unknown")+")";
+  if(c==="not_granted"||c==="unavailable"){ $("mic").hidden=true; hint("Voice input is off here, so type your commands.") } });
+}
+function startListening(){
+ if(!hf||!started) return;
+ if(dict){ browserVoice(); if(!dict.active()) dictStart() } else startRec();
+}
+function micToggle(){
+ if(!started) return;
+ if(hf){ startListening(); return }
+ if(!dict) return;
+ if(dict.active()){ dict.stop().then(submitBuf,submitBuf); return }
+ buf=""; hush();
+ $("vin").textContent="asking for the microphone…";
+ dict.start().then(function(){ $("vin").textContent="working" }).catch(function(e){ var c=e&&e.code; $("vin").textContent="start failed ("+(c||"unknown")+")";
+  if(c==="not_granted"||c==="unavailable"){ $("mic").hidden=true; hint("Voice input is off here, so type your commands.") }
+  else if(c!=="stopped"&&c!=="dismissed") hint("The microphone did not start. Try again, or type.") });
+}
+function wireDictation(d){
+ dict=d; $("mic").hidden=false; $("vin").textContent="available, not started yet";
+ d.onState(function(e){ micOn=e.state!=="idle"; $("mic").classList.toggle("on",micOn); $("mic").textContent=micOn?"Listening…":"Speak (space)";
+  if(hf){ $("mic").textContent=micOn?"Listening\u2026":"Resume listening"; if(!micOn&&started) $("vin").textContent="stopped"+(e.reason?" ("+e.reason+")":"")+", tap Resume listening"; return }
+  if(micOn) hint("Listening. The clock is stopped. Say one command."); else { hint(""); if(buf.trim()) submitBuf() } });
+ d.onPartial(function(e){ if(e.text) $("cmd").value=(buf+" "+e.text).trim() });
+ d.onFinal(function(e){ if(hf){ heard(e.text); return } buf+=e.text; $("cmd").value=buf.trim(); clearTimeout(sendT); sendT=setTimeout(function(){ if(dict.active()) dict.stop().then(submitBuf,submitBuf) },900) });
+}
+window.__t={handle:handle,begin:begin,allLines:allLines,sentences:sentences,hash:hash,tick:function(dt){tick(dt)},state:function(){return S},onSay:null,norm:norm,rehearse:function(r){ return rehearse(r) },confirm:function(v){ setConfirm(v) },dump:function(){ return stateDump() },forget:function(){ known={} },seen:function(v){ seenOverview=v },restart:function(){startLoop()}};
+$("start").addEventListener("click",begin);
+$("send").addEventListener("click",function(){ var v=$("cmd").value; $("cmd").value=""; buf=""; handle(v) });
+$("cmd").addEventListener("keydown",function(e){ if(e.key==="Enter"){ var v=$("cmd").value; $("cmd").value=""; buf=""; handle(v) } });
+$("mic").addEventListener("click",micToggle);
+$("stopv").addEventListener("click",hush);
+try{ var ev0=localStorage.getItem("f808_eng"); if(ev0!==null) $("engvol").value=ev0 }catch(e){}
+$("engvol").addEventListener("input",setEngine);
+$("elsave").addEventListener("click",function(){ EL.key=$("elkey").value.trim(); EL.dead=false; $("elkey").value=""; try{ if(EL.key) localStorage.setItem("f808_elkey",EL.key); else localStorage.removeItem("f808_elkey") }catch(e){} elRefresh(); if(!EL.cfg){ readyP=null; loadManifest() } });
+elRefresh(); loadManifest();
+document.addEventListener("keydown",function(e){ if(e.code==="Space"&&!e.repeat&&started&&document.activeElement!==$("cmd")&&dict){ e.preventDefault(); micToggle() } });
+$("spk").checked=SPK_MODE; $("spk").addEventListener("change",function(){ setSpeakers($("spk").checked) });
+$("confirm").checked=confirmOn; $("confirm").addEventListener("change",function(){ setConfirm($("confirm").checked) });
+$("voice").addEventListener("change",function(){ hush(); vmode=$("voice").value; if(vmode==="tts"&&!tts){ vmode="browser"; $("voice").value=vmode } });
+$("mapon").addEventListener("change",function(){ $("map").hidden=!$("mapon").checked; if(S) upd() });
+
+if(navigator.audioSession){ $("asrow").hidden=false; try{ $("asess").value=navigator.audioSession.type||"auto" }catch(e){}
+ $("asess").addEventListener("change",function(){ try{ navigator.audioSession.type=$("asess").value; hint("Audio session set to "+navigator.audioSession.type+".") }catch(e){ hint("This browser refused that audio session type.") } }) }
+vmode="browser"; $("voice").value=vmode;
+$("vout").textContent=window.speechSynthesis?"browser voices":"recorded clips only";
+function noDict(){
+ if(SRC){ $("mic").textContent="Resume listening"; $("vin").textContent="ready, starts with the flight"; hint("") }
+ else { $("hf").checked=false; $("hf").disabled=true; $("vin").textContent="not offered in this browser"; hint("This browser has no speech recognition. Typing works everywhere.") }
+}
+$("hf").addEventListener("change",function(){ hf=$("hf").checked; if(hf) startListening(); else { if(rec){ try{rec.stop()}catch(x){} } if(dict&&dict.active()) dict.stop().catch(function(){}) } });
+document.addEventListener("visibilitychange",function(){ if(!document.hidden&&hf&&started&&rec&&!recOn){ try{rec.start()}catch(x){} } });
+if(!(window.claude&&window.claude.use)) noDict();
+if(window.claude&&window.claude.use){
+ window.claude.use("tts").then(function(t){ if(!t) return; tts=t; vmode="tts"; $("voice").value="tts"; $("vout").textContent="Claude voices"; }).catch(function(){});
+ window.claude.use("dictation").then(function(d){ if(d) wireDictation(d); else noDict() }).catch(function(){ noDict() });
+}
+})();
+</script>

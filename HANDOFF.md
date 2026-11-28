@@ -1,0 +1,46 @@
+# Flight 808: handoff notes
+
+Read this first when picking the project up in a new chat. Current build: **v0.19.1** (the version is shown on the front page).
+
+## What it is
+An all-audio, hands-free, voice-controlled time-loop mystery in an airplane cabin. The player is an undercover air marshal in seat 24C. A humming idol possesses the nearest of CEO Tobias Rook's group (Rook, Dana, Tiny, Felix); the host takes it and walks out the rear door, and two minutes later a kaiju takes the plane and the loop resets. Restraining the host makes the possession jump to the next nearest after 30 seconds.
+
+- Live page: https://medtechspurs.github.io/Plane/ (GitHub Pages serves `index.html` from `main`)
+- Also published as a Claude artifact: https://claude.ai/artifact/48sQ5mJVCVS9PfXhjcLhJo (publish `dev/flight-808.html`; capabilities dictation + tts)
+
+## Files
+- `dev/flight-808.html`: **the source of truth**. One file: title, style, markup, one script. Edit this, never `index.html`.
+- `dev/build.py`: writes `index.html` from the source and extracts `dev/g.js` for Node.
+- `dev/stub.js`, `dev/fuzz.js`, `dev/fuzz2.js`: Node harness. Random typed commands; every sentence the game speaks must be pre-enumerated (`distinct missing: 0`). `fuzz2` runs with confirmations on.
+- `dev/mk.js`: regenerates `voice/lines.json` and `SCRIPT.md` (every spoken sentence).
+- `voice/voices.json`: ElevenLabs voice id per speaker. `tools/render_voices.py` renders clips into `voice/<who>/<id>.mp3`.
+- `sfx/`: recorded sounds (exit door, air rush, portal, kaiju, impact, klaxon, engine, cart).
+
+Workflow for every change: edit the source, bump the version on the front page, then
+`cd dev && python3 build.py && node --check g.js && node fuzz.js && node fuzz2.js && node mk.js`, commit, push, republish the artifact.
+
+## Rules that must hold
+- John's ElevenLabs API key lives only in his own browser (localStorage `f808_elkey`). Never store, repeat or commit it. The repo and the site are public.
+- Every spoken sentence is pre-written and enumerable by `allLines()`. Clip id = FNV-1a hash of `who|sentence`.
+- Always show a version number on the front page.
+- Nothing has been heard by the assistant: mixes, timings and speech-recognition behaviour are unverified until John reports them.
+
+## State of the design (v0.19.1)
+- Timing: hum at minute 5, loop ends at minute 14, two minutes between someone leaving by the rear door and the kaiju.
+- Every command is confirmed by the marshal repeating it back (pre-written lines); unparseable input gets "that doesn't make sense to me".
+- Conversation mode: "talk to X" opens it; free speech goes to that person; anything else ends it.
+- Names: the marshal uses names with rotating epithets until he has spoken to someone.
+- Opening look: layout sentence, the bachelorette party (Megan, Tess, plus Priya, Carmen, Lauren, Harper), Chase, Alice, Tiny, Rook, Dana, Kenzie, Felix, the cart. Minor passengers (first class, consultants, Walt and June, barefoot man, clapper) are only described from their own row.
+- The idol is a small green glowing figure with teeth, in **Kenzie's pink roller bag** in the bin over row 20. Kenzie (row 22) took it from a cave shrine on an island, and also took a chiming pendant from a statue of an old woman. The pendant is meant to be an immunity charm she is oblivious to; **it has no game effect yet**. The old woman on the island exists only in Kenzie's lines.
+- Theft sequence (about nine seconds): bin latch, zipper, idol revealed (cabin sees it), stashed in the host's own bag (Rook: leather briefcase with two latches). Kenzie narrates to her stream and complains afterwards.
+- Topics: "idol" is separate from "bag". Rook's people are baffled by "idol" until the cabin has seen it.
+- Phone (Halcyon One): "take out my phone" lists Messages, Calls, Halo (snarky assistant) and Mega Scroller (photo feed; working name). Numbers are collected by asking in person and persist across loops. Texts and calls reach anyone in the cabin while wifi is up; wifi drops at alarm 3 and when a door opens. The clock keeps running.
+- Internal ids differ from spoken names: `perrin` = Felix, `marisol` = Sofia, `brooke` = Megan, `film` = Kenzie, `hal` = Halo.
+
+## Open items
+- Placeholder stock voices: Tess, Megan, consultants, Walt, June, Kenzie, first class, generic passengers, Halo. Placeholder synthesized sounds: zipper, briefcase latches, message blip, ring.
+- Nothing the player does in the two minutes after an exit changes the outcome yet.
+- Left/right stereo not confirmed on headphones; none heard through the car's USB connection.
+- Whether to thin overheard chatter from the minor groups.
+- Final name for the photo app.
+- Longer term: native iPhone app (head tracking, AirPods stereo with built-in mic, speech vocabulary hints) once John has a Mac.
