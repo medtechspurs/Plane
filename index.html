@@ -31,6 +31,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 270px;
 .ln{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px}
 .ln .who{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
 .ln.me .who{color:var(--amber)} .ln.you .who,.ln.you .tx{color:var(--muted)}
+.ln.amb{opacity:.7}
 .ln.sfx .tx{color:var(--teal);font-style:italic;font-size:.88rem}
 .ln.sys .tx{color:var(--muted);font-size:.88rem}
 .ln .tx{max-width:68ch}
@@ -61,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.8.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.9.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -237,11 +238,7 @@ var LINES={
   noMove:"Not while you're acting like that, marshal. The cart stays put.",
   park2:"Marshal. I'm parking this cart right here until you calm down.",
   resume:"Back to work. These tiny pretzels won't distribute themselves.",
-  excuse:"Coming through, marshal. The cart has right of way. It's in the manual.",
-  bark1:"Drinks. Snacks. Regret. Anything for you?",
-  bark2:"Cart coming through. Knees and elbows in, please.",
-  bark3:"Chicken or pasta. They're the same, but you get to choose.",
-  bark4:"Sir, the call button is not a suggestion box."
+  excuse:"Coming through, marshal. The cart has right of way. It's in the manual."
  },
  deflect:[
   "I could do that. I could also retire early. Neither's happening today.",
@@ -273,7 +270,7 @@ function newState(){
  FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,stepT:0}});
  return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0,row:24},ch:ch,
   idol:{z:60,where:"bin",holder:null},binOpen:false,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
-  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,motifT:{rook:2,dana:5,tiny:7,perrin:3}};
+  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
 }
 
 /* ---------- audio ---------- */
@@ -510,8 +507,9 @@ function allLines(){
  LINES.deflect.forEach(function(x){ add("me",x) });
  Object.keys(HEARD).forEach(function(k){ add("me",HEARD[k]) });
  EMPTY.forEach(function(x){ add("me",x) });
- BG.forEach(function(b){ add("me",b.look); add("me",b.talk); add("me",bgAt(b)); add("me",bgFar(b)) });
+ BG.forEach(function(b){ add("me",b.look); add("me",b.talk); (b.talkL||[]).forEach(function(l){ add(l.who,l.text) }); add("me",bgAt(b)); add("me",bgFar(b)) });
  ["rook","dana","tiny","perrin","marisol"].forEach(function(id){ Object.keys(LINES[id]).forEach(function(k){ add(id,LINES[id][k]) }) });
+ kind="ambient"; ambAll(function(l){ var k=l.who+"|"+l.text; if(!seen[k]){ seen[k]=1; out.push({id:hash(k),who:l.who,text:l.text,kind:kind}) } });
  kind="slot"; DD.forEach(function(d){ (function rec(i,args){ if(i===d.doms.length){ add(d.who,d.f.apply(null,args)); return } d.doms[i].forEach(function(v){ rec(i+1,args.concat([v])) }) })(0,[]) });
  return out;
 }
@@ -529,7 +527,7 @@ function loadManifest(){
  var a=fetch("voice/manifest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){
   (j.ids||[]).forEach(function(id){ HAVE[id]=1 }); haveN=(j.ids||[]).length; $("vrec").textContent=haveN?haveN+" clips":"none yet" }).catch(function(){ $("vrec").textContent="none yet" });
  var b=fetch("voice/voices.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ EL.cfg=j; EL.model=j.model_id||"eleven_multilingual_v2"; elRefresh();
-  var n=j.cast_notes||{}; $("cast").textContent=["me","rook","dana","tiny","perrin","marisol"].map(function(k){ return CAST[k].name+": "+String(n[k]||"?").replace(/ \(.*$/,"") }).join(" \u00b7 ") }).catch(function(){ if(EL.key) elStatus("this copy of the game has no voice list, so live voices are off here") });
+  var n=j.cast_notes||{}; $("cast").textContent=["me","rook","dana","tiny","perrin","marisol","chase","alice"].map(function(k){ return nameOf(k)+": "+String(n[k]||"?").replace(/ \(.*$/,"") }).join(" \u00b7 ") }).catch(function(){ if(EL.key) elStatus("this copy of the game has no voice list, so live voices are off here") });
  readyP=Promise.all([a,b]).then(function(){},function(){}); return readyP;
 }
 function getBuf(who,id){
@@ -566,14 +564,15 @@ function getLive(who,id,text){
  return idbGet(ck).then(function(ab){ if(ab) return ab.slice(0); return elFetch(who,text).then(function(ab2){ idbPut(ck,ab2.slice(0)); return ab2 }) })
   .then(function(ab){ return new Promise(function(res,rej){ AC.decodeAudioData(ab,res,rej) }) }).then(function(b){ VBUF[id]=b; return b });
 }
-function getClip(who,id,text){ if(VBUF[id]) return Promise.resolve(VBUF[id]); if(HAVE[id]) return getBuf(who,id); return getLive(who,id,text) }
+var PEND={}; /* one request per line, even when it is asked for twice at once */
+function getClip(who,id,text){ if(VBUF[id]) return Promise.resolve(VBUF[id]); if(PEND[id]) return PEND[id]; var p=HAVE[id]?getBuf(who,id):getLive(who,id,text), d=function(){ delete PEND[id] }; PEND[id]=p; p.then(d,d); return p }
 function playBuf(b,who){
  return new Promise(function(res){
   var s=AC.createBufferSource(), g=AC.createGain(); s.buffer=b; g.gain.value=who==="me"?1.1:2.4; s.connect(g);
-  g.connect(who==="me"?master:emitter(zOf(who),who==="marisol"?0:-0.6,0));
+  g.connect(who==="me"?master:emitter(zOf(who),who==="marisol"?0:AMBC[who]?AMBC[who].x:-0.6,0));
   s.onended=function(){ if(curSrc===s) curSrc=null; res() }; curSrc=s; s.start() });
 }
-function motif(who){ if(!S||who==="me") return; var c=CAST[who]; if(!c||!c.motif) return; sfx(c.motif, who==="marisol"?S.cart.z:S.ch[who].z) }
+function motif(who){ if(!S||who==="me"||AMBC[who]) return; var c=CAST[who]; if(!c||!c.motif) return; sfx(c.motif, who==="marisol"?S.cart.z:S.ch[who].z) }
 function stopSpeech(){
  qTok++; qRun=false; Q.length=0;
  if(curSrc){ try{ curSrc.onended=null; curSrc.stop() }catch(e){} curSrc=null }
@@ -583,7 +582,7 @@ function stopSpeech(){
 function hush(){ stopSpeech() }
 function say(lines,replace){
  if(!lines.length) return;
- lines.forEach(function(l){ log(l.who==="me"?"me":"npc",CAST[l.who].name,l.text); if(window.__t&&window.__t.onSay) window.__t.onSay(l) });
+ lines.forEach(function(l){ if(l.who==="marisol") hold("svc"); log(l.who==="me"?"me":"npc",nameOf(l.who),l.text); if(window.__t&&window.__t.onSay) window.__t.onSay(l) });
  if(replace) stopSpeech();
  lines.forEach(function(l){ Q.push(l) });
  if(!qRun) runQ();
@@ -608,7 +607,7 @@ function speakNow(it,tok){
  return Promise.resolve();
 }
 function ttsOne(it,tries){
- var c=CAST[it.who]; motif(it.who);
+ var c=CAST[it.who]||AMBC[it.who]; motif(it.who);
  return tts.speak([{text:it.text,voice:c.voice,rate:c.rate,language:"en"}]).catch(function(e){
   var code=e&&e.code;
   if(code==="busy"&&tries<4) return new Promise(function(r){ setTimeout(r,700) }).then(function(){ return ttsOne(it,tries+1) });
@@ -619,7 +618,7 @@ function ttsOne(it,tries){
 }
 function browserOne(it){
  return new Promise(function(res){
-  var c=CAST[it.who], u=new SpeechSynthesisUtterance(it.text), done=false, fin=function(){ if(!done){ done=true; res() } };
+  var c=CAST[it.who]||AMBC[it.who], u=new SpeechSynthesisUtterance(it.text), done=false, fin=function(){ if(!done){ done=true; res() } };
   u.lang="en-US"; u.rate=c.rate; u.pitch=c.pitch; u.onstart=function(){ motif(it.who) }; u.onend=fin; u.onerror=fin;
   setTimeout(fin,4000+it.text.length*90); window.speechSynthesis.speak(u) });
 }
@@ -638,7 +637,7 @@ function rowOf(z){ return Math.max(1,Math.min(30,Math.round(z/3))) }
 function place(z){ return z<2.5?"the front galley, by the cockpit door":z>91?"the rear galley, by the exit":"row "+rowOf(z) }
 function dirTo(z){ var r=Math.round((z-S.p.z)/3), n=Math.abs(r); if(!n) return "right beside me"; return Math.min(32,n)+(n===1?" row ":" rows ")+(Math.sign(r)===S.p.face?"ahead of me":"behind me") }
 function sfxLog(kind,label,z){ sfx(kind,z); log("sfx","sound",label+(z==null?"":", "+dirTo(z).replace(/ me/g," you"))) }
-function zOf(id){ return id==="marisol"?S.cart.z:S.ch[id].z }
+function zOf(id){ return id==="marisol"?S.cart.z:AMBC[id]?AMBC[id].row*3:S.ch[id].z }
 function near(id,ft){ return Math.abs(zOf(id)-S.p.z)<=ft }
 
 /* ---------- simulation ---------- */
@@ -656,7 +655,7 @@ function pickHost(){
  var c=S.ch[best]; c.follow=false; c.target=null;
 }
 function endLoop(kind,who){
- if(S.over) return; S.over=true; stopHum(); var n=who?CAST[who].name:"", L=[];
+ if(S.over) return; S.over=true; stopHum(); ambStop(); var n=who?CAST[who].name:"", L=[];
  if(kind==="rear"){ sfx("alarm",94); L=[M.rear1+" "+D.stepsOut(n),M.rear2] }
  else if(kind==="cockpit"){ sfx("bank"); L=[D.cockpit(n)+" "+M.cock1,M.cock2] }
  else if(kind==="self"){ sfx("drown"); learn("touch"); L=[M.self1,M.self2] }
@@ -680,11 +679,11 @@ function tick(dt){
  if(k.auto&&k.target==null&&S.t>=k.nextAt&&rowOf(k.z)<29) k.target=(Math.round(k.z/3)+1)*3;
  k.moving=false;
  if(k.target!=null){ var kd=Math.sign(k.target-k.z), stepc=Math.min(Math.abs(k.target-k.z),(k.auto?1:1.4)*dt), nzc=k.z+kd*stepc;
-  if(!kd){ k.target=null; k.nextAt=S.t+16 }
+  if(!kd){ k.target=null; k.nextAt=S.t+16; if(k.auto) serve() }
   else if((p.z-k.z)*kd>0&&(p.z-nzc)*kd<2.5){ if(!k.warned){ k.warned=true; if(!qRun) say([{who:"marisol",text:LINES.marisol.excuse}],false) } }
-  else { k.z=nzc; k.moving=true; k.warned=false; if(Math.abs(k.target-k.z)<0.01){ k.z=k.target; k.target=null; k.nextAt=S.t+16 } } }
+  else { k.z=nzc; k.moving=true; k.warned=false; if(Math.abs(k.target-k.z)<0.01){ k.z=k.target; k.target=null; k.nextAt=S.t+16; if(k.auto) serve() } } }
  if(cartRoll){ setPos(cartRoll.p,0,-0.3,k.z*FT); cartRoll.g.gain.setTargetAtTime(k.moving&&!S.over?1.8:0,AC.currentTime,0.25) }
- if(k.auto&&S.t>30){ k.barkT-=dt; if(k.barkT<=0){ k.barkT=40+Math.random()*25; if(!qRun&&!Q.length&&!k.moving&&Math.abs(k.z-p.z)<=36&&p.target==null) say([{who:"marisol",text:LINES.marisol["bark"+(1+(k.barkI++%4))]}],false) } }
+ ambTick();
  S.chimeT-=dt; if(S.chimeT<=0){ S.chimeT=11+Math.random()*9; sfx("chime",90,1.4) }
  k.clinkT-=dt; if(k.clinkT<=0){ k.clinkT=5+Math.random()*5; if(!k.moving) sfx("cart",k.z,0) }
  if(p.target!=null){
@@ -772,6 +771,160 @@ function deflect(){ me(LINES.deflect[deflectI++%LINES.deflect.length],true) }
 function tooFar(id){ me(status(id)+" "+M.tooFar,true) }
 
 /* ---------- the cabin survey ---------- */
+/* ---------- ambient cabin talk ----------
+   Background passengers talk among themselves on their own sound channel, from their seats. You only hear a beat if you are close when it starts.
+   Each group runs the same script at the same pace every loop. Talking to a group (or to Marisol) silences it until you walk off or do something unrelated.
+   Every line here is one clip, spoken whole. A line marked cut is talked over by the next one. */
+function A(w,t,c){ return {who:w,text:t,cut:!!c,amb:true} }
+var AMBC={
+ chase:{name:"Chase",row:17,x:0.7,g:2.4,voice:"airy",rate:1.3,pitch:1.4}, alice:{name:"Alice",row:17,x:1.2,g:1.9,voice:"glassy",rate:1,pitch:1.2},
+ maid:{name:"Tess",row:6,x:-0.7,g:1.7,voice:"glassy",rate:1.1,pitch:1.3}, bride:{name:"Brooke",row:7,x:-1.1,g:1.7,voice:"airy",rate:1.05,pitch:1.5},
+ con1:{name:"Consultant",row:10,x:0.7,g:1.6,voice:"rounded",rate:1.05,pitch:0.9}, con2:{name:"Consultant",row:11,x:-0.7,g:1.6,voice:"glassy",rate:1.05,pitch:1.2},
+ hus:{name:"Walt",row:14,x:-0.7,g:1.6,voice:"rounded",rate:0.9,pitch:0.7}, wife:{name:"June",row:14,x:-1.2,g:1.6,voice:"buttery",rate:0.9,pitch:1.1},
+ film:{name:"Kenzie",row:25,x:1.1,g:1.7,voice:"airy",rate:1.1,pitch:1.5},
+ paxm:{name:"Passenger",row:5,x:0.8,g:1.6,voice:"rounded",rate:1,pitch:0.9}, paxf:{name:"Passenger",row:5,x:-0.8,g:1.6,voice:"glassy",rate:1,pitch:1.3},
+ posh:{name:"First class",row:1,x:0.8,g:1.6,voice:"rounded",rate:0.95,pitch:0.8}, clap:{name:"Passenger",row:29,x:-0.8,g:1.8,voice:"airy",rate:1.15,pitch:1.2}
+};
+function nameOf(w){ return (CAST[w]||AMBC[w]).name }
+var AMB=[
+ {id:"crypto",row:17,ear:18,gap:1.4,start:3,resume:[A("chase","Anyway. Where was I. Right. Me.")],beats:[
+  [A("chase","So the thing people don't get about money is that it's a story. Okay? It's a story we all agreed on. And I'm basically an author.")],
+  [A("chase","I dropped out sophomore year. Not because of grades. Because of vision. My grades were also bad, but that's unrelated.")],
+  [A("alice","That's interesting, I actually work in",1),A("chase","Hold that thought. So there's this coin, right. It's a dog, but the dog is wearing a smaller dog as a hat.")],
+  [A("chase","I'm not going to tell you how much I'm up. I'll just say it's a number, and the number has a comma. Had a comma. It's a long game.")],
+  [A("chase","You know what your problem is? And I say this with love, having known you for forty minutes. You think in dollars.")],
+  [A("alice","My problem is that your seat is in my",1),A("chase","Exactly. Scarcity mindset. That's what I'm saying.")],
+  [A("chase","My dad says, get a job. My dad has had the same job for thirty years. Thirty. Imagine being that afraid. He does pay my phone bill. But as an investor.")],
+  [A("chase","I have a podcast. Two episodes. The second one is me apologizing for the audio on the first one. It's very raw. People respond to raw.")],
+  [A("alice","Could you maybe put your seat",1),A("chase","Great question. So, decentralization. Picture a bank, but nobody's in charge and nobody can help you.")],
+  [A("chase","I don't read books. I read summaries of books, at double speed. I've read four hundred books this year. Ask me about any of them. Actually, don't.")],
+  [A("chase","This whole plane? Inefficient. If this plane was on the blockchain, we'd already be there. I can't explain how. That's what makes it early.")],
+  [A("alice","I work for the Securities and Exchange Commission."),A("chase","See, that's so funny, because I don't believe in that. No offense. Anyway.")],
+  [A("chase","I do cold plunges. Five a.m., every day. Well, I did one. But I think about it every day, which neurologically is the same thing.")],
+  [A("chase","You should really be writing this down. I'm not being arrogant. I would write it down if I were you, and I'm me.")],
+  [A("alice","I'm going to put my headphones",1),A("chase","Oh nice, are those noise cancelling? I'll talk louder.")],
+  [A("chase","People ask me, Chase, what's your exit strategy? And I say, exit from what? I live at my mom's. I'm already out.")],
+  [A("chase","I'm launching a token for people who missed the last token. It's called Regret. No vowels. Vowels are a tax.")],
+  [A("chase","Honestly, the dip was the best thing that ever happened to me. Spiritually. Financially it was the worst thing that ever happened to me.")],
+  [A("alice","Do you ever ask anyone a single",1),A("chase","Questions? All the time. Like, why is nobody talking about this? That's my main one.")],
+  [A("chase","I'm not saying I'm a genius. Other people are saying it. I just can't remember which people.")],
+  [A("chase","First class is a scam, by the way. I chose to sit back here. With the real ones. Also my card was declined.")],
+  [A("chase","Anyway, I've been talking a lot. What do you think about what I've been saying?"),A("alice","I think",1),A("chase","Right? That's what everyone says.")]
+ ]},
+ {id:"bach",row:6.5,ear:13,gap:22,start:9,resume:[A("maid","Okay. Where were we. Right. The schedule.")],beats:[
+  [A("maid","Okay, itinerary check. We land, we change, we are at the bar by nine."),A("bride","Tess, it's a vacation."),A("maid","It's a vacation with deliverables.")],
+  [A("bride","Does this sash make me look like I'm running for something?"),A("maid","You're running from something. It's different.")],
+  [A("maid","Who ordered another round? I didn't approve another round."),A("bride","I did. I'm the bride. I have executive power.")],
+  [A("bride","I just think it's weird that he liked her photo."),A("maid","We are not doing this at thirty thousand feet."),A("bride","We're doing it a little.")],
+  [A("maid","Everybody drink water. I made a spreadsheet, and hydration is a column.")],
+  [A("bride","If I get married and nothing changes, do I get a refund?"),A("maid","No. But you keep the blender.")],
+  [A("maid","Whoever took my portable charger, I'm not mad. I'm going to find out who, and then I'm going to be mad.")],
+  [A("bride","Tess, are you having fun?"),A("maid","I'll have fun in the photos.")]
+ ]},
+ {id:"cons",row:10.5,ear:13,gap:34,start:20,beats:[
+  [A("con1","What if we move the arrow to the left?"),A("con2","Then it points at the past."),A("con1","Bold. Park it.")],
+  [A("con2","Can we say synergy again, or is it still in time out?"),A("con1","It's back. It's ironic now.")],
+  [A("con1","The client wants to know what we actually recommend."),A("con2","A second phase.")],
+  [A("con2","I'm billing this flight."),A("con1","I'm billing this sentence.")],
+  [A("con1","Let's take a step back."),A("con2","We've taken so many steps back we're in the lavatory.")],
+  [A("con2","Is the slide done?"),A("con1","The slide is never done. The slide is a journey.")],
+  [A("con1","How much did you sleep?"),A("con2","Four hours."),A("con1","Show off.")]
+ ]},
+ {id:"couple",row:14,ear:13,gap:44,start:14,beats:[
+  [A("hus","Six letters. Regret."),A("wife","Timeshare."),A("hus","That's nine."),A("wife","It was a lot of regret.")],
+  [A("wife","Almond?"),A("hus","Almond.")],
+  [A("hus","Flightless bird, three letters."),A("wife","Emu."),A("hus","Forty years, and she still does that.")],
+  [A("wife","That boy three rows back hasn't breathed in an hour."),A("hus","Good lungs. Shame about the rest.")],
+  [A("hus","Four letters, ends in K. What the market did."),A("wife","Sank."),A("hus","I had tank."),A("wife","Both.")],
+  [A("hus","Seven letters. Overpriced airport sandwich."),A("wife","Robbery."),A("hus","It fits.")],
+  [A("wife","Are you cold?"),A("hus","No."),A("wife","You're cold."),A("hus","I'm cold.")]
+ ]},
+ {id:"film",row:25,ear:13,gap:38,start:26,beats:[
+  [A("film","Hey guys. So. Day in my life. We're still on the plane.")],
+  [A("film","Okay, take ten. Hey guys. No. Hey, guys. No.")],
+  [A("film","A lot of you have been asking about my morning routine. This is it. This is the routine. I sit here.")],
+  [A("film","I just want to be real with you for a second. Hang on, the light's bad. I'll be real in a minute.")],
+  [A("film","This flight is not sponsored. But it could be. Airlines, my inbox is open.")],
+  [A("film","Guys, I'm so grateful. For what, specifically, I'll put in the caption.")],
+  [A("film","Okay, looking out the window. Thoughtful. Thoughtful. And, cut.")]
+ ]}
+];
+/* Marisol's service: what she asks at each row, and what she gets back. Rows not listed draw from SVCGEN in turn. */
+var SV={pc:"Pretzels or cookies?",dr:"Something to drink?",and:"And to drink?"};
+var SVCROW={
+ 1:[A("marisol","Champagne or sparkling water?"),A("posh","Whichever one costs you more.")],
+ 2:[A("marisol","Warm nuts?"),A("paxf","Are they locally sourced?"),A("marisol","They're from a bag, ma'am.")],
+ 3:[A("marisol","More wine, sir?"),A("posh","I haven't decided about this one yet. It's still opening up."),A("marisol","It's been open since takeoff.")],
+ 4:[A("marisol","Can I take that glass for you?"),A("paxf","No. I'm keeping the glass. I paid for the glass.")],
+ 6:[A("marisol","Ladies. Snacks?"),A("maid","Six pretzels, and whatever soaks up prosecco."),A("marisol","That's also the pretzels.")],
+ 7:[A("marisol",SV.and),A("bride","Six more of these."),A("maid","Three. And three waters."),A("bride","You're not the boss of me."),A("maid","I have the lanyard.")],
+ 10:[A("marisol",SV.pc),A("con1","What's the delta between them?"),A("marisol","One's a pretzel.")],
+ 11:[A("marisol",SV.dr),A("con2","Coffee. Black. Expensed."),A("marisol","It's free."),A("con2","Not when I'm done with it.")],
+ 14:[A("marisol",SV.pc),A("wife","Cookies. He'll have the pretzels, and then he'll want my cookies."),A("hus","Correct."),A("marisol",SV.and),A("hus","Tomato juice."),A("wife","Only on planes. Nobody knows why.")],
+ 17:[A("marisol",SV.pc),A("chase","Do you take crypto?"),A("marisol","They're free."),A("chase","See, that's how they get you."),A("marisol","And for you, hon?"),A("alice","Gin and tonic. Hold the tonic. And I'll take his.")],
+ 18:[A("marisol",SV.pc),A("tiny","Both."),A("marisol",SV.and),A("tiny","Water. I'm working.")],
+ 20:[A("marisol","Something to drink, sir?"),A("rook","Scotch. The good one."),A("marisol","We have one. It's the bad one."),A("rook","Then a double.")],
+ 21:[A("marisol",SV.pc),A("dana","Neither. Sparkling water, no ice, and the wifi password."),A("marisol","The wifi is eight dollars."),A("dana","Bill him.")],
+ 23:[A("marisol",SV.dr),A("perrin","Coffee. Please. As much as is legal."),A("marisol","That's your third."),A("perrin","The deck isn't done.")],
+ 25:[A("marisol",SV.pc),A("film","Can you ask me again, but walk in from the left?"),A("marisol","No.")],
+ 27:[A("marisol","Sir, I need your feet off that seat."),A("paxm","They're airing out."),A("marisol","That's what I'm afraid of.")],
+ 29:[A("marisol",SV.pc),A("clap","Pretzels! Thank you! Thank you so much!"),A("marisol","Please don't clap.")]
+};
+var SVCGEN=[
+ [A("marisol",SV.pc),A("paxf","Cookies, please."),A("marisol",SV.and),A("paxf","Ginger ale. I only drink it up here.")],
+ [A("marisol",SV.pc),A("paxm","What's the difference?"),A("marisol","About four pretzels.")],
+ [A("marisol",SV.dr),A("paxm","Coffee. Is it fresh?"),A("marisol","It's hot.")],
+ [A("marisol",SV.pc),A("paxf","Is there a third option?"),A("marisol","Nothing. Nothing is the third option.")],
+ [A("marisol",SV.dr),A("paxm","Just water."),A("marisol","Big spender.")],
+ [A("marisol",SV.pc),A("paxf","Oh, I shouldn't."),A("marisol","It's nine pretzels, ma'am. You'll be fine.")],
+ [A("marisol","Anything for you?"),A("paxm","Can I get the whole can?"),A("marisol","You can get the whole can."),A("paxm","You're the best one.")],
+ [A("marisol","Sir? Sir. Snack?"),A("marisol","I'll take that as a no.")]
+];
+var ambSrcs=[];
+function ambCan(w,id){ return AC&&vmode!=="none"&&(HAVE[id]||VBUF[id]||(liveOn()&&EL.cfg.voices[w])) }
+function ambStop(gid){
+ for(var i=ambSrcs.length-1;i>=0;i--){ var s=ambSrcs[i]; if(gid==null||s._g===gid){ try{ s.onended=null; s.stop() }catch(e){} ambSrcs.splice(i,1) } }
+ if(S&&S.amb) Object.keys(S.amb).forEach(function(k){ if(gid==null||k===gid){ S.amb[k].tok++; S.amb[k].busy=false } });
+}
+function ambPre(l){ if(!l) return; var id=hash(l.who+"|"+l.text); if(ambCan(l.who,id)) getClip(l.who,id,l.text).catch(function(){}) }
+function ambPlay(gid,l){
+ var id=hash(l.who+"|"+l.text); if(!ambCan(l.who,id)) return new Promise(function(r){ setTimeout(r,300) });
+ return getClip(l.who,id,l.text).then(function(b){ return new Promise(function(res){
+  var st=S.amb[gid]; if(!st||st.hold||S.over) return res();
+  var s=AC.createBufferSource(), g=AC.createGain(), c=AMBC[l.who], gain=c?c.g:1.9, done=false; s.buffer=b; g.gain.value=gain; s.connect(g); g.connect(emitter(zOf(l.who),c?c.x:(l.who==="marisol"?0:-0.6),0));
+  function fin(){ if(done) return; done=true; res() }
+  s.onended=function(){ var i=ambSrcs.indexOf(s); if(i>=0) ambSrcs.splice(i,1); fin() }; s._g=gid; ambSrcs.push(s); s.start();
+  if(l.cut){ var d=Math.max(0.3,b.duration-0.42), t0=AC.currentTime; g.gain.setValueAtTime(gain,t0+d); g.gain.linearRampToValueAtTime(0.0001,t0+d+0.16); setTimeout(fin,d*1000) } }) },function(){});
+}
+function ambRun(gid,lines,ear,z,after){
+ var st=S.amb[gid], dur=lines.reduce(function(a,l){ return a+l.text.length/15+0.3 },0);
+ if(Math.abs(S.p.z-z)>ear) return after(dur);
+ lines.forEach(function(l){ log("amb",nameOf(l.who),l.text); if(window.__t&&window.__t.onSay) window.__t.onSay(l) });
+ if(!AC||vmode==="none"||!(liveOn()||haveN)) return after(dur);
+ st.busy=true; var tok=++st.tok, my=S;
+ lines.reduce(function(p,l,i){ return p.then(function(){ if(S!==my||st.tok!==tok) return; ambPre(lines[i+1]); return ambPlay(gid,l) }) },Promise.resolve())
+  .then(function(){ if(S===my&&st.tok===tok){ st.busy=false; after(0) } });
+}
+function hold(gid){ if(!S||!S.amb||!S.amb[gid]) return; var st=S.amb[gid]; S.touch=gid; if(!st.hold){ st.hold=true; st.broke=true; ambStop(gid) } }
+function ambTick(){
+ if(S.over) return;
+ var sv=S.amb.svc; if(sv.hold&&Math.abs(S.p.z-S.cart.z)>9) sv.hold=false;
+ AMB.forEach(function(g){ var st=S.amb[g.id], z=g.row*3;
+  if(st.hold&&Math.abs(S.p.z-z)>9){ st.hold=false; st.next=S.t+2 }
+  if(st.busy||st.hold||S.alarm>=3||S.t<st.next) return;
+  var beat; if(st.broke&&g.resume){ beat=g.resume } else { beat=g.beats[st.i%g.beats.length]; st.i++ } st.broke=false;
+  ambRun(g.id,beat,g.ear,z,function(d){ st.next=S.t+d+g.gap });
+ });
+}
+function serve(){
+ var st=S.amb.svc, r=rowOf(S.cart.z); if(st.hold||st.busy||S.alarm>=2||S.over) return;
+ var L=SVCROW[r];
+ if(L&&L.some(function(l){ if(FOUR.indexOf(l.who)<0) return false; var c=S.ch[l.who]; return c.cuffed||l.who===S.host||Math.abs(c.z-CAST[l.who].row*3)>1.5 })) L=null;
+ if(!L) L=SVCGEN[st.n++%SVCGEN.length];
+ ["paxm","paxf","posh","clap"].forEach(function(k){ AMBC[k].row=r });
+ ambRun("svc",L,20,S.cart.z,function(){});
+}
+function ambAll(f){ AMB.forEach(function(g){ g.beats.forEach(function(b){ b.forEach(f) }); (g.resume||[]).forEach(f) }); Object.keys(SVCROW).forEach(function(k){ SVCROW[k].forEach(f) }); SVCGEN.forEach(function(b){ b.forEach(f) }) }
 var BG=[
  {id:"first",rows:[1,4],n:7,al:["first class","business class","front cabin","curtain"],short:"seven people in first class",at:"rows 1 to 4",
   look:"First class, rows one to four. Seven people, real glassware, and a curtain. Two A is asleep in an eye mask that says hustle. Three C has been swirling the same wine for an hour like it's going to confess. They boarded first and they'll get off first, and that's the whole product.",
@@ -785,9 +938,10 @@ var BG=[
  {id:"couple",rows:[14,14],n:2,al:["retired couple","old couple","couple","crossword","elderly"],short:"a retired couple doing a crossword",at:"row 14",
   look:"Row fourteen. A retired couple doing the crossword in pen. Forty years married, I'd guess. They communicate in single words and one shared bag of almonds. It's the only functional organization on this aircraft.",
   talk:"I ask if they've noticed anything odd. She says, the price of the cheese. He says, seven letters, starts with R. Robbery."},
- {id:"crypto",rows:[17,17],n:2,al:["crypto bro","crypto","chase","recliner","reclined","reclining"],short:"Chase, a twenty-two-year-old explaining crypto to a stranger",at:"row 17",
-  look:"Row seventeen. Chase. Twenty-two, reclined all the way into a stranger's lap, explaining crypto to her. His hoodie says founder. There is no company. She's reading the emergency exit card like it's a brochure. Frankly, so am I.",
-  talk:"I ask Chase to put his seat up. He says the seat is decentralized, bro. The woman next to him mouths two words at me. Arrest him."},
+ {id:"crypto",rows:[17,17],n:2,al:["crypto bro","crypto","chase","alice","recliner","reclined","reclining"],short:"Chase, twenty-two, explaining crypto to Alice, who did not ask",at:"row 17",
+  look:"Row seventeen. Chase. Twenty-two, reclined all the way into a stranger's lap, explaining crypto to her. His hoodie says founder. There is no company. Her name is Alice. I caught it the one time he let her finish a sentence. She's reading the emergency exit card like it's a brochure. Frankly, so am I.",
+  talk:"I ask Chase to put his seat up.",
+  talkL:[{who:"me",text:"I ask Chase to put his seat up."},{who:"chase",text:"The seat is decentralized, bro."},{who:"me",text:"Alice looks at me like I'm the last lifeboat."},{who:"alice",text:"Arrest him. I'm asking nicely."}]},
  {id:"film",rows:[25,25],n:1,al:["influencer","filming","filmer","vlogger","camera","video"],short:"a woman filming herself",at:"row 25",
   look:"Row twenty-five. A woman filming a day in my life video in which nothing has happened for four hours. She's done nine takes of looking out the window. The window hasn't improved.",
   talk:"She asks if I'll be in the video. I say I'm undercover. She says, honestly, same, and points the camera back at her own face."},
@@ -835,7 +989,7 @@ function rowsReport(lo,hi,label){
  lo=Math.max(0,Math.min(31,lo)); hi=Math.max(lo,Math.min(31,hi));
  var bgs=BG.filter(function(b){ return b.rows[0]<=hi&&b.rows[1]>=lo }), items=[], cast=[];
  FOUR.forEach(function(id){ var r=rowOf(S.ch[id].z); if(r>=lo&&r<=hi) cast.push(status(id)) });
- if(lo===hi&&bgs.length===1&&!cast.length) return me(bgs[0].look,true);
+ if(lo===hi&&bgs.length===1&&!cast.length) return hold(bgs[0].id),me(bgs[0].look,true);
  bgs.forEach(function(b){ items.push(bgAt(b)) });
  items=items.concat(cast);
  var cr=rowOf(S.cart.z); if(cr>=lo&&cr<=hi) items.push(status("marisol"));
@@ -857,8 +1011,8 @@ function survey(t,pf){
   if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) me(M.bgCuff,true);
   else if(/^(order|have|make)\b/.test(t)) me(M.bgOrder,true);
   else if(/^(ask|talk|speak|question|say|greet|tell)\b/.test(t)&&!/^tell me\b/.test(t)){
-   if(Math.abs(bz-p.z)>18) me(bgFar(b)+" "+M.tooFar,true); else me(b.talk,true) }
-  else { me(b.look,true); if(b.id==="girl") learn("pendant") }
+   if(Math.abs(bz-p.z)>18) me(bgFar(b)+" "+M.tooFar,true); else { hold(b.id); if(b.talkL) say(b.talkL,true); else me(b.talk,true) } }
+  else { hold(b.id); me(b.look,true); if(b.id==="girl") learn("pendant") }
   return true }
  if(look&&/\b(halcyon|entourage|employees|his people|ceo s people|the four|his team|their team|the group|suits)\b/.test(t)){ me(M.halcyon+" "+castLine(),true); return true }
  if(/\b(crew|flight attendants|attendants|stewardesses|stewards|staff)\b/.test(t)){ me(M.crew1+" "+crewLine()+" "+M.crew2,true); return true }
@@ -875,7 +1029,11 @@ function survey(t,pf){
 }
 
 function handle(raw){
- if(!started||!raw.trim()) return;
+ if(!started||!raw.trim()) return; if(S) S.touch=null;
+ handle2(raw);
+ if(S&&S.amb&&!S.over) Object.keys(S.amb).forEach(function(k){ var st=S.amb[k]; if(st.hold&&S.touch!==k){ st.hold=false; st.next=S.t+2.5 } });
+}
+function handle2(raw){
  log("you","you",raw.trim());
  if(S.over){ return }
  var t=norm(raw), pf=findPerson(t), who=pf?pf.id:null, m;

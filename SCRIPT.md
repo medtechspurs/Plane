@@ -1,8 +1,8 @@
-# Flight 808: every spoken line (v0.4.0)
+# Flight 808: every spoken line (v0.9.0)
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 1341 clips, 43416 characters.
+Total: 1499 clips, 49905 characters.
 
 ## The Marshal (narrator, player character)
 
@@ -285,13 +285,13 @@ Total: 1341 clips, 43416 characters.
 - Twenty-two, reclined all the way into a stranger's lap, explaining crypto to her.
 - His hoodie says founder.
 - There is no company.
+- Her name is Alice.
+- I caught it the one time he let her finish a sentence.
 - She's reading the emergency exit card like it's a brochure.
 - Frankly, so am I.
 - I ask Chase to put his seat up.
-- He says the seat is decentralized, bro.
-- The woman next to him mouths two words at me.
-- Arrest him.
-- Chase, a twenty-two-year-old explaining crypto to a stranger at row 17.
+- Alice looks at me like I'm the last lifeboat.
+- Chase, twenty-two, explaining crypto to Alice, who did not ask at row 17.
 - That's over at row 17.
 - Row twenty-five.
 - A woman filming a day in my life video in which nothing has happened for four hours.
@@ -1149,7 +1149,7 @@ Total: 1341 clips, 43416 characters.
 
 ## Tobias Rook, CEO
 
-33 fixed sentences, 0 sentences with a slot (a name, row or direction).
+35 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1186,10 +1186,12 @@ Total: 1341 clips, 43416 characters.
 - But I'm expensing the walk.
 - The captain said stay seated.
 - For once I'm delighted to comply.
+- Scotch. The good one.
+- Then a double.
 
 ## Dana Voss, chief of staff
 
-27 fixed sentences, 0 sentences with a slot (a name, row or direction).
+29 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1220,10 +1222,12 @@ Total: 1341 clips, 43416 characters.
 - Note that I'm doing it faster than he would.
 - The seatbelt sign is on.
 - I don't break rules I can't monetize.
+- Neither. Sparkling water, no ice, and the wifi password.
+- Bill him.
 
 ## Tiny, bodyguard
 
-39 fixed sentences, 0 sentences with a slot (a name, row or direction).
+41 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1266,10 +1270,12 @@ Total: 1341 clips, 43416 characters.
 - Sitting.
 - Captain says sit, marshal.
 - I'm sitting.
+- Both.
+- Water. I'm working.
 
 ## Perrin, analyst
 
-34 fixed sentences, 0 sentences with a slot (a name, row or direction).
+36 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1307,10 +1313,12 @@ Total: 1341 clips, 43416 characters.
 - I can't.
 - The sign is on.
 - I love a sign.
+- Coffee. Please. As much as is legal.
+- The deck isn't done.
 
 ## Marisol, flight attendant
 
-45 fixed sentences, 30 sentences with a slot (a name, row or direction).
+68 fixed sentences, 30 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1350,15 +1358,38 @@ Total: 1341 clips, 43416 characters.
 - Coming through, marshal.
 - The cart has right of way.
 - It's in the manual.
-- Drinks.
-- Snacks.
-- Regret.
+- Champagne or sparkling water?
+- Warm nuts?
+- They're from a bag, ma'am.
+- More wine, sir?
+- It's been open since takeoff.
+- Can I take that glass for you?
+- Ladies. Snacks?
+- That's also the pretzels.
+- And to drink?
+- Pretzels or cookies?
+- One's a pretzel.
+- Something to drink?
+- It's free.
+- They're free.
+- And for you, hon?
+- Something to drink, sir?
+- We have one. It's the bad one.
+- The wifi is eight dollars.
+- That's your third.
+- No.
+- Sir, I need your feet off that seat.
+- That's what I'm afraid of.
+- Please don't clap.
+- About four pretzels.
+- It's hot.
+- Nothing. Nothing is the third option.
+- Big spender.
+- It's nine pretzels, ma'am. You'll be fine.
 - Anything for you?
-- Cart coming through.
-- Knees and elbows in, please.
-- Chicken or pasta.
-- They're the same, but you get to choose.
-- Sir, the call button is not a suggestion box.
+- You can get the whole can.
+- Sir? Sir. Snack?
+- I'll take that as a no.
 
 ### With a slot (every combination is rendered)
 
@@ -1392,4 +1423,222 @@ Total: 1341 clips, 43416 characters.
 - Cart to row 28.
 - Cart to row 29.
 - Cart to row 30.
+
+## Chase, 22, crypto (row 17)
+
+27 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- The seat is decentralized, bro.
+- So the thing people don't get about money is that it's a story. Okay? It's a story we all agreed on. And I'm basically an author.
+- I dropped out sophomore year. Not because of grades. Because of vision. My grades were also bad, but that's unrelated.
+- Hold that thought. So there's this coin, right. It's a dog, but the dog is wearing a smaller dog as a hat.
+- I'm not going to tell you how much I'm up. I'll just say it's a number, and the number has a comma. Had a comma. It's a long game.
+- You know what your problem is? And I say this with love, having known you for forty minutes. You think in dollars.
+- Exactly. Scarcity mindset. That's what I'm saying.
+- My dad says, get a job. My dad has had the same job for thirty years. Thirty. Imagine being that afraid. He does pay my phone bill. But as an investor.
+- I have a podcast. Two episodes. The second one is me apologizing for the audio on the first one. It's very raw. People respond to raw.
+- Great question. So, decentralization. Picture a bank, but nobody's in charge and nobody can help you.
+- I don't read books. I read summaries of books, at double speed. I've read four hundred books this year. Ask me about any of them. Actually, don't.
+- This whole plane? Inefficient. If this plane was on the blockchain, we'd already be there. I can't explain how. That's what makes it early.
+- See, that's so funny, because I don't believe in that. No offense. Anyway.
+- I do cold plunges. Five a.m., every day. Well, I did one. But I think about it every day, which neurologically is the same thing.
+- You should really be writing this down. I'm not being arrogant. I would write it down if I were you, and I'm me.
+- Oh nice, are those noise cancelling? I'll talk louder.
+- People ask me, Chase, what's your exit strategy? And I say, exit from what? I live at my mom's. I'm already out.
+- I'm launching a token for people who missed the last token. It's called Regret. No vowels. Vowels are a tax.
+- Honestly, the dip was the best thing that ever happened to me. Spiritually. Financially it was the worst thing that ever happened to me.
+- Questions? All the time. Like, why is nobody talking about this? That's my main one.
+- I'm not saying I'm a genius. Other people are saying it. I just can't remember which people.
+- First class is a scam, by the way. I chose to sit back here. With the real ones. Also my card was declined.
+- Anyway, I've been talking a lot. What do you think about what I've been saying?
+- Right? That's what everyone says.
+- Anyway. Where was I. Right. Me.
+- Do you take crypto?
+- See, that's how they get you.
+
+## Alice (row 17)
+
+10 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Arrest him.
+- I'm asking nicely.
+- That's interesting, I actually work in
+- My problem is that your seat is in my
+- Could you maybe put your seat
+- I work for the Securities and Exchange Commission.
+- I'm going to put my headphones
+- Do you ever ask anyone a single
+- I think
+- Gin and tonic. Hold the tonic. And I'll take his.
+
+## Tess, maid of honor (row 6)
+
+13 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Okay, itinerary check. We land, we change, we are at the bar by nine.
+- It's a vacation with deliverables.
+- You're running from something. It's different.
+- Who ordered another round? I didn't approve another round.
+- We are not doing this at thirty thousand feet.
+- Everybody drink water. I made a spreadsheet, and hydration is a column.
+- No. But you keep the blender.
+- Whoever took my portable charger, I'm not mad. I'm going to find out who, and then I'm going to be mad.
+- I'll have fun in the photos.
+- Okay. Where were we. Right. The schedule.
+- Six pretzels, and whatever soaks up prosecco.
+- Three. And three waters.
+- I have the lanyard.
+
+## Brooke, the bride (row 7)
+
+9 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Tess, it's a vacation.
+- Does this sash make me look like I'm running for something?
+- I did. I'm the bride. I have executive power.
+- I just think it's weird that he liked her photo.
+- We're doing it a little.
+- If I get married and nothing changes, do I get a refund?
+- Tess, are you having fun?
+- Six more of these.
+- You're not the boss of me.
+
+## Consultant one (row 10)
+
+10 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- What if we move the arrow to the left?
+- Bold. Park it.
+- It's back. It's ironic now.
+- The client wants to know what we actually recommend.
+- I'm billing this sentence.
+- Let's take a step back.
+- The slide is never done. The slide is a journey.
+- How much did you sleep?
+- Show off.
+- What's the delta between them?
+
+## Consultant two (row 11)
+
+9 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Then it points at the past.
+- Can we say synergy again, or is it still in time out?
+- A second phase.
+- I'm billing this flight.
+- We've taken so many steps back we're in the lavatory.
+- Is the slide done?
+- Four hours.
+- Coffee. Black. Expensed.
+- Not when I'm done with it.
+
+## Walt, retired (row 14)
+
+14 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Six letters. Regret.
+- That's nine.
+- Almond.
+- Flightless bird, three letters.
+- Forty years, and she still does that.
+- Good lungs. Shame about the rest.
+- Four letters, ends in K. What the market did.
+- I had tank.
+- Seven letters. Overpriced airport sandwich.
+- It fits.
+- No.
+- I'm cold.
+- Correct.
+- Tomato juice.
+
+## June, retired (row 14)
+
+12 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Timeshare.
+- It was a lot of regret.
+- Almond?
+- Emu.
+- That boy three rows back hasn't breathed in an hour.
+- Sank.
+- Both.
+- Robbery.
+- Are you cold?
+- You're cold.
+- Cookies. He'll have the pretzels, and then he'll want my cookies.
+- Only on planes. Nobody knows why.
+
+## Kenzie, filming herself (row 25)
+
+8 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Hey guys. So. Day in my life. We're still on the plane.
+- Okay, take ten. Hey guys. No. Hey, guys. No.
+- A lot of you have been asking about my morning routine. This is it. This is the routine. I sit here.
+- I just want to be real with you for a second. Hang on, the light's bad. I'll be real in a minute.
+- This flight is not sponsored. But it could be. Airlines, my inbox is open.
+- Guys, I'm so grateful. For what, specifically, I'll put in the caption.
+- Okay, looking out the window. Thoughtful. Thoughtful. And, cut.
+- Can you ask me again, but walk in from the left?
+
+## First class passenger
+
+2 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Whichever one costs you more.
+- I haven't decided about this one yet. It's still opening up.
+
+## Passenger, man
+
+6 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- They're airing out.
+- What's the difference?
+- Coffee. Is it fresh?
+- Just water.
+- Can I get the whole can?
+- You're the best one.
+
+## Passenger, woman
+
+6 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Are they locally sourced?
+- No. I'm keeping the glass. I paid for the glass.
+- Cookies, please.
+- Ginger ale. I only drink it up here.
+- Is there a third option?
+- Oh, I shouldn't.
+
+## The clapper (row 29)
+
+1 fixed sentences, 0 sentences with a slot (a name, row or direction).
+
+### Fixed
+
+- Pretzels! Thank you! Thank you so much!
 

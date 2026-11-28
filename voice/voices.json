@@ -7,7 +7,20 @@
     "dana": "xQwFSONeBUJ6x9guwwB5",
     "tiny": "uNpKt6yEbhoIOotL9wiq",
     "perrin": "CZTi3VVtEXU3um43JOeT",
-    "marisol": "5BRCAF5aVXQl9JSGck7s"
+    "marisol": "5BRCAF5aVXQl9JSGck7s",
+    "chase": "vsKSbM4HUzJ5pvZoFhGM",
+    "alice": "kFOh5dv0Wof6XRsU4c62",
+    "maid": "EXAVITQu4vr4xnSDxMaL",
+    "bride": "cgSgspJ2msm6clMCkdW9",
+    "con1": "cjVigY5qzO86Huf0OWal",
+    "con2": "XrExE9yKIg1WjnnlVkGX",
+    "hus": "CwhRBWXzGAHq8TQ4Fs17",
+    "wife": "hpp4J3VqNfWAUOO0d1Us",
+    "film": "FGY2WhTYpPnrIDTdsKH5",
+    "posh": "JBFqnCBsd6RMkjVDRZzb",
+    "paxm": "bIHbv24MWmeRgasZH58o",
+    "paxf": "Xb7hH8MSUJpSbSDYk0k2",
+    "clap": "TX3LPaxmHKxFdv7VOQHJ"
   },
   "cast_notes": {
     "me": "Air Marshall Real (voice design)",
@@ -15,6 +28,19 @@
     "dana": "Dana (voice design)",
     "tiny": "Tiny (John's own voice clone)",
     "perrin": "Perrin Real (voice design)",
-    "marisol": "Marisol (voice design)"
+    "marisol": "Marisol (voice design)",
+    "chase": "Chase (voice design)",
+    "alice": "Alice (voice design)",
+    "maid": "Sarah (stock voice, placeholder)",
+    "bride": "Jessica (stock voice, placeholder)",
+    "con1": "Eric (stock voice, placeholder)",
+    "con2": "Matilda (stock voice, placeholder)",
+    "hus": "Roger (stock voice, placeholder)",
+    "wife": "Bella (stock voice, placeholder)",
+    "film": "Laura (stock voice, placeholder)",
+    "posh": "George (stock voice, placeholder)",
+    "paxm": "Will (stock voice, placeholder)",
+    "paxf": "Alice the stock British voice (placeholder)",
+    "clap": "Liam (stock voice, placeholder)"
   }
 }
