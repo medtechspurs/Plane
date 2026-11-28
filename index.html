@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.12.2</span>
+  <h1>Flight 808</h1><span class="ver">v0.12.3</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -309,7 +309,7 @@ function initAudio(){
  var n2=noiseSrc(true), bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1100; bp.Q.value=0.6;
  var g2=AC.createGain(); g2.gain.value=0.035; n2.connect(bp); bp.connect(g2); g2.connect(master); n2.start();
 }
-var SAMPLES={ice:["sfx/ice1.mp3","sfx/ice2.mp3","sfx/ice3.mp3","sfx/ice4.mp3","sfx/ice5.mp3","sfx/ice6.mp3"],typing:["sfx/typing1.mp3","sfx/typing2.mp3","sfx/typing3.mp3","sfx/typing4.mp3","sfx/typing5.mp3","sfx/typing6.mp3"],door:["sfx/exitdoor.mp3"],rush:["sfx/airrush.mp3"],portal:["sfx/portal.mp3"]}, BUF={}, lastPick={};
+var SAMPLES={ice:["sfx/ice1.mp3","sfx/ice2.mp3","sfx/ice3.mp3","sfx/ice4.mp3","sfx/ice5.mp3","sfx/ice6.mp3"],typing:["sfx/typing1.mp3","sfx/typing2.mp3","sfx/typing3.mp3","sfx/typing4.mp3","sfx/typing5.mp3","sfx/typing6.mp3"],door:["sfx/exitdoor.mp3"],rush:["sfx/airrush.mp3"],portal:["sfx/portal.mp3"],kaiju:["sfx/kaiju.mp3"]}, BUF={}, lastPick={};
 function loadSamples(){
  Object.keys(SAMPLES).forEach(function(k){ BUF[k]=[]; SAMPLES[k].forEach(function(u){
   fetch(u).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(b){ BUF[k].push(b); $("srec").textContent=Object.keys(BUF).map(function(q){return q+" "+BUF[q].length+"/"+SAMPLES[q].length}).join(", ") },function(){}) }).catch(function(){}) }) });
@@ -374,7 +374,7 @@ function sfx(kind,z,x,y){
   case "alarm": if(BUF.door&&BUF.door.length&&BUF.rush&&BUF.rush.length){ exitDoor(d); break }
    for(i=0;i<8;i++) tone(d,{freq:i%2?660:880,wave:"square",dur:.24,gain:.3,at:i*.25}); burst(master,{type:"lowpass",freq:900,dur:5,gain:1.6,att:2,at:1.2}); break;
   case "bank": tone(master,{freq:95,to:60,wave:"sawtooth",dur:4,gain:.35,att:1.5}); break;
-  case "kaiju": tone(master,{freq:62,to:30,wave:"sawtooth",dur:4.5,gain:.9,att:1,at:.2}); burst(master,{type:"lowpass",freq:300,dur:4.5,gain:1.8,att:1.5,at:.2}); break;
+  case "kaiju": if(playSample("kaiju",master,1.0)) break; tone(master,{freq:62,to:30,wave:"sawtooth",dur:4.5,gain:.9,att:1,at:.2}); burst(master,{type:"lowpass",freq:300,dur:4.5,gain:1.8,att:1.5,at:.2}); break;
   case "drown": for(i=0;i<5;i++) tone(master,{freq:NOTES[i],dur:1.2,gain:.5,att:.3,at:i*.5}); tone(master,{freq:110,dur:4,gain:.7,att:2}); break;
  }
 }
@@ -705,16 +705,18 @@ function endLoop(kind,who){
  else if(kind==="self"){ sfx("drown"); learn("touch"); L=[M.self1,M.self2] }
  else if(kind==="divert"){ sfx("ding"); sfx("bank"); L=[M.al4] }
  else { sfx("drown"); L=[M.timeout] }
- if(kind!=="divert") setTimeout(function(){sfx("kaiju")},5200);
+ resetMin=7000;
+ if(kind!=="divert"){ var kd=kind==="rear"?8500:5200, kl=BUF.kaiju&&BUF.kaiju.length?BUF.kaiju[0].duration*1000:4700; resetMin=kd+kl+600; setTimeout(function(){sfx("kaiju")},kd) }
  say(L.map(function(t){return {who:"me",text:t}}),true);
  log("sys","loop","Loop "+loopN+" ended at "+fmt(S.t)+". The next one starts in a moment.");
  resetSoon();
 }
-/* the loop resets once the marshal has finished describing how it ended (at least 7 seconds, at most 45), with the pull of the time portal just before */
+/* the loop resets once the marshal has finished describing how it ended (at least 7 seconds, at most 45), with the pull of the time portal just before. It also waits for the roar to finish. */
+var resetMin=7000;
 function resetSoon(){
  var my=S, t0=Date.now();
  (function wait(){ if(S!==my) return; var el=Date.now()-t0;
-  if(el<7000||((qRun||Q.length)&&el<45000)) return setTimeout(wait,300);
+  if(el<resetMin||((qRun||Q.length)&&el<45000)) return setTimeout(wait,300);
   stopSpeech();
   if(AC&&BUF.portal&&BUF.portal.length){ playSample("portal",master,1.1); setTimeout(function(){ if(S===my) startLoop() },1300) } else startLoop() })();
 }
