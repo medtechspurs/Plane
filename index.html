@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.31.1</span>
+  <h1>Flight 808</h1><span class="ver">v0.32.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -126,7 +126,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
       <div class="row"><label><input type="checkbox" id="confirm" checked> Ask yes or no before acting, unless the command is word-for-word one I expect</label></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="hf" checked> Hands-free: say "action", then the command</label></div>
       <div class="row" style="margin-top:8px">Voice input: <b id="vin">checking…</b></div>
-      <div class="row" style="margin-top:8px"><label for="voxvol">Voice volume</label> <input id="voxvol" type="range" min="0" max="100" value="60" style="flex:1 1 100px;min-width:0"></div>
+      <div class="row" style="margin-top:8px"><label for="voxvol">Voice volume</label> <input id="voxvol" type="range" min="0" max="100" value="85" style="flex:1 1 100px;min-width:0"></div>
       <div class="row" style="margin-top:8px"><label for="engvol">Engine volume</label> <input id="engvol" type="range" min="0" max="100" value="50" style="flex:1 1 100px;min-width:0"></div>
       <div class="row" id="asrow" style="margin-top:8px" hidden><label for="asess">Audio session (test)</label>
         <select id="asess"><option value="auto">auto</option><option value="playback">playback</option><option value="play-and-record">play-and-record</option><option value="ambient">ambient</option><option value="transient">transient</option></select></div>
@@ -913,7 +913,7 @@ function phoneOut(){ var hp=AC.createBiquadFilter(), lp=AC.createBiquadFilter();
 /* ---------- voice levels ----------
    Recorded and generated clips come back at very different loudness from one voice to the next, so each clip is measured once and scaled to the same level before any mixing.
    After that the mix is deliberate: the person I am talking with is the loudest voice, the marshal's own narration sits under them, and overheard chatter falls off with distance. */
-var VOICE_RMS=0.2, LEVEL={me:1.5,talk:3.4,phone:1.6}, TALKFADE=0.5, VVOL=1; /* TALKFADE: how much of the normal distance fade the person I am talking with keeps. 0 = none, 1 = the same as everything else */
+var VOICE_RMS=0.2, VTRIM=0.5, LEVEL={me:1.0,talk:1.7,phone:1.0}, TALKFADE=0.5, VVOL=1; /* measured on John's phone (v0.31.1): a compressed clip leaves the compressor near 0.21 RMS, so VTRIM brings it to about 0.1 and LEVEL is set from there */ /* TALKFADE: how much of the normal distance fade the person I am talking with keeps. 0 = none, 1 = the same as everything else */
 function loud(b){
  if(b._k) return b._k;
  var d=b.getChannelData(0), n=d.length, step=Math.max(1,Math.floor(n/60000)), sum=0, cnt=0, i, v;
@@ -928,19 +928,27 @@ var SND={}, sndOrder=[];
 function sndShow(){ var el=$("sndchk"); if(!el) return; el.textContent=sndOrder.slice(-7).map(function(k){ var r=SND[k]; return r.name+" ("+r.kind+") "+(r.lvl==null?"not measurable":r.lvl.toFixed(2)) }).join(" · ")||"nothing yet" }
 function sndNote(who,kind,lvl){ var k=who+"|"+kind, name=who==="me"?"Marshal":nameOf(who); SND[k]={name:name,kind:kind,lvl:lvl}; var i=sndOrder.indexOf(k); if(i>=0) sndOrder.splice(i,1); sndOrder.push(k); sndShow() }
 function sndTap(node,who,kind,dur){
- try{ var an=AC.createAnalyser(); an.fftSize=1024; node.connect(an); var f=new Float32Array(1024), best=0, n=0, iv=setInterval(function(){
-   an.getFloatTimeDomainData(f); var q=0,i; for(i=0;i<f.length;i++) q+=f[i]*f[i]; q=Math.sqrt(q/f.length); if(q>best) best=q;
-   if(++n>dur*10+3){ clearInterval(iv); try{ node.disconnect(an) }catch(e){} sndNote(who,kind,best) } },100) }catch(e){}
+ try{ var sp=AC.createChannelSplitter(2), an=[AC.createAnalyser(),AC.createAnalyser()]; node.connect(sp); an.forEach(function(a,i){ a.fftSize=1024; sp.connect(a,i) });
+  var f=new Float32Array(1024), best=0, n=0, iv=setInterval(function(){
+   an.forEach(function(a){ a.getFloatTimeDomainData(f); var q=0,i; for(i=0;i<f.length;i++) q+=f[i]*f[i]; q=Math.sqrt(q/f.length); if(q>best) best=q });
+   if(++n>dur*10+3){ clearInterval(iv); try{ node.disconnect(sp) }catch(e){} sndNote(who,kind,best) } },100) }catch(e){}
 }
 /* each voice clip gets its own compressor ahead of its level and distance, so speech is dense and loud but near stays louder than far */
 function voiceIn(s,b){ var pre=AC.createGain(); pre.gain.value=loud(b); s.connect(pre);
- try{ var c=AC.createDynamicsCompressor(); c.threshold.value=-30; c.knee.value=12; c.ratio.value=8; c.attack.value=0.004; c.release.value=0.12; pre.connect(c); return c }catch(e){ return pre } }
+ try{ var c=AC.createDynamicsCompressor(); c.threshold.value=-30; c.knee.value=12; c.ratio.value=8; c.attack.value=0.004; c.release.value=0.12; var tr=AC.createGain(); tr.gain.value=VTRIM; pre.connect(c); c.connect(tr); return tr }catch(e){ return pre } }
+/* I turn toward whoever I talk to, so their voice comes from about thirty degrees to their side of straight ahead (or from behind, if that is where they are).
+   The panner here only places the voice; its loudness is set by LEVEL.talk and the partial distance fade. Someone directly beside me would otherwise land entirely in one speaker. */
+function talkEmitter(who,x){
+ var p=AC.createPanner(), dz=(zOf(who)-S.p.z)*FT, side=(x<0?-1:1)*(SPK_MODE?0.8:0.55);
+ p.panningModel=panModel(); p.distanceModel="inverse"; p.refDistance=1; p.rolloffFactor=0;
+ setPos(p,side,0,S.p.z*FT+(Math.abs(dz)<1?S.p.face*1.0:dz)); p.connect(voiceBus); p._out=p; return p;
+}
 function distLoss(z,x){ var dz=(z-S.p.z)*FT, d=Math.sqrt(dz*dz+x*x); return 1/(1+1.25*Math.max(0,d-1)) }
 function playBuf(b,who,flat){
  return new Promise(function(res){
   var s=AC.createBufferSource(), g=AC.createGain(), x=who==="marisol"?0:AMBC[who]?AMBC[who].x:-0.6; s.buffer=b;
-  g.gain.value=VVOL*(who==="me"?LEVEL.me:flat?LEVEL.phone:LEVEL.talk/Math.pow(Math.max(0.3,distLoss(zOf(who),x)),1-TALKFADE)); voiceIn(s,b).connect(g);
-  var em=who==="me"||flat?null:emitter(zOf(who),x,0,voiceBus);
+  g.gain.value=VVOL*(who==="me"?LEVEL.me:flat?LEVEL.phone:LEVEL.talk*Math.pow(Math.max(0.3,distLoss(zOf(who),x)),TALKFADE)); voiceIn(s,b).connect(g);
+  var em=who==="me"||flat?null:talkEmitter(who,x);
   g.connect(who==="me"?voiceBus:flat?phoneOut():em); sndTap(em?em._out:g,who,who==="me"?"narrating":flat?"on the phone":"talking to me",b.duration);
   $("vout").textContent="recorded or ElevenLabs clips, through the game's mixer (clip gain "+loud(b).toFixed(1)+", slider "+VVOL.toFixed(1)+")";
   s.onended=function(){ if(curSrc===s) curSrc=null; res() }; curSrc=s; s.start() });
@@ -2144,8 +2152,8 @@ $("mic").addEventListener("click",micToggle);
 $("stopv").addEventListener("click",hush);
 try{ var ev0=localStorage.getItem("f808_eng"); if(ev0!==null) $("engvol").value=ev0 }catch(e){}
 $("engvol").addEventListener("input",setEngine);
-function setVoice(){ var v=+$("voxvol").value/60; VVOL=v*v; try{ localStorage.setItem("f808_vox",$("voxvol").value) }catch(e){} } /* 60 is normal; all the way up is about 2.8 times louder */
-try{ var vv0=localStorage.getItem("f808_vox"); if(vv0!==null) $("voxvol").value=vv0 }catch(e){}
+function setVoice(){ var v=+$("voxvol").value/85; VVOL=v*v; try{ localStorage.setItem("f808_vox2",$("voxvol").value) }catch(e){} } /* 85 is normal; all the way up is about 1.4 times louder, which is where the person I am talking with meets the limiter */
+try{ var vv0=localStorage.getItem("f808_vox2"); if(vv0!==null) $("voxvol").value=vv0 }catch(e){}
 setVoice(); $("voxvol").addEventListener("input",setVoice);
 $("elsave").addEventListener("click",function(){ EL.key=$("elkey").value.trim(); EL.dead=false; $("elkey").value=""; try{ if(EL.key) localStorage.setItem("f808_elkey",EL.key); else localStorage.removeItem("f808_elkey") }catch(e){} elRefresh(); if(!EL.cfg){ readyP=null; loadManifest() } });
 elRefresh(); loadManifest();
