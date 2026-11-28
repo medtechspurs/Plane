@@ -38,7 +38,7 @@ def main():
         keep = set(a.who.split(","))
         todo = [l for l in todo if l["who"] in keep]
     if a.fixed_only:
-        todo = [l for l in todo if l["kind"] == "fixed"]
+        todo = [l for l in todo if l["kind"] != "slot"]
     if a.limit:
         todo = todo[: a.limit]
     chars = sum(len(l["text"]) for l in todo)
@@ -65,7 +65,10 @@ def main():
             if not vid or vid.startswith("PASTE_"):
                 sys.exit(f"voice/voices.json has no voice id for '{l['who']}'.")
             url = f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format={cfg.get('output_format','mp3_44100_128')}"
-            body = json.dumps({"text": l["text"], "model_id": cfg.get("model_id", "eleven_multilingual_v2")}).encode()
+            payload = {"text": l["text"], "model_id": cfg.get("model_id", "eleven_multilingual_v2")}
+            if l.get("speed"):
+                payload["voice_settings"] = {"speed": l["speed"]}
+            body = json.dumps(payload).encode()
             for attempt in range(6):
                 req = urllib.request.Request(url, data=body, method="POST",
                     headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})

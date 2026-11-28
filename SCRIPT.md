@@ -1,12 +1,12 @@
-# Flight 808: every spoken line (v0.9.0)
+# Flight 808: every spoken line (v0.10.0)
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 1499 clips, 49905 characters.
+Total: 2128 clips, 75456 characters.
 
 ## The Marshal (narrator, player character)
 
-340 fixed sentences, 793 sentences with a slot (a name, row or direction).
+343 fixed sentences, 1419 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -102,7 +102,7 @@ Total: 1499 clips, 49905 characters.
 - She's carrying a bag.
 - He's carrying a bag.
 - It's rolling.
-- Gus is on the jump seat in the rear galley.
+- The other flight attendant is on the jump seat in the rear galley.
 - Too far.
 - I'd have to shout, and shouting is how you end up as a video.
 - Fourteen-dollar cheese, zero clearance.
@@ -138,28 +138,27 @@ Total: 1499 clips, 49905 characters.
 - Every head in the cabin turns to look at me at the same moment, and every one of them is humming.
 - And then, seat 24C.
 - Lukewarm coffee.
-- Lay of the land.
-- One aisle, thirty rows, three seats on either side.
-- At the very front, the cockpit door, then a galley.
-- Rows one to four are first class, behind a curtain that does more for class division than most tax policy.
-- Economy runs from row five back to row thirty.
-- Behind that, the rear galley, two lavatories, and the rear exit.
-- It's a red-eye, and it's half empty.
-- About fifty passengers, two flight attendants, and two pilots.
-- Front to back, seven people in first class.
-- A bachelorette party of six around rows six and seven.
+- Thirty rows, one aisle.
+- Cockpit at the front.
+- One lavatory up front, two at the back.
+- Emergency exits over the wing at rows 15 and 16, and a door at each end.
+- People of interest, front to back.
+- First class in rows 1 to 4, a bachelorette party at 6 and 7, four consultants at 10 and 11, an older couple at 14.
+- Row 17, a young man talking and a young woman who can't leave.
+- Row 17, Chase and Alice.
+- Further back, a woman filming herself at 25, a barefoot man at 27, a man at 29, a young woman by the window at 30, and a second flight attendant in the rear galley.
+- Thirty rows.
+- Cockpit forward, exits at 15 and 16 and at both ends.
+- About fifty on board, and half of them are asleep.
+- Seven in first class, rows one to four.
+- A bachelorette party of six at rows six and seven.
 - Four consultants in matching quarter-zips at ten and eleven.
-- A retired couple at fourteen.
-- A twenty-two-year-old named Chase in row seventeen, explaining crypto to a stranger.
-- The rest are asleep under blankets.
+- A retired couple doing a crossword at fourteen.
+- At seventeen, a kid in a founder hoodie, talking at a woman who has stopped pretending to listen.
+- At seventeen, Chase, still talking, and Alice, still trapped.
 - Then the Halcyon people, the ones worth watching.
 - Toward the back, a woman filming herself at twenty-five, a barefoot man at twenty-seven, a guy at twenty-nine who clapped at takeoff, and a young woman at the window in row thirty.
 - Now the crew.
-- I can ask about any row, any group, or any one of them.
-- Same plane.
-- First class up front.
-- Bachelorettes at six, consultants at ten, the couple at fourteen, Chase the crypto kid in row seventeen.
-- Behind them, the filmer, the barefoot man, the clapper, and the girl with the pendant.
 - About fifty passengers, counting the ones asleep under blankets.
 - Seven in first class, the rest in economy.
 - Two flight attendants, two pilots, and one air marshal nobody's supposed to count.
@@ -235,6 +234,9 @@ Total: 1499 clips, 49905 characters.
 - That's Perrin.
 - Bottles clinking.
 - That's Marisol's cart.
+- That's the woman in her thirties.
+- That's the big man.
+- That's the young man with the laptop.
 - Empty seats and one of those thin blue blankets nobody admits to using.
 - Nobody worth a second look.
 - Somebody asleep with their mouth open, dreaming of legroom.
@@ -292,6 +294,7 @@ Total: 1499 clips, 49905 characters.
 - I ask Chase to put his seat up.
 - Alice looks at me like I'm the last lifeboat.
 - Chase, twenty-two, explaining crypto to Alice, who did not ask at row 17.
+- A young man explaining crypto to a woman who did not ask at row 17.
 - That's over at row 17.
 - Row twenty-five.
 - A woman filming a day in my life video in which nothing has happened for four hours.
@@ -481,6 +484,102 @@ Total: 1499 clips, 49905 characters.
 - Perrin is seated at row 29.
 - Perrin is seated at row 30.
 - Perrin is seated at the rear galley, by the exit.
+- The woman in her thirties is seated at the front galley, by the cockpit door.
+- The woman in her thirties is seated at row 1.
+- The woman in her thirties is seated at row 2.
+- The woman in her thirties is seated at row 3.
+- The woman in her thirties is seated at row 4.
+- The woman in her thirties is seated at row 5.
+- The woman in her thirties is seated at row 6.
+- The woman in her thirties is seated at row 7.
+- The woman in her thirties is seated at row 8.
+- The woman in her thirties is seated at row 9.
+- The woman in her thirties is seated at row 10.
+- The woman in her thirties is seated at row 11.
+- The woman in her thirties is seated at row 12.
+- The woman in her thirties is seated at row 13.
+- The woman in her thirties is seated at row 14.
+- The woman in her thirties is seated at row 15.
+- The woman in her thirties is seated at row 16.
+- The woman in her thirties is seated at row 17.
+- The woman in her thirties is seated at row 18.
+- The woman in her thirties is seated at row 19.
+- The woman in her thirties is seated at row 20.
+- The woman in her thirties is seated at row 21.
+- The woman in her thirties is seated at row 22.
+- The woman in her thirties is seated at row 23.
+- The woman in her thirties is seated at row 24.
+- The woman in her thirties is seated at row 25.
+- The woman in her thirties is seated at row 26.
+- The woman in her thirties is seated at row 27.
+- The woman in her thirties is seated at row 28.
+- The woman in her thirties is seated at row 29.
+- The woman in her thirties is seated at row 30.
+- The woman in her thirties is seated at the rear galley, by the exit.
+- The big man is seated at the front galley, by the cockpit door.
+- The big man is seated at row 1.
+- The big man is seated at row 2.
+- The big man is seated at row 3.
+- The big man is seated at row 4.
+- The big man is seated at row 5.
+- The big man is seated at row 6.
+- The big man is seated at row 7.
+- The big man is seated at row 8.
+- The big man is seated at row 9.
+- The big man is seated at row 10.
+- The big man is seated at row 11.
+- The big man is seated at row 12.
+- The big man is seated at row 13.
+- The big man is seated at row 14.
+- The big man is seated at row 15.
+- The big man is seated at row 16.
+- The big man is seated at row 17.
+- The big man is seated at row 18.
+- The big man is seated at row 19.
+- The big man is seated at row 20.
+- The big man is seated at row 21.
+- The big man is seated at row 22.
+- The big man is seated at row 23.
+- The big man is seated at row 24.
+- The big man is seated at row 25.
+- The big man is seated at row 26.
+- The big man is seated at row 27.
+- The big man is seated at row 28.
+- The big man is seated at row 29.
+- The big man is seated at row 30.
+- The big man is seated at the rear galley, by the exit.
+- The young man with the laptop is seated at the front galley, by the cockpit door.
+- The young man with the laptop is seated at row 1.
+- The young man with the laptop is seated at row 2.
+- The young man with the laptop is seated at row 3.
+- The young man with the laptop is seated at row 4.
+- The young man with the laptop is seated at row 5.
+- The young man with the laptop is seated at row 6.
+- The young man with the laptop is seated at row 7.
+- The young man with the laptop is seated at row 8.
+- The young man with the laptop is seated at row 9.
+- The young man with the laptop is seated at row 10.
+- The young man with the laptop is seated at row 11.
+- The young man with the laptop is seated at row 12.
+- The young man with the laptop is seated at row 13.
+- The young man with the laptop is seated at row 14.
+- The young man with the laptop is seated at row 15.
+- The young man with the laptop is seated at row 16.
+- The young man with the laptop is seated at row 17.
+- The young man with the laptop is seated at row 18.
+- The young man with the laptop is seated at row 19.
+- The young man with the laptop is seated at row 20.
+- The young man with the laptop is seated at row 21.
+- The young man with the laptop is seated at row 22.
+- The young man with the laptop is seated at row 23.
+- The young man with the laptop is seated at row 24.
+- The young man with the laptop is seated at row 25.
+- The young man with the laptop is seated at row 26.
+- The young man with the laptop is seated at row 27.
+- The young man with the laptop is seated at row 28.
+- The young man with the laptop is seated at row 29.
+- The young man with the laptop is seated at row 30.
+- The young man with the laptop is seated at the rear galley, by the exit.
 - Rook is cuffed to a seat at the front galley, by the cockpit door.
 - Rook is cuffed to a seat at row 1.
 - Rook is cuffed to a seat at row 2.
@@ -609,6 +708,102 @@ Total: 1499 clips, 49905 characters.
 - Perrin is cuffed to a seat at row 29.
 - Perrin is cuffed to a seat at row 30.
 - Perrin is cuffed to a seat at the rear galley, by the exit.
+- The woman in her thirties is cuffed to a seat at the front galley, by the cockpit door.
+- The woman in her thirties is cuffed to a seat at row 1.
+- The woman in her thirties is cuffed to a seat at row 2.
+- The woman in her thirties is cuffed to a seat at row 3.
+- The woman in her thirties is cuffed to a seat at row 4.
+- The woman in her thirties is cuffed to a seat at row 5.
+- The woman in her thirties is cuffed to a seat at row 6.
+- The woman in her thirties is cuffed to a seat at row 7.
+- The woman in her thirties is cuffed to a seat at row 8.
+- The woman in her thirties is cuffed to a seat at row 9.
+- The woman in her thirties is cuffed to a seat at row 10.
+- The woman in her thirties is cuffed to a seat at row 11.
+- The woman in her thirties is cuffed to a seat at row 12.
+- The woman in her thirties is cuffed to a seat at row 13.
+- The woman in her thirties is cuffed to a seat at row 14.
+- The woman in her thirties is cuffed to a seat at row 15.
+- The woman in her thirties is cuffed to a seat at row 16.
+- The woman in her thirties is cuffed to a seat at row 17.
+- The woman in her thirties is cuffed to a seat at row 18.
+- The woman in her thirties is cuffed to a seat at row 19.
+- The woman in her thirties is cuffed to a seat at row 20.
+- The woman in her thirties is cuffed to a seat at row 21.
+- The woman in her thirties is cuffed to a seat at row 22.
+- The woman in her thirties is cuffed to a seat at row 23.
+- The woman in her thirties is cuffed to a seat at row 24.
+- The woman in her thirties is cuffed to a seat at row 25.
+- The woman in her thirties is cuffed to a seat at row 26.
+- The woman in her thirties is cuffed to a seat at row 27.
+- The woman in her thirties is cuffed to a seat at row 28.
+- The woman in her thirties is cuffed to a seat at row 29.
+- The woman in her thirties is cuffed to a seat at row 30.
+- The woman in her thirties is cuffed to a seat at the rear galley, by the exit.
+- The big man is cuffed to a seat at the front galley, by the cockpit door.
+- The big man is cuffed to a seat at row 1.
+- The big man is cuffed to a seat at row 2.
+- The big man is cuffed to a seat at row 3.
+- The big man is cuffed to a seat at row 4.
+- The big man is cuffed to a seat at row 5.
+- The big man is cuffed to a seat at row 6.
+- The big man is cuffed to a seat at row 7.
+- The big man is cuffed to a seat at row 8.
+- The big man is cuffed to a seat at row 9.
+- The big man is cuffed to a seat at row 10.
+- The big man is cuffed to a seat at row 11.
+- The big man is cuffed to a seat at row 12.
+- The big man is cuffed to a seat at row 13.
+- The big man is cuffed to a seat at row 14.
+- The big man is cuffed to a seat at row 15.
+- The big man is cuffed to a seat at row 16.
+- The big man is cuffed to a seat at row 17.
+- The big man is cuffed to a seat at row 18.
+- The big man is cuffed to a seat at row 19.
+- The big man is cuffed to a seat at row 20.
+- The big man is cuffed to a seat at row 21.
+- The big man is cuffed to a seat at row 22.
+- The big man is cuffed to a seat at row 23.
+- The big man is cuffed to a seat at row 24.
+- The big man is cuffed to a seat at row 25.
+- The big man is cuffed to a seat at row 26.
+- The big man is cuffed to a seat at row 27.
+- The big man is cuffed to a seat at row 28.
+- The big man is cuffed to a seat at row 29.
+- The big man is cuffed to a seat at row 30.
+- The big man is cuffed to a seat at the rear galley, by the exit.
+- The young man with the laptop is cuffed to a seat at the front galley, by the cockpit door.
+- The young man with the laptop is cuffed to a seat at row 1.
+- The young man with the laptop is cuffed to a seat at row 2.
+- The young man with the laptop is cuffed to a seat at row 3.
+- The young man with the laptop is cuffed to a seat at row 4.
+- The young man with the laptop is cuffed to a seat at row 5.
+- The young man with the laptop is cuffed to a seat at row 6.
+- The young man with the laptop is cuffed to a seat at row 7.
+- The young man with the laptop is cuffed to a seat at row 8.
+- The young man with the laptop is cuffed to a seat at row 9.
+- The young man with the laptop is cuffed to a seat at row 10.
+- The young man with the laptop is cuffed to a seat at row 11.
+- The young man with the laptop is cuffed to a seat at row 12.
+- The young man with the laptop is cuffed to a seat at row 13.
+- The young man with the laptop is cuffed to a seat at row 14.
+- The young man with the laptop is cuffed to a seat at row 15.
+- The young man with the laptop is cuffed to a seat at row 16.
+- The young man with the laptop is cuffed to a seat at row 17.
+- The young man with the laptop is cuffed to a seat at row 18.
+- The young man with the laptop is cuffed to a seat at row 19.
+- The young man with the laptop is cuffed to a seat at row 20.
+- The young man with the laptop is cuffed to a seat at row 21.
+- The young man with the laptop is cuffed to a seat at row 22.
+- The young man with the laptop is cuffed to a seat at row 23.
+- The young man with the laptop is cuffed to a seat at row 24.
+- The young man with the laptop is cuffed to a seat at row 25.
+- The young man with the laptop is cuffed to a seat at row 26.
+- The young man with the laptop is cuffed to a seat at row 27.
+- The young man with the laptop is cuffed to a seat at row 28.
+- The young man with the laptop is cuffed to a seat at row 29.
+- The young man with the laptop is cuffed to a seat at row 30.
+- The young man with the laptop is cuffed to a seat at the rear galley, by the exit.
 - Rook is on his feet at the front galley, by the cockpit door.
 - Rook is on his feet at row 1.
 - Rook is on his feet at row 2.
@@ -737,14 +932,116 @@ Total: 1499 clips, 49905 characters.
 - Perrin is on his feet at row 29.
 - Perrin is on his feet at row 30.
 - Perrin is on his feet at the rear galley, by the exit.
+- The woman in her thirties is on her feet at the front galley, by the cockpit door.
+- The woman in her thirties is on her feet at row 1.
+- The woman in her thirties is on her feet at row 2.
+- The woman in her thirties is on her feet at row 3.
+- The woman in her thirties is on her feet at row 4.
+- The woman in her thirties is on her feet at row 5.
+- The woman in her thirties is on her feet at row 6.
+- The woman in her thirties is on her feet at row 7.
+- The woman in her thirties is on her feet at row 8.
+- The woman in her thirties is on her feet at row 9.
+- The woman in her thirties is on her feet at row 10.
+- The woman in her thirties is on her feet at row 11.
+- The woman in her thirties is on her feet at row 12.
+- The woman in her thirties is on her feet at row 13.
+- The woman in her thirties is on her feet at row 14.
+- The woman in her thirties is on her feet at row 15.
+- The woman in her thirties is on her feet at row 16.
+- The woman in her thirties is on her feet at row 17.
+- The woman in her thirties is on her feet at row 18.
+- The woman in her thirties is on her feet at row 19.
+- The woman in her thirties is on her feet at row 20.
+- The woman in her thirties is on her feet at row 21.
+- The woman in her thirties is on her feet at row 22.
+- The woman in her thirties is on her feet at row 23.
+- The woman in her thirties is on her feet at row 24.
+- The woman in her thirties is on her feet at row 25.
+- The woman in her thirties is on her feet at row 26.
+- The woman in her thirties is on her feet at row 27.
+- The woman in her thirties is on her feet at row 28.
+- The woman in her thirties is on her feet at row 29.
+- The woman in her thirties is on her feet at row 30.
+- The woman in her thirties is on her feet at the rear galley, by the exit.
+- The big man is on his feet at the front galley, by the cockpit door.
+- The big man is on his feet at row 1.
+- The big man is on his feet at row 2.
+- The big man is on his feet at row 3.
+- The big man is on his feet at row 4.
+- The big man is on his feet at row 5.
+- The big man is on his feet at row 6.
+- The big man is on his feet at row 7.
+- The big man is on his feet at row 8.
+- The big man is on his feet at row 9.
+- The big man is on his feet at row 10.
+- The big man is on his feet at row 11.
+- The big man is on his feet at row 12.
+- The big man is on his feet at row 13.
+- The big man is on his feet at row 14.
+- The big man is on his feet at row 15.
+- The big man is on his feet at row 16.
+- The big man is on his feet at row 17.
+- The big man is on his feet at row 18.
+- The big man is on his feet at row 19.
+- The big man is on his feet at row 20.
+- The big man is on his feet at row 21.
+- The big man is on his feet at row 22.
+- The big man is on his feet at row 23.
+- The big man is on his feet at row 24.
+- The big man is on his feet at row 25.
+- The big man is on his feet at row 26.
+- The big man is on his feet at row 27.
+- The big man is on his feet at row 28.
+- The big man is on his feet at row 29.
+- The big man is on his feet at row 30.
+- The big man is on his feet at the rear galley, by the exit.
+- The young man with the laptop is on his feet at the front galley, by the cockpit door.
+- The young man with the laptop is on his feet at row 1.
+- The young man with the laptop is on his feet at row 2.
+- The young man with the laptop is on his feet at row 3.
+- The young man with the laptop is on his feet at row 4.
+- The young man with the laptop is on his feet at row 5.
+- The young man with the laptop is on his feet at row 6.
+- The young man with the laptop is on his feet at row 7.
+- The young man with the laptop is on his feet at row 8.
+- The young man with the laptop is on his feet at row 9.
+- The young man with the laptop is on his feet at row 10.
+- The young man with the laptop is on his feet at row 11.
+- The young man with the laptop is on his feet at row 12.
+- The young man with the laptop is on his feet at row 13.
+- The young man with the laptop is on his feet at row 14.
+- The young man with the laptop is on his feet at row 15.
+- The young man with the laptop is on his feet at row 16.
+- The young man with the laptop is on his feet at row 17.
+- The young man with the laptop is on his feet at row 18.
+- The young man with the laptop is on his feet at row 19.
+- The young man with the laptop is on his feet at row 20.
+- The young man with the laptop is on his feet at row 21.
+- The young man with the laptop is on his feet at row 22.
+- The young man with the laptop is on his feet at row 23.
+- The young man with the laptop is on his feet at row 24.
+- The young man with the laptop is on his feet at row 25.
+- The young man with the laptop is on his feet at row 26.
+- The young man with the laptop is on his feet at row 27.
+- The young man with the laptop is on his feet at row 28.
+- The young man with the laptop is on his feet at row 29.
+- The young man with the laptop is on his feet at row 30.
+- The young man with the laptop is on his feet at the rear galley, by the exit.
 - Rook is following me.
 - Dana is following me.
 - Tiny is following me.
 - Perrin is following me.
+- The woman in her thirties is following me.
+- The big man is following me.
+- The young man with the laptop is following me.
 - Rook is walking up the aisle.
 - Dana is walking up the aisle.
 - Tiny is walking up the aisle.
 - Perrin is walking up the aisle.
+- The woman in her thirties is walking up the aisle.
+- The big man is walking up the aisle.
+- The young man with the laptop is walking up the aisle.
 - Marisol has the drinks cart at row 1.
 - Marisol has the drinks cart at row 2.
 - Marisol has the drinks cart at row 3.
@@ -1044,78 +1341,156 @@ Total: 1499 clips, 49905 characters.
 - Dana is right here.
 - Tiny is right here.
 - Perrin is right here.
+- The woman in her thirties is right here.
+- The big man is right here.
+- The young man with the laptop is right here.
 - Rook is right here, cuffed.
 - Dana is right here, cuffed.
 - Tiny is right here, cuffed.
 - Perrin is right here, cuffed.
+- The woman in her thirties is right here, cuffed.
+- The big man is right here, cuffed.
+- The young man with the laptop is right here, cuffed.
 - Rook doesn't even slow down.
 - Dana doesn't even slow down.
 - Tiny doesn't even slow down.
 - Perrin doesn't even slow down.
+- The woman in her thirties doesn't even slow down.
+- The big man doesn't even slow down.
+- The young man with the laptop doesn't even slow down.
 - Order Rook to do what?
 - Order Dana to do what?
 - Order Tiny to do what?
 - Order Perrin to do what?
+- Order the woman in her thirties to do what?
+- Order the big man to do what?
+- Order the young man with the laptop to do what?
 - Rook is cuffed to a seat.
 - Dana is cuffed to a seat.
 - Tiny is cuffed to a seat.
 - Perrin is cuffed to a seat.
+- The woman in her thirties is cuffed to a seat.
+- The big man is cuffed to a seat.
+- The young man with the laptop is cuffed to a seat.
 - Rook isn't cuffed.
 - Dana isn't cuffed.
 - Tiny isn't cuffed.
 - Perrin isn't cuffed.
+- The woman in her thirties isn't cuffed.
+- The big man isn't cuffed.
+- The young man with the laptop isn't cuffed.
 - I unlock Rook.
 - I unlock Dana.
 - I unlock Tiny.
 - I unlock Perrin.
+- I unlock the woman in her thirties.
+- I unlock the big man.
+- I unlock the young man with the laptop.
 - Rook is already cuffed.
 - Dana is already cuffed.
 - Tiny is already cuffed.
 - Perrin is already cuffed.
+- The woman in her thirties is already cuffed.
+- The big man is already cuffed.
+- The young man with the laptop is already cuffed.
 - Rook is now part of the furniture.
 - Dana is now part of the furniture.
 - Tiny is now part of the furniture.
 - Perrin is now part of the furniture.
+- The woman in her thirties is now part of the furniture.
+- The big man is now part of the furniture.
+- The young man with the laptop is now part of the furniture.
 - It's in Rook's hands.
 - It's in Dana's hands.
 - It's in Tiny's hands.
 - It's in Perrin's hands.
+- It's in the woman in her thirties's hands.
+- It's in the big man's hands.
+- It's in the young man with the laptop's hands.
 - Rook is pulling a bag down like it's any other Tuesday.
 - Dana is pulling a bag down like it's any other Tuesday.
 - Tiny is pulling a bag down like it's any other Tuesday.
 - Perrin is pulling a bag down like it's any other Tuesday.
+- The woman in her thirties is pulling a bag down like it's any other Tuesday.
+- The big man is pulling a bag down like it's any other Tuesday.
+- The young man with the laptop is pulling a bag down like it's any other Tuesday.
 - Rook reaches the cart, stops, and turns around without a word.
 - Dana reaches the cart, stops, and turns around without a word.
 - Tiny reaches the cart, stops, and turns around without a word.
 - Perrin reaches the cart, stops, and turns around without a word.
+- The woman in her thirties reaches the cart, stops, and turns around without a word.
+- The big man reaches the cart, stops, and turns around without a word.
+- The young man with the laptop reaches the cart, stops, and turns around without a word.
 - Rook steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - Dana steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - Tiny steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - Perrin steps out of an airplane holding a carry-on, and for once nobody charges a fee.
+- The woman in her thirties steps out of an airplane holding a carry-on, and for once nobody charges a fee.
+- The big man steps out of an airplane holding a carry-on, and for once nobody charges a fee.
+- The young man with the laptop steps out of an airplane holding a carry-on, and for once nobody charges a fee.
 - Rook walks into the cockpit like there's a meeting in there.
 - Dana walks into the cockpit like there's a meeting in there.
 - Tiny walks into the cockpit like there's a meeting in there.
 - Perrin walks into the cockpit like there's a meeting in there.
+- The woman in her thirties walks into the cockpit like there's a meeting in there.
+- The big man walks into the cockpit like there's a meeting in there.
+- The young man with the laptop walks into the cockpit like there's a meeting in there.
 - And under Rook's breath, five notes, over and over, like a jingle for something you can't buy.
 - And under Dana's breath, five notes, over and over, like a jingle for something you can't buy.
 - And under Tiny's breath, five notes, over and over, like a jingle for something you can't buy.
 - And under Perrin's breath, five notes, over and over, like a jingle for something you can't buy.
+- And under the woman in her thirties's breath, five notes, over and over, like a jingle for something you can't buy.
+- And under the big man's breath, five notes, over and over, like a jingle for something you can't buy.
+- And under the young man with the laptop's breath, five notes, over and over, like a jingle for something you can't buy.
 - Rook is cuffed to a seat, and now Rook wants the same bag.
 - Rook is cuffed to a seat, and now Dana wants the same bag.
 - Rook is cuffed to a seat, and now Tiny wants the same bag.
 - Rook is cuffed to a seat, and now Perrin wants the same bag.
+- Rook is cuffed to a seat, and now the woman in her thirties wants the same bag.
+- Rook is cuffed to a seat, and now the big man wants the same bag.
+- Rook is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - Dana is cuffed to a seat, and now Rook wants the same bag.
 - Dana is cuffed to a seat, and now Dana wants the same bag.
 - Dana is cuffed to a seat, and now Tiny wants the same bag.
 - Dana is cuffed to a seat, and now Perrin wants the same bag.
+- Dana is cuffed to a seat, and now the woman in her thirties wants the same bag.
+- Dana is cuffed to a seat, and now the big man wants the same bag.
+- Dana is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - Tiny is cuffed to a seat, and now Rook wants the same bag.
 - Tiny is cuffed to a seat, and now Dana wants the same bag.
 - Tiny is cuffed to a seat, and now Tiny wants the same bag.
 - Tiny is cuffed to a seat, and now Perrin wants the same bag.
+- Tiny is cuffed to a seat, and now the woman in her thirties wants the same bag.
+- Tiny is cuffed to a seat, and now the big man wants the same bag.
+- Tiny is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - Perrin is cuffed to a seat, and now Rook wants the same bag.
 - Perrin is cuffed to a seat, and now Dana wants the same bag.
 - Perrin is cuffed to a seat, and now Tiny wants the same bag.
 - Perrin is cuffed to a seat, and now Perrin wants the same bag.
+- Perrin is cuffed to a seat, and now the woman in her thirties wants the same bag.
+- Perrin is cuffed to a seat, and now the big man wants the same bag.
+- Perrin is cuffed to a seat, and now the young man with the laptop wants the same bag.
+- The woman in her thirties is cuffed to a seat, and now Rook wants the same bag.
+- The woman in her thirties is cuffed to a seat, and now Dana wants the same bag.
+- The woman in her thirties is cuffed to a seat, and now Tiny wants the same bag.
+- The woman in her thirties is cuffed to a seat, and now Perrin wants the same bag.
+- The woman in her thirties is cuffed to a seat, and now the woman in her thirties wants the same bag.
+- The woman in her thirties is cuffed to a seat, and now the big man wants the same bag.
+- The woman in her thirties is cuffed to a seat, and now the young man with the laptop wants the same bag.
+- The big man is cuffed to a seat, and now Rook wants the same bag.
+- The big man is cuffed to a seat, and now Dana wants the same bag.
+- The big man is cuffed to a seat, and now Tiny wants the same bag.
+- The big man is cuffed to a seat, and now Perrin wants the same bag.
+- The big man is cuffed to a seat, and now the woman in her thirties wants the same bag.
+- The big man is cuffed to a seat, and now the big man wants the same bag.
+- The big man is cuffed to a seat, and now the young man with the laptop wants the same bag.
+- The young man with the laptop is cuffed to a seat, and now Rook wants the same bag.
+- The young man with the laptop is cuffed to a seat, and now Dana wants the same bag.
+- The young man with the laptop is cuffed to a seat, and now Tiny wants the same bag.
+- The young man with the laptop is cuffed to a seat, and now Perrin wants the same bag.
+- The young man with the laptop is cuffed to a seat, and now the woman in her thirties wants the same bag.
+- The young man with the laptop is cuffed to a seat, and now the big man wants the same bag.
+- The young man with the laptop is cuffed to a seat, and now the young man with the laptop wants the same bag.
 - One.
 - Two.
 - Three.
@@ -1146,6 +1521,260 @@ Total: 1499 clips, 49905 characters.
 - Twenty-eight.
 - Twenty-nine.
 - Thirty.
+- The front galley, by the cockpit door, Rook.
+- The front galley, by the cockpit door, Dana.
+- The front galley, by the cockpit door, Tiny.
+- The front galley, by the cockpit door, Perrin.
+- The front galley, by the cockpit door, a woman, thirties.
+- The front galley, by the cockpit door, a big man, forties.
+- The front galley, by the cockpit door, a young man, twenties.
+- Row 1, Rook.
+- Row 1, Dana.
+- Row 1, Tiny.
+- Row 1, Perrin.
+- Row 1, a woman, thirties.
+- Row 1, a big man, forties.
+- Row 1, a young man, twenties.
+- Row 2, Rook.
+- Row 2, Dana.
+- Row 2, Tiny.
+- Row 2, Perrin.
+- Row 2, a woman, thirties.
+- Row 2, a big man, forties.
+- Row 2, a young man, twenties.
+- Row 3, Rook.
+- Row 3, Dana.
+- Row 3, Tiny.
+- Row 3, Perrin.
+- Row 3, a woman, thirties.
+- Row 3, a big man, forties.
+- Row 3, a young man, twenties.
+- Row 4, Rook.
+- Row 4, Dana.
+- Row 4, Tiny.
+- Row 4, Perrin.
+- Row 4, a woman, thirties.
+- Row 4, a big man, forties.
+- Row 4, a young man, twenties.
+- Row 5, Rook.
+- Row 5, Dana.
+- Row 5, Tiny.
+- Row 5, Perrin.
+- Row 5, a woman, thirties.
+- Row 5, a big man, forties.
+- Row 5, a young man, twenties.
+- Row 6, Rook.
+- Row 6, Dana.
+- Row 6, Tiny.
+- Row 6, Perrin.
+- Row 6, a woman, thirties.
+- Row 6, a big man, forties.
+- Row 6, a young man, twenties.
+- Row 7, Rook.
+- Row 7, Dana.
+- Row 7, Tiny.
+- Row 7, Perrin.
+- Row 7, a woman, thirties.
+- Row 7, a big man, forties.
+- Row 7, a young man, twenties.
+- Row 8, Rook.
+- Row 8, Dana.
+- Row 8, Tiny.
+- Row 8, Perrin.
+- Row 8, a woman, thirties.
+- Row 8, a big man, forties.
+- Row 8, a young man, twenties.
+- Row 9, Rook.
+- Row 9, Dana.
+- Row 9, Tiny.
+- Row 9, Perrin.
+- Row 9, a woman, thirties.
+- Row 9, a big man, forties.
+- Row 9, a young man, twenties.
+- Row 10, Rook.
+- Row 10, Dana.
+- Row 10, Tiny.
+- Row 10, Perrin.
+- Row 10, a woman, thirties.
+- Row 10, a big man, forties.
+- Row 10, a young man, twenties.
+- Row 11, Rook.
+- Row 11, Dana.
+- Row 11, Tiny.
+- Row 11, Perrin.
+- Row 11, a woman, thirties.
+- Row 11, a big man, forties.
+- Row 11, a young man, twenties.
+- Row 12, Rook.
+- Row 12, Dana.
+- Row 12, Tiny.
+- Row 12, Perrin.
+- Row 12, a woman, thirties.
+- Row 12, a big man, forties.
+- Row 12, a young man, twenties.
+- Row 13, Rook.
+- Row 13, Dana.
+- Row 13, Tiny.
+- Row 13, Perrin.
+- Row 13, a woman, thirties.
+- Row 13, a big man, forties.
+- Row 13, a young man, twenties.
+- Row 14, Rook.
+- Row 14, Dana.
+- Row 14, Tiny.
+- Row 14, Perrin.
+- Row 14, a woman, thirties.
+- Row 14, a big man, forties.
+- Row 14, a young man, twenties.
+- Row 15, Rook.
+- Row 15, Dana.
+- Row 15, Tiny.
+- Row 15, Perrin.
+- Row 15, a woman, thirties.
+- Row 15, a big man, forties.
+- Row 15, a young man, twenties.
+- Row 16, Rook.
+- Row 16, Dana.
+- Row 16, Tiny.
+- Row 16, Perrin.
+- Row 16, a woman, thirties.
+- Row 16, a big man, forties.
+- Row 16, a young man, twenties.
+- Row 17, Rook.
+- Row 17, Dana.
+- Row 17, Tiny.
+- Row 17, Perrin.
+- Row 17, a woman, thirties.
+- Row 17, a big man, forties.
+- Row 17, a young man, twenties.
+- Row 18, Rook.
+- Row 18, Dana.
+- Row 18, Tiny.
+- Row 18, Perrin.
+- Row 18, a woman, thirties.
+- Row 18, a big man, forties.
+- Row 18, a young man, twenties.
+- Row 19, Rook.
+- Row 19, Dana.
+- Row 19, Tiny.
+- Row 19, Perrin.
+- Row 19, a woman, thirties.
+- Row 19, a big man, forties.
+- Row 19, a young man, twenties.
+- Row 20, Rook.
+- Row 20, Dana.
+- Row 20, Tiny.
+- Row 20, Perrin.
+- Row 20, a woman, thirties.
+- Row 20, a big man, forties.
+- Row 20, a young man, twenties.
+- Row 21, Rook.
+- Row 21, Dana.
+- Row 21, Tiny.
+- Row 21, Perrin.
+- Row 21, a woman, thirties.
+- Row 21, a big man, forties.
+- Row 21, a young man, twenties.
+- Row 22, Rook.
+- Row 22, Dana.
+- Row 22, Tiny.
+- Row 22, Perrin.
+- Row 22, a woman, thirties.
+- Row 22, a big man, forties.
+- Row 22, a young man, twenties.
+- Row 23, Rook.
+- Row 23, Dana.
+- Row 23, Tiny.
+- Row 23, Perrin.
+- Row 23, a woman, thirties.
+- Row 23, a big man, forties.
+- Row 23, a young man, twenties.
+- Row 24, Rook.
+- Row 24, Dana.
+- Row 24, Tiny.
+- Row 24, Perrin.
+- Row 24, a woman, thirties.
+- Row 24, a big man, forties.
+- Row 24, a young man, twenties.
+- Row 25, Rook.
+- Row 25, Dana.
+- Row 25, Tiny.
+- Row 25, Perrin.
+- Row 25, a woman, thirties.
+- Row 25, a big man, forties.
+- Row 25, a young man, twenties.
+- Row 26, Rook.
+- Row 26, Dana.
+- Row 26, Tiny.
+- Row 26, Perrin.
+- Row 26, a woman, thirties.
+- Row 26, a big man, forties.
+- Row 26, a young man, twenties.
+- Row 27, Rook.
+- Row 27, Dana.
+- Row 27, Tiny.
+- Row 27, Perrin.
+- Row 27, a woman, thirties.
+- Row 27, a big man, forties.
+- Row 27, a young man, twenties.
+- Row 28, Rook.
+- Row 28, Dana.
+- Row 28, Tiny.
+- Row 28, Perrin.
+- Row 28, a woman, thirties.
+- Row 28, a big man, forties.
+- Row 28, a young man, twenties.
+- Row 29, Rook.
+- Row 29, Dana.
+- Row 29, Tiny.
+- Row 29, Perrin.
+- Row 29, a woman, thirties.
+- Row 29, a big man, forties.
+- Row 29, a young man, twenties.
+- Row 30, Rook.
+- Row 30, Dana.
+- Row 30, Tiny.
+- Row 30, Perrin.
+- Row 30, a woman, thirties.
+- Row 30, a big man, forties.
+- Row 30, a young man, twenties.
+- The rear galley, by the exit, Rook.
+- The rear galley, by the exit, Dana.
+- The rear galley, by the exit, Tiny.
+- The rear galley, by the exit, Perrin.
+- The rear galley, by the exit, a woman, thirties.
+- The rear galley, by the exit, a big man, forties.
+- The rear galley, by the exit, a young man, twenties.
+- Marisol and the drinks cart, row 1.
+- Marisol and the drinks cart, row 2.
+- Marisol and the drinks cart, row 3.
+- Marisol and the drinks cart, row 4.
+- Marisol and the drinks cart, row 5.
+- Marisol and the drinks cart, row 6.
+- Marisol and the drinks cart, row 7.
+- Marisol and the drinks cart, row 8.
+- Marisol and the drinks cart, row 9.
+- Marisol and the drinks cart, row 10.
+- Marisol and the drinks cart, row 11.
+- Marisol and the drinks cart, row 12.
+- Marisol and the drinks cart, row 13.
+- Marisol and the drinks cart, row 14.
+- Marisol and the drinks cart, row 15.
+- Marisol and the drinks cart, row 16.
+- Marisol and the drinks cart, row 17.
+- Marisol and the drinks cart, row 18.
+- Marisol and the drinks cart, row 19.
+- Marisol and the drinks cart, row 20.
+- Marisol and the drinks cart, row 21.
+- Marisol and the drinks cart, row 22.
+- Marisol and the drinks cart, row 23.
+- Marisol and the drinks cart, row 24.
+- Marisol and the drinks cart, row 25.
+- Marisol and the drinks cart, row 26.
+- Marisol and the drinks cart, row 27.
+- Marisol and the drinks cart, row 28.
+- Marisol and the drinks cart, row 29.
+- Marisol and the drinks cart, row 30.
 
 ## Tobias Rook, CEO
 
