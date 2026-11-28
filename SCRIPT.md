@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 2128 clips, 75456 characters.
+Total: 2277 clips, 79533 characters.
 
 ## The Marshal (narrator, player character)
 
-343 fixed sentences, 1419 sentences with a slot (a name, row or direction).
+363 fixed sentences, 1478 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -194,6 +194,8 @@ Total: 2128 clips, 75456 characters.
 - That's four.
 - The captain has had enough of me.
 - The engines change pitch and we start down toward the nearest runway, where some very polite men are waiting to take my badge.
+- Nobody on this plane fits that.
+- One person fits that.
 - I've got two pairs of cuffs and fifty candidates.
 - I'm saving them for someone who earns it.
 - Not my problem.
@@ -241,6 +243,24 @@ Total: 2128 clips, 75456 characters.
 - Nobody worth a second look.
 - Somebody asleep with their mouth open, dreaming of legroom.
 - A few sleepers and a seat-back screen playing a movie to no one.
+- Two pilots behind the cockpit door.
+- Four men in first class, fifties, rows 1 to 4.
+- Three women in first class, around fifty, rows 1 to 4.
+- Six women in the bachelorette party, late twenties, rows 6 and 7.
+- Two consultants, men in their thirties, rows 10 and 11.
+- Two consultants, women in their thirties, rows 10 and 11.
+- A man around seventy, row 14, with a crossword.
+- A woman around seventy, row 14, with the almonds.
+- A man in his early twenties, row 17, talking.
+- Chase, twenty-two, row 17, talking.
+- A woman in her early twenties, row 17, holding the safety card.
+- Alice, early twenties, row 17, holding the safety card.
+- A woman in her twenties, row 25, filming herself on her phone.
+- A barefoot man in his thirties, row 27.
+- A man in his forties, row 29, the one who clapped at takeoff.
+- A young woman, about nineteen, row 30, holding a pendant.
+- The other flight attendant, a man in his fifties, on the jump seat in the rear galley.
+- And about twenty more asleep under blankets, men and women, all through economy.
 - First class, rows one to four.
 - Seven people, real glassware, and a curtain.
 - Two A is asleep in an eye mask that says hustle.
@@ -1521,6 +1541,65 @@ Total: 2128 clips, 75456 characters.
 - Twenty-eight.
 - Twenty-nine.
 - Thirty.
+- 2 people fit that.
+- 3 people fit that.
+- 4 people fit that.
+- 5 people fit that.
+- 6 people fit that.
+- 7 people fit that.
+- 8 people fit that.
+- 9 people fit that.
+- 10 people fit that.
+- 11 people fit that.
+- 12 people fit that.
+- 13 people fit that.
+- 14 people fit that.
+- 15 people fit that.
+- 16 people fit that.
+- 17 people fit that.
+- 18 people fit that.
+- 19 people fit that.
+- 20 people fit that.
+- 21 people fit that.
+- 22 people fit that.
+- 23 people fit that.
+- 24 people fit that.
+- 25 people fit that.
+- 26 people fit that.
+- 27 people fit that.
+- 28 people fit that.
+- 29 people fit that.
+- 30 people fit that.
+- 31 people fit that.
+- 32 people fit that.
+- 33 people fit that.
+- 34 people fit that.
+- 35 people fit that.
+- 36 people fit that.
+- 37 people fit that.
+- 38 people fit that.
+- 39 people fit that.
+- 40 people fit that.
+- 41 people fit that.
+- 42 people fit that.
+- 43 people fit that.
+- 44 people fit that.
+- 45 people fit that.
+- 46 people fit that.
+- 47 people fit that.
+- 48 people fit that.
+- 49 people fit that.
+- 50 people fit that.
+- 51 people fit that.
+- 52 people fit that.
+- 53 people fit that.
+- 54 people fit that.
+- 55 people fit that.
+- 56 people fit that.
+- 57 people fit that.
+- 58 people fit that.
+- 59 people fit that.
+- 60 people fit that.
 - The front galley, by the cockpit door, Rook.
 - The front galley, by the cockpit door, Dana.
 - The front galley, by the cockpit door, Tiny.
@@ -1778,10 +1857,22 @@ Total: 2128 clips, 75456 characters.
 
 ## Tobias Rook, CEO
 
-35 fixed sentences, 0 sentences with a slot (a name, row or direction).
+46 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- You asked me that already.
+- I charge double for reruns.
+- Oh, now you want to chat.
+- My wrist has retained counsel.
+- You're making a scene, marshal.
+- I respect it, but I would have hired someone to do it.
+- Acting strange?
+- Everyone acts strange around me.
+- It's the money.
+- Humming?
+- No.
+- You may be thinking of my aura.
 - I founded Halcyon in a garage.
 - My father's garage.
 - It had nine cars in it, but it was still a garage.
@@ -1802,7 +1893,6 @@ Total: 2128 clips, 75456 characters.
 - Probably.
 - I don't hear anything.
 - I pay people to hear things.
-- Humming?
 - I don't hum.
 - Humming is unbilled.
 - I'd love to help, but my time is billed in units you can't afford.
@@ -1820,10 +1910,25 @@ Total: 2128 clips, 75456 characters.
 
 ## Dana Voss, chief of staff
 
-29 fixed sentences, 0 sentences with a slot (a name, row or direction).
+44 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Asked and answered, marshal.
+- I can forward you the minutes.
+- I have already drafted the complaint.
+- It is very well formatted.
+- Everyone is staring at you.
+- I would fix that before your next question.
+- That's not like them.
+- Nobody at Halcyon takes initiative.
+- I screen for it.
+- You handcuffed the CEO.
+- I'm not saying thank you.
+- I'm saying I've updated the succession slide.
+- I don't hear anything.
+- And I hear everything.
+- It's in my reviews.
 - Chief of staff.
 - It means I do his job, and he does the podcast.
 - I admire him enormously.
@@ -1856,10 +1961,24 @@ Total: 2128 clips, 75456 characters.
 
 ## Tiny, bodyguard
 
-41 fixed sentences, 0 sentences with a slot (a name, row or direction).
+55 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Same answer as before, marshal.
+- I only got the one.
+- No hard feelings, marshal.
+- You're doing your job.
+- I'd have used bigger cuffs.
+- You alright, marshal?
+- You're acting like the people I usually stand in front of.
+- That ain't right.
+- I know how everybody on this team walks, and that's not it.
+- You cuffed the boss.
+- Technically I'm supposed to stop that.
+- Technically I was reading.
+- Don't hear a thing, marshal.
+- Just the engines.
 - Lionel.
 - But Tiny's fine.
 - I do security.
@@ -1904,10 +2023,28 @@ Total: 2128 clips, 75456 characters.
 
 ## Perrin, analyst
 
-36 fixed sentences, 0 sentences with a slot (a name, row or direction).
+54 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- I said this already.
+- It's fine.
+- Nobody retains anything I say.
+- It's sort of my brand.
+- Thanks for uncuffing me.
+- That's the nicest thing a supervisor has done all quarter.
+- People are looking at us.
+- I don't do well with visibility.
+- They walked past me humming.
+- Nobody at this company hums.
+- Humming implies an inner life.
+- You cuffed Mister Rook?
+- Does that mean the offsite is cancelled?
+- Don't answer.
+- Let me have this.
+- Not yet.
+- I mean, no.
+- Why did I say not yet?
 - I'm an analyst.
 - I'm between burnouts right now, so it's a great time to talk.
 - He called me a rock star once.
@@ -1947,10 +2084,22 @@ Total: 2128 clips, 75456 characters.
 
 ## Marisol, flight attendant
 
-68 fixed sentences, 30 sentences with a slot (a name, row or direction).
+80 fixed sentences, 30 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Honey, I told you that already.
+- I only do repeats for first class.
+- You're scaring my passengers, marshal.
+- That's my job.
+- You climbed over my cart.
+- Twenty years up here, and you're the second.
+- The first was also a marshal.
+- I saw.
+- Eyes like a seat-back screen with nothing on it.
+- Don't let them near a door, honey.
+- Nothing yet, honey.
+- Ask me again once we're past the islands.
 - Twenty years up here.
 - I once watched a man try to pay for gin with a business card.
 - We pass over the little islands around minute three.
