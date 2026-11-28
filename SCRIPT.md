@@ -2,7 +2,7 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 5449 clips, 168608 characters.
+Total: 5613 clips, 172519 characters.
 
 ## The Marshal (narrator, player character)
 
@@ -4690,7 +4690,7 @@ Total: 5449 clips, 168608 characters.
 
 ## Tobias Rook, CEO
 
-61 fixed sentences, 0 sentences with a slot (a name, row or direction).
+73 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4700,6 +4700,18 @@ Total: 5449 clips, 168608 characters.
 - What is it now?
 - Enduring economy, marshal.
 - It builds character, I'm told, by people who fly private.
+- Something is humming, and nobody has apologized to me for it.
+- Otherwise, thriving.
+- A glowing statue just went past my seat, and nobody offered me first refusal.
+- I've had better flights.
+- Someone has left through the door, marshal.
+- Mid-flight.
+- I'd call it bold if it weren't so badly priced.
+- Still enduring.
+- Same as before.
+- Rich and inconvenienced.
+- Still rattled.
+- Don't tell the board.
 - Unhand me.
 - This jacket has a waiting list.
 - You asked me that already.
@@ -4758,7 +4770,7 @@ Total: 5449 clips, 168608 characters.
 
 ## Dana Voss, chief of staff
 
-62 fixed sentences, 0 sentences with a slot (a name, row or direction).
+74 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4767,6 +4779,18 @@ Total: 5449 clips, 168608 characters.
 - I've started the clock.
 - Go ahead.
 - Three emails, one resignation letter I keep in drafts, and now you.
+- There's a noise, I can't expense it, and nobody will own it.
+- So, a normal Tuesday.
+- I just watched a glowing liability walk down the aisle.
+- I'm fine.
+- I'm drafting.
+- A door opened at altitude, and my first thought was the press release.
+- I may need a holiday.
+- Still fine.
+- Still counting.
+- Unchanged.
+- I'll alert you if that changes.
+- Still drafting.
 - Take your hand off me, marshal.
 - I bill by the bruise.
 - Asked and answered, marshal.
@@ -4827,7 +4851,7 @@ Total: 5449 clips, 168608 characters.
 
 ## Tiny, bodyguard
 
-73 fixed sentences, 0 sentences with a slot (a name, row or direction).
+84 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4837,6 +4861,17 @@ Total: 5449 clips, 168608 characters.
 - Reading, marshal.
 - Chapter six.
 - Validate the feeling, not the behavior.
+- Something's humming, marshal.
+- Chapter six says sit with the discomfort.
+- So I'm sitting.
+- Not great, marshal.
+- Little green fella with teeth just went by, and I'm paid to notice things.
+- Door's open, marshal.
+- I'm staying calm for both of us.
+- Still reading, marshal.
+- Same as before.
+- Steady.
+- Still not great, marshal.
 - Alright.
 - You got me.
 - Good grip.
@@ -4907,7 +4942,7 @@ Total: 5449 clips, 168608 characters.
 
 ## Felix, analyst
 
-77 fixed sentences, 0 sentences with a slot (a name, row or direction).
+89 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4920,6 +4955,18 @@ Total: 5449 clips, 168608 characters.
 - Working.
 - Always working.
 - If I stop typing, I start thinking about my life.
+- There's a hum, and I've decided it's me.
+- It's easier than raising it.
+- A glowing thing looked at me.
+- Directly.
+- That's more eye contact than my last review.
+- The door is open.
+- I'd panic, but I've used all my panic on the deck.
+- Still working.
+- Same.
+- Typing.
+- Still not okay.
+- Thanks for checking twice.
 - Okay.
 - I'm being held.
 - This is the most attention I've had all year.
@@ -4991,7 +5038,7 @@ Total: 5449 clips, 168608 characters.
 
 ## Sofia, flight attendant
 
-92 fixed sentences, 30 sentences with a slot (a name, row or direction).
+103 fixed sentences, 30 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5000,6 +5047,17 @@ Total: 5449 clips, 168608 characters.
 - Yes, hon?
 - Serving pretzels to the ungrateful, honey.
 - Living the dream.
+- Hear that?
+- I'm fine, honey.
+- I just don't like it when the plane sings.
+- I've seen a lot come out of those bins, honey.
+- Never something that looked back.
+- My door is open, my cart is unattended, and I am still smiling.
+- That's training.
+- Still living the dream, honey.
+- Same as two minutes ago, hon.
+- Still smiling, honey.
+- Don't test it.
 - Honey, I told you that already.
 - I only do repeats for first class.
 - You're scaring my passengers, marshal.
@@ -5123,13 +5181,30 @@ Total: 5449 clips, 168608 characters.
 
 ## Chase, 22, crypto (row 17)
 
-50 fixed sentences, 0 sentences with a slot (a name, row or direction).
+67 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
 - Crushing it.
 - I mean, down sixty percent.
 - But crushing it.
+- Never better.
+- Something's humming.
+- That's momentum, bro.
+- You can hear it.
+- Did you see that thing glow?
+- I'd tokenize it.
+- I'm great.
+- I'm inspired.
+- Somebody just exited at altitude.
+- That's conviction.
+- I'm fine.
+- My hands always shake.
+- Still crushing it.
+- Still up.
+- Emotionally.
+- Still fine.
+- Still shaking.
 - Hey, man.
 - You look like somebody who's still in cash.
 - Perfect timing.
@@ -5180,12 +5255,25 @@ Total: 5449 clips, 168608 characters.
 
 ## Alice (row 17)
 
-27 fixed sentences, 0 sentences with a slot (a name, row or direction).
+40 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
 - I've been better.
 - I've been in a middle seat next to a quieter man, for example.
+- There's a hum now.
+- It's the best conversation I've had all flight.
+- A glowing idol just got stolen, and he's still talking about coins.
+- So, the same.
+- Someone opened the door.
+- I checked whether it was him.
+- It wasn't.
+- I'm coping.
+- Still here.
+- Unfortunately.
+- No change.
+- He's still talking.
+- Still coping.
 - Oh, thank God.
 - A different person.
 - Please.
@@ -5214,13 +5302,27 @@ Total: 5449 clips, 168608 characters.
 
 ## Tess, maid of honor (row 6)
 
-28 fixed sentences, 0 sentences with a slot (a name, row or direction).
+42 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
 - On schedule.
 - That's how I'm doing.
 - Ask me again at baggage claim.
+- There is a noise, and it is not in the binder.
+- I'm fine.
+- I'm adapting.
+- I hate adapting.
+- Somebody stole a glowing statue during my bachelorette.
+- I'm adding a contingency tab.
+- The door is open.
+- We have a dinner reservation at eight.
+- I'm not ready to talk about it.
+- Still on schedule.
+- Same.
+- Ask me at baggage claim.
+- Still off schedule.
+- Don't.
 - Hi.
 - Are you with the airline?
 - I have notes.
@@ -5249,13 +5351,27 @@ Total: 5449 clips, 168608 characters.
 
 ## Megan, the bride (row 7)
 
-27 fixed sentences, 0 sentences with a slot (a name, row or direction).
+41 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
 - So good!
 - So happy!
 - A little dizzy!
+- Do you hear that humming?
+- I think the plane is happy for me!
+- Oh my gosh, did you see the little glowing guy?
+- Is that for me?
+- Is that a wedding thing?
+- Somebody opened the door!
+- It's so windy!
+- I'm still so happy!
+- I think!
+- Still so happy!
+- Same!
+- Still getting married!
+- Still happy!
+- Mostly!
 - Hi!
 - I'm getting married!
 - Oh my gosh, hi.
@@ -5283,13 +5399,25 @@ Total: 5449 clips, 168608 characters.
 
 ## Consultant one (row 10)
 
-24 fixed sentences, 0 sentences with a slot (a name, row or direction).
+36 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
 - Slammed.
 - But good slammed.
 - It's a growth slammed.
+- There's a hum.
+- We're scoping it.
+- It's probably a three-phase engagement.
+- A glowing asset just changed hands with zero governance.
+- I'm energized.
+- The door's open.
+- That's a significant change in scope.
+- We'll need to re-baseline.
+- Still slammed.
+- Same.
+- Good slammed.
+- Still re-baselining.
 - Hey.
 - Quick question before yours.
 - Do you have five minutes for a survey?
@@ -5330,12 +5458,25 @@ Total: 5449 clips, 168608 characters.
 
 ## Walt, retired (row 14)
 
-29 fixed sentences, 0 sentences with a slot (a name, row or direction).
+42 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
 - Can't complain.
 - June says that's new.
+- There's a hum.
+- It isn't my hearing aid.
+- I checked.
+- That's my whole report.
+- Somebody just pulled a glowing statue out of a suitcase.
+- I've stopped being surprised.
+- It saves energy.
+- Door's open.
+- I've seen worse leaks.
+- Still can't complain.
+- Same as before.
+- Still here.
+- Still dry.
 - Afternoon.
 - Yes, son?
 - Walt.
@@ -5366,12 +5507,23 @@ Total: 5449 clips, 168608 characters.
 
 ## June, retired (row 14)
 
-25 fixed sentences, 0 sentences with a slot (a name, row or direction).
+36 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
 - Oh, we're fine, dear.
 - Walt's stuck on eleven across and it's ruining him.
+- We're fine, dear.
+- Something's humming, and for once it isn't Walt.
+- Well, that was a glowing statue, dear.
+- I've put the almonds away.
+- It felt like the moment.
+- The door's open, dear.
+- Walt says he's seen worse.
+- He hasn't.
+- Still fine, dear.
+- Same as before, dear.
+- Still holding the almonds, dear.
 - Hello, dear.
 - Oh, hello.
 - He doesn't talk much.
@@ -5398,7 +5550,7 @@ Total: 5449 clips, 168608 characters.
 
 ## Kenzie, filming herself (row 25)
 
-80 fixed sentences, 0 sentences with a slot (a name, row or direction).
+92 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5406,6 +5558,19 @@ Total: 5449 clips, 168608 characters.
 - Exhausted.
 - Grateful.
 - I say those in that order on camera.
+- Thriving.
+- There's a weird noise, but I'm choosing not to give it energy.
+- I was robbed.
+- On camera.
+- I'm devastated, and the lighting was perfect, so I'm also conflicted.
+- The door is open, and my hair is doing something amazing.
+- I'm scared, but, like, in a growth way.
+- Still amazing.
+- Still grateful.
+- Same!
+- Blessed.
+- Still a victim.
+- Thanks for asking.
 - Oh my gosh, hi.
 - Are you a fan?
 - Hi!
@@ -5445,7 +5610,6 @@ Total: 5449 clips, 168608 characters.
 - Still on the plane.
 - Hashtag blessed.
 - Hashtag legroom is a mindset.
-- I was robbed.
 - Video in stories.
 - Hashtag justice for monster guy.
 - The door is open.

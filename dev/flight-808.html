@@ -60,7 +60,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 </style>
 
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.20.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.21.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -293,7 +293,7 @@ function newState(){
  FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,held:false,gone:false,stepT:0}});
  return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0,row:24},ch:ch,
   idol:{z:60,where:"bin",holder:null},binOpen:false,revealed:false,grabStep:0,phone:null,call:null,remote:null,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
-  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,gone:null,kaijuAt:null,klaxOff:0,kaijuWarned:false,talk:null,keep:false,pend:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
+  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,gone:null,kaijuAt:null,klaxOff:0,kaijuWarned:false,talk:null,small:{},keep:false,pend:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
 }
 
 /* ---------- audio ---------- */
@@ -507,20 +507,64 @@ function sayToB(sp,t){
  S.keep=true; hold(BGG[sp]);
  if(/^(hello|hi|hey|excuse me|pardon me|good (morning|evening|afternoon))\b/.test(t)&&!topicB(t,sp)) return converseB(sp);
  var tp=topicB(t,sp);
- if(tp){ pv(tp==="small"?D.cSmallP(SPL[sp]):D.cAskP(SPL[sp],TOPB[tp])); if(bgTooFar(sp)) return me(bgFar(BGBY[BGG[sp]])+" "+M.tooFar,true); know(BGG[sp]); S.talk=sp; conv(BGG[sp]).n++; note("asked",{who:sp,topic:tp}); if(sp==="film"){ if(tp==="idol"||tp==="bag"||tp==="island") learn("shrine"); if(tp==="charm") learn("pendant") } return say([{who:sp,text:tp==="small"?SMALLT[sp]:(S.revealed&&BGT2[sp]&&BGT2[sp][tp]||BGT[sp][tp])}],true) }
+ if(tp){ pv(tp==="small"?D.cSmallP(SPL[sp]):D.cAskP(SPL[sp],TOPB[tp])); if(bgTooFar(sp)) return me(bgFar(BGBY[BGG[sp]])+" "+M.tooFar,true); know(BGG[sp]); S.talk=sp; conv(BGG[sp]).n++; note("asked",{who:sp,topic:tp}); if(sp==="film"){ if(tp==="idol"||tp==="bag"||tp==="island") learn("shrine"); if(tp==="charm") learn("pendant") } return say([{who:sp,text:tp==="small"?smallLine(sp):(S.revealed&&BGT2[sp]&&BGT2[sp][tp]||BGT[sp][tp])}],true) }
  if(PREVIEW){ PVdef=2; return }
  me([M.cv1,M.cv2,M.cv3,M.cv4,M.cv5][cvI++%5],true);
 }
 var SMALL=/\b(how are you|how re you|how you doing|how are you doing|how s it going|how is it going|how are things|what s up|whats up|what are you up to|what re you up to|what are you doing|what you doing|what are you working on|what are you reading|what are you drinking|you okay|you all right|you alright|everything okay|everything all right|how s your (day|flight|trip|night)|how is your (day|flight|trip|night)|how do you do|how have you been|how (he|she|they) (s|is|are) (doing|going)|how s (he|she) doing|how are they doing|what (he|she|they) (s|is|are) (doing|up to|working on|reading)|what s (he|she) (doing|up to))\b/;
-var SMALLT={rook:"Enduring economy, marshal. It builds character, I'm told, by people who fly private.",dana:"Three emails, one resignation letter I keep in drafts, and now you.",
- tiny:"Reading, marshal. Chapter six. Validate the feeling, not the behavior.",perrin:"Working. Always working. If I stop typing, I start thinking about my life.",marisol:"Serving pretzels to the ungrateful, honey. Living the dream.",
- film:"Amazing. Exhausted. Grateful. I say those in that order on camera.",chase:"Crushing it. I mean, down sixty percent. But crushing it.",alice:"I've been better. I've been in a middle seat next to a quieter man, for example.",
- maid:"On schedule. That's how I'm doing. Ask me again at baggage claim.",bride:"So good! So happy! A little dizzy! So happy!",hus:"Can't complain. June says that's new.",wife:"Oh, we're fine, dear. Walt's stuck on eleven across and it's ruining him.",con1:"Slammed. But good slammed. It's a growth slammed."};
+/* "How are you" / "what's up": the answer follows the key moments of the loop (before the hum, humming, idol seen, door open).
+   Asked again while nothing has changed, the person gives a short "still fine" instead of repeating themselves. */
+var SMALLT={
+ rook:{pre:"Enduring economy, marshal. It builds character, I'm told, by people who fly private.",hum:"Something is humming, and nobody has apologized to me for it. Otherwise, thriving.",
+  seen:"A glowing statue just went past my seat, and nobody offered me first refusal. I've had better flights.",gone:"Someone has left through the door, marshal. Mid-flight. I'd call it bold if it weren't so badly priced.",
+  again:["Still enduring.","Same as before. Rich and inconvenienced."],again2:["Still rattled. Don't tell the board."]},
+ dana:{pre:"Three emails, one resignation letter I keep in drafts, and now you.",hum:"There's a noise, I can't expense it, and nobody will own it. So, a normal Tuesday.",
+  seen:"I just watched a glowing liability walk down the aisle. I'm fine. I'm drafting.",gone:"A door opened at altitude, and my first thought was the press release. I may need a holiday.",
+  again:["Still fine. Still counting.","Unchanged. I'll alert you if that changes."],again2:["Still drafting."]},
+ tiny:{pre:"Reading, marshal. Chapter six. Validate the feeling, not the behavior.",hum:"Something's humming, marshal. Chapter six says sit with the discomfort. So I'm sitting.",
+  seen:"Not great, marshal. Little green fella with teeth just went by, and I'm paid to notice things.",gone:"Door's open, marshal. I'm staying calm for both of us.",
+  again:["Still reading, marshal.","Same as before. Steady."],again2:["Still not great, marshal."]},
+ perrin:{pre:"Working. Always working. If I stop typing, I start thinking about my life.",hum:"There's a hum, and I've decided it's me. It's easier than raising it.",
+  seen:"A glowing thing looked at me. Directly. That's more eye contact than my last review.",gone:"The door is open. I'd panic, but I've used all my panic on the deck.",
+  again:["Still working.","Same. Typing."],again2:["Still not okay. Thanks for checking twice."]},
+ marisol:{pre:"Serving pretzels to the ungrateful, honey. Living the dream.",hum:"Hear that? I'm fine, honey. I just don't like it when the plane sings.",
+  seen:"I've seen a lot come out of those bins, honey. Never something that looked back.",gone:"My door is open, my cart is unattended, and I am still smiling. That's training.",
+  again:["Still living the dream, honey.","Same as two minutes ago, hon."],again2:["Still smiling, honey. Don't test it."]},
+ film:{pre:"Amazing. Exhausted. Grateful. I say those in that order on camera.",hum:"Thriving. There's a weird noise, but I'm choosing not to give it energy.",
+  seen:"I was robbed. On camera. I'm devastated, and the lighting was perfect, so I'm also conflicted.",gone:"The door is open, and my hair is doing something amazing. I'm scared, but, like, in a growth way.",
+  again:["Still amazing. Still grateful.","Same! Blessed."],again2:["Still a victim. Thanks for asking."]},
+ chase:{pre:"Crushing it. I mean, down sixty percent. But crushing it.",hum:"Never better. Something's humming. That's momentum, bro. You can hear it.",
+  seen:"Did you see that thing glow? I'd tokenize it. I'm great. I'm inspired.",gone:"Somebody just exited at altitude. That's conviction. I'm fine. My hands always shake.",
+  again:["Still crushing it.","Still up. Emotionally."],again2:["Still fine. Still shaking."]},
+ alice:{pre:"I've been better. I've been in a middle seat next to a quieter man, for example.",hum:"There's a hum now. It's the best conversation I've had all flight.",
+  seen:"A glowing idol just got stolen, and he's still talking about coins. So, the same.",gone:"Someone opened the door. I checked whether it was him. It wasn't. I'm coping.",
+  again:["Still here. Unfortunately.","No change. He's still talking."],again2:["Still coping."]},
+ maid:{pre:"On schedule. That's how I'm doing. Ask me again at baggage claim.",hum:"There is a noise, and it is not in the binder. I'm fine. I'm adapting. I hate adapting.",
+  seen:"Somebody stole a glowing statue during my bachelorette. I'm adding a contingency tab.",gone:"The door is open. We have a dinner reservation at eight. I'm not ready to talk about it.",
+  again:["Still on schedule.","Same. Ask me at baggage claim."],again2:["Still off schedule. Don't."]},
+ bride:{pre:"So good! So happy! A little dizzy! So happy!",hum:"So good! Do you hear that humming? I think the plane is happy for me!",
+  seen:"Oh my gosh, did you see the little glowing guy? Is that for me? Is that a wedding thing?",gone:"Somebody opened the door! It's so windy! I'm still so happy! I think!",
+  again:["Still so happy!","Same! Still getting married!"],again2:["Still happy! Mostly!"]},
+ hus:{pre:"Can't complain. June says that's new.",hum:"There's a hum. It isn't my hearing aid. I checked. That's my whole report.",
+  seen:"Somebody just pulled a glowing statue out of a suitcase. I've stopped being surprised. It saves energy.",gone:"Door's open. I've seen worse leaks.",
+  again:["Still can't complain.","Same as before."],again2:["Still here. Still dry."]},
+ wife:{pre:"Oh, we're fine, dear. Walt's stuck on eleven across and it's ruining him.",hum:"We're fine, dear. Something's humming, and for once it isn't Walt.",
+  seen:"Well, that was a glowing statue, dear. I've put the almonds away. It felt like the moment.",gone:"The door's open, dear. Walt says he's seen worse. He hasn't.",
+  again:["Still fine, dear.","Same as before, dear."],again2:["Still holding the almonds, dear."]},
+ con1:{pre:"Slammed. But good slammed. It's a growth slammed.",hum:"There's a hum. We're scoping it. It's probably a three-phase engagement.",
+  seen:"A glowing asset just changed hands with zero governance. I'm energized.",gone:"The door's open. That's a significant change in scope. We'll need to re-baseline.",
+  again:["Still slammed.","Same. Good slammed."],again2:["Still re-baselining."]}
+};
+function smallLine(who){
+ var st=S.gone?"gone":S.revealed?"seen":S.humOn?"hum":"pre", T=SMALLT[who], r=S.small[who];
+ if(r&&r.st===st){ var pool=(st==="seen"||st==="gone")?T.again2:T.again; return pool[r.n++%pool.length] }
+ S.small[who]={st:st,n:0}; return T[st];
+}
 function smallTalk(who){
  pv(D.cSmall(lab(who)));
  if(!reach(who,16)) return tooFar(who);
  var hostUp=who===S.host&&S.phase!=="rise"; talkStart(who); conv(who).n++; note("asked",{who:who,topic:"small"});
- say([{who:who,text:hostUp?LINES[who].host:SMALLT[who]}],true);
+ say([{who:who,text:hostUp?LINES[who].host:smallLine(who)}],true);
 }
 function talkStart(who){ S.talk=who; S.keep=true; S.last=who; know(who) }
 function converse(who){
@@ -745,7 +789,7 @@ function allLines(){
  EMPTY.forEach(function(x){ add("me",x) });
  PEOPLE.forEach(function(p){ if(p.line) add("me",p.line,1.15); if(p.lineK) add("me",p.lineK,1.15) });
  Object.keys(OPEN).forEach(function(k){ OPEN[k].forEach(function(x){ add(k,x) }) });
- Object.keys(SMALLT).forEach(function(k){ add(k,SMALLT[k]) });
+ Object.keys(SMALLT).forEach(function(k){ var T=SMALLT[k]; ["pre","hum","seen","gone"].forEach(function(q){ add(k,T[q]) }); T.again.concat(T.again2).forEach(function(x){ add(k,x) }) });
  Object.keys(OPENB).forEach(function(k){ OPENB[k].forEach(function(x){ add(k,x) }); Object.keys(BGT[k]).forEach(function(q){ add(k,BGT[k][q]) }) });
  Object.keys(HL).forEach(function(k){ add("hal",HL[k]) }); HS.forEach(function(x){ add("hal",x) }); Object.keys(NUMB).forEach(function(k){ add(k,NUMB[k]) }); Object.keys(GP).forEach(function(k){ Object.keys(GP[k]).forEach(function(q){ add(k,GP[k][q]) }) });
  Object.keys(BGT2).forEach(function(k){ Object.keys(BGT2[k]).forEach(function(q){ add(k,BGT2[k][q]) }) }); add("film",KZBIN);
