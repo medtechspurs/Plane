@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.13.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.14.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -105,6 +105,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <li><code>open the bin</code> · <code>take the bag</code></li>
         <li><code>look at all the women</code> · <code>who is standing</code> · <code>men under 30 behind me</code> · <code>who have I talked to</code> · <code>where are Chase and Kenzie</code></li>
         <li><code>inspect</code> for the layout · <code>inspect passengers</code> for who is where · <code>stop</code> to cut me off</li>
+        <li>After each command I repeat it back: answer <code>yes</code> or <code>no</code> · <code>confirmations off</code></li>
         <li><code>grab</code> / <code>detain</code> Dana · <code>let go</code> · <code>sit her down</code></li>
         <li><code>cuff</code> the CEO · <code>uncuff</code> · <code>climb over the cart</code></li>
         <li><code>order</code>: "Tiny, move to row 9" · "come with me" · "stay"</li>
@@ -119,6 +120,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
     <div class="card">
       <div class="row"><label for="voice">Voices</label>
         <select id="voice"><option value="tts">Claude voices</option><option value="browser">Browser voices</option><option value="none">Text only</option></select></div>
+      <div class="row"><label><input type="checkbox" id="confirm" checked> Repeat each command back and wait for yes or no</label></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="hf" checked> Hands-free: say "action", then the command</label></div>
       <div class="row" style="margin-top:8px">Voice input: <b id="vin">checking…</b></div>
       <div class="row" style="margin-top:8px"><label for="engvol">Engine volume</label> <input id="engvol" type="range" min="0" max="100" value="50" style="flex:1 1 100px;min-width:0"></div>
@@ -283,7 +285,7 @@ function newState(){
  FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,held:false,stepT:0}});
  return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0,row:24},ch:ch,
   idol:{z:60,where:"bin",holder:null},binOpen:false,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
-  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
+  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,pend:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
 }
 
 /* ---------- audio ---------- */
@@ -492,6 +494,8 @@ var M={
  furnitureOp:"The furniture has opinions about that.",
  untilNow:"Everyone on this plane has done what I said. Until now.",
  orderOpts:"Move to a row, come with me, or stay put. Those are the options.",
+ cNo1:"Then what should I do?", cNo2:"Alright. What, then?", cNo3:"My mistake. Say it again.", cNo4:"Fine. What do you want?", cWhat:"Yes or no to what? I haven't asked anything.",
+ cOff:"Fine. I'll stop asking and just do it.", cOn:"Alright. I'll check with you before I do anything.",
  holdWho:"Detain who? I need someone within arm's reach.", holdCrew:"I'm not grabbing the flight attendant. She has the coffee.", holdNoNeed:"The cuffs are already doing that job.", holdNone:"I'm not holding anybody.",
  notSofia:"I'm not cuffing the one person on this plane who works harder than I do.",
  cuffWho:"Cuff who?",
@@ -1268,10 +1272,42 @@ function handle(raw){
  handle2(raw);
  if(S&&S.amb&&!S.over) Object.keys(S.amb).forEach(function(k){ var st=S.amb[k]; if(st.hold&&S.touch!==k){ st.hold=false; st.next=S.t+2.5 } });
 }
+/* ---------- say it back before doing it ----------
+   Speech recognition gets commands wrong often enough that the marshal repeats what he understood and waits for yes or no. The echo is built from the command as understood
+   (after the mishearing repairs), so it is the one kind of line that is not pre-written: it is generated when first needed. "Stop" is never confirmed. */
+var confirmOn=true, cN=0, cNo=0; try{ confirmOn=localStorage.getItem("f808_confirm")!=="0" }catch(e){}
+var YES=/^(yes|yeah|yep|yup|yea|ya|correct|right|that s right|thats right|do it|go ahead|go|affirmative|sure|ok|okay|confirm|confirmed|exactly|please do)( please| yes| do it| that s right)?$/,
+    NO=/^(no|nope|nah|wrong|negative|cancel|incorrect|not that|that s wrong|thats wrong|no no|don t|do not)( no| thanks| thank you| that s wrong)?$/;
+var CAPS={rook:"Rook",dana:"Dana",tiny:"Tiny",felix:"Felix",sofia:"Sofia",chase:"Chase",alice:"Alice",kenzie:"Kenzie",megan:"Megan",tess:"Tess",walt:"Walt",june:"June",gus:"Gus",halcyon:"Halcyon",i:"I",ceo:"CEO"};
+var ECHO_DO=[function(x){ return "Should I "+x+"?" },function(x,X){ return X+". Is that right?" },function(x){ return "You want me to "+x+"?" },function(x,X){ return X+"? Say the word." }],
+    ECHO_ASK=[function(x,X){ return X+". Is that what you said?" },function(x){ return "I heard, "+x+". Right?" },function(x,X){ return X+". That it?" }];
+function echo(t){
+ var x=t.split(" ").map(function(w){ return CAPS[w]||w }).join(" ").replace(/ s\b/g,"'s").replace(/\b(don|isn|aren|haven|can|won) t\b/g,"$1't").replace(/\bi m\b/gi,"I'm").replace(/\bi ve\b/gi,"I've");
+ var act=/^(walk|go|head|step|run|turn|face|cuff|handcuff|uncuff|unlock|arrest|grab|hold|detain|restrain|seize|release|let|sit|inspect|look|examine|check|search|listen|open|close|shut|take|pick|ask|tell|order|wait|climb|move|bring|free|describe|find)\b/.test(t);
+ var F=act?ECHO_DO:ECHO_ASK; return F[cN++%F.length](x,x.charAt(0).toUpperCase()+x.slice(1));
+}
+function setConfirm(v){ confirmOn=!!v; try{ localStorage.setItem("f808_confirm",v?"1":"0") }catch(e){} if($("confirm")) $("confirm").checked=confirmOn; if(S) S.pend=null }
+/* returns true when the command has been dealt with here (asked back, refused, or a setting changed) */
+function confirmGate(raw){
+ var t=norm(raw);
+ if(/\b(confirm|confirming|confirmations?|double check|checking)\b/.test(t)&&/\b(off|stop|no more|disable|quit)\b/.test(t)){ setConfirm(false); me(M.cOff,true); return true }
+ if(/\b(confirm|confirming|confirmations?|double check)\b/.test(t)&&/\b(on|start|enable|again)\b/.test(t)){ setConfirm(true); me(M.cOn,true); return true }
+ if(S.pend){ var pd=S.pend; S.pend=null;
+  if(YES.test(t)){ note("confirmed",{text:pd}); handle3(pd); return true }
+  if(NO.test(t)){ note("refused",{text:pd}); me([M.cNo1,M.cNo2,M.cNo3,M.cNo4][cNo++%4],true); return true } }
+ if(!confirmOn) return false;
+ if(S.ask&&(YES.test(t)||NO.test(t)||/^(take|bring|leave)\b/.test(t))) return false;
+ if(YES.test(t)||NO.test(t)){ me(M.cWhat,true); return true }
+ S.pend=raw; say([{who:"me",text:echo(t),dyn:true}],true); return true;
+}
 function handle2(raw){
  log("you","you",raw.trim());
  if(/^(please )?(stop|stop talking|stop it|ok stop|okay stop|quiet|be quiet|shut up|hush|enough|skip|silence|never mind|nevermind)$/.test(norm(raw))){ stopSpeech(); if(!S.over){ S.p.target=null; S.p.after=null; S.fast=0 } return }
  if(S.over){ return }
+ if(confirmGate(raw)) return;
+ handle3(raw);
+}
+function handle3(raw){
  hearNames(raw); note("command",{text:raw.trim()});
  var t=norm(raw), pf=findPerson(t), who=pf?pf.id:null, m;
  if(S.ask&&answerTake(t)) return;
@@ -1519,7 +1555,7 @@ function heard(text){
   else { armed=true; if(AC) tone(master,{freq:880,dur:.12,gain:.25}); clearTimeout(armT); armT=setTimeout(function(){armed=false; hint("")},7000); hint("Go ahead.") } }
  else if(armed){ armed=false; clearTimeout(armT); $("cmd").value=""; hint(""); handle(s) }
  else { var n=norm(s), pf=findPerson(n); $("cmd").value="";
-  if(/^(walk|go|head|step|run|turn|face|listen|inspect|look|examine|check|ask|tell|talk|open|close|shut|take|grab|cuff|handcuff|uncuff|arrest|order|wait|where|time|help|come|follow|stay|stop|quiet|hush|enough|skip|climb|describe|who|detain|hold|grab|restrain|seize|release|let|sit|yes|yeah|yep|no|nope|bring|leave)\b/.test(n)||(pf&&pf.pos<=4)){ hint(""); handle(s) }
+  if(/^(walk|go|head|step|run|turn|face|listen|inspect|look|examine|check|ask|tell|talk|open|close|shut|take|grab|cuff|handcuff|uncuff|arrest|order|wait|where|time|help|come|follow|stay|stop|quiet|hush|enough|skip|climb|describe|who|detain|hold|grab|restrain|seize|release|let|sit|yes|yeah|yep|yup|no|nope|nah|bring|leave|correct|right|wrong|sure|ok|okay|affirmative|negative|cancel|confirm|confirmed|do|go|exactly)\b/.test(n)||(pf&&pf.pos<=4)){ hint(""); handle(s) }
   else hint('Heard "'+s.slice(0,60)+'" and ignored it. Start with a command word, or say "action" first.') }
 }
 function startRec(){
@@ -1563,7 +1599,7 @@ function wireDictation(d){
  d.onPartial(function(e){ if(e.text) $("cmd").value=(buf+" "+e.text).trim() });
  d.onFinal(function(e){ if(hf){ heard(e.text); return } buf+=e.text; $("cmd").value=buf.trim(); clearTimeout(sendT); sendT=setTimeout(function(){ if(dict.active()) dict.stop().then(submitBuf,submitBuf) },900) });
 }
-window.__t={handle:handle,begin:begin,allLines:allLines,sentences:sentences,hash:hash,tick:function(dt){tick(dt)},state:function(){return S},onSay:null,norm:norm,dump:function(){ return stateDump() },forget:function(){ known={} },seen:function(v){ seenOverview=v },restart:function(){startLoop()}};
+window.__t={handle:handle,begin:begin,allLines:allLines,sentences:sentences,hash:hash,tick:function(dt){tick(dt)},state:function(){return S},onSay:null,norm:norm,confirm:function(v){ setConfirm(v) },dump:function(){ return stateDump() },forget:function(){ known={} },seen:function(v){ seenOverview=v },restart:function(){startLoop()}};
 $("start").addEventListener("click",begin);
 $("send").addEventListener("click",function(){ var v=$("cmd").value; $("cmd").value=""; buf=""; handle(v) });
 $("cmd").addEventListener("keydown",function(e){ if(e.key==="Enter"){ var v=$("cmd").value; $("cmd").value=""; buf=""; handle(v) } });
@@ -1574,6 +1610,7 @@ $("engvol").addEventListener("input",setEngine);
 $("elsave").addEventListener("click",function(){ EL.key=$("elkey").value.trim(); EL.dead=false; $("elkey").value=""; try{ if(EL.key) localStorage.setItem("f808_elkey",EL.key); else localStorage.removeItem("f808_elkey") }catch(e){} elRefresh(); if(!EL.cfg){ readyP=null; loadManifest() } });
 elRefresh(); loadManifest();
 document.addEventListener("keydown",function(e){ if(e.code==="Space"&&!e.repeat&&started&&document.activeElement!==$("cmd")&&dict){ e.preventDefault(); micToggle() } });
+$("confirm").checked=confirmOn; $("confirm").addEventListener("change",function(){ setConfirm($("confirm").checked) });
 $("voice").addEventListener("change",function(){ hush(); vmode=$("voice").value; if(vmode==="tts"&&!tts){ vmode="browser"; $("voice").value=vmode } });
 $("mapon").addEventListener("change",function(){ $("map").hidden=!$("mapon").checked; if(S) upd() });
 

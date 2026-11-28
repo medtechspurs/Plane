@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 2438 clips, 85148 characters.
+Total: 2449 clips, 85351 characters.
 
 ## The Marshal (narrator, player character)
 
-376 fixed sentences, 1614 sentences with a slot (a name, row or direction).
+387 fixed sentences, 1614 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -71,6 +71,17 @@ Total: 2438 clips, 85148 characters.
 - Until now.
 - Move to a row, come with me, or stay put.
 - Those are the options.
+- Then what should I do?
+- Alright.
+- What, then?
+- My mistake.
+- Say it again.
+- Fine.
+- What do you want?
+- Yes or no to what?
+- I haven't asked anything.
+- I'll stop asking and just do it.
+- I'll check with you before I do anything.
 - Detain who?
 - I need someone within arm's reach.
 - I'm not grabbing the flight attendant.
