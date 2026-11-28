@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.12.3</span>
+  <h1>Flight 808</h1><span class="ver">v0.12.4</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -309,7 +309,7 @@ function initAudio(){
  var n2=noiseSrc(true), bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1100; bp.Q.value=0.6;
  var g2=AC.createGain(); g2.gain.value=0.035; n2.connect(bp); bp.connect(g2); g2.connect(master); n2.start();
 }
-var SAMPLES={ice:["sfx/ice1.mp3","sfx/ice2.mp3","sfx/ice3.mp3","sfx/ice4.mp3","sfx/ice5.mp3","sfx/ice6.mp3"],typing:["sfx/typing1.mp3","sfx/typing2.mp3","sfx/typing3.mp3","sfx/typing4.mp3","sfx/typing5.mp3","sfx/typing6.mp3"],door:["sfx/exitdoor.mp3"],rush:["sfx/airrush.mp3"],portal:["sfx/portal.mp3"],kaiju:["sfx/kaiju.mp3"]}, BUF={}, lastPick={};
+var SAMPLES={ice:["sfx/ice1.mp3","sfx/ice2.mp3","sfx/ice3.mp3","sfx/ice4.mp3","sfx/ice5.mp3","sfx/ice6.mp3"],typing:["sfx/typing1.mp3","sfx/typing2.mp3","sfx/typing3.mp3","sfx/typing4.mp3","sfx/typing5.mp3","sfx/typing6.mp3"],door:["sfx/exitdoor.mp3"],rush:["sfx/airrush.mp3"],portal:["sfx/portal.mp3"],kaiju:["sfx/kaiju.mp3"],impact:["sfx/impact.mp3"]}, BUF={}, lastPick={};
 function loadSamples(){
  Object.keys(SAMPLES).forEach(function(k){ BUF[k]=[]; SAMPLES[k].forEach(function(u){
   fetch(u).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(b){ BUF[k].push(b); $("srec").textContent=Object.keys(BUF).map(function(q){return q+" "+BUF[q].length+"/"+SAMPLES[q].length}).join(", ") },function(){}) }).catch(function(){}) }) });
@@ -706,7 +706,9 @@ function endLoop(kind,who){
  else if(kind==="divert"){ sfx("ding"); sfx("bank"); L=[M.al4] }
  else { sfx("drown"); L=[M.timeout] }
  resetMin=7000;
- if(kind!=="divert"){ var kd=kind==="rear"?8500:5200, kl=BUF.kaiju&&BUF.kaiju.length?BUF.kaiju[0].duration*1000:4700; resetMin=kd+kl+600; setTimeout(function(){sfx("kaiju")},kd) }
+ if(kind!=="divert"){ var kd=kind==="rear"?8500:5200, kl=BUF.kaiju&&BUF.kaiju.length?BUF.kaiju[0].duration*1000:4700; var my=S, hit=BUF.impact&&BUF.impact.length?BUF.impact[0]:null, hd=kd+Math.min(kl,4600);
+  resetMin=hit?hd+Math.min(hit.duration*1000,5000)+300:kd+kl+600; setTimeout(function(){sfx("kaiju")},kd);
+  if(hit) setTimeout(function(){ if(S===my&&AC) playSample("impact",master,1.15) },hd) } /* the roar, then the thing itself arriving */
  say(L.map(function(t){return {who:"me",text:t}}),true);
  log("sys","loop","Loop "+loopN+" ended at "+fmt(S.t)+". The next one starts in a moment.");
  resetSoon();
