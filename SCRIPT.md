@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 4974 clips, 154962 characters.
+Total: 5037 clips, 156869 characters.
 
 ## The Marshal (narrator, player character)
 
-467 fixed sentences, 3938 sentences with a slot (a name, row or direction).
+467 fixed sentences, 3969 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1979,6 +1979,37 @@ Total: 4974 clips, 154962 characters.
 - In row 38.
 - In row 39.
 - In row 40.
+- Ask Rook how they're doing.
+- Ask Dana how they're doing.
+- Ask Tiny how they're doing.
+- Ask Felix how they're doing.
+- Ask Sofia how they're doing.
+- Ask that passenger how they're doing.
+- Ask Chase how they're doing.
+- Ask the young man in row 17 how they're doing.
+- Ask Alice how they're doing.
+- Ask the young woman in row 17 how they're doing.
+- Ask Kenzie how they're doing.
+- Ask the woman filming herself how they're doing.
+- Ask Walt how they're doing.
+- Ask the older man in row 14 how they're doing.
+- Ask June how they're doing.
+- Ask the older woman in row 14 how they're doing.
+- Ask Tess how they're doing.
+- Ask the maid of honor how they're doing.
+- Ask Megan how they're doing.
+- Ask the bride how they're doing.
+- Ask Gus how they're doing.
+- Ask the other flight attendant how they're doing.
+- Ask the barefoot man how they're doing.
+- Ask the man who clapped how they're doing.
+- Ask the young woman in row 30 how they're doing.
+- Ask the pilots how they're doing.
+- Ask the men in first class how they're doing.
+- Ask the women in first class how they're doing.
+- Ask the bachelorette party how they're doing.
+- Ask the consultants how they're doing.
+- Ask the sleepers how they're doing.
 - Talk to that passenger.
 - Talk to Chase.
 - Talk to the young man in row 17.
@@ -4421,7 +4452,7 @@ Total: 4974 clips, 154962 characters.
 
 ## Tobias Rook, CEO
 
-52 fixed sentences, 0 sentences with a slot (a name, row or direction).
+54 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4429,6 +4460,8 @@ Total: 4974 clips, 154962 characters.
 - Make it quick, marshal.
 - I'm billing someone for this.
 - What is it now?
+- Enduring economy, marshal.
+- It builds character, I'm told, by people who fly private.
 - Unhand me.
 - This jacket has a waiting list.
 - You asked me that already.
@@ -4480,7 +4513,7 @@ Total: 4974 clips, 154962 characters.
 
 ## Dana Voss, chief of staff
 
-50 fixed sentences, 0 sentences with a slot (a name, row or direction).
+51 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4488,6 +4521,7 @@ Total: 4974 clips, 154962 characters.
 - You have ninety seconds.
 - I've started the clock.
 - Go ahead.
+- Three emails, one resignation letter I keep in drafts, and now you.
 - Take your hand off me, marshal.
 - I bill by the bruise.
 - Asked and answered, marshal.
@@ -4537,13 +4571,16 @@ Total: 4974 clips, 154962 characters.
 
 ## Tiny, bodyguard
 
-62 fixed sentences, 0 sentences with a slot (a name, row or direction).
+64 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
 - Marshal.
 - What can I do for you, marshal?
 - I'm listening.
+- Reading, marshal.
+- Chapter six.
+- Validate the feeling, not the behavior.
 - Alright.
 - You got me.
 - Good grip.
@@ -4584,7 +4621,6 @@ Total: 4974 clips, 154962 characters.
 - I offered both.
 - Thought that was my tinnitus.
 - Nice to have company.
-- Chapter six.
 - Turns out you're not supposed to say because I said so.
 - Wish somebody told my old man.
 - Everybody's humming something, marshal.
@@ -4606,7 +4642,7 @@ Total: 4974 clips, 154962 characters.
 
 ## Felix, analyst
 
-63 fixed sentences, 0 sentences with a slot (a name, row or direction).
+66 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4616,6 +4652,9 @@ Total: 4974 clips, 154962 characters.
 - Yes?
 - Sorry.
 - Is this about the laptop?
+- Working.
+- Always working.
+- If I stop typing, I start thinking about my life.
 - Okay.
 - I'm being held.
 - This is the most attention I've had all year.
@@ -4676,13 +4715,15 @@ Total: 4974 clips, 154962 characters.
 
 ## Sofia, flight attendant
 
-83 fixed sentences, 30 sentences with a slot (a name, row or direction).
+85 fixed sentences, 30 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
 - What do you need, honey?
 - Talk to me, marshal.
 - Yes, hon?
+- Serving pretzels to the ungrateful, honey.
+- Living the dream.
 - Honey, I told you that already.
 - I only do repeats for first class.
 - You're scaring my passengers, marshal.
@@ -4799,10 +4840,13 @@ Total: 4974 clips, 154962 characters.
 
 ## Chase, 22, crypto (row 17)
 
-40 fixed sentences, 0 sentences with a slot (a name, row or direction).
+43 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Crushing it.
+- I mean, down sixty percent.
+- But crushing it.
 - Hey, man.
 - You look like somebody who's still in cash.
 - Perfect timing.
@@ -4846,10 +4890,12 @@ Total: 4974 clips, 154962 characters.
 
 ## Alice (row 17)
 
-22 fixed sentences, 0 sentences with a slot (a name, row or direction).
+24 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- I've been better.
+- I've been in a middle seat next to a quieter man, for example.
 - Oh, thank God.
 - A different person.
 - Please.
@@ -4875,10 +4921,13 @@ Total: 4974 clips, 154962 characters.
 
 ## Tess, maid of honor (row 6)
 
-25 fixed sentences, 0 sentences with a slot (a name, row or direction).
+28 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- On schedule.
+- That's how I'm doing.
+- Ask me again at baggage claim.
 - Hi.
 - Are you with the airline?
 - I have notes.
@@ -4907,10 +4956,13 @@ Total: 4974 clips, 154962 characters.
 
 ## Megan, the bride (row 7)
 
-24 fixed sentences, 0 sentences with a slot (a name, row or direction).
+27 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- So good!
+- So happy!
+- A little dizzy!
 - Hi!
 - I'm getting married!
 - Oh my gosh, hi.
@@ -4938,10 +4990,13 @@ Total: 4974 clips, 154962 characters.
 
 ## Consultant one (row 10)
 
-21 fixed sentences, 0 sentences with a slot (a name, row or direction).
+24 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Slammed.
+- But good slammed.
+- It's a growth slammed.
 - Hey.
 - Quick question before yours.
 - Do you have five minutes for a survey?
@@ -4982,10 +5037,12 @@ Total: 4974 clips, 154962 characters.
 
 ## Walt, retired (row 14)
 
-27 fixed sentences, 0 sentences with a slot (a name, row or direction).
+29 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Can't complain.
+- June says that's new.
 - Afternoon.
 - Yes, son?
 - Walt.
@@ -5016,10 +5073,12 @@ Total: 4974 clips, 154962 characters.
 
 ## June, retired (row 14)
 
-23 fixed sentences, 0 sentences with a slot (a name, row or direction).
+25 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Oh, we're fine, dear.
+- Walt's stuck on eleven across and it's ruining him.
 - Hello, dear.
 - Oh, hello.
 - He doesn't talk much.
@@ -5046,10 +5105,14 @@ Total: 4974 clips, 154962 characters.
 
 ## Kenzie, filming herself (row 25)
 
-23 fixed sentences, 0 sentences with a slot (a name, row or direction).
+27 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Amazing.
+- Exhausted.
+- Grateful.
+- I say those in that order on camera.
 - Oh my gosh, hi.
 - Are you a fan?
 - Hi!

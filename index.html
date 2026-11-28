@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.17.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.17.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -471,15 +471,26 @@ function converseB(sp){
  hold(BGG[sp]); know(BGG[sp]); S.talk=sp; S.keep=true; conv(BGG[sp]).n++; note("talk",{who:sp});
  say([{who:sp,text:OPENB[sp][openI++%OPENB[sp].length]}],true);
 }
-function topicB(t){ return /\b(hum|humming|noise|sound|notes|singing|song|hear)\b/.test(t)?"hum":/\b(trip|travel|traveling|flight|going|headed|heading|destination|vacation|business|visit|where are you)\b/.test(t)?"trip":
+function topicB(t){ return SMALL.test(t)?"small":/\b(hum|humming|noise|sound|notes|singing|song|hear)\b/.test(t)?"hum":/\b(trip|travel|traveling|flight|going|headed|heading|destination|vacation|business|visit|where are you)\b/.test(t)?"trip":
   /\b(yourself|about you|your name|who are you|what do you do|what are you doing|how are you|your job|your story|introduce|your work|what are you)\b/.test(t)?"self":null }
 function sayToB(sp,t){
  S.keep=true; hold(BGG[sp]);
  if(/^(hello|hi|hey|excuse me|pardon me|good (morning|evening|afternoon))\b/.test(t)&&!topicB(t)) return converseB(sp);
  var tp=topicB(t);
- if(tp){ pv(D.cAskP(SPL[sp],TOPB[tp])); if(bgTooFar(sp)) return me(bgFar(BGBY[BGG[sp]])+" "+M.tooFar,true); know(BGG[sp]); S.talk=sp; conv(BGG[sp]).n++; note("asked",{who:sp,topic:tp}); return say([{who:sp,text:BGT[sp][tp]}],true) }
+ if(tp){ pv(tp==="small"?D.cSmallP(SPL[sp]):D.cAskP(SPL[sp],TOPB[tp])); if(bgTooFar(sp)) return me(bgFar(BGBY[BGG[sp]])+" "+M.tooFar,true); know(BGG[sp]); S.talk=sp; conv(BGG[sp]).n++; note("asked",{who:sp,topic:tp}); return say([{who:sp,text:tp==="small"?SMALLT[sp]:BGT[sp][tp]}],true) }
  if(PREVIEW){ PVdef=2; return }
  me([M.cv1,M.cv2,M.cv3,M.cv4,M.cv5][cvI++%5],true);
+}
+var SMALL=/\b(how are you|how re you|how you doing|how are you doing|how s it going|how is it going|how are things|what s up|whats up|what are you up to|what re you up to|what are you doing|what you doing|what are you working on|what are you reading|what are you drinking|you okay|you all right|you alright|everything okay|everything all right|how s your (day|flight|trip|night)|how is your (day|flight|trip|night)|how do you do|how have you been)\b/;
+var SMALLT={rook:"Enduring economy, marshal. It builds character, I'm told, by people who fly private.",dana:"Three emails, one resignation letter I keep in drafts, and now you.",
+ tiny:"Reading, marshal. Chapter six. Validate the feeling, not the behavior.",perrin:"Working. Always working. If I stop typing, I start thinking about my life.",marisol:"Serving pretzels to the ungrateful, honey. Living the dream.",
+ film:"Amazing. Exhausted. Grateful. I say those in that order on camera.",chase:"Crushing it. I mean, down sixty percent. But crushing it.",alice:"I've been better. I've been in a middle seat next to a quieter man, for example.",
+ maid:"On schedule. That's how I'm doing. Ask me again at baggage claim.",bride:"So good! So happy! A little dizzy! So happy!",hus:"Can't complain. June says that's new.",wife:"Oh, we're fine, dear. Walt's stuck on eleven across and it's ruining him.",con1:"Slammed. But good slammed. It's a growth slammed."};
+function smallTalk(who){
+ pv(D.cSmall(lab(who)));
+ if(!near(who,16)) return tooFar(who);
+ var hostUp=who===S.host&&S.phase!=="rise"; talkStart(who); conv(who).n++; note("asked",{who:who,topic:"small"});
+ say([{who:who,text:hostUp?LINES[who].host:SMALLT[who]}],true);
 }
 function talkStart(who){ S.talk=who; S.keep=true; S.last=who; know(who) }
 function converse(who){
@@ -498,6 +509,7 @@ function sayTo(who,t){
  if(who!=="marisol"&&/\b(come with me|follow me|stay here|stay there|stay put|sit down|go back to your seat|go sit|wait here|go to row \d+|move to row \d+)\b/.test(t)) return order(who,t);
  if(who==="marisol"&&/\bcart\b/.test(t)&&/\b(move|push|bring|take|roll|stop|park|pull|get)\b/.test(t)) return orderCart(t);
  if(/\btell\b/.test(t)&&/\b(hum|humming|noise|notes)\b/.test(t)) return tell(who);
+ if(SMALL.test(t)) return smallTalk(who);
  var rest=stripPerson(t,who), o=findPerson(rest,who), named=/\b(bag|luggage|carry|bin|suitcase|idol|backpack|hum|humming|noise|sound|notes|singing|song|company|halcyon|employer|trip|travel|flight|island|islands|business|destination|book|parenting|paperback|cart|cheese|drink|food|price|snack|yourself|about you|your job|your name|who are you|what do you do|what s your story|introduce yourself)\b/.test(rest);
  if(o||named) return ask(who,t);
  if(PREVIEW){ PVdef=2; return }
@@ -554,6 +566,7 @@ var D={
  cSend:def("me",function(n,r){return "Order "+n+" to row "+r+"."},[LABS,ROWS]), cSendEnd:def("me",function(n,e){return "Order "+n+" to the "+e+" of the plane."},[LABS,["front","back"]]),
  cCartRow:def("me",function(r){return "Have Sofia move the cart to row "+r+"."},[ROWS]), cRow:def("me",function(r){return "Look at row "+r+"."},[ROWS]),
  cFromRow:def("me",function(r){return "From row "+r+"."},[R40]), cToRow:def("me",function(r){return "To row "+r+"."},[R40]), fInRow:def("me",function(r){return "In row "+r+"."},[R40]),
+ cSmall:def("me",function(n){return "Ask "+n+" how they're doing."},[LABS]), cSmallP:def("me",function(n){return "Ask "+n+" how they're doing."},[PLABS]),
  cTalkP:def("me",function(n){return "Talk to "+n+"."},[PLABS]), cAskP:def("me",function(n,tp){return "Ask "+n+" about "+tp+"."},[PLABS,["themselves","the humming","the trip"]]),
  cLookG:def("me",function(g){return "Look at "+g+"."},[GLABS]), cTalkG:def("me",function(g){return "Talk to "+g+"."},[GLABS]),
  fUnder:def("me",function(n){return "Under "+n+"."},[N99]), fOver:def("me",function(n){return "Over "+n+"."},[N99]), fAtLeast:def("me",function(n){return "At least "+n+"."},[N99]),
@@ -695,6 +708,7 @@ function allLines(){
  EMPTY.forEach(function(x){ add("me",x) });
  PEOPLE.forEach(function(p){ if(p.line) add("me",p.line,1.15); if(p.lineK) add("me",p.lineK,1.15) });
  Object.keys(OPEN).forEach(function(k){ OPEN[k].forEach(function(x){ add(k,x) }) });
+ Object.keys(SMALLT).forEach(function(k){ add(k,SMALLT[k]) });
  Object.keys(OPENB).forEach(function(k){ OPENB[k].forEach(function(x){ add(k,x) }); Object.keys(BGT[k]).forEach(function(q){ add(k,BGT[k][q]) }) });
  BG.forEach(function(b){ add("me",b.look); add("me",b.talk); (b.talkL||[]).forEach(function(l){ add(l.who,l.text) }); add("me",bgAt(b,false)); add("me",bgFar(b)) });
  ["rook","dana","tiny","perrin","marisol"].forEach(function(id){ Object.keys(LINES[id]).forEach(function(k){ add(id,LINES[id][k]) }) });
@@ -1403,7 +1417,7 @@ function survey(t,pf){
   if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) me(M.bgCuff,true);
   else if(/^(order|have|make)\b/.test(t)) me(M.bgOrder,true);
   else if(/^(ask|talk|speak|question|say|greet|tell)\b/.test(t)&&!/^tell me\b/.test(t)||t.split(" ").length<=2&&findPeople(t).length&&bgSpeaker(b,t)){
-   var spk=bgSpeaker(b,t); if(spk){ if(topicB(t)||/\babout\b/.test(t)){ if(S.talk!==spk&&!bgTooFar(spk)&&!PREVIEW) S.talk=spk; sayToB(spk,t) } else converseB(spk); return true }
+   var spk=bgSpeaker(b,t), tb0=topicB(t); if(spk){ if(S.talk===spk&&tb0||tb0&&tb0!=="small"&&tb0!=="self"){ if(S.talk!==spk&&!bgTooFar(spk)&&!PREVIEW) S.talk=spk; sayToB(spk,t) } else converseB(spk); return true }
    pv(D.cTalkG(BGCL[b.id]||"those passengers")); if(Math.abs(bz-p.z)>18) me(bgFar(b)+" "+M.tooFar,true); else { hold(b.id); know(b.id); conv(b.id).n++; note("asked",{who:b.id}); if(b.talkL) say(b.talkL,true); else me(b.talk,true) } }
   else { pv(D.cLookG(BGCL[b.id]||"those passengers")); hold(b.id); me(b.look,true); if(b.id==="girl") learn("pendant") }
   return true }
@@ -1588,6 +1602,8 @@ function topicOf(t,addr){
  return "self";
 }
 function ask(who,t){
+ if(SMALL.test(t)) return S.talk===who?smallTalk(who):converse(who);
+ if(S.talk!==who){ var tp0=topicOf(t,who); if(tp0==="self"||tp0===who||SMALL.test(t)||!LINES[who][tp0]&&!CAST[tp0]) return converse(who) }
  (function(){ var tp=topicOf(t,who), tl=TOPL[tp]||(CAST[tp]&&tp!==who?lab(tp):tp===who?TOPL.self:null); pv(tl?D.cAsk(lab(who),tl):D.cTalk(lab(who))) })();
  if(!near(who,16)) return tooFar(who); talkStart(who);
  var L=LINES[who], tp=topicOf(t,who), c=conv(who), x, pre=null, hostUp=!!S.host&&S.phase!=="rise", isHost=who===S.host&&hostUp;
