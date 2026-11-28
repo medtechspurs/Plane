@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.10.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.10.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -779,8 +779,14 @@ function grabRemark(id){
 /* ---------- parser ---------- */
 var UNITS={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
 var TENS={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+/* The phone's speech recognition cannot be told what words to expect, so the usual mishearings of "row" and a number are repaired here. */
+var ROWFIX=[[/\b(rowan|rowen|rohan|roan|rowing|rowland|roland|row won|row wan|row juan|row 1st|row first)\b/g,"row one"],[/\brow (on|in|and|an)$/,"row one"],
+ [/\brow (to|too|tu|second)\b(?! (the|my|a|row|\d))/g,"row two"],[/\brow (tree|free|third)\b/g,"row three"],[/\brow (for|fore|fourth)\b(?! (the|my|a|me|\d))/g,"row four"],
+ [/\brow (fife|fifth)\b/g,"row five"],[/\brow (sex|sicks|sixth)\b/g,"row six"],[/\brow (ate|eighth)\b/g,"row eight"],[/\brow (nein|ninth)\b/g,"row nine"],[/\brow (tin|tenth)\b/g,"row ten"],
+ [/\brow number\b/g,"row"],[/\brow(\d+)\b/g,"row $1"],[/\b(road|rode|roe|rose|role|roll|ro|raw|wrote|rogue|route|grow|bro) (?=(\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty)\b)/g,"row "]];
 function norm(raw){
- var w=raw.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim().split(" "), out=[], i;
+ var s0=raw.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim(); ROWFIX.forEach(function(f){ s0=s0.replace(f[0],f[1]) });
+ var w=s0.split(" "), out=[], i;
  for(i=0;i<w.length;i++){
   if(TENS[w[i]]!=null){ var v=TENS[w[i]]; if(UNITS[w[i+1]]!=null&&UNITS[w[i+1]]<10&&UNITS[w[i+1]]>0){ v+=UNITS[w[i+1]]; i++ } out.push(String(v)) }
   else if(UNITS[w[i]]!=null&&!(w[i]==="one"&&/^(of|who|with)$/.test(w[i+1]||""))) out.push(String(UNITS[w[i]]));
@@ -1304,7 +1310,7 @@ function wireDictation(d){
  d.onPartial(function(e){ if(e.text) $("cmd").value=(buf+" "+e.text).trim() });
  d.onFinal(function(e){ if(hf){ heard(e.text); return } buf+=e.text; $("cmd").value=buf.trim(); clearTimeout(sendT); sendT=setTimeout(function(){ if(dict.active()) dict.stop().then(submitBuf,submitBuf) },900) });
 }
-window.__t={handle:handle,begin:begin,allLines:allLines,sentences:sentences,hash:hash,tick:function(dt){tick(dt)},state:function(){return S},onSay:null,forget:function(){ known={} },seen:function(v){ seenOverview=v },restart:function(){startLoop()}};
+window.__t={handle:handle,begin:begin,allLines:allLines,sentences:sentences,hash:hash,tick:function(dt){tick(dt)},state:function(){return S},onSay:null,norm:norm,forget:function(){ known={} },seen:function(v){ seenOverview=v },restart:function(){startLoop()}};
 $("start").addEventListener("click",begin);
 $("send").addEventListener("click",function(){ var v=$("cmd").value; $("cmd").value=""; buf=""; handle(v) });
 $("cmd").addEventListener("keydown",function(e){ if(e.key==="Enter"){ var v=$("cmd").value; $("cmd").value=""; buf=""; handle(v) } });
