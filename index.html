@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.16.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.16.1</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -407,7 +407,7 @@ var PL=["the front galley, by the cockpit door"], DIRS=["right beside me"], ROWS
 var PCL={chase:["Chase","the young man in row 17"],alice:["Alice","the young woman in row 17"],kenzie:["Kenzie","the woman filming herself"],walt:["Walt","the older man in row 14"],june:["June","the older woman in row 14"],
  tess:["Tess","the maid of honor"],brooke:["Megan","the bride"],gus:["Gus","the other flight attendant"],bare:[null,"the barefoot man"],clap:[null,"the man who clapped"],girl:[null,"the young woman in row 30"],pilots:[null,"the pilots"],
  fcm:[null,"the men in first class"],fcf:[null,"the women in first class"],bach:[null,"the bachelorette party"],conm:[null,"the consultants"],conf:[null,"the consultants"],sleepers:[null,"the sleepers"]};
-var BGCL={first:"first class",bach:"the bachelorette party",cons:"the consultants",couple:"the older couple",crypto:"the two in row 17",film:"the woman filming herself",bare:"the barefoot man",clap:"the man who clapped",girl:"the young woman in row 30",gus:"the other flight attendant",pilots:"the pilots"};
+var BGCL={first:"first class",bach:"the bachelorette party",cons:"the consultants",couple:"Walt and June",crypto:"Chase and Alice",film:"Kenzie",bare:"the barefoot man",clap:"the man who clapped",girl:"the young woman in row 30",gus:"the other flight attendant",pilots:"the pilots"};
 var TOPL={bag:"the bag",hum:"the humming",book:"the book",cart:"the cart",self:"themselves",trip:"the trip"};
 var LABS=["Rook","Dana","Tiny","Felix","Sofia"],
     PLABS=LABS.concat((function(){ var a=["that passenger"],k; for(k in PCL){ if(PCL[k][0]) a.push(PCL[k][0]); if(a.indexOf(PCL[k][1])<0) a.push(PCL[k][1]) } return a })()),
@@ -434,8 +434,52 @@ function pName(id){ return id==="perrin"?"Felix":id.charAt(0).toUpperCase()+id.s
 var OPEN={rook:["Yes?","Make it quick, marshal. I'm billing someone for this.","What is it now?"],dana:["Yes, marshal?","You have ninety seconds. I've started the clock.","Go ahead."],
  tiny:["Marshal.","What can I do for you, marshal?","I'm listening."],perrin:["Oh. Hi. Am I in trouble?","Yes? Sorry. Yes?","Is this about the laptop?"],
  marisol:["What do you need, honey?","Talk to me, marshal.","Yes, hon?"]}, openI=0, cvI=0;
+/* ---------- conversations with background passengers ----------
+   The ones with voices open a conversation the same way Rook's people do. They can talk about themselves, the trip and the humming; anything else the marshal declines to raise. */
+var SPK={kenzie:"film",chase:"chase",alice:"alice",walt:"hus",june:"wife",tess:"maid",brooke:"bride"}, SPG={film:"film",crypto:"chase",couple:"hus",bach:"maid",cons:"con1"},
+    BGG={film:"film",chase:"crypto",alice:"crypto",maid:"bach",bride:"bach",hus:"couple",wife:"couple",con1:"cons"},
+    SPL={film:"Kenzie",chase:"Chase",alice:"Alice",maid:"Tess",bride:"Megan",hus:"Walt",wife:"June",con1:"the consultants"}, TOPB={self:"themselves",hum:"the humming",trip:"the trip"};
+var OPENB={
+ film:["Oh my gosh, hi. Are you a fan?","Hi! Wait, don't look at the camera. Okay, look at the camera."],
+ chase:["Hey, man. You look like somebody who's still in cash.","Perfect timing. Sit down, you'll want to hear this."],
+ alice:["Oh, thank God. A different person.","Please. Say anything. Any topic at all, as long as it isn't coins."],
+ maid:["Hi. Are you with the airline? I have notes.","Yes? We're on a schedule."],
+ bride:["Hi! I'm getting married!","Oh my gosh, hi. Do you want a sash? We have an extra sash."],
+ hus:["Afternoon.","Yes, son?"],
+ wife:["Hello, dear.","Oh, hello. He doesn't talk much. I'll do it."],
+ con1:["Hey. Quick question before yours. Do you have five minutes for a survey?","Hi. We're heads down, but go ahead."]
+};
+var BGT={
+ film:{self:"I'm Kenzie. I do lifestyle, travel, and a little bit of crying. Mostly brand-safe crying.",hum:"Humming? No. Is it trending? Should I be humming?",trip:"I'm going wherever this lands. The content is the journey. Also, I don't know where this lands."},
+ chase:{self:"Chase. Founder, investor, thought leader. I'm between companies, in the sense that there haven't been any.",hum:"That's probably my phone. I get a lot of alerts. I'm very liquid.",trip:"Crypto conference. I'm not speaking, technically. But I'll be talking."},
+ alice:{self:"Alice. I work for the Securities and Exchange Commission. I've been taking notes for forty minutes.",hum:"I can't hear anything over him. If something is humming, I envy it.",trip:"Work. I was going to read on the plane. I brought a book and everything."},
+ maid:{self:"Tess. Maid of honor. I have a binder, a group chat, and no feeling left in my face.",hum:"If something is humming, it's not on the itinerary, and I don't acknowledge it.",trip:"Bachelorette. Four days, eleven reservations, one bride. I haven't slept since the save the dates."},
+ bride:{self:"I'm Megan! I'm the bride. It's on the sash. Everybody's been so nice since the sash.",hum:"Ooh, is somebody humming? Is it our song? We don't have a song yet.",trip:"My bachelorette! Tess planned everything. I just show up and get emotional."},
+ hus:{self:"Walt. Retired. Forty-one years in municipal water. Nobody thanks you until it stops.",hum:"My hearing aid hums. Could be that. Could be the plane. I've stopped investigating.",trip:"Visiting the grandkids. June visits. I sit near the visiting."},
+ wife:{self:"I'm June, and that's Walt. He's friendlier than he sounds. Not by much.",hum:"I thought that was Walt. He hums when he's stuck on a clue.",trip:"The grandchildren. We bring almonds and opinions."},
+ con1:{self:"Strategy consultant. I help companies discover what they already know, and then I invoice them for the discovery.",hum:"Could be the laptop fan. This deck has a lot of gradients.",trip:"Client site. We're presenting a deck about why they need another deck."}
+};
+function bgSpeaker(b,t){ var ps=findPeople(t), i; for(i=0;i<ps.length;i++) if(SPK[ps[i].id]&&BGG[SPK[ps[i].id]]===b.id) return SPK[ps[i].id]; return SPG[b.id]||null }
+function bgTooFar(sp){ return Math.abs(AMBC[sp].row*3-S.p.z)>18 }
+function converseB(sp){
+ pv(D.cTalkP(SPL[sp]));
+ if(bgTooFar(sp)) return me(bgFar(BGBY[BGG[sp]])+" "+M.tooFar,true);
+ hold(BGG[sp]); know(BGG[sp]); S.talk=sp; S.keep=true; conv(BGG[sp]).n++; note("talk",{who:sp});
+ say([{who:sp,text:OPENB[sp][openI++%OPENB[sp].length]}],true);
+}
+function topicB(t){ return /\b(hum|humming|noise|sound|notes|singing|song|hear)\b/.test(t)?"hum":/\b(trip|travel|traveling|flight|going|headed|heading|destination|vacation|business|visit|where are you)\b/.test(t)?"trip":
+  /\b(yourself|about you|your name|who are you|what do you do|what are you doing|how are you|your job|your story|introduce|your work|what are you)\b/.test(t)?"self":null }
+function sayToB(sp,t){
+ S.keep=true; hold(BGG[sp]);
+ if(/^(hello|hi|hey|excuse me|pardon me|good (morning|evening|afternoon))\b/.test(t)&&!topicB(t)) return converseB(sp);
+ var tp=topicB(t);
+ if(tp){ pv(D.cAskP(SPL[sp],TOPB[tp])); if(bgTooFar(sp)) return me(bgFar(BGBY[BGG[sp]])+" "+M.tooFar,true); know(BGG[sp]); S.talk=sp; conv(BGG[sp]).n++; note("asked",{who:sp,topic:tp}); return say([{who:sp,text:BGT[sp][tp]}],true) }
+ if(PREVIEW){ PVdef=2; return }
+ me([M.cv1,M.cv2,M.cv3,M.cv4,M.cv5][cvI++%5],true);
+}
 function talkStart(who){ S.talk=who; S.keep=true; S.last=who; know(who) }
 function converse(who){
+ if(AMBC[who]) return converseB(who);
  pv(D.cTalk(lab(who)));
  if(!near(who,16)) return tooFar(who);
  var hostUp=who===S.host&&S.phase!=="rise"; talkStart(who); conv(who).n++; note("talk",{who:who});
@@ -444,6 +488,7 @@ function converse(who){
 function endTalk(){ pv(M.cEndTalk); var w=S.talk; S.talk=null; S.keep=true; if(w) note("talkEnd",{who:w}); me(w?M.cvEnd:M.cvNone,true) }
 /* something said during a conversation: a topic the person can answer, an order, or something the marshal won't raise */
 function sayTo(who,t){
+ if(AMBC[who]) return sayToB(who,t);
  S.keep=true;
  if(/^(hello|hi|hey|excuse me|pardon me|good (morning|evening|afternoon))\b/.test(t)) return converse(who);
  if(who!=="marisol"&&/\b(come with me|follow me|stay here|stay there|stay put|sit down|go back to your seat|go sit|wait here|go to row \d+|move to row \d+)\b/.test(t)) return order(who,t);
@@ -505,6 +550,7 @@ var D={
  cSend:def("me",function(n,r){return "Order "+n+" to row "+r+"."},[LABS,ROWS]), cSendEnd:def("me",function(n,e){return "Order "+n+" to the "+e+" of the plane."},[LABS,["front","back"]]),
  cCartRow:def("me",function(r){return "Have Sofia move the cart to row "+r+"."},[ROWS]), cRow:def("me",function(r){return "Look at row "+r+"."},[ROWS]),
  cFromRow:def("me",function(r){return "From row "+r+"."},[R40]), cToRow:def("me",function(r){return "To row "+r+"."},[R40]), fInRow:def("me",function(r){return "In row "+r+"."},[R40]),
+ cTalkP:def("me",function(n){return "Talk to "+n+"."},[PLABS]), cAskP:def("me",function(n,tp){return "Ask "+n+" about "+tp+"."},[PLABS,["themselves","the humming","the trip"]]),
  cLookG:def("me",function(g){return "Look at "+g+"."},[GLABS]), cTalkG:def("me",function(g){return "Talk to "+g+"."},[GLABS]),
  fUnder:def("me",function(n){return "Under "+n+"."},[N99]), fOver:def("me",function(n){return "Over "+n+"."},[N99]), fAtLeast:def("me",function(n){return "At least "+n+"."},[N99]),
  fDecade:def("me",function(d){return "In their "+DECW[d]+"."},[[10,20,30,40,50,60,70,80,90]]),
@@ -641,6 +687,7 @@ function allLines(){
  EMPTY.forEach(function(x){ add("me",x) });
  PEOPLE.forEach(function(p){ if(p.line) add("me",p.line,1.15); if(p.lineK) add("me",p.lineK,1.15) });
  Object.keys(OPEN).forEach(function(k){ OPEN[k].forEach(function(x){ add(k,x) }) });
+ Object.keys(OPENB).forEach(function(k){ OPENB[k].forEach(function(x){ add(k,x) }); Object.keys(BGT[k]).forEach(function(q){ add(k,BGT[k][q]) }) });
  BG.forEach(function(b){ add("me",b.look); add("me",b.talk); (b.talkL||[]).forEach(function(l){ add(l.who,l.text) }); add("me",bgAt(b,false)); add("me",bgFar(b)) });
  ["rook","dana","tiny","perrin","marisol"].forEach(function(id){ Object.keys(LINES[id]).forEach(function(k){ add(id,LINES[id][k]) }) });
  kind="ambient"; ambAll(function(l){ var k=l.who+"|"+l.text; if(!seen[k]){ seen[k]=1; out.push({id:hash(k),who:l.who,text:l.text,kind:kind}) } });
@@ -841,7 +888,7 @@ function tick(dt){
   else if((p.z-k.z)*kd>0&&(p.z-nzc)*kd<2.5){ if(!k.warned){ k.warned=true; if(!qRun) say([{who:"marisol",text:LINES.marisol.excuse}],false) } }
   else { k.z=nzc; k.moving=true; k.warned=false; if(Math.abs(k.target-k.z)<0.01){ k.z=k.target; k.target=null; k.nextAt=S.t+16; if(k.auto) serve() } } }
  if(cartRoll){ setPos(cartRoll.p,0,-0.3,k.z*FT); cartRoll.g.gain.setTargetAtTime(k.moving&&!S.over?1.8:0,AC.currentTime,0.25) }
- ambTick(); if(S.talk&&(S.talk==="marisol"?Math.abs(S.cart.z-S.p.z)>24:!near(S.talk,20))) S.talk=null;
+ ambTick(); if(S.talk&&(S.talk==="marisol"?Math.abs(S.cart.z-S.p.z)>24:AMBC[S.talk]?Math.abs(AMBC[S.talk].row*3-S.p.z)>20:!near(S.talk,20))) S.talk=null;
  S.chimeT-=dt; if(S.chimeT<=0){ S.chimeT=11+Math.random()*9; sfx("chime",90,1.4) }
  k.clinkT-=dt; if(k.clinkT<=0){ k.clinkT=5+Math.random()*5; if(!k.moving) sfx("cart",k.z,0) }
  if(p.target!=null){
@@ -1070,7 +1117,8 @@ function ambRun(gid,lines,ear,z,after){
  lines.reduce(function(p,l,i){ return p.then(function(){ if(S!==my||st.tok!==tok) return; ambPre(lines[i+1]); return ambPlay(gid,l) }) },Promise.resolve())
   .then(function(){ if(S===my&&st.tok===tok){ st.busy=false; after(0) } });
 }
-function hold(gid){ if(PREVIEW||!S||!S.amb||!S.amb[gid]) return; var st=S.amb[gid]; S.touch=gid; if(!st.hold){ st.hold=true; st.broke=true; ambStop(gid) } }
+var PVhold=null;
+function hold(gid){ if(PREVIEW){ PVhold=gid; return } if(!S||!S.amb||!S.amb[gid]) return; var st=S.amb[gid]; S.touch=gid; if(!st.hold){ st.hold=true; st.broke=true; ambStop(gid) } }
 function ambTick(){
  if(S.over) return;
  var sv=S.amb.svc; if(sv.hold&&Math.abs(S.p.z-S.cart.z)>9) sv.hold=false;
@@ -1330,7 +1378,8 @@ function survey(t,pf){
  if(bg&&(!pf||bg.pos<pf.pos)){ var b=bg.b, bz=b.id==="gus"?93:b.id==="pilots"?0:(b.rows[0]+b.rows[1])*1.5;
   if(/\b(cuff|handcuff|arrest|detain|restrain)\b/.test(t)) me(M.bgCuff,true);
   else if(/^(order|have|make)\b/.test(t)) me(M.bgOrder,true);
-  else if(/^(ask|talk|speak|question|say|greet|tell)\b/.test(t)&&!/^tell me\b/.test(t)){
+  else if(/^(ask|talk|speak|question|say|greet|tell)\b/.test(t)&&!/^tell me\b/.test(t)||t.split(" ").length<=2&&findPeople(t).length&&bgSpeaker(b,t)){
+   var spk=bgSpeaker(b,t); if(spk){ if(topicB(t)||/\babout\b/.test(t)){ if(S.talk!==spk&&!bgTooFar(spk)&&!PREVIEW) S.talk=spk; sayToB(spk,t) } else converseB(spk); return true }
    pv(D.cTalkG(BGCL[b.id]||"those passengers")); if(Math.abs(bz-p.z)>18) me(bgFar(b)+" "+M.tooFar,true); else { hold(b.id); know(b.id); conv(b.id).n++; note("asked",{who:b.id}); if(b.talkL) say(b.talkL,true); else me(b.talk,true) } }
   else { pv(D.cLookG(BGCL[b.id]||"those passengers")); hold(b.id); me(b.look,true); if(b.id==="girl") learn("pendant") }
   return true }
@@ -1351,7 +1400,7 @@ function survey(t,pf){
 function handle(raw){
  if(!started||!raw.trim()) return; if(S) S.touch=null;
  handle2(raw);
- if(S&&S.amb&&!S.over) Object.keys(S.amb).forEach(function(k){ var st=S.amb[k]; if(st.hold&&S.touch!==k){ st.hold=false; st.next=S.t+2.5 } });
+ if(S&&S.amb&&!S.over) Object.keys(S.amb).forEach(function(k){ var st=S.amb[k]; if(st.hold&&S.touch!==k&&!(S.talk&&BGG[S.talk]===k)&&!(S.pend&&S.pendHold===k)){ st.hold=false; st.next=S.t+2.5 } });
 }
 /* ---------- say it back before doing it ----------
    Speech recognition gets commands wrong often enough that the marshal repeats what he understood and waits for yes or no. The echo is built from the command as understood
@@ -1372,10 +1421,11 @@ function confirmGate(raw){
  if(S.ask&&(YES.test(t)||NO.test(t)||/^(take|bring|leave)\b/.test(t))) return false;
  if(YES.test(t)||NO.test(t)){ me(M.cWhat,true); return true }
  hearNames(raw); var r=rehearse(raw);
+ if(r.hold) hold(r.hold);
  if(r.none===2){ me([M.cv1,M.cv2,M.cv3,M.cv4,M.cv5][cvI++%5],true); return true }
  if(r.none){ deflect(); return true }
  if(!r.echo) return false;
- S.pend=raw; say([{who:"me",text:r.echo.join(" ")+" "+[M.cq1,M.cq2,M.cq3,M.cq4][cN++%4]}],true); return true;
+ S.pend=raw; S.pendHold=r.hold||null; say([{who:"me",text:r.echo.join(" ")+" "+[M.cq1,M.cq2,M.cq3,M.cq4][cN++%4]}],true); return true;
 }
 /* ---------- understanding a command before acting on it ----------
    Every command is first run as a rehearsal on a copy of the game. Nothing is said, nothing changes; the rehearsal only reports what the command was understood to mean (pv)
@@ -1384,10 +1434,10 @@ var PREVIEW=false, PV=null, PVdef=false;
 function pv(x){ if(PREVIEW&&!PV&&x) PV=[].concat(x); return true }
 function cloneDeep(o){ if(o===null||typeof o!=="object") return o; if(Array.isArray(o)) return o.map(cloneDeep); var r={}, k; for(k in o) r[k]=cloneDeep(o[k]); return r }
 function rehearse(raw){
- var real=S, so=seenOverview, out; PREVIEW=true; PV=null; PVdef=false; S=cloneDeep(real);
+ var real=S, so=seenOverview, out; PREVIEW=true; PV=null; PVdef=false; PVhold=null; S=cloneDeep(real);
  try{ handle3(raw) }catch(e){ PV=null }
  S=real; seenOverview=so; PREVIEW=false; updListener(); if(AC) setMurmur();
- out={echo:PV,none:PV?0:PVdef===2?2:PVdef?1:0}; PV=null; return out;
+ out={echo:PV,none:PV?0:PVdef===2?2:PVdef?1:0,hold:PVhold}; PV=null; return out;
 }
 function lab(id){ return id==="marisol"?"Sofia":low(nm(id)) }
 function plab(p){ if(S.ch[p.id]||p.id==="marisol") return lab(p.id); var c=PCL[p.id]||[null,"that passenger"]; return c[0]||c[1] }
@@ -1436,6 +1486,7 @@ function handle4(raw){
  if(/^(wait|hold|pause)\b/.test(t)){ m=t.match(/(\d+)\s*(second|minute)?/); var s=m?(+m[1])*(m[2]==="minute"?60:1):20; pv(M.cWait); S.fast=Math.min(s,120); return me(M.wait,true) }
  if(/^tell\b/.test(t)&&who) return tell(who);
  if(who&&!/\babout\b/.test(t)&&(/^(talk|speak|chat|converse|greet|approach)\b/.test(t)||starts&&t.split(" ").length<=2)) return converse(who);
+ if(!who){ var p1=findPeople(t); if(p1.length&&SPK[p1[0].id]&&t.split(" ").length<=3) return converseB(SPK[p1[0].id]) }
  if(/^(ask|question|talk|speak|say|greet)\b/.test(t)||who) return who||addr?ask(who||addr,t):me(M.askWho,true);
  deflect();
 }
@@ -1663,7 +1714,7 @@ function heard(text){
   else { armed=true; if(AC) tone(master,{freq:880,dur:.12,gain:.25}); clearTimeout(armT); armT=setTimeout(function(){armed=false; hint("")},7000); hint("Go ahead.") } }
  else if(armed){ armed=false; clearTimeout(armT); $("cmd").value=""; hint(""); handle(s) }
  else { var n=norm(s), pf=findPerson(n); $("cmd").value="";
-  if(/^(walk|go|head|step|run|turn|face|listen|inspect|look|examine|check|ask|tell|talk|open|close|shut|take|grab|cuff|handcuff|uncuff|arrest|order|wait|where|time|help|come|follow|stay|stop|quiet|hush|enough|skip|climb|describe|who|detain|hold|grab|restrain|seize|release|let|sit|yes|yeah|yep|yup|no|nope|nah|bring|leave|correct|right|wrong|sure|ok|okay|affirmative|negative|cancel|confirm|confirmed|do|go|exactly)\b/.test(n)||(pf&&pf.pos<=4)){ hint(""); handle(s) }
+  if(/^(walk|go|head|step|run|turn|face|listen|inspect|look|examine|check|ask|tell|talk|open|close|shut|take|grab|cuff|handcuff|uncuff|arrest|order|wait|where|time|help|come|follow|stay|stop|quiet|hush|enough|skip|climb|describe|who|detain|hold|grab|restrain|seize|release|let|sit|yes|yeah|yep|yup|no|nope|nah|bring|leave|correct|right|wrong|sure|ok|okay|affirmative|negative|cancel|confirm|confirmed|do|go|exactly)\b/.test(n)||(pf&&pf.pos<=4)||(S&&(S.talk||S.pend||S.ask))||findPeople(n).length){ hint(""); handle(s) }
   else hint('Heard "'+s.slice(0,60)+'" and ignored it. Start with a command word, or say "action" first.') }
 }
 function startRec(){

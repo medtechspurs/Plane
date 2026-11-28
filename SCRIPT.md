@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 4212 clips, 130425 characters.
+Total: 4410 clips, 136002 characters.
 
 ## The Marshal (narrator, player character)
 
-455 fixed sentences, 3290 sentences with a slot (a name, row or direction).
+455 fixed sentences, 3386 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1931,13 +1931,117 @@ Total: 4212 clips, 130425 characters.
 - In row 38.
 - In row 39.
 - In row 40.
+- Talk to that passenger.
+- Talk to Chase.
+- Talk to the young man in row 17.
+- Talk to Alice.
+- Talk to the young woman in row 17.
+- Talk to Kenzie.
+- Talk to the woman filming herself.
+- Talk to Walt.
+- Talk to the older man in row 14.
+- Talk to June.
+- Talk to the older woman in row 14.
+- Talk to Tess.
+- Talk to the maid of honor.
+- Talk to Megan.
+- Talk to the bride.
+- Talk to Gus.
+- Talk to the other flight attendant.
+- Talk to the barefoot man.
+- Talk to the man who clapped.
+- Talk to the young woman in row 30.
+- Talk to the pilots.
+- Talk to the men in first class.
+- Talk to the women in first class.
+- Talk to the bachelorette party.
+- Talk to the consultants.
+- Talk to the sleepers.
+- Ask that passenger about themselves.
+- Ask that passenger about the humming.
+- Ask that passenger about the trip.
+- Ask Chase about themselves.
+- Ask Chase about the humming.
+- Ask Chase about the trip.
+- Ask the young man in row 17 about themselves.
+- Ask the young man in row 17 about the humming.
+- Ask the young man in row 17 about the trip.
+- Ask Alice about themselves.
+- Ask Alice about the humming.
+- Ask Alice about the trip.
+- Ask the young woman in row 17 about themselves.
+- Ask the young woman in row 17 about the humming.
+- Ask the young woman in row 17 about the trip.
+- Ask Kenzie about themselves.
+- Ask Kenzie about the humming.
+- Ask Kenzie about the trip.
+- Ask the woman filming herself about themselves.
+- Ask the woman filming herself about the humming.
+- Ask the woman filming herself about the trip.
+- Ask Walt about themselves.
+- Ask Walt about the humming.
+- Ask Walt about the trip.
+- Ask the older man in row 14 about themselves.
+- Ask the older man in row 14 about the humming.
+- Ask the older man in row 14 about the trip.
+- Ask June about themselves.
+- Ask June about the humming.
+- Ask June about the trip.
+- Ask the older woman in row 14 about themselves.
+- Ask the older woman in row 14 about the humming.
+- Ask the older woman in row 14 about the trip.
+- Ask Tess about themselves.
+- Ask Tess about the humming.
+- Ask Tess about the trip.
+- Ask the maid of honor about themselves.
+- Ask the maid of honor about the humming.
+- Ask the maid of honor about the trip.
+- Ask Megan about themselves.
+- Ask Megan about the humming.
+- Ask Megan about the trip.
+- Ask the bride about themselves.
+- Ask the bride about the humming.
+- Ask the bride about the trip.
+- Ask Gus about themselves.
+- Ask Gus about the humming.
+- Ask Gus about the trip.
+- Ask the other flight attendant about themselves.
+- Ask the other flight attendant about the humming.
+- Ask the other flight attendant about the trip.
+- Ask the barefoot man about themselves.
+- Ask the barefoot man about the humming.
+- Ask the barefoot man about the trip.
+- Ask the man who clapped about themselves.
+- Ask the man who clapped about the humming.
+- Ask the man who clapped about the trip.
+- Ask the young woman in row 30 about themselves.
+- Ask the young woman in row 30 about the humming.
+- Ask the young woman in row 30 about the trip.
+- Ask the pilots about themselves.
+- Ask the pilots about the humming.
+- Ask the pilots about the trip.
+- Ask the men in first class about themselves.
+- Ask the men in first class about the humming.
+- Ask the men in first class about the trip.
+- Ask the women in first class about themselves.
+- Ask the women in first class about the humming.
+- Ask the women in first class about the trip.
+- Ask the bachelorette party about themselves.
+- Ask the bachelorette party about the humming.
+- Ask the bachelorette party about the trip.
+- Ask the consultants about themselves.
+- Ask the consultants about the humming.
+- Ask the consultants about the trip.
+- Ask the sleepers about themselves.
+- Ask the sleepers about the humming.
+- Ask the sleepers about the trip.
 - Look at those passengers.
 - Look at first class.
 - Look at the bachelorette party.
 - Look at the consultants.
-- Look at the older couple.
-- Look at the two in row 17.
-- Look at the woman filming herself.
+- Look at Walt and June.
+- Look at Chase and Alice.
+- Look at Kenzie.
 - Look at the barefoot man.
 - Look at the man who clapped.
 - Look at the young woman in row 30.
@@ -1945,16 +2049,8 @@ Total: 4212 clips, 130425 characters.
 - Look at the pilots.
 - Talk to those passengers.
 - Talk to first class.
-- Talk to the bachelorette party.
-- Talk to the consultants.
-- Talk to the older couple.
-- Talk to the two in row 17.
-- Talk to the woman filming herself.
-- Talk to the barefoot man.
-- Talk to the man who clapped.
-- Talk to the young woman in row 30.
-- Talk to the other flight attendant.
-- Talk to the pilots.
+- Talk to Walt and June.
+- Talk to Chase and Alice.
 - Under 1.
 - Under 2.
 - Under 3.
@@ -4139,10 +4235,23 @@ Total: 4212 clips, 130425 characters.
 
 ## Chase, 22, crypto (row 17)
 
-27 fixed sentences, 0 sentences with a slot (a name, row or direction).
+40 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Hey, man.
+- You look like somebody who's still in cash.
+- Perfect timing.
+- Sit down, you'll want to hear this.
+- Chase.
+- Founder, investor, thought leader.
+- I'm between companies, in the sense that there haven't been any.
+- That's probably my phone.
+- I get a lot of alerts.
+- I'm very liquid.
+- Crypto conference.
+- I'm not speaking, technically.
+- But I'll be talking.
 - The seat is decentralized, bro.
 - So the thing people don't get about money is that it's a story. Okay? It's a story we all agreed on. And I'm basically an author.
 - I dropped out sophomore year. Not because of grades. Because of vision. My grades were also bad, but that's unrelated.
@@ -4173,16 +4282,28 @@ Total: 4212 clips, 130425 characters.
 
 ## Alice (row 17)
 
-10 fixed sentences, 0 sentences with a slot (a name, row or direction).
+22 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Oh, thank God.
+- A different person.
+- Please.
+- Say anything.
+- Any topic at all, as long as it isn't coins.
+- Alice.
+- I work for the Securities and Exchange Commission.
+- I've been taking notes for forty minutes.
+- I can't hear anything over him.
+- If something is humming, I envy it.
+- Work.
+- I was going to read on the plane.
+- I brought a book and everything.
 - Arrest him.
 - I'm asking nicely.
 - That's interesting, I actually work in
 - My problem is that your seat is in my
 - Could you maybe put your seat
-- I work for the Securities and Exchange Commission.
 - I'm going to put my headphones
 - Do you ever ask anyone a single
 - I think
@@ -4190,10 +4311,22 @@ Total: 4212 clips, 130425 characters.
 
 ## Tess, maid of honor (row 6)
 
-13 fixed sentences, 0 sentences with a slot (a name, row or direction).
+25 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Hi.
+- Are you with the airline?
+- I have notes.
+- Yes?
+- We're on a schedule.
+- Tess.
+- Maid of honor.
+- I have a binder, a group chat, and no feeling left in my face.
+- If something is humming, it's not on the itinerary, and I don't acknowledge it.
+- Bachelorette.
+- Four days, eleven reservations, one bride.
+- I haven't slept since the save the dates.
 - Okay, itinerary check. We land, we change, we are at the bar by nine.
 - It's a vacation with deliverables.
 - You're running from something. It's different.
@@ -4210,10 +4343,25 @@ Total: 4212 clips, 130425 characters.
 
 ## Megan, the bride (row 7)
 
-9 fixed sentences, 0 sentences with a slot (a name, row or direction).
+24 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Hi!
+- I'm getting married!
+- Oh my gosh, hi.
+- Do you want a sash?
+- We have an extra sash.
+- I'm Megan!
+- I'm the bride.
+- It's on the sash.
+- Everybody's been so nice since the sash.
+- Ooh, is somebody humming?
+- Is it our song?
+- We don't have a song yet.
+- My bachelorette!
+- Tess planned everything.
+- I just show up and get emotional.
 - Tess, it's a vacation.
 - Does this sash make me look like I'm running for something?
 - I did. I'm the bride. I have executive power.
@@ -4226,10 +4374,21 @@ Total: 4212 clips, 130425 characters.
 
 ## Consultant one (row 10)
 
-10 fixed sentences, 0 sentences with a slot (a name, row or direction).
+21 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Hey.
+- Quick question before yours.
+- Do you have five minutes for a survey?
+- Hi.
+- We're heads down, but go ahead.
+- Strategy consultant.
+- I help companies discover what they already know, and then I invoice them for the discovery.
+- Could be the laptop fan.
+- This deck has a lot of gradients.
+- Client site.
+- We're presenting a deck about why they need another deck.
 - What if we move the arrow to the left?
 - Bold. Park it.
 - It's back. It's ironic now.
@@ -4259,10 +4418,23 @@ Total: 4212 clips, 130425 characters.
 
 ## Walt, retired (row 14)
 
-14 fixed sentences, 0 sentences with a slot (a name, row or direction).
+27 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Afternoon.
+- Yes, son?
+- Walt.
+- Retired.
+- Forty-one years in municipal water.
+- Nobody thanks you until it stops.
+- My hearing aid hums.
+- Could be that.
+- Could be the plane.
+- I've stopped investigating.
+- Visiting the grandkids.
+- June visits.
+- I sit near the visiting.
 - Six letters. Regret.
 - That's nine.
 - Almond.
@@ -4280,10 +4452,21 @@ Total: 4212 clips, 130425 characters.
 
 ## June, retired (row 14)
 
-12 fixed sentences, 0 sentences with a slot (a name, row or direction).
+23 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Hello, dear.
+- Oh, hello.
+- He doesn't talk much.
+- I'll do it.
+- I'm June, and that's Walt.
+- He's friendlier than he sounds.
+- Not by much.
+- I thought that was Walt.
+- He hums when he's stuck on a clue.
+- The grandchildren.
+- We bring almonds and opinions.
 - Timeshare.
 - It was a lot of regret.
 - Almond?
@@ -4299,10 +4482,25 @@ Total: 4212 clips, 130425 characters.
 
 ## Kenzie, filming herself (row 25)
 
-8 fixed sentences, 0 sentences with a slot (a name, row or direction).
+23 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
+- Oh my gosh, hi.
+- Are you a fan?
+- Hi!
+- Wait, don't look at the camera.
+- Okay, look at the camera.
+- I'm Kenzie.
+- I do lifestyle, travel, and a little bit of crying.
+- Mostly brand-safe crying.
+- Humming?
+- No.
+- Is it trending?
+- Should I be humming?
+- I'm going wherever this lands.
+- The content is the journey.
+- Also, I don't know where this lands.
 - Hey guys. So. Day in my life. We're still on the plane.
 - Okay, take ten. Hey guys. No. Hey, guys. No.
 - A lot of you have been asking about my morning routine. This is it. This is the routine. I sit here.
