@@ -2,11 +2,11 @@
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 1265 clips, 41817 characters.
+Total: 1295 clips, 42064 characters.
 
 ## The Marshal (narrator, player character)
 
-321 fixed sentences, 763 sentences with a slot (a name, row or direction).
+321 fixed sentences, 793 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -1097,6 +1097,36 @@ Total: 1265 clips, 41817 characters.
 - Perrin is cuffed to a seat, and now Dana wants the same bag.
 - Perrin is cuffed to a seat, and now Tiny wants the same bag.
 - Perrin is cuffed to a seat, and now Perrin wants the same bag.
+- One.
+- Two.
+- Three.
+- Four.
+- Five.
+- Six.
+- Seven.
+- Eight.
+- Nine.
+- Ten.
+- Eleven.
+- Twelve.
+- Thirteen.
+- Fourteen.
+- Fifteen.
+- Sixteen.
+- Seventeen.
+- Eighteen.
+- Nineteen.
+- Twenty.
+- Twenty-one.
+- Twenty-two.
+- Twenty-three.
+- Twenty-four.
+- Twenty-five.
+- Twenty-six.
+- Twenty-seven.
+- Twenty-eight.
+- Twenty-nine.
+- Thirty.
 
 ## Tobias Rook, CEO
 

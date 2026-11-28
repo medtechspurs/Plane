@@ -61,7 +61,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.5.4</span>
+  <h1>Flight 808</h1><span class="ver">v0.6.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 10:00</span>
@@ -117,6 +117,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
         <select id="voice"><option value="tts">Claude voices</option><option value="browser">Browser voices</option><option value="none">Text only</option></select></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="hf" checked> Hands-free: say "action", then the command</label></div>
       <div class="row" style="margin-top:8px">Voice input: <b id="vin">checking…</b></div>
+      <div class="row" style="margin-top:8px"><label for="engvol">Engine volume</label> <input id="engvol" type="range" min="0" max="100" value="50" style="flex:1 1 100px;min-width:0"></div>
       <div class="row" id="asrow" style="margin-top:8px" hidden><label for="asess">Audio session (test)</label>
         <select id="asess"><option value="auto">auto</option><option value="playback">playback</option><option value="play-and-record">play-and-record</option><option value="ambient">ambient</option><option value="transient">transient</option></select></div>
       <div class="row" style="margin-top:8px"><label for="elkey">ElevenLabs key</label>
@@ -261,20 +262,28 @@ var S=null, facts={}, loopN=0, started=false, sliceDone=false, micOn=false, defl
 function newState(){
  var ch={};
  FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,stepT:0}});
- return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0},ch:ch,
+ return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0,row:24},ch:ch,
   idol:{z:60,where:"bin",holder:null},binOpen:false,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
   jumpAt:null,seen:[],chimeT:6,cart:{z:6,target:36,auto:true,clinkT:3},cuffs:2,last:null,motifT:{rook:2,dana:5,tiny:7,perrin:3}};
 }
 
 /* ---------- audio ---------- */
-var AC=null, master=null, noiseBuf=null, humNodes=null;
+var AC=null, master=null, noiseBuf=null, humNodes=null, engBus=null, bedGain=null, ENGINE_ROW=12;
+function setEngine(){ var v=+$("engvol").value/100; try{ localStorage.setItem("f808_eng",$("engvol").value) }catch(e){} if(engBus) engBus.gain.value=v*v*1.6 }
 function initAudio(){
  AC=new (window.AudioContext||window.webkitAudioContext)();
  master=AC.createGain(); master.gain.value=0.9; master.connect(AC.destination);
  noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);
  var d=noiseBuf.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+ engBus=AC.createGain(); engBus.connect(master); setEngine();
  var n=noiseSrc(true), lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=170;
- var g=AC.createGain(); g.gain.value=0.5; n.connect(lp); lp.connect(g); g.connect(master); n.start();
+ var g=AC.createGain(); g.gain.value=0.5; bedGain=g; n.connect(lp); lp.connect(g); g.connect(engBus); n.start();
+ fetch("sfx/engine.wav").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer() }).then(function(ab){ AC.decodeAudioData(ab,function(buf){
+   bedGain.gain.value=0.07; /* the synthetic drone drops to a faint bed once the real engines are running */
+   [-5,5].forEach(function(x){ var src=AC.createBufferSource(), pn=AC.createPanner(), eg=AC.createGain(); src.buffer=buf; src.loop=true;
+    pn.panningModel="HRTF"; pn.distanceModel="inverse"; pn.refDistance=4; pn.rolloffFactor=1; pn.maxDistance=10000; setPos(pn,x,-1.5,ENGINE_ROW*3*FT);
+    eg.gain.value=0.9; src.connect(eg); eg.connect(pn); pn.connect(engBus); src.start(0,x<0?0:7) });
+   $("srec").textContent=($("srec").textContent==="none loaded"?"":$("srec").textContent+", ")+"engines" },function(){}) }).catch(function(){});
  loadSamples();
  var n2=noiseSrc(true), bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1100; bp.Q.value=0.6;
  var g2=AC.createGain(); g2.gain.value=0.035; n2.connect(bp); bp.connect(g2); g2.connect(master); n2.start();
@@ -356,6 +365,7 @@ function stopHum(){ if(!humNodes) return; try{humNodes.os.forEach(function(o){o.
 var PL=["the front galley, by the cockpit door"], DIRS=["right beside me"], ROWS=[], NAMES=["Rook","Dana","Tiny","Perrin"], DD=[];
 (function(){ var i; for(i=1;i<=30;i++){ PL.push("row "+i); ROWS.push(i) } PL.push("the rear galley, by the exit");
  for(i=1;i<=32;i++){ DIRS.push(i+(i===1?" row":" rows")+" ahead of me"); DIRS.push(i+(i===1?" row":" rows")+" behind me") } })();
+var NUMW=["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty","Twenty-one","Twenty-two","Twenty-three","Twenty-four","Twenty-five","Twenty-six","Twenty-seven","Twenty-eight","Twenty-nine","Thirty"];
 function def(who,f,doms){ DD.push({who:who,f:f,doms:doms}); return f }
 var D={
  seated:def("me",function(n,p){return n+" is seated at "+p+"."},[NAMES,PL]),
@@ -386,6 +396,7 @@ var D={
  cockpit:def("me",function(n){return n+" walks into the cockpit like there's a meeting in there."},[NAMES]),
  breath:def("me",function(n){return "And under "+n+"'s breath, five notes, over and over, like a jingle for something you can't buy."},[NAMES]),
  wants:def("me",function(a,b){return a+" is cuffed to a seat, and now "+b+" wants the same bag."},[NAMES,NAMES]),
+ pass:def("me",function(r){return NUMW[r]+"."},[ROWS]),
  cartTo:def("marisol",function(r){return "Cart to row "+r+"."},[ROWS])
 };
 var M={
@@ -643,7 +654,9 @@ function tick(dt){
  S.chimeT-=dt; if(S.chimeT<=0){ S.chimeT=11+Math.random()*9; sfx("chime",90,1.4) }
  k.clinkT-=dt; if(k.clinkT<=0){ k.clinkT=4+Math.random()*4; sfx("cart",k.z,0) }
  if(p.target!=null){
-  r=moveToward(p,p.target,4,dt); p.stepT-=dt; if(p.stepT<=0){p.stepT=0.45; sfx("mystep")}
+  var tgtRow=rowOf(p.target);
+  r=moveToward(p,p.target,WALK,dt); p.stepT-=dt; if(p.stepT<=0){p.stepT=0.62; sfx("mystep")}
+  var nr=rowOf(p.z); if(nr!==p.row){ p.row=nr; if(r==="moving"&&nr!==tgtRow&&p.z>=2.5&&p.z<=91) mutter(nr) }
   if(r!=="moving"){ p.target=null; var cb=p.after; p.after=null; if(r==="blocked"){ learn("cartblock"); me(D.cartParked(rowOf(k.z))+" "+M.cartBlock2,true) } else if(cb) cb() }
  }
  FOUR.forEach(function(id){
@@ -673,6 +686,13 @@ function tick(dt){
  if(S.jumpAt!=null&&S.t>=S.jumpAt){ S.jumpAt=null; sfx("swell",S.idol.z,0,0); pickHost(); learn("jump") }
  if(humNodes) setPos(humNodes.p,S.idol.where==="bin"?0.5:0,S.idol.where==="bin"?0.6:0,S.idol.z*FT);
  if(S.t>=600&&!S.over) endLoop("timeout");
+}
+var WALK=2; /* feet per second: slow enough to say each row number on the way past */
+function mutter(row){
+ for(var i=Q.length-1;i>=0;i--) if(Q[i].pass) Q.splice(i,1);
+ var it={who:"me",text:D.pass(row),pass:true};
+ log("me",CAST.me.name,it.text); if(window.__t&&window.__t.onSay) window.__t.onSay(it);
+ Q.push(it); if(!qRun) runQ();
 }
 function grabRemark(id){
  var n=CAST[id].name, k=S.seen.length;
@@ -852,7 +872,8 @@ function walk(t,who){
  else { m=t.match(/(\d+)\s*(feet|foot|ft|rows?|steps?|paces?)?/); var n=m?+m[1]:6, u=m&&m[2]?m[2]:"feet"; if(/^row/.test(u)) n*=3; else if(/^(step|pace)/.test(u)) n*=2.5;
   back=/\b(back|backward|backwards|backup)\b/.test(t)&&!/\bforward\b/.test(t); tgt=p.z+(back?-p.face:p.face)*n; }
  tgt=Math.max(1,Math.min(95,tgt)); if(Math.abs(tgt-p.z)<0.5) return look(true);
- if(!back) p.face=Math.sign(tgt-p.z); updListener(); p.target=tgt; hush();
+ if(!back) p.face=Math.sign(tgt-p.z); updListener(); p.target=tgt; hush(); p.row=rowOf(p.z);
+ (function(){ var a=rowOf(p.z), b=rowOf(tgt), d=Math.sign(b-a), k; if(!AC||!d) return; for(k=a+d;k!==b;k+=d){ var tx=D.pass(k), id=hash("me|"+tx); if(HAVE[id]||liveOn()) getClip("me",id,tx).catch(function(){}) } })();
  p.after=function(){ look(true) };
 }
 function inspect(t,who){
@@ -1035,6 +1056,8 @@ $("send").addEventListener("click",function(){ var v=$("cmd").value; $("cmd").va
 $("cmd").addEventListener("keydown",function(e){ if(e.key==="Enter"){ var v=$("cmd").value; $("cmd").value=""; buf=""; handle(v) } });
 $("mic").addEventListener("click",micToggle);
 $("stopv").addEventListener("click",hush);
+try{ var ev0=localStorage.getItem("f808_eng"); if(ev0!==null) $("engvol").value=ev0 }catch(e){}
+$("engvol").addEventListener("input",setEngine);
 $("elsave").addEventListener("click",function(){ EL.key=$("elkey").value.trim(); EL.dead=false; $("elkey").value=""; try{ if(EL.key) localStorage.setItem("f808_elkey",EL.key); else localStorage.removeItem("f808_elkey") }catch(e){} elRefresh(); if(!EL.cfg){ readyP=null; loadManifest() } });
 elRefresh(); loadManifest();
 document.addEventListener("keydown",function(e){ if(e.code==="Space"&&!e.repeat&&started&&document.activeElement!==$("cmd")&&dict){ e.preventDefault(); micToggle() } });
