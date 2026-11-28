@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.32.0</span>
+  <h1>Flight 808</h1><span class="ver">v0.33.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -297,7 +297,7 @@ function newState(){
  FOUR.forEach(function(id){ch[id]={id:id,z:CAST[id].row*3,target:null,follow:false,cuffed:false,held:false,gone:false,stepT:0}});
  return {t:0,over:false,fast:0,p:{z:SEAT,face:-1,target:null,back:false,after:null,stepT:0,row:24},ch:ch,
   idol:{z:60,where:"bin",holder:null},binOpen:false,revealed:false,grabStep:0,phone:null,call:null,remote:null,humOn:false,host:null,phase:null,riseAt:0,grabAt:0,exitZ:96,flipped:false,
-  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,gone:null,kaijuAt:null,klaxOff:0,kaijuWarned:false,talk:null,small:{},said:{},againI:{},keep:false,pend:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
+  jumpAt:null,seen:[],chimeT:6,alarm:0,cart:{z:3,target:null,auto:true,clinkT:3,nextAt:30,moving:false,warned:false,barkT:38,barkI:0},cuffs:2,last:null,touch:null,gone:null,kaijuAt:null,klaxOff:0,kaijuWarned:false,talk:null,q:null,small:{},said:{},againI:{},keep:false,pend:null,holding:null,escort:false,ask:null,ev:[],conv:{},climbed:false,amb:(function(){ var o={svc:{busy:false,hold:false,tok:0,n:0}}; AMB.forEach(function(g){ o[g.id]={i:0,next:g.start,busy:false,hold:false,broke:false,tok:0} }); return o })(),motifT:{rook:2,dana:5,tiny:7,perrin:3}};
 }
 
 /* ---------- audio ---------- */
@@ -595,6 +595,40 @@ function repeatLine(who,key,x){
  if(r&&r.st===st&&r.x===x){ var i=S.againI[who]||0; S.againI[who]=i+1; return AGAIN[who][i%AGAIN[who].length] }
  S.said[k]={st:st,x:x}; return null;
 }
+/* ---------- answering back ----------
+   Characters ask things ("Are you a fan?"). When the last thing my conversation partner said was one of those questions, a yes, a no or a shrug gets its own reply.
+   A yes, no or thank-you at any other point in a conversation gets a short in-character acknowledgement, never "that doesn't make sense". */
+var QA={
+ "Oh my gosh, hi. Are you a fan?":{who:"film",yes:"I knew it. You have the eyes of a day-one. I'll do a shout-out. What's your handle? Never mind, I won't remember.",no:"That's okay! Fans are just strangers who haven't subscribed yet.",other:"I'll take that as a maybe. Maybes still count as engagement."},
+ "Humming? No. Is it trending? Should I be humming?":{who:"film",yes:"Okay, humming. Got it. I'll hum on the next take.",no:"Good. I'm more of a visual creator anyway."},
+ "You asked me that already. Are you okay?":{who:"film",yes:"Okay. Just checking. You have rewatch energy.",no:"Same. That's kind of my whole brand."},
+ "Oh. Hi. Am I in trouble?":{who:"perrin",yes:"I knew it. I've had the apology drafted since Tuesday. I don't even know what for.",no:"Oh. Good. That's the best news I've had this quarter.",other:"That wasn't a no. I'm going to keep worrying, to be safe."},
+ "Is this about the laptop?":{who:"perrin",yes:"It's a company laptop. I just carry it. Emotionally and physically.",no:"Okay. Then I've got nothing else going on. That came out sadder than I meant."},
+ "Hi. Are you with the airline? I have notes.":{who:"maid",yes:"Great. Note one. The boarding music was wrong for a bachelorette. I'll email the rest.",no:"Then I'll hold my notes. They're laminated. They'll keep."},
+ "Oh my gosh, hi. Do you want a sash? We have an extra sash.":{who:"bride",yes:"Yay! It says bridesmaid. You're a bridesmaid now. Tess will send you the schedule.",no:"That's okay! It's here if you change your mind. It's always here."},
+ "Hey. Quick question before yours. Do you have five minutes for a survey?":{who:"con1",yes:"Great. Question one. On a scale of one to ten, how aligned do you feel? No wrong answers. Seven is wrong.",no:"Understood. I'll put you down as highly engaged."},
+ "Hear that? I'm fine, honey. I just don't like it when the plane sings.":{who:"marisol",yes:"Then don't hum along, honey. That's all I'll say.",no:"Lucky you. Keep it that way."},
+ "Did you see that thing glow? I'd tokenize it. I'm great. I'm inspired.":{who:"chase",yes:"Right? That's a brand. That's a whole ecosystem.",no:"Bro. You missed the top. Classic."},
+ "Ooh, is somebody humming? Is it our song? We don't have a song yet.":{who:"bride",yes:"Oh my gosh, then it's our song now! Tess, write that down!",no:"Aw. Okay. We'll keep looking."},
+ "Oh my gosh, did you see the little glowing guy? Is that for me? Is that a wedding thing?":{who:"bride",yes:"I knew it! Everybody is being so generous!",no:"Oh. Well, it's still a really nice gesture for somebody."}
+};
+var ANS={
+ yes:{rook:"Good. Agreement is the only feedback I accept.",dana:"Noted.",tiny:"Alright, marshal.",perrin:"Okay. Good. I think. Good.",marisol:"Mm-hm. That's what I thought, honey.",film:"Love that. Love a yes.",
+  chase:"See? You get it. You're early.",alice:"Thank you. It's nice to be agreed with by someone who's listening.",maid:"Good. That keeps us on schedule.",bride:"Yay!",hus:"Mm.",wife:"That's nice, dear.",con1:"Great. We'll capture that."},
+ no:{rook:"No is a word I pay other people to hear.",dana:"Noted. I'll remember that at review time.",tiny:"Fair enough, marshal.",perrin:"Okay. That's fine. Most things are a no.",marisol:"Suit yourself, hon.",film:"Okay, that's valid. I'm going to cut that part, though.",
+  chase:"That's fear talking, bro. I used to be like you. Last week.",alice:"Fair. At least it was a short answer.",maid:"Fine. I'll adjust the binder.",bride:"Aw! That's okay! I'm still so happy!",hus:"Suit yourself.",wife:"Well, never mind then, dear.",con1:"Okay. We'll park that."},
+ thanks:{rook:"You're welcome. I'll invoice you.",dana:"Don't mention it. Seriously, not in writing.",tiny:"Anytime, marshal.",perrin:"Oh. You're welcome. Nobody says that. I'm going to think about it all day.",marisol:"You're welcome, honey. Tell the airline.",film:"Aw, you're welcome! Tag me.",
+  chase:"Don't thank me. Thank the blockchain.",alice:"No, thank you. You're the first person today who's let me finish.",maid:"You're welcome. It's in the binder, under courtesy.",bride:"You're so welcome! Everybody's so polite!",hus:"Yep.",wife:"You're very welcome, dear.",con1:"Happy to add value."}
+};
+var YESA=/^(yes|yeah|yep|yup|ya|sure|of course|absolutely|definitely|totally|i am|i do|i did|i have|i would|i will|huge fan|big fan|correct|right|true|i think so|you bet|always)\b/, NOA=/^(no|nope|nah|not really|i m not|i am not|i don t|i do not|i didn t|i did not|i haven t|never|not at all|negative|not a fan)\b/,
+    MAYBEA=/^(maybe|kind of|sort of|a little|i guess|not sure|i don t know|sometimes|possibly|depends)\b/, THXA=/^(thanks|thank you|thank you so much|thanks a lot|appreciate it|i appreciate it|i appreciate that|cheers|much obliged)\b/, CONVRX=/^(yes|yeah|yep|yup|ya|sure|of course|absolutely|definitely|totally|i am|i do|i did|i have|i would|i will|huge fan|big fan|correct|right|true|i think so|you bet|always|no|nope|nah|not really|i m not|i am not|i don t|i do not|i didn t|i did not|i haven t|never|not at all|negative|not a fan|maybe|kind of|sort of|a little|i guess|not sure|sometimes|possibly|depends|thanks|thank you|appreciate it|i appreciate|cheers|much obliged)\b/;
+function convReply(t,q){
+ var w=S.talk, kind=THXA.test(t)?"thanks":MAYBEA.test(t)?"maybe":NOA.test(t)?"no":YESA.test(t)?"yes":null; if(!w||!kind||!ANS.yes[w]) return false;
+ if(w===S.host&&S.phase!=="rise") return false; /* the possessed host is past small courtesies */
+ var qa=q&&q.who===w?QA[q.k]:null, line=kind==="thanks"?ANS.thanks[w]:qa?(kind==="maybe"?(qa.other||qa.yes):qa[kind]):kind==="maybe"?null:ANS[kind][w];
+ if(!line) return false;
+ S.keep=true; note("answered",{who:w,kind:kind}); say([{who:w,text:line}],true); return true;
+}
 function smallLine(who){
  var st=moment(), T=SMALLT[who], r=S.small[who];
  if(r&&r.st===st){ var pool=(st==="seen"||st==="gone")?T.again2:T.again; return pool[r.n++%pool.length] }
@@ -835,6 +869,8 @@ function allLines(){
  Object.keys(OPEN).forEach(function(k){ OPEN[k].forEach(function(x){ add(k,x) }) });
  Object.keys(SMALLT).forEach(function(k){ var T=SMALLT[k]; ["pre","hum","seen","gone"].forEach(function(q){ add(k,T[q]) }); T.again.concat(T.again2).forEach(function(x){ add(k,x) }) });
  Object.keys(AGAIN).forEach(function(k){ AGAIN[k].forEach(function(x){ add(k,x) }) });
+ Object.keys(QA).forEach(function(k){ var q=QA[k]; add(q.who,q.yes); add(q.who,q.no); if(q.other) add(q.who,q.other) });
+ ["yes","no","thanks"].forEach(function(a){ Object.keys(ANS[a]).forEach(function(k){ add(k,ANS[a][k]) }) });
  Object.keys(OPENB).forEach(function(k){ OPENB[k].forEach(function(x){ add(k,x) }); Object.keys(BGT[k]).forEach(function(q){ add(k,BGT[k][q]) }) });
  Object.keys(HL).forEach(function(k){ add("hal",HL[k]) }); HS.forEach(function(x){ add("hal",x) }); Object.keys(NUMB).forEach(function(k){ add(k,NUMB[k]) }); Object.keys(GP).forEach(function(k){ Object.keys(GP[k]).forEach(function(q){ add(k,GP[k][q]) }) });
  Object.keys(BGT2).forEach(function(k){ Object.keys(BGT2[k]).forEach(function(q){ add(k,BGT2[k][q]) }) }); add("film",KZBIN);
@@ -965,6 +1001,7 @@ function say(lines,replace){ if(PREVIEW) return;
  if(!lines.length) return;
  if(S&&S.remote) lines.forEach(function(l){ if(l.who===S.remote) l.flat=true });
  lines.forEach(function(l){ hearNames(l.text); note("said",{who:l.who,text:l.text}); if(l.who==="marisol") hold("svc"); log(l.who==="me"?"me":"npc",nameOf(l.who),l.text); if(window.__t&&window.__t.onSay) window.__t.onSay(l) });
+ if(S){ var lastL=lines[lines.length-1]; if(lastL.who!=="me") S.q=QA[lastL.text]&&QA[lastL.text].who===lastL.who?{who:lastL.who,k:lastL.text}:null }
  if(replace) stopSpeech();
  lines.forEach(function(l){ Q.push(l) });
  if(!qRun) runQ();
@@ -1780,6 +1817,7 @@ function confirmGate(raw){
   if(NO.test(t)){ note("refused",{text:pd}); me([M.cNo1,M.cNo2,M.cNo3,M.cNo4][cNo++%4],true); return true } }
  if(!confirmOn) return false;
  if(S.ask&&(YES.test(t)||NO.test(t)||/^(take|bring|leave)\b/.test(t))) return false;
+ if(S.talk&&CONVRX.test(t)&&ANS.yes[S.talk]) return false; /* a yes, no or thank-you said to the person I'm talking with is conversation, not a command */
  if(YES.test(t)||NO.test(t)){ me(M.cWhat,true); return true }
  if(exactCmd(raw)){ note("auto",{text:raw.trim()}); return false }
  hearNames(raw); var r=rehearse(raw);
@@ -1826,6 +1864,7 @@ function handle4(raw){
  note("command",{text:raw.trim()});
  var t=norm(raw), pf=findPerson(t), who=pf?pf.id:null, m;
  if(S.ask&&answerTake(t)) return;
+ var q0=S.q; S.q=null; if(S.talk&&CONVRX.test(t)&&convReply(t,q0)) return;
  if(phoneCmd(t,who)) return;
  if(/\b(inventory|what am i (carrying|holding)|what do i have|what have i got|what i m carrying|what i have|(in|check|empty|search) my pockets|my (stuff|gear|equipment|things|belongings))\b/.test(t)){ pv(M.cInv); S.keep=true; return me((S.cuffs>=2?M.inv2:S.cuffs===1?M.inv1:M.inv0)+" "+M.invRest,true) }
  if(/^(end|stop|finish|close|leave) (the |this |our |that )?(conversation|talk|talking|chat|discussion)\b|^(goodbye|bye|that s all|thats all|that is all|we re done|we are done|i m done|done talking|enough talk|end it)\b/.test(t)) return endTalk();
