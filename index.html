@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.17.1</span>
+  <h1>Flight 808</h1><span class="ver">v0.17.2</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -481,7 +481,7 @@ function sayToB(sp,t){
  if(PREVIEW){ PVdef=2; return }
  me([M.cv1,M.cv2,M.cv3,M.cv4,M.cv5][cvI++%5],true);
 }
-var SMALL=/\b(how are you|how re you|how you doing|how are you doing|how s it going|how is it going|how are things|what s up|whats up|what are you up to|what re you up to|what are you doing|what you doing|what are you working on|what are you reading|what are you drinking|you okay|you all right|you alright|everything okay|everything all right|how s your (day|flight|trip|night)|how is your (day|flight|trip|night)|how do you do|how have you been)\b/;
+var SMALL=/\b(how are you|how re you|how you doing|how are you doing|how s it going|how is it going|how are things|what s up|whats up|what are you up to|what re you up to|what are you doing|what you doing|what are you working on|what are you reading|what are you drinking|you okay|you all right|you alright|everything okay|everything all right|how s your (day|flight|trip|night)|how is your (day|flight|trip|night)|how do you do|how have you been|how (he|she|they) (s|is|are) (doing|going)|how s (he|she) doing|how are they doing|what (he|she|they) (s|is|are) (doing|up to|working on|reading)|what s (he|she) (doing|up to))\b/;
 var SMALLT={rook:"Enduring economy, marshal. It builds character, I'm told, by people who fly private.",dana:"Three emails, one resignation letter I keep in drafts, and now you.",
  tiny:"Reading, marshal. Chapter six. Validate the feeling, not the behavior.",perrin:"Working. Always working. If I stop typing, I start thinking about my life.",marisol:"Serving pretzels to the ungrateful, honey. Living the dream.",
  film:"Amazing. Exhausted. Grateful. I say those in that order on camera.",chase:"Crushing it. I mean, down sixty percent. But crushing it.",alice:"I've been better. I've been in a middle seat next to a quieter man, for example.",
