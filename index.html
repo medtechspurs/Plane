@@ -62,7 +62,7 @@ select{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
 
 </head><body>
 <header>
-  <h1>Flight 808</h1><span class="ver">v0.38.1</span>
+  <h1>Flight 808</h1><span class="ver">v0.39.0</span>
   <span class="tag">An all-audio time-loop mystery. Act one prototype. Wear headphones.</span>
   <span class="stat">Loop <b id="loopn">1</b></span>
   <span class="stat" id="clock">Clock <b id="clk">0:00</b> / 14:00</span>
@@ -159,11 +159,11 @@ var CAST={
  me:{name:"Marshal",voice:"buttery",rate:0.97,pitch:0.8},
  rook:{name:"Rook",full:"Tobias Rook",row:20,voice:"rounded",rate:1.1,pitch:1.0,motif:"ice",she:false,
   al:["rook","rooke","brook","brooke","brooks","rock","ruck","tobias","ceo","c e o","boss","kessler"],heard:"Ice rattling in a glass"},
- dana:{name:"Dana",full:"Dana Voss",row:19,voice:"glassy",rate:1.15,pitch:1.5,motif:"buzz",she:true,
+ dana:{name:"Dana",full:"Dana Voss",row:21,voice:"glassy",rate:1.15,pitch:1.5,motif:"buzz",she:true,
   al:["dana","dayna","donna","voss","chief of staff","chief","ambitious"],heard:"A phone buzzing"},
- tiny:{name:"Tiny",full:"Tiny",row:18,voice:"rounded",rate:0.78,pitch:0.3,motif:"creak",she:false,
+ tiny:{name:"Tiny",full:"Tiny",row:19,voice:"rounded",rate:0.78,pitch:0.3,motif:"creak",she:false,
   al:["tiny","bodyguard","body guard","guard","lionel","big guy","security"],heard:"Leather creaking"},
- perrin:{name:"Felix",full:"Felix",row:25,voice:"airy",rate:1.22,pitch:1.3,motif:"typing",she:false,
+ perrin:{name:"Felix",full:"Felix",row:23,voice:"airy",rate:1.22,pitch:1.3,motif:"typing",she:false,
   al:["felix","feelix","feliks","felicks","feliz","phoenix","helix","felix s","perrin","analyst","nerd","laptop guy","laptop"],heard:"Frantic typing"},
  marisol:{name:"Sofia",full:"Sofia",voice:"airy",rate:0.95,pitch:1.15,motif:"cart",she:true,
   al:["sofia","sophia","sophie","sofie","sofia s","sophia s","marisol","flight attendant","attendant","stewardess","steward","hostess"],heard:"Bottles clinking on the cart"}
@@ -625,7 +625,7 @@ var QA={
 var ANS={
  yes:{rook:"Good. Agreement is the only feedback I accept.",dana:"Noted.",tiny:"Alright, marshal.",perrin:"Okay. Good. I think. Good.",marisol:"Mm-hm. That's what I thought, honey.",film:"Love that. Love a yes.",
   chase:"See? You get it. You're early.",alice:"Thank you. It's nice to be agreed with by someone who's listening.",maid:"Good. That keeps us on schedule.",bride:"Yay!",hus:"Mm.",wife:"That's nice, dear.",con1:"Great. We'll capture that."},
- no:{rook:"No is a word I pay other people to hear.",dana:"Noted. I'll remember that at review time.",tiny:"Fair enough, marshal.",perrin:"Okay. That's fine. Most things are a no.",marisol:"Suit yourself, hon.",film:"Okay, that's valid. I'm going to cut that part, though.",
+ no:{rook:"No is a word I pay other people to hear for me.",dana:"Noted. I'll remember that at review time.",tiny:"Fair enough, marshal.",perrin:"Okay. That's fine. Most things are a no.",marisol:"Suit yourself, hon.",film:"Okay, that's valid. I'm going to cut that part, though.",
   chase:"That's fear talking, bro. I used to be like you. Last week.",alice:"Fair. At least it was a short answer.",maid:"Fine. I'll adjust the binder.",bride:"Aw! That's okay! I'm still so happy!",hus:"Suit yourself.",wife:"Well, never mind then, dear.",con1:"Okay. We'll park that."},
  thanks:{rook:"You're welcome. I'll invoice you.",dana:"Don't mention it. Seriously, not in writing.",tiny:"Anytime, marshal.",perrin:"Oh. You're welcome. Nobody says that. I'm going to think about it all day.",marisol:"You're welcome, honey. Tell the airline.",film:"Aw, you're welcome! Tag me.",
   chase:"Don't thank me. Thank the blockchain.",alice:"No, thank you. You're the first person today who's let me finish.",maid:"You're welcome. It's in the binder, under courtesy.",bride:"You're so welcome! Everybody's so polite!",hus:"Yep.",wife:"You're very welcome, dear.",con1:"Happy to add value."}
@@ -1421,10 +1421,10 @@ var SVCROW={
  11:[A("marisol",SV.dr),A("con2","Coffee. Black. Expensed."),A("marisol","It's free."),A("con2","Not when I'm done with it.")],
  14:[A("marisol",SV.pc),A("wife","Cookies. He'll have the pretzels, and then he'll want my cookies."),A("hus","Correct."),A("marisol",SV.and),A("hus","Tomato juice."),A("wife","Only on planes. Nobody knows why.")],
  17:[A("marisol",SV.pc),A("chase","Do you take crypto?"),A("marisol","They're free."),A("chase","See, that's how they get you."),A("marisol","And for you, hon?"),A("alice","Gin and tonic. Hold the tonic. And I'll take his.")],
- 18:[A("marisol",SV.pc),A("tiny","Both."),A("marisol",SV.and),A("tiny","Water. I'm working.")],
+ 19:[A("marisol",SV.pc),A("tiny","Both."),A("marisol",SV.and),A("tiny","Water. I'm working.")],
  20:[A("marisol","Something to drink, sir?"),A("rook","Scotch. The good one."),A("marisol","We have one. It's the bad one."),A("rook","Then a double.")],
- 19:[A("marisol",SV.pc),A("dana","Neither. Sparkling water, no ice, and the wifi password."),A("marisol","The wifi is eight dollars."),A("dana","Bill him.")],
- 25:[A("marisol",SV.dr),A("perrin","Coffee. Please. As much as is legal."),A("marisol","That's your third."),A("perrin","The deck isn't done.")],
+ 21:[A("marisol",SV.pc),A("dana","Neither. Sparkling water, no ice, and the wifi password."),A("marisol","The wifi is eight dollars."),A("dana","Bill him.")],
+ 23:[A("marisol",SV.dr),A("perrin","Coffee. Please. As much as is legal."),A("marisol","That's your third."),A("perrin","The deck isn't done.")],
  22:[A("marisol",SV.pc),A("film","Can you ask me again, but walk in from the left?"),A("marisol","No.")],
  27:[A("marisol","Sir, I need your feet off that seat."),A("paxm","They're airing out."),A("marisol","That's what I'm afraid of.")],
  29:[A("marisol",SV.pc),A("clap","Pretzels! Thank you! Thank you so much!"),A("marisol","Please don't clap.")]

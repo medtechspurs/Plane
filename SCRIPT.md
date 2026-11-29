@@ -1,12 +1,12 @@
-# Flight 808: every spoken line (v0.12.0)
+# Flight 808: every spoken line (v0.39.0)
 
 Generated from the game. Each bullet is one sentence and one audio clip. Edit lines in `index.html`, not here.
 
-Total: 5720 clips, 174885 characters.
+Total: 6126 clips, 184279 characters.
 
 ## The Marshal (narrator, player character)
 
-507 fixed sentences, 4193 sentences with a slot (a name, row or direction).
+519 fixed sentences, 4223 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -24,6 +24,18 @@ Total: 5720 clips, 174885 characters.
 - I need to get closer.
 - I'd have to walk over there first.
 - Two rows or less, or it's shouting.
+- I'm in sales.
+- See how my clip did.
+- Record a video.
+- Send the clip to Kenzie.
+- Keep the clip.
+- Delete the clip.
+- Accept the follow request.
+- Decline the follow request.
+- Open Kenzie's account.
+- Play the video.
+- Play the video with me in it.
+- Like the video.
 - Check what I'm carrying.
 - Inventory.
 - Two pairs of handcuffs.
@@ -2129,6 +2141,36 @@ Total: 5720 clips, 174885 characters.
 - Ask the bachelorette party for a number.
 - Ask the consultants for a number.
 - Ask the sleepers for a number.
+- Ask Rook for a handle.
+- Ask Dana for a handle.
+- Ask Tiny for a handle.
+- Ask Felix for a handle.
+- Ask Sofia for a handle.
+- Ask that passenger for a handle.
+- Ask Chase for a handle.
+- Ask the young man in row 17 for a handle.
+- Ask Alice for a handle.
+- Ask the young woman in row 17 for a handle.
+- Ask Kenzie for a handle.
+- Ask the woman filming herself for a handle.
+- Ask Walt for a handle.
+- Ask the older man in row 14 for a handle.
+- Ask June for a handle.
+- Ask the older woman in row 14 for a handle.
+- Ask Tess for a handle.
+- Ask the maid of honor for a handle.
+- Ask Megan for a handle.
+- Ask the bride for a handle.
+- Ask Gus for a handle.
+- Ask the other flight attendant for a handle.
+- Ask the barefoot man for a handle.
+- Ask the man who clapped for a handle.
+- Ask the pilots for a handle.
+- Ask the men in first class for a handle.
+- Ask the women in first class for a handle.
+- Ask the bachelorette party for a handle.
+- Ask the consultants for a handle.
+- Ask the sleepers for a handle.
 - Text Rook.
 - Text Dana.
 - Text Tiny.
@@ -4716,7 +4758,7 @@ Total: 5720 clips, 174885 characters.
 
 ## Tobias Rook, CEO
 
-79 fixed sentences, 0 sentences with a slot (a name, row or direction).
+84 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4746,6 +4788,11 @@ Total: 5720 clips, 174885 characters.
 - My time is still expensive.
 - Same answer.
 - It hasn't appreciated.
+- Good.
+- Agreement is the only feedback I accept.
+- No is a word I pay other people to hear for me.
+- You're welcome.
+- I'll invoice you.
 - Unhand me.
 - This jacket has a waiting list.
 - Oh, now you want to chat.
@@ -4802,7 +4849,7 @@ Total: 5720 clips, 174885 characters.
 
 ## Dana Voss, chief of staff
 
-80 fixed sentences, 0 sentences with a slot (a name, row or direction).
+84 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4831,6 +4878,10 @@ Total: 5720 clips, 174885 characters.
 - Check your notes.
 - Same answer.
 - I don't iterate for free.
+- Noted.
+- I'll remember that at review time.
+- Don't mention it.
+- Seriously, not in writing.
 - Take your hand off me, marshal.
 - I bill by the bruise.
 - I have already drafted the complaint.
@@ -4889,7 +4940,7 @@ Total: 5720 clips, 174885 characters.
 
 ## Tiny, bodyguard
 
-88 fixed sentences, 0 sentences with a slot (a name, row or direction).
+91 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -4916,6 +4967,9 @@ Total: 5720 clips, 174885 characters.
 - Nothing new on that, marshal.
 - Still the same, marshal.
 - I'd tell you.
+- Alright, marshal.
+- Fair enough, marshal.
+- Anytime, marshal.
 - Alright.
 - You got me.
 - Good grip.
@@ -4984,7 +5038,7 @@ Total: 5720 clips, 174885 characters.
 
 ## Felix, analyst
 
-96 fixed sentences, 0 sentences with a slot (a name, row or direction).
+113 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5020,7 +5074,24 @@ Total: 5720 clips, 174885 characters.
 - I was there.
 - Nothing's changed.
 - It rarely does.
+- I knew it.
+- I've had the apology drafted since Tuesday.
+- I don't even know what for.
+- Good.
+- That's the best news I've had this quarter.
+- That wasn't a no.
+- I'm going to keep worrying, to be safe.
+- It's a company laptop.
+- I just carry it.
+- Emotionally and physically.
 - Okay.
+- Then I've got nothing else going on.
+- That came out sadder than I meant.
+- That's fine.
+- Most things are a no.
+- You're welcome.
+- Nobody says that.
+- I'm going to think about it all day.
 - I'm being held.
 - This is the most attention I've had all year.
 - Thanks for uncuffing me.
@@ -5087,7 +5158,7 @@ Total: 5720 clips, 174885 characters.
 
 ## Sofia, flight attendant
 
-106 fixed sentences, 30 sentences with a slot (a name, row or direction).
+115 fixed sentences, 30 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5112,6 +5183,15 @@ Total: 5720 clips, 174885 characters.
 - Same answer, hon.
 - Nothing's changed since you asked, honey.
 - We did this one already, marshal.
+- Then don't hum along, honey.
+- That's all I'll say.
+- Lucky you.
+- Keep it that way.
+- Mm-hm.
+- That's what I thought, honey.
+- Suit yourself, hon.
+- You're welcome, honey.
+- Tell the airline.
 - You're scaring my passengers, marshal.
 - That's my job.
 - You climbed over my cart.
@@ -5180,9 +5260,9 @@ Total: 5720 clips, 174885 characters.
 - It's free.
 - They're free.
 - And for you, hon?
-- The wifi is eight dollars.
 - Something to drink, sir?
 - We have one. It's the bad one.
+- The wifi is eight dollars.
 - No.
 - That's your third.
 - Sir, I need your feet off that seat.
@@ -5233,7 +5313,7 @@ Total: 5720 clips, 174885 characters.
 
 ## Chase, 22, crypto (row 17)
 
-76 fixed sentences, 0 sentences with a slot (a name, row or direction).
+87 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5266,6 +5346,20 @@ Total: 5720 clips, 174885 characters.
 - Nothing's changed.
 - I'm consistent.
 - That's the brand.
+- Right?
+- That's a brand.
+- That's a whole ecosystem.
+- Bro.
+- You missed the top.
+- Classic.
+- See?
+- You get it.
+- You're early.
+- That's fear talking, bro.
+- I used to be like you.
+- Last week.
+- Don't thank me.
+- Thank the blockchain.
 - Hey, man.
 - You look like somebody who's still in cash.
 - Perfect timing.
@@ -5283,9 +5377,6 @@ Total: 5720 clips, 174885 characters.
 - Here's my number, my Mega Scroller, and my wallet address.
 - Don't lose the wallet address.
 - I did.
-- Down sixty percent.
-- This is what conviction looks like.
-- Not financial advice.
 - The seat is decentralized, bro.
 - So the thing people don't get about money is that it's a story. Okay? It's a story we all agreed on. And I'm basically an author.
 - I dropped out sophomore year. Not because of grades. Because of vision. My grades were also bad, but that's unrelated.
@@ -5316,7 +5407,7 @@ Total: 5720 clips, 174885 characters.
 
 ## Alice (row 17)
 
-47 fixed sentences, 0 sentences with a slot (a name, row or direction).
+53 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5342,6 +5433,12 @@ Total: 5720 clips, 174885 characters.
 - Nothing's changed since you asked.
 - We covered that.
 - I take notes.
+- Thank you.
+- It's nice to be agreed with by someone who's listening.
+- Fair.
+- At least it was a short answer.
+- No, thank you.
+- You're the first person today who's let me finish.
 - Oh, thank God.
 - A different person.
 - Please.
@@ -5370,7 +5467,7 @@ Total: 5720 clips, 174885 characters.
 
 ## Tess, maid of honor (row 6)
 
-50 fixed sentences, 0 sentences with a slot (a name, row or direction).
+63 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5399,6 +5496,19 @@ Total: 5720 clips, 174885 characters.
 - Moving on.
 - Nothing's changed.
 - I'd have sent an update.
+- Great.
+- Note one.
+- The boarding music was wrong for a bachelorette.
+- I'll email the rest.
+- Then I'll hold my notes.
+- They're laminated.
+- They'll keep.
+- Good.
+- That keeps us on schedule.
+- Fine.
+- I'll adjust the binder.
+- You're welcome.
+- It's in the binder, under courtesy.
 - Hi.
 - Are you with the airline?
 - I have notes.
@@ -5427,7 +5537,7 @@ Total: 5720 clips, 174885 characters.
 
 ## Megan, the bride (row 7)
 
-49 fixed sentences, 0 sentences with a slot (a name, row or direction).
+68 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5456,6 +5566,25 @@ Total: 5720 clips, 174885 characters.
 - I remember!
 - Nothing's changed!
 - Still the bride!
+- Yay!
+- It says bridesmaid.
+- You're a bridesmaid now.
+- Tess will send you the schedule.
+- That's okay!
+- It's here if you change your mind.
+- It's always here.
+- Oh my gosh, then it's our song now!
+- Tess, write that down!
+- Aw.
+- Okay.
+- We'll keep looking.
+- I knew it!
+- Everybody is being so generous!
+- Oh.
+- Well, it's still a really nice gesture for somebody.
+- Aw!
+- You're so welcome!
+- Everybody's so polite!
 - Hi!
 - I'm getting married!
 - Oh my gosh, hi.
@@ -5483,7 +5612,7 @@ Total: 5720 clips, 174885 characters.
 
 ## Consultant one (row 10)
 
-43 fixed sentences, 0 sentences with a slot (a name, row or direction).
+54 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5509,6 +5638,17 @@ Total: 5720 clips, 174885 characters.
 - Asked and answered.
 - Let's take it offline.
 - No change since the last check-in.
+- Great.
+- Question one.
+- On a scale of one to ten, how aligned do you feel?
+- No wrong answers.
+- Seven is wrong.
+- Understood.
+- I'll put you down as highly engaged.
+- We'll capture that.
+- Okay.
+- We'll park that.
+- Happy to add value.
 - Hey.
 - Quick question before yours.
 - Do you have five minutes for a survey?
@@ -5549,7 +5689,7 @@ Total: 5720 clips, 174885 characters.
 
 ## Walt, retired (row 14)
 
-46 fixed sentences, 0 sentences with a slot (a name, row or direction).
+49 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5572,6 +5712,9 @@ Total: 5720 clips, 174885 characters.
 - Same answer, son.
 - Nothing's changed.
 - We covered that.
+- Mm.
+- Suit yourself.
+- Yep.
 - Afternoon.
 - Yes, son?
 - Walt.
@@ -5602,7 +5745,7 @@ Total: 5720 clips, 174885 characters.
 
 ## June, retired (row 14)
 
-41 fixed sentences, 0 sentences with a slot (a name, row or direction).
+44 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5624,6 +5767,9 @@ Total: 5720 clips, 174885 characters.
 - Nothing's changed since you asked, dear.
 - We've been over that, dear.
 - I don't mind.
+- That's nice, dear.
+- Well, never mind then, dear.
+- You're very welcome, dear.
 - Hello, dear.
 - Oh, hello.
 - He doesn't talk much.
@@ -5650,7 +5796,7 @@ Total: 5720 clips, 174885 characters.
 
 ## Kenzie, filming herself (row 25)
 
-99 fixed sentences, 0 sentences with a slot (a name, row or direction).
+241 fixed sentences, 0 sentences with a slot (a name, row or direction).
 
 ### Fixed
 
@@ -5678,6 +5824,149 @@ Total: 5720 clips, 174885 characters.
 - Nothing's changed.
 - You asked me that already.
 - Are you okay?
+- It's Kenzie underscore unfiltered, on Mega Scroller.
+- Follow me.
+- I'll follow back, you seem like content.
+- I knew it.
+- You have the eyes of a day-one.
+- I'll do a shout-out.
+- What's your handle?
+- Never mind, I won't remember.
+- That's okay!
+- Fans are just strangers who haven't subscribed yet.
+- I'll take that as a maybe.
+- Maybes still count as engagement.
+- Okay, humming.
+- Got it.
+- I'll hum on the next take.
+- Good.
+- I'm more of a visual creator anyway.
+- Okay.
+- Just checking.
+- You have rewatch energy.
+- Same.
+- That's kind of my whole brand.
+- The offer doesn't expire.
+- I'll ask again.
+- I'm very persistent.
+- It's in my bio.
+- A maybe is a yes with stage fright.
+- Hey guys!
+- We are about to take off, and I am so excited, because takeoff is basically the plane manifesting.
+- Goodbye, little island!
+- Thank you for the content, and for the souvenirs nobody was using.
+- Okay, phones are supposed to be off.
+- Shh.
+- This is our secret.
+- Oh my gosh, I just got a like!
+- It's you!
+- You liked the takeoff one!
+- You guys, a stranger believes in me.
+- Wait, it's you!
+- You liked my takeoff video.
+- That was my whole afternoon.
+- Thank you.
+- Oh my gosh, wait.
+- Do a video with me.
+- Real quick.
+- It would be so good for my numbers.
+- Yes?
+- Okay, stand there.
+- I'm here with a man who says he's in sales.
+- He is so in sales.
+- Okay, now point at the wing.
+- Point at the wing!
+- He's pointing.
+- Iconic.
+- Posting it.
+- It's a seat.
+- You sent me a seat.
+- I'm posting it as a mood.
+- Why is he so ready?
+- I hate it.
+- Posting.
+- That's me.
+- That's just me, from a worse angle.
+- I'll allow it.
+- Old people doing a puzzle.
+- It's giving cozy.
+- It's giving nothing.
+- Is that bin singing?
+- That's my bin.
+- Why is my bag singing?
+- Sashes always perform.
+- Mid, but reliable.
+- Relatable travel content.
+- I'd watch four seconds.
+- Oh, he's awful.
+- The internet is going to love hating him.
+- Stop.
+- Stop!
+- He's so big, and he's learning to validate feelings.
+- This is going to do numbers.
+- Is that the flashlight guy?
+- In economy?
+- Oh, the comments are going to be so mean.
+- Feet.
+- On the seat.
+- People are going to lose their minds.
+- Rage is my best category.
+- Why are they walking like that?
+- Spooky content does so well.
+- Somebody's in handcuffs?
+- On my flight?
+- This is the content I was born for.
+- Everybody's freaking out, and you filmed it instead of helping.
+- Respect.
+- You filmed an arrest?
+- Wait, whose hands are those?
+- Never mind.
+- That's my monster guy!
+- And you got the glow!
+- I'm devastated, and this is my best post ever.
+- Why is that door open?
+- Why does that look like our plane?
+- I'm choosing not to think about it.
+- Somebody just walks out of a plane?
+- When was this?
+- I don't love that.
+- What is that.
+- No, what is that.
+- Is that today?
+- I'm posting it, and then I'm screaming.
+- Okay, so, your clip.
+- Three likes.
+- One was me, and one was me on my other account.
+- We all start somewhere.
+- Your clip did sixty likes.
+- That's cute.
+- That's a real number.
+- I'm not being mean.
+- A little.
+- Your clip did four thousand likes.
+- That's better than my morning routine.
+- I'm fine.
+- Do another.
+- Ninety thousand likes!
+- On my account!
+- We're trending.
+- I'm saying we.
+- I'm keeping the account, though.
+- Two million likes.
+- Two million!
+- I've been posting for six years, and a man in a bad jacket did that in ten seconds.
+- I need you to never leave.
+- Thirty million likes.
+- I have a manager now.
+- She called while you were walking over.
+- Whatever you filmed, I don't want to know.
+- Film more.
+- Love that.
+- Love a yes.
+- Okay, that's valid.
+- I'm going to cut that part, though.
+- Aw, you're welcome!
+- Tag me.
 - Oh my gosh, hi.
 - Are you a fan?
 - Hi!
@@ -5712,7 +6001,6 @@ Total: 5720 clips, 174885 characters.
 - I don't do numbers.
 - Follow me on Mega Scroller.
 - Kenzie underscore unfiltered.
-- I'll follow back, you seem like content.
 - Day in my life.
 - Still on the plane.
 - Hashtag blessed.
